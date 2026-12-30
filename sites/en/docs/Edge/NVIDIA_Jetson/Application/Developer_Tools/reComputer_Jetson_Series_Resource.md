@@ -1,5 +1,5 @@
 ---
-description: Jetson Resource
+description: "NVIDIA Jetson modules and developer kits share one software stack, with JetPack SDK, CUDA-X libraries, and Jetson Linux drivers for edge AI development."
 title: Jetson Resource
 keywords:
   - Edge

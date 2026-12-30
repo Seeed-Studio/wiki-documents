@@ -29,13 +29,13 @@ EM12-G は、測位アプリケーション向けに設計されたマルチコ�
 - **シリアルデバイス名は変わる可能性があります**: この Wiki では、NMEA データポートとして `/dev/ttyUSB1`、AT コマンドポートとして `/dev/ttyUSB2` をデフォルトとして使用しています。実際の USB シリアルノードはカーネルの列挙順序に依存するため、ポートは `ttyUSB0` や `ttyUSB3` など別のノードとして現れる場合があります。コマンドがファイルが存在しないと報告した場合は、まず `ls /dev/ttyUSB* /dev/ttyACM*` を実行して実際のデバイスノードを確認し、以下のコマンド中のポート名を置き換えてください。
 - **屋外での測位が必須です**: GNSS の初回測位は屋内ではほとんど成功しません。必ず開けた屋外で一連のテストを行ってください。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png" alt="reComputer Robotics J3011 向け EM12-G GNSS モジュールの使用上の注意"/></div>
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png" alt="EM12-G GNSS モジュールの取り付けと設定に関する重要な注意事項"/></div>
 
 ## ハードウェアの取り付け
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg" alt="reComputer Robotics J3011 ハードウェアに取り付けられた EM12-G GNSS モジュール"/></div>
 
 モジュールをデバイスに取り付けた後、モジュール上で `G` とマークされた端子に**パッシブアンテナ**を接続します。デバイスを開けた屋外に設置してください。初回の衛星探索には約 3〜5 分かかる場合があります。
 
@@ -93,7 +93,7 @@ ls /dev/ttyUSB* /dev/ttyACM*
 sudo stdbuf -oL cat /dev/ttyUSB1
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png" alt="EM12-G GNSS モジュールのシリアルデバイス検出コマンド出力"/></div>
 
 ## AT コマンドの設定
 
@@ -103,7 +103,7 @@ sudo stdbuf -oL cat /dev/ttyUSB1
 sudo minicom -D /dev/ttyUSB2 -b 115200
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png" alt="EM12-G GNSS モジュールの AT コマンドを設定するターミナルコマンド"/></div>
 
 `minicom` に入ったら、NMEA 出力を設定し GNSS を有効化します:
 
@@ -124,7 +124,7 @@ GNSS を有効化すると、AT コマンドターミナルには `OK` が返さ
 
 以下は、有効な緯度・経度データを含む測位情報の例です:
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png" alt="reComputer J3011 向けに EM12-G モジュールで GNSS を有効化するコマンドシーケンス"/></div>
 
 ## 技術サポートと製品ディスカッション
 

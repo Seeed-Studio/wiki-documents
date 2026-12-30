@@ -1,5 +1,5 @@
 ---
-description: reComputer J4012（J401キャリアボード）にJetPackをフラッシュする
+description: reComputer J1010 は、128 基の CUDA コア、16GB eMMC、microSD、USB 3.0、HDMI、Wi-Fi および LTE 用の M.2 Key E を備えたコンパクトな NVIDIA Jetson Nano 4GB エッジコンピュータです。
 title: reComputer J1010の使用開始
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/ja/reComputer_J1010_with_Jetson_getting_start/
 
 # reComputer J1010の使用開始
 
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg" alt="入門ガイドにおける reComputer J1010 デバイス概要"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html" target="_blank">

@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/pt-br/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" alt="Logotipo do Dia apresentando a implantação no reComputer Jetson" />
 </div>
 
 <div style={{textAlign: 'justify', textJustify: 'inter-word'}}>
@@ -46,7 +46,7 @@ Neste wiki, concluiremos as seguintes tarefas usando o [reComputer J4012 - Edge 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Hardware reComputer J4012 mostrado como pré-requisito para implantar o Dia" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -70,7 +70,7 @@ Claro, você também pode acessar o dispositivo Jetson remotamente via SSH pela 
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" alt="Saída do terminal ao instalar as dependências do Dia no reComputer Jetson" />
 </div>
 
 2. No seu dispositivo Jetson, execute o seguinte comando no terminal para instalar:
@@ -102,7 +102,7 @@ vim pyproject.toml
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" alt="Trecho de código com uma linha comentada durante o download e a instalação do Dia" />
 </div>
 
 :::note
@@ -125,7 +125,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" alt="Comando de terminal iniciando o Dia após a instalação no reComputer Jetson" />
 </div>
 
 :::info

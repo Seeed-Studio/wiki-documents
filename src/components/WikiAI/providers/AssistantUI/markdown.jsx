@@ -2,24 +2,17 @@ import React, {useMemo} from 'react';
 import {useAuiState} from '@assistant-ui/react';
 import {MarkdownTextPrimitive} from '@assistant-ui/react-markdown';
 import remarkGfm from 'remark-gfm';
-import {evidenceMarker, markdownUrl, nodeText, safeLinkProps, sanitizeChatMarkdown} from '../../api/linkify.mjs';
-import {useWikiT} from '../../uiContext.jsx';
+import {citationSourcesKey, messageCitationSources, sourcesFromCitationKey} from '../../api/citationIndex.mjs';
+import {markdownUrl, sanitizeChatMarkdown} from '../../api/linkify.mjs';
 import styles from '../../styles.module.css';
 import {CodeHeader, PrismBlock} from './codeView.jsx';
-import {knowledgeBaseIds, knowledgeCitePlugin} from './knowledgeCite.mjs';
+import {CiteBlocksContext, CitePills} from './citeView.jsx';
+import {createCitationRuntime} from './citationPills.mjs';
 import {MarkdownImage} from './imageView.jsx';
 import {ChatLink} from './linkView.jsx';
 
 function SafeLink({href, children}) {
-  const t = useWikiT();
-  const link = safeLinkProps(href);
-  const marker = evidenceMarker(nodeText(children));
-  const citeTitle = marker && link ? `${t('cite.hint', {id: marker.id})} ${link.href}` : undefined;
-  return (
-    <ChatLink href={href} className={marker ? styles.evidenceCite : undefined} citeTitle={citeTitle}>
-      {children}
-    </ChatLink>
-  );
+  return <ChatLink href={href}>{children}</ChatLink>;
 }
 
 function ChatImage(props) {
@@ -61,25 +54,26 @@ const markdownComponents = {
   table: MarkdownTable,
   SyntaxHighlighter: ChatPrismBlock,
   CodeHeader: ChatCodeHeader,
+  'cite-pills': CitePills,
 };
 
 export default function AssistantMarkdown() {
-  const t = useWikiT();
-  const idKey = useAuiState((state) => knowledgeBaseIds(state.message && state.message.content).join('\n'));
-  const knowledgeTitle = t('cite.knowledgeHint');
-  const citePlugin = useMemo(
-    () => knowledgeCitePlugin(idKey ? idKey.split('\n') : [], styles.evidencePlain, knowledgeTitle),
-    [idKey, knowledgeTitle],
+  const sourceKey = useAuiState((state) =>
+    citationSourcesKey(messageCitationSources(state.message && state.message.content)),
   );
-  const remarkPlugins = useMemo(() => [remarkGfm, citePlugin], [citePlugin]);
+  const sources = useMemo(() => sourcesFromCitationKey(sourceKey), [sourceKey]);
+  const runtime = useMemo(() => createCitationRuntime(sources), [sources]);
+  const remarkPlugins = useMemo(() => [remarkGfm, runtime.plugin], [runtime]);
   return (
-    <MarkdownTextPrimitive
-      className={styles.markdown}
-      smooth={false}
-      remarkPlugins={remarkPlugins}
-      preprocess={sanitizeChatMarkdown}
-      urlTransform={markdownUrl}
-      components={markdownComponents}
-    />
+    <CiteBlocksContext.Provider value={runtime}>
+      <MarkdownTextPrimitive
+        className={styles.markdown}
+        smooth={false}
+        remarkPlugins={remarkPlugins}
+        preprocess={sanitizeChatMarkdown}
+        urlTransform={markdownUrl}
+        components={markdownComponents}
+      />
+    </CiteBlocksContext.Provider>
   );
 }

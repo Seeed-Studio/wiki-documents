@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/ja/rtl8822ce_wireless_module_for_jetson/
 ---
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png" alt="Jetson キャリアボード向け RTL8822CE 無線 NIC モジュール"/>
 </div>
 
 
@@ -108,7 +108,7 @@ RTL8822CEは、2T2Rデュアルバンド WLANサブシステムとPCI Expressコ
 ステップ2. 無線モジュールをM.2 Key Eポートに挿入します。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg" alt="Jetson ハードウェアに接続された RTL8822CE 無線モジュール"/>
 </div>
 
 ## 無線モジュールの設定
@@ -116,7 +116,7 @@ RTL8822CEは、2T2Rデュアルバンド WLANサブシステムとPCI Expressコ
 Jetsonデスクトップに直接アクセスし、`Settings` --> `WiFi`を通じてwifiネットワークに接続できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png" alt="RTL8822CE ネットワークを選択する Jetson デスクトップの WiFi 接続画面"/>
 </div>
 
 また、`Settings` --> `Bluetooth`を通じてBluetoothを設定することもできます。
@@ -125,7 +125,7 @@ Jetsonデスクトップに直接アクセスし、`Settings` --> `WiFi`を通�
 さらに、`bluetoothctl`コマンドを使用してBluetoothデバイスを設定するなど、コマンドラインを介して無線モジュールを設定することもできます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="RTL8822CE 搭載 reComputer J401 の Bluetooth テストインターフェース"/>
 </div>
 
 :::

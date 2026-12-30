@@ -1,5 +1,5 @@
 ﻿---
-description: Introducción a las API básicas de los equipos y sistemas.
+description: Presenta las API básicas del equipo y los sistemas.
 title: Dispositivo y sistema
 keywords:
   - IA en el borde
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_device-and-system
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/es/recamera_pro_api_device-and-system/
 
 # Dispositivo y sistema
 
-## Resumen de puntos de acceso
+## Resumen de los puntos de conexión
 
 | Método | Ruta | Propósito |
 |---|---|---|
@@ -29,13 +29,13 @@ url: https://wiki.seeedstudio.com/es/recamera_pro_api_device-and-system/
 | PUT | `/system/time` | Establecer la hora del sistema |
 | GET | `/system/battery` | Obtener el estado de la batería |
 | GET | `/system/check` | Comprobar si es el primer inicio de sesión |
-| GET | `/system/ssh` | Consultar si SSH está en ejecución |
+| GET | `/system/ssh` | Consultar el estado de ejecución de SSH |
 | POST | `/system/ssh` | Iniciar o detener SSH |
 | GET | `/system/secure` | Consultar el estado de HTTPS |
 | POST | `/system/secure` | Activar o desactivar HTTPS |
 | GET | `/system/adb` | Consultar el estado de ADB |
 | POST | `/system/adb` | Activar o desactivar ADB |
-| POST | `/system/firmware-upgrade` | Iniciar una actualización de firmware (carga local o descarga por red) |
+| POST | `/system/firmware-upgrade` | Iniciar una actualización de firmware (carga local o descarga de red) |
 | GET | `/system/firmware-download-progress` | Consultar el progreso de la descarga de firmware por red |
 | POST | `/system/firmware-download-cancel` | Cancelar una descarga de firmware en curso |
 | GET | `/system/update-status` | Consultar si la actualización de firmware se realizó correctamente |
@@ -136,7 +136,7 @@ Respuesta:
 | `sMethod` | Fuente de hora, `ntp` o `manual` |
 | `dNtpConfig.sAddress` | Dirección del servidor NTP |
 | `dNtpConfig.sPort` | Puerto NTP |
-| `dNtpConfig.status` | Estado de NTP; `0` indica que se realizó correctamente |
+| `dNtpConfig.status` | Estado de NTP, `0` indica que se realizó correctamente |
 | `iTimestamp` | Marca de tiempo Unix en segundos |
 | `sTimezone` | Ciudad de la zona horaria |
 | `sTz` | Zona horaria, por ejemplo, `UTC+8` |
@@ -202,8 +202,8 @@ Respuesta:
 | Campo | Descripción |
 |---|---|
 | `isAttached` | Indica si hay una batería conectada |
-| `displaySteps` | Nivel actual de la batería en pasos |
-| `totalSteps` | Número total de pasos del nivel de batería |
+| `displaySteps` | Pasos actuales del nivel de batería |
+| `totalSteps` | Pasos totales del nivel de batería |
 | `isCharging` | Indica si la batería se está cargando |
 
 ## Comprobar el primer inicio de sesión
@@ -338,7 +338,7 @@ Respuesta:
 
 ## Configuración del puerto serie
 
-Los puntos de acceso del puerto serie **no** pasan por la ruta base de CGI. Se accede a ellos directamente y siguen requiriendo el token JWT en la cabecera Cookie.
+Los puntos de conexión del puerto serie **no** pasan por la ruta base de CGI. Se accede a ellos directamente y siguen requiriendo el token JWT en la cabecera Cookie.
 
 ### Obtener la configuración del puerto serie
 
@@ -392,7 +392,7 @@ Para la configuración (POST), las velocidades en baudios admitidas son `115200`
 
 ### Actualización de firmware por red
 
-Paso 1 — solicita una comprobación o descarga de firmware por red:
+Paso 1 — solicitar una comprobación o descarga de firmware por red:
 
 ```text
 POST /system/firmware-upgrade?upload-type=network
@@ -428,7 +428,7 @@ Respuesta:
 | `sConfirmToken` | Token de confirmación de corta duración para el siguiente paso |
 | `sUpdating` | Indica si hay una actualización en curso |
 
-Paso 2 — confirma la actualización remota con el token:
+Paso 2 — confirmar la actualización remota con el token:
 
 ```text
 POST /system/firmware-upgrade?upload-type=network
@@ -476,7 +476,7 @@ Respuesta:
 | `iCurrent` | Bytes descargados hasta el momento |
 | `iPercent` | Porcentaje de progreso de la descarga |
 | `sStatus` | `downloading` o `idle` |
-| `iTotal` | Total de bytes por descargar |
+| `iTotal` | Total de bytes que se van a descargar |
 
 ### Cancelar la descarga
 
@@ -517,7 +517,7 @@ Respuesta:
 
 Las cargas locales utilizan `upload-type=resumable` y un proceso de tres pasos por fragmentos.
 
-Paso 1 — crea una sesión de carga:
+Paso 1 — crear una sesión de carga:
 
 ```text
 POST /system/firmware-upgrade?upload-type=resumable
@@ -527,7 +527,7 @@ Content-Length: 0
 
 La respuesta incluye una cabecera `File-Id`, por ejemplo, `File-Id: 123`.
 
-Paso 2 — carga el contenido del firmware en fragmentos (repite el proceso avanzando los rangos hasta enviar el archivo completo):
+Paso 2 — cargar el contenido del firmware en fragmentos (repetir con rangos sucesivos hasta enviar el archivo completo):
 
 ```text
 POST /system/firmware-upgrade?id=123
@@ -537,7 +537,7 @@ Content-Range: bytes 0-524288
 <firmware binary chunk>
 ```
 
-Paso 3 — finaliza la carga proporcionando el ID del archivo y la suma de comprobación MD5 del archivo de firmware completo:
+Paso 3 — finalizar la carga, proporcionando el ID del archivo y la suma de comprobación MD5 del archivo de firmware completo:
 
 ```text
 POST /system/firmware-upgrade?start=123&md5sum=b3312af49a5d59a2533c973695a2267a
@@ -559,7 +559,7 @@ Respuesta:
 POST /system/recovery
 ```
 
-Reinicia el dispositivo en modo de recuperación. Este punto de acceso está reservado para el proceso de actualización OTA y no devuelve ningún cuerpo de respuesta. No lo invoques durante el funcionamiento normal.
+Reinicia el dispositivo en modo de recuperación. Este punto de conexión está reservado para el proceso de actualización OTA y no devuelve ningún cuerpo de respuesta. No lo invoques durante el funcionamiento normal.
 
 ## Gestión de la configuración
 
@@ -664,7 +664,7 @@ El restablecimiento de fábrica borra toda la configuración del dispositivo. As
 
 Ya hay una descarga de firmware en curso. Consulta `GET /system/firmware-download-progress`; espera a que termine o cancélala con `POST /system/firmware-download-cancel` antes de iniciar una nueva actualización.
 
-### ¿Cómo verifico que una actualización de firmware se haya realizado correctamente?
+### ¿Cómo verifico que una actualización del firmware se haya realizado correctamente?
 
 Después de que el dispositivo se reinicie, llama a `GET /system/update-status` y comprueba `sStatus` y `sCurrentVersion`. También puedes comparar `sFirmwareVersion` de `GET /system/device-info`.
 
@@ -694,11 +694,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer otras formas de recopilar registros.
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_qa/#recopilar-registros-para-soporte-técnico) para conocer más formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -30,7 +30,7 @@ Al pasar de un NVIDIA Jetson Orin Nano Developer Kit a un reComputer de Seeed St
 Este wiki muestra cómo usar el [proyecto de migración de copia de seguridad de reComputer Classic a Super](https://github.com/jjjadand/reComputer_classic-backup-to-super.git) para migrar solo `/home` desde el Jetson Orin Nano Developer Kit de origen a un reComputer de destino. En esta guía, se utilizan [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html) y [reComputer Super J4012](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html) como ejemplos de destino. Primero flashea el reComputer de destino con su BSP Seeed JetPack 6 correspondiente y luego restaura el paquete de `/home` sobre ese sistema limpio de reComputer.
 
 <div align="center">
-  <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="Descripción general de la migración de datos de /home desde Jetson Orin Nano a reComputer" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -57,21 +57,21 @@ Esta guía utiliza el Jetson Orin Nano Developer Kit como dispositivo de origen 
     <tr>
       <td>
         <div align="center">
-          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.webp" />
+          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.webp" alt="Placa de referencia de hardware del Jetson Orin Nano Developer Kit" />
         </div>
         <br />
         Jetson Orin Nano Developer Kit
       </td>
       <td>
         <div align="center">
-          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="Referencia de hardware de reComputer J4012 con puertos y conectores" />
         </div>
         <br />
         <a href="https://www.seeedstudio.com/reComputer-J4012-p-5586.html" target="_blank">reComputer J4012</a>
       </td>
       <td>
         <div align="center">
-          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/super2.webp" />
+          <img width="300" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/super2.webp" alt="Disposición de la placa de referencia de hardware de reComputer Super2" />
         </div>
         <br />
         <a href="https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html" target="_blank">reComputer Super J4012</a>

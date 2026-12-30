@@ -1,6 +1,6 @@
 ---
 description: Esta wiki ofrece una introducción completa a las características de hardware y al uso de las interfaces de la placa portadora reComputer Jetson Robotics J501. Incluye especificaciones detalladas, módulos compatibles, instrucciones de configuración y guías prácticas para utilizar diversas interfaces, como dos ranuras M.2 Key M, Ethernet 10GbE + 4x 1GbE, USB 3.0, cuatro interfaces CAN (2 nativas + 2 SPI a CAN), UART, DI/DO, I2S y expansión para cámaras GMSL2, lo que ayuda a los usuarios a iniciarse rápidamente en el desarrollo de robótica en la plataforma J501.
-title: Flasheo de Jetpack y uso de interfaces
+title: Hardware e introducción de reComputer Robotics J501 Jetson
 tags:
   - reComputer Robotics J501
   - Flasheo de JetPack
@@ -28,7 +28,7 @@ Equipada con amplias opciones de conectividad, incluidos 1 puerto Ethernet 10GbE
 Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza una implementación sin complicaciones. Compatible con frameworks como NVIDIA Isaac ROS, Hugging Face, PyTorch y ROS 2/1, la J501 conecta la toma de decisiones basada en modelos de lenguaje de gran tamaño con el control físico de robots, acelerando el desarrollo de robots autónomos mediante interfaces listas para usar y frameworks de IA optimizados.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Descripción general del hardware de Robotics J501 con placa principal e interfaces"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -214,15 +214,15 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza una implementación sin c
 ## Descripción general del hardware
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_1.png" alt="Vista frontal de la descripción general del hardware de Robotics J501 con conectores"/>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_2.png" alt="Vista posterior de la descripción general del hardware de Robotics J501 con puertos"/>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_3.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_3.png" alt="Vista lateral de la descripción general del hardware de Robotics J501 con refrigeración"/>
 </div>
 
 ## 📦 Flashear el sistema operativo JetPack
@@ -347,7 +347,7 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 **Paso 1.** Conecta un cable USB tipo C de transmisión de datos entre el puerto USB2.0 DEVICE y el PC anfitrión con Ubuntu.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" alt="Dispositivo conectado en modo de recuperación forzada mediante USB-C para el flasheo" />
 </div>
 
 **Paso 2.** Introduce una punta en el orificio RECOVERY para pulsar el botón de recuperación y mantenlo pulsado.
@@ -364,7 +364,7 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 La siguiente imagen corresponde a AGX Orin 32GB:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="salida de lsusb que enumera el dispositivo de recuperación NVIDIA en force mode"/>
 </div>
 
 </details>
@@ -390,7 +390,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Si el proceso de flasheo se realiza correctamente, verás la siguiente salida
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Indicador de terminal después de cambiar a mfi_recomputer-robo-agx-orin-j501x"/></div>
 
 :::note
 El comando de flasheo puede tardar entre 2 y 10 minutos.
@@ -399,7 +399,7 @@ El comando de flasheo puede tardar entre 2 y 10 minutos.
 **Paso 3:** Conecta el Robotics J501 a una pantalla compatible con entrada HDMI mediante el adaptador de PD a HDMI, o directamente a una pantalla compatible con entrada PD mediante el cable PD, y completa la configuración inicial:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Pantalla de configuración de JetPack 6 para el flasheo de Robotics J501"/>
 </div>
 
 :::info
@@ -425,7 +425,7 @@ El J501 incluye dos ranuras M.2 Key M compatibles con SSD NVMe PCIe Gen4x4 para 
 ### Conexión de hardware
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m_1.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m_1.png" alt="Conector M.2 Key M en la placa Robotics J501"/>
 </div>
 
 ### Instrucciones de uso
@@ -446,7 +446,7 @@ dd if=/dev/zero of=/home/$USER/ssd/test bs=1024M count=5 conv=fdatasync
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m2.png" alt="Módulo M.2 Key M instalado en la ranura de Robotics J501"/>
 </div>
 
 **Paso 3.** Comprueba la información del SSD:
@@ -456,7 +456,7 @@ nvme list
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png" alt="Unidad NVMe instalada en la ranura M.2 de Robotics J501"/>
 </div>
 
 :::danger
@@ -471,14 +471,14 @@ La ranura M.2 Key E admite módulos Wi-Fi 6 y Bluetooth 5.x para conectividad in
 ### Conexión de hardware
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_1.png" alt="Conector M.2 Key E para módulo inalámbrico en Robotics J501"/>
 </div>
 
 :::tip
 
 **Nota: Antes de utilizar la interfaz, debes retirar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la siguiente figura.**
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png" alt="Chasis abierto que muestra la ranura interna M.2 Key E de Robotics J501"/>
 </div>
 :::
 
@@ -494,13 +494,13 @@ iperf3 -c 192.168.7.157
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_2.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_2.png" alt="Módulo inalámbrico M.2 Key E instalado en Robotics J501"/>
 </div>
 
 La funcionalidad Bluetooth está disponible a través de la ranura M.2 Key E.
 **Prueba de Bluetooth:**
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png" alt="Conexiones de antena M.2 Key E en Robotics J501"/>
 </div>
 
 ## M.2 Key B (módulo 4G/5G)
@@ -510,14 +510,14 @@ La ranura M.2 Key B admite módulos de telefonía móvil 4G/5G con soporte para 
 ### Conexión de hardware
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/keyb-keye.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/keyb-keye.png" alt="Diseño de la placa que destaca las ranuras M.2 Key B y Key E"/>
 </div>
 
 :::tip
 
 **Nota: Antes de utilizar la interfaz, debes retirar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la siguiente figura.**
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png" alt="Chasis abierto de Robotics J501 que muestra las ranuras M.2 y la refrigeración"/>
 </div>
 :::
 
@@ -532,7 +532,7 @@ lsusb
 Este comando muestra una lista de todos los dispositivos USB conectados al sistema, junto con su fabricante (ID), tipo y otra información. Por ejemplo, la salida podría mostrar un dispositivo Quectel Wireless Solutions Co., Ltd. EM12-G, lo que indica que el módulo 5G está presente.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png" alt="Módulo M.2 Key B alineado con la ranura de Robotics J501"/>
 </div>
 
 **Paso 2.** Confirma la carga del controlador
@@ -545,7 +545,7 @@ lsmod | grep option
 Si el controlador option se ha cargado correctamente, la salida mostrará información relevante sobre él.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png" alt="Módulo M.2 Key B asentado en la ranura de Robotics J501"/>
 </div>
 
 **Paso 3.** Configura ModemManager
@@ -567,7 +567,7 @@ mmcli -L
 
 Si se reconoce el módulo 5G, se mostrará una salida similar a /org/freedesktop/ModemManager1/Modem/0, que indica la ruta al dispositivo módem detectado.
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png" alt="Módulo M.2 Key B fijado con tornillo en Robotics J501"/>
 </div>
 
 **Paso 5.** Configura el APN
@@ -588,7 +588,7 @@ sudo nmcli con up "gsm"
 
 Este comando activa la conexión GSM y, si se ejecuta correctamente, se mostrará un mensaje de confirmación.
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png" alt="Módulo inalámbrico M.2 Key B conectado a las antenas"/>
 </div>
 
 **Paso 7.** Vuelve a verificar la identificación del módulo
@@ -607,7 +607,7 @@ mmcli -m 0
 
 Este comando proporciona información completa sobre el módulo 5G, incluidos su fabricante, modelo, tecnologías de red compatibles y actuales, estado del dispositivo y operadores de red conectados.
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png" alt="Módulo M.2 Key B instalado bajo el disipador de Robotics J501"/>
 </div>
 
 ## Ethernet
@@ -615,7 +615,7 @@ Este comando proporciona información completa sobre el módulo 5G, incluidos su
 El Robotics J501 proporciona 1 puerto RJ45 de 10GbE (nativo) y 4 puertos RJ45 de 1GbE (mediante un conmutador PCIe). El puerto de 10GbE incorpora un PHY TI TQSPH-10G y admite cinco velocidades: 10/5/2.5/1/0.1 GbE. Los puertos de 1GbE admiten velocidades de 10/100/1000M.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png" alt="Puerto Ethernet de Robotics J501 conectado con cable RJ45"/>
 </div>
 
 **Indicadores LED por puerto:**
@@ -635,7 +635,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 :::
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_speed.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_speed.png" alt="Salida de terminal que muestra la velocidad de enlace Ethernet de Robotics J501"/>
 </div>
 
 ## LED
@@ -647,7 +647,7 @@ El J501 cuenta con varios LED de estado:
 - **LED USR:** Mediante control GPIO
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png" alt="Indicador LED de estado de Robotics J501 encendido en la placa"/>
 </div>
 
 ### Instrucciones de uso
@@ -671,7 +671,7 @@ echo 0 | sudo tee /sys/class/leds/on-board:blue/brightness
 El resultado del control de los LED se muestra en la siguiente figura:
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png" alt="Comando de terminal que prueba el indicador LED de Robotics J501"/>
 </div>
 
 ## USB
@@ -740,7 +740,7 @@ sudo chmod +x test_usb.sh
 ```
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/USB-A_Speed_Test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/USB-A_Speed_Test.png" alt="Resultados de la prueba de velocidad del puerto USB-A para Robotics J501"/>
 </div>
 
 :::note
@@ -752,31 +752,31 @@ sudo chmod +x test_usb.sh
 Mediante este puerto serie y el cable de datos USB-C, puedes supervisar la información de depuración de entrada y salida en el PC.
 
 <div align="center">
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png" alt="Cable de consola de depuración USB-C conectado a Robotics J501"/>
 </div>
 
 **Paso 1.** Abre la herramienta de puerto serie (aquí usamos MobaXterm como ejemplo) y crea una nueva sesión.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png" alt="Puerto USB 2.0 Type-C en el conector de borde de Robotics J501"/>
 </div>
 
 **Paso 2.** Selecciona la herramienta Serial.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png" alt="Cable USB-C conectado al puerto Type-C de Robotics J501"/>
 </div>
 
 **Paso 3.** Selecciona el puerto serie correspondiente, establece la velocidad en baudios en 115200 y haz clic en "OK".
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_1.png" alt="Diagrama de conexión de depuración del puerto USB 2.0 Type-C"/>
 </div>
 
 **Paso 4.** Inicia sesión en tu reComputer Super con el nombre de usuario y la contraseña.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_2.png" alt="Configuración de depuración del puerto USB 2.0 Type-C con salida de terminal"/>
 </div>
 
 ## Ventilador
@@ -793,7 +793,7 @@ El control PWM permite ajustar la velocidad de forma dinámica y precisa según 
 El conector del ventilador de 12 V (2.54 mm) tiene la siguiente distribución de pines:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png" alt="Diagrama de pines del conector del ventilador de 12V"/>
 </div>
 
 ### Instrucciones de uso
@@ -807,7 +807,7 @@ echo 200 > /sys/bus/platform/devices/pwm-fan/hwmon/hwmon1/pwm1
 ```
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan.png" alt="Salida del comando de control de velocidad del ventilador"/>
 </div>
 
 :::note
@@ -837,7 +837,7 @@ jtop
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="monitor del sistema jtop que muestra la velocidad del ventilador"/>
 </div>
 
 ## CAN
@@ -847,7 +847,7 @@ El reComputer Robotics J501 está equipado con 4 interfaces CAN independientes (
 ### Instrucciones de uso
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_1.png" alt="Diagrama de cableado de conexión de hardware CAN"/>
 </div>
 Este es el diagrama esquemático de la interfaz CAN.
 
@@ -893,7 +893,7 @@ sudo gpioset --mode=wait gpiochip2 12=1 # CAN3
 El siguiente script implementa una prueba de comunicación en bucle entre CAN0/CAN1 y CAN2/CAN3, que incluye la activación de la resistencia de terminación, la configuración de la velocidad de bits y la transmisión bidireccional de datos.
 
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png" alt="Configuración de hardware CAN clásico con terminación"/>
 </div>
 
 El diagrama de cableado se muestra a continuación:
@@ -908,7 +908,7 @@ El diagrama de cableado se muestra a continuación:
 El diagrama de cableado se muestra a continuación:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/CAN-connect.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/CAN-connect.png" alt="Conexión de bus CAN entre dos dispositivos"/>
 </div>
 
 Crea `test_can.sh` para probar la transmisión y recepción de datos entre CAN0↔CAN1 y CAN2↔CAN3 en modo estándar:
@@ -1016,7 +1016,7 @@ En el script de prueba de CAN, sustituye PW por tu propia contraseña de Jetson.
 Se completará la transmisión y recepción de datos entre **CAN0** y **CAN1**:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test.png" alt="salida de terminal de candump recibiendo tramas CAN"/>
 </div>
 
 #### Modo CAN-FD
@@ -1131,7 +1131,7 @@ En el script de prueba de CAN, sustituye PW por tu propia contraseña de Jetson.
 Se completará la transmisión y recepción de datos entre **CAN0↔CAN1** y **CAN2↔CAN3**:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test_2.png" alt="resultados de prueba CAN de los comandos cansend y candump"/>
 </div>
 
 ## DI/DO
@@ -1139,7 +1139,7 @@ Se completará la transmisión y recepción de datos entre **CAN0↔CAN1** y **C
 Las interfaces DI/DO de reComputer Robotics J501 están integradas en el conector J25 de 2x10P y comparten el conector con las interfaces CAN. Admiten 4 canales de entrada digital y 4 canales de salida digital, con transmisión de señales estable y adaptación de tensión de grado industrial, adecuados para conectar sensores digitales, relés y otros dispositivos periféricos.
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png" alt="Cableado de prueba de la interfaz DI/DO y salida del terminal"/>
 </div>
 
 ### Conexión del hardware
@@ -1206,13 +1206,13 @@ sudo gpioset --mode=wait 1 8=1
 DO antes de establecer el nivel alto:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png" alt="Estado de GPIO antes de habilitar DO_40V_4"/>
 </div>
 
 DO después de establecer el nivel alto:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png" alt="Estado de GPIO después de habilitar la salida DO_40V_4"/>
 </div>
 
 Ejecuta el siguiente comando para deshabilitar el canal DO (salida de ~0 V):
@@ -1252,7 +1252,7 @@ gpioget gpiochip0 83
 ```
 
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_set.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_set.png" alt="Lectura del estado de entrada GPIO DI_12V_4"/>
 </div>
 
 ## SPI
@@ -1260,7 +1260,7 @@ gpioget gpiochip0 83
 ### Conexión de hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi.png" alt="Diagrama de pines de la conexión de hardware SPI"/>
 </div>
 
 ### Instrucciones de uso
@@ -1270,7 +1270,7 @@ Conecta el pin MOSI de SPI2.0 a su pin MISO (para realizar una transmisión y re
 
 El diagrama de cableado es el siguiente:
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_conn_2.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_conn_2.png" alt="Ejemplo de cableado de conexión de dispositivo SPI"/>
 </div>
 
 :::note
@@ -1316,7 +1316,7 @@ sudo ./spidev_test -v -D /dev/spidev2.0 -s 100000
 **Paso 5: Verificar el resultado de la prueba**
 Después de ejecutar el comando de prueba, puedes observar el estado de transmisión y recepción de datos de la interfaz SPI2.0 en la terminal. La salida principal es la siguiente:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png" alt="Salida de terminal de la transferencia SPI"/>
 </div>
 
 > Criterio principal: Los datos TX (transmitidos) coinciden con los datos RX (recibidos), lo que indica que la prueba de bucle SPI se ha realizado correctamente y que la interfaz SPI funciona con normalidad.
@@ -1356,7 +1356,7 @@ Solo UART1 (DB9-1) admite el cambio de modo mediante el interruptor DIP SW3 (UAR
 
 La interfaz se muestra en la siguiente figura:
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png" alt="Diagrama de configuración del interruptor de canal UART"/>
 </div>
 
 **Reglas de configuración**
@@ -1390,13 +1390,13 @@ sudo gpioset --mode=wait gpiochip2 15=0
 Puedes usar un adaptador de USB a RS232 para probar la interfaz. Para nuestras pruebas hemos utilizado el [adaptador UGREEN de USB a RS232](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1).
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png" alt="Cableado del puerto serie RS232 para la prueba de modo"/>
 </div>
 
 El diagrama de cableado se muestra a continuación:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/232-PC.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/232-PC.png" alt="Conexión RS232 al terminal serie del PC"/>
 </div>
 
 **Paso 1: Iniciar CuteCom**
@@ -1416,10 +1416,10 @@ Haz clic en "Open Device" para abrir el puerto serie.
 Envía datos de prueba (por ejemplo, "prueba 232 desde jetson") y verifica la recepción de datos desde el dispositivo periférico.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png" alt="Salida del terminal de la prueba de loopback RS232"/>
 </div>
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png" alt="Resultados de los comandos de la prueba de modo RS232"/>
 </div>
 
 #### Prueba del modo RS485
@@ -1429,7 +1429,7 @@ Puedes usar un adaptador de USB a RS485 para probar la interfaz. Para nuestras p
 El diagrama de cableado se muestra a continuación:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png" alt="Diagrama de cableado diferencial RS485"/>
 </div>
 
 **Paso 1: Iniciar CuteCom**
@@ -1449,7 +1449,7 @@ Haz clic en "Open Device" para abrir el puerto serie.
 Envía datos de prueba (por ejemplo, "prueba 485 desde jetson") y verifica la recepción de datos desde el dispositivo periférico.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png" alt="Conexión del dispositivo RS485 y salida del terminal"/>
 </div>
 
 #### Prueba del modo RS422
@@ -1459,7 +1459,7 @@ Puedes usar un adaptador de USB a RS422 para probar la interfaz. Para nuestras p
 El diagrama de cableado se muestra a continuación:
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png" alt="Diagrama de cableado diferencial RS422"/>
 </div>
 
 **Paso 1: Iniciar CuteCom**
@@ -1479,7 +1479,7 @@ Haz clic en "Open Device" para abrir el puerto serie.
 Envía datos de prueba (por ejemplo, "prueba 422 desde Jetson") y verifica la recepción de datos del dispositivo periférico.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png" alt="Salida del terminal serie de la prueba de modo RS422"/>
 </div>
 
 ## RTC
@@ -1496,7 +1496,7 @@ El reComputer Robotics J501 incluye un RTC de hardware con batería de respaldo 
 Conecta una pila de botón CR1220 de 3 V al portapilas RTC de la placa como se muestra a continuación. Asegúrate de que el polo positivo (+) de la pila esté orientado hacia arriba.
 
 <div align="center">
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png" alt="Diagrama de conexión de hardware del módulo RTC"/>
 </div>
 
 **Método 2: Usar el conector RTC de 2 pines**
@@ -1504,7 +1504,7 @@ Conecta una pila de botón CR1220 de 3 V al portapilas RTC de la placa como se m
 El conector RTC de 2 pines ofrece una forma alternativa de conectar una fuente de alimentación externa al RTC.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png" alt="Distribución de pines del conector de batería RTC de 2 pines"/>
 </div>
 
 ### Instrucciones de uso
@@ -1516,7 +1516,7 @@ El conector RTC de 2 pines ofrece una forma alternativa de conectar una fuente d
 **Paso 3.** En el escritorio de Ubuntu, haz clic en el menú desplegable de la esquina superior derecha, ve a `Settings > Date & Time`, conéctate a una red mediante un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha y la hora automáticamente.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png" alt="Salida del comando de fecha y hora RTC"/>
 </div>
 
 :::note
@@ -1531,7 +1531,7 @@ cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/ti
 
 **Paso 5.** Desconecta la conexión de red y reinicia el dispositivo. Verás que la hora del sistema se mantiene y funciona con normalidad pese a la pérdida de alimentación.
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png" alt="Resultado de sincronización del reloj de hardware RTC"/>
 </div>
 
 ## Pantalla
@@ -1548,10 +1548,10 @@ Aquí se muestra la ranura de conexión de la placa de expansión de cámaras GM
 
 <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
   <div>
-    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_1.png"/>
+    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_1.png" alt="Disposición de cables del conector GMSL 1 para la conexión de hardware de Jetson"/>
   </div>
   <div>
-    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_2.png"/>
+    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_2.png" alt="Disposición de cables del conector GMSL 2 para la conexión de hardware de Jetson"/>
   </div>
 </div>
 
@@ -1576,19 +1576,19 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_1.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_1.png" alt="Fragmento de configuración del archivo Jetson IO para la cámara GMSL 1"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_2.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_2.png" alt="Fragmento de configuración del archivo Jetson IO para la cámara GMSL 2"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_3.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_3.png" alt="Fragmento de configuración del archivo Jetson IO para la cámara GMSL 3"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_4.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_4.png" alt="Fragmento de configuración del archivo Jetson IO para la cámara GMSL 4"/>
 </div>
 
 :::note
@@ -1606,12 +1606,12 @@ sudo apt install v4l-utils wmctrl
 
 La primera vez que la enciendas, es posible que debas actualizar el firmware.
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png" alt="Salida de terminal al actualizar el firmware de la cámara Gemini 335Lg"/>
 </div>
 
 Al abrir el flujo de datos, puedes ver el vídeo de la cámara.
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png" alt="Listado de topics o dispositivos de la cámara Gemini 335Lg en ROS"/>
 </div> -->
 
 ### Usar las cámaras de la Serie SGxxx
@@ -1675,7 +1675,7 @@ gst-launch-1.0 \
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_preview.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_preview.png" alt="Ventana de vista previa en vivo de la cámara GMSL de la serie SGxxx"/>
 </div>
 
 ## Recursos

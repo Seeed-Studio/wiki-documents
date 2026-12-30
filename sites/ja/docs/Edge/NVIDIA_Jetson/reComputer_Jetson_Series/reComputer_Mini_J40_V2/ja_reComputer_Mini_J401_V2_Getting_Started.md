@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 入門ガイド
+description: reComputer Mini J401 v2 は共有 I/O を備えたコンパクトな Jetson キャリアボードで、AI ワークロード、メモリ、電力予算に応じて J401 または J4012 モジュールを選択できます。
 title: reComputer Mini J401 v2 入門ガイド
 keywords:
   - reComputer Mini

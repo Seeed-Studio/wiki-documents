@@ -25,7 +25,7 @@ VNCは、他のPCデバイスからreComputer Nvidia Jetsonをリモート制御
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="VNC セットアップに使用する reComputer J4012 Jetson デバイス" />
 </div>
 
 - [HDMIダミープラグ](https://www.cytron.io/p-full-size-hdmi-dummy-plug-for-headless-setup)。
@@ -36,7 +36,7 @@ VNCは、他のPCデバイスからreComputer Nvidia Jetsonをリモート制御
 
 <div align="center">
     <img width={300}
-     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" />
+     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" alt="reComputer J4012 上の HDMI および USB 接続" />
 </div>
 
 ## はじめに
@@ -96,7 +96,7 @@ VNCは、他のPCデバイスからreComputer Nvidia Jetsonをリモート制御
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" alt="x11vnc パッケージをインストールしている Ubuntu ターミナル" />
   </div>
 
 ### コンパイルと開始
@@ -151,7 +151,7 @@ VNCは、他のPCデバイスからreComputer Nvidia Jetsonをリモート制御
 **ステップ1.** アプリケーションで`自動起動するアプリケーションの設定`を検索します。
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" alt="VNC サーバーを追加するための GNOME スタートアップアプリケーションウィンドウ" />
   </div>
 
 **ステップ2.** `追加`ボタンをクリックし、`名前`と`コメント`フィールドには任意のテキストを入力できます。`コマンド`フィールドに、以下の指示を追加します：
@@ -162,14 +162,14 @@ nohup /usr/lib/vino/vino-server > /dev/null 2>&1 &
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" alt="VNC サーバーコマンドを含むスタートアッププログラム追加ダイアログ" />
   </div>
 
 `Save`をクリックしてreComputerを再起動します。モニターを切断し、**HDMIダミープラグ**をJetsonに接続します。これで、VNCを通じて確認できます。
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" alt="ログイン後に VNC サーバーが動作していることを示すターミナル出力" />
   </div>
 
 ## 技術サポート & 製品ディスカッション

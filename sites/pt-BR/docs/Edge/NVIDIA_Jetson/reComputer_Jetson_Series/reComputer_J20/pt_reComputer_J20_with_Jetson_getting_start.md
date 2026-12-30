@@ -1,5 +1,5 @@
 ---
-description: Introdução ao reComputer J20
+description: O reComputer J20 é um box compacto de IA na borda com NVIDIA Jetson Xavier NX que oferece até 21 TOPS de desempenho para visão computacional, robótica e implantações inteligentes na borda.
 title: Introdução ao reComputer J20
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/pt-br/recomputer_j20_with_jetson_getting_start
 ---
 
 # Introdução ao reComputer J20
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061363_preview-07_1.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061363_preview-07_1.jpg" alt="Miniatura de pré-visualização de introdução ao reComputer J20 07 1"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-20-1-H2-p-5329.html" target="_blank">

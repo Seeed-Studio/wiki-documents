@@ -1,6 +1,6 @@
 ---
-description: YOLOv8でカスタム分類モデルを訓練・デプロイする
-title: YOLOv8でカスタム分類モデルを訓練・デプロイする
+description: Jetson ボードでは、コンピュータビジョンアプリケーション向けに Python、PyTorch、NVIDIA CUDA を使ってカスタム YOLOv8 画像分類モデルを学習しデプロイできます。
+title: Jetson 上で YOLOv8 カスタム分類モデルを学習してデプロイする
 keywords:
   - yolov8
   - custom classification model
@@ -41,7 +41,7 @@ YOLOv8をインストールする仮想環境を作成し、roboflowから分類
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="接続済みポートと Jetson キャリアボードを含む reComputer J4012 ハードウェアセットアップ" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -69,13 +69,13 @@ X転送は、リモートコンピュータではなく、接続の私たちの�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" alt="reComputer J4012 ブートモードスイッチの位置" />
 </div>
 これで問題ありませんが、グラフィックスは必要なく、アイドルモードでは約1.5GBのメモリを消費しています。
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" alt="ブートモード変更時のシリアルコンソール出力" />
 </div>
 
 代わりにコマンドラインで起動するように設定します。
@@ -118,7 +118,7 @@ sudo nvpmodel -q
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" alt="Jetson の電源モードを選択するターミナルコマンド" />
 </div>
 
 モデルの訓練のために最大パワーモードを選択しましょう
@@ -129,14 +129,14 @@ sudo nvpmodel -m 0
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" alt="利用可能な Jetson 電源モードを一覧表示する出力" />
 </div>
 
 再起動後、フルパワーで動作していることを確認できます
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" alt="ターミナルで確認された Jetson の電源モード状態" />
 </div>
 
 ## モデルの訓練
@@ -175,14 +175,14 @@ sudo nvpmodel -m 0
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" alt="YOLOv8 分類モデルの構造と学習概要" />
 </div>
 
 次に、フォーマットで*Folder Structure*を選択し、*show download code*を選択します。
 
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" alt="YOLOv8 カスタムモデルの学習進捗曲線" />
 </div>
 
 次に、Jupyter Notebookを使用する場合は*Jupyter*を、ターミナルで行う予定の場合は*Terminal*を選択します。
@@ -190,7 +190,7 @@ sudo nvpmodel -m 0
 Jupyter Notebookで使用するため、Jupyterを選択しました。コードをコピーしてください。
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" alt="YOLOv8 分類のモデル評価結果" />
 </div>
 
 ## 環境の作成
@@ -274,12 +274,12 @@ python setup.py install
 しばらくすると、コンパイルとインストールが完了します。
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" alt="利用可能な事前学習済み重みを掲載した YOLOv8 モデルページ" />
 </div>
 インストール後、Cudaが利用可能かどうか確認してみましょう。
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" alt="YOLOv8 モデルファイルを準備しているターミナル出力" />
 </div>
 
 コマンドラインから
@@ -319,7 +319,7 @@ dataset = version.download("folder")
 YOLOv8は、後で作成する設定ファイルからだけでなく、ディレクトリからもクラスを認識します。
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" alt="Ultralytics YOLOv8 パッケージをインストールしているターミナル出力" />
 </div>
 
 ### 訓練
@@ -355,7 +355,7 @@ names: ["Barn Swallow","Common Firecrest","Common Nightingale","Eurasian Chaffin
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" alt="カスタムデータセットのクラス名の例 13" />
 </div>
 
 これらのモデルはImageNetで訓練されており、分類用にファインチューニングされています。
@@ -381,21 +381,21 @@ yolo task=classify mode=train model=yolov8l-cls.pt data=Bird-Classification-1 ep
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" alt="カスタムデータセットのクラス名の例 14" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" alt="カスタムデータセットのクラス名の例 15" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" alt="カスタムデータセットのクラス名の例 16" />
 </div>
 
 数時間後、訓練が完了しました。
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" alt="カスタムデータセットのクラス名の例 17" />
 </div>
 
 それでは、モデルがどのように動作するか確認してみましょう。テストしてみます。
@@ -407,30 +407,30 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 これにより、yoloはテストディレクトリに移動し、各画像を予測しようとします。
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" alt="カスタムデータセットのクラス名の例 18" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" alt="カスタムデータセットのクラス名の例 19" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" alt="カスタムデータセットのクラス名の例 20" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" alt="カスタムデータセットのクラス名の例 21" />
 </div>
 
 結果はすべて正しいです。今度は、モデルが一度も見たことのない2つの画像で試してみましょう。
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" alt="カスタムデータセットのクラス名の例 22" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" alt="カスタムデータセットのクラス名の例 23" />
 </div>
 
 ```bash
@@ -439,7 +439,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" alt="カスタムデータセットのクラス名の例 24" />
 </div>
 
 ```bash
@@ -448,7 +448,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" alt="カスタムデータセットのクラス名の例 25" />
 </div>
 
 これらの結果は素晴らしいと言えるでしょう。
@@ -563,7 +563,7 @@ cv2.destroyAllWindows
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" alt="分類推論のために reComputer J4012 に接続されたカメラモジュール" />
 </div>
 
 それでは、ビデオフィードで推論を実行し、より高い確率のクラスを表示してみましょう。

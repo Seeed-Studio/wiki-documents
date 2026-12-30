@@ -1,6 +1,6 @@
 ---
 description: Step-by-step guide to flash JetPack firmware to Seeed Studio Jetson devices using the Flash Center in Seeed Jetson DevelopTool.
-title: Flash Firmware
+title: "Jetson Flash Firmware with Seeed Flash Center"
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/jetson_developtool_flash_firmware/
 
 The **Flash Center** module lets you download and flash official JetPack firmware to any supported Seeed Studio Jetson device with a single workflow — no command-line BSP scripts required.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="Flash Center interface for managing firmware flashing tasks" /></div>
 
 ## Demo: Full Flash Tutorial
 
@@ -41,7 +41,7 @@ The **Flash Center** module lets you download and flash official JetPack firmwar
 
 In the **Flash Center** tab, choose your device model (e.g. `J4012s`) and the target L4T version from the dropdown. See [Supported Devices](/jetson_developtool_supported_devices) for the full compatibility list.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="Flash workflow step 1: select target device" /></div>
 
 **Step 2. Download and verify firmware.**
 
@@ -51,7 +51,7 @@ Click **Download / Extract BSP**. The tool will:
 - Verify the download integrity via SHA256 checksum
 - Extract the BSP automatically
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="Flash workflow step 1: prepare board support package" /></div>
 
 **Step 3. Put the device into Recovery mode.**
 

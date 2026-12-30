@@ -16,7 +16,7 @@ Double Mini! This project will build a fully localized, low-latency, and high-pr
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" alt="Workflow diagram for deploying local voice LLM on reComputer Mini for Reachy Mini" />
 </div>
 
 ## Prerequisites
@@ -32,12 +32,12 @@ Double Mini! This project will build a fully localized, low-latency, and high-pr
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}} alt="reComputer Mini J501 carrier board for Jetson AGX Orin used as prerequisite" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}} alt="World frame coordinate diagram for Reachy Mini robot setup" />
             </div>
         </td>
     </tr>
@@ -88,7 +88,7 @@ The model download will take approximately 10 minutes. Please wait patiently.
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" alt="Ollama terminal command pulling required voice LLM model" />
 </div>
 
 **Step2.** Install conversation application.
@@ -134,7 +134,7 @@ python main.py
 ```
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" alt="Voice assistant app launch screen on reComputer Mini" />
 </div>
 
 :::info

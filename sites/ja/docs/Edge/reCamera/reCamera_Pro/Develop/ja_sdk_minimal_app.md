@@ -1,5 +1,5 @@
 ---
-description: reCamera Pro クロスコンパイル SDK をインストールし、RV1126B 向けの小さな C++ プログラムをビルドし、バイナリを確認して、デバイス上で実行します。
+description: reCamera Pro クロスコンパイル SDK をインストールし、RV1126B 向けの小さな C++ プログラムをビルドして、バイナリを確認し、デバイス上で実行します。
 title: reCamera Pro クロスコンパイル SDK のセットアップ
 keywords:
   - reCamera Pro
@@ -12,8 +12,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sdk_setup
 sku: 10003420
 sidebar_position: 2
+sidebar_label: 'SDK のセットアップと最小限のアプリケーションの実行'
 last_update:
-  date: 10/12/2026
+  date: 12/28/2026
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/ja/recamera_pro_sdk_setup/
 createdAt: '2026-09-21'

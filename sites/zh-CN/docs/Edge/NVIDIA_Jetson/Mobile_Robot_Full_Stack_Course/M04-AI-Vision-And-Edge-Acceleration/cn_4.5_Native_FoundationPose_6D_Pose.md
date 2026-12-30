@@ -1,5 +1,5 @@
 ---
-title: "4.5 原生 NVlabs FoundationPose：从 RGB-D 到 6D 位姿"
+title: "Jetson 原生 NVlabs FoundationPose：从 RGB-D 到 6D 位姿估计"
 description: "移动机器人全栈课程：4.5 原生 NVlabs FoundationPose：从 RGB-D 到 6D 位姿"
 keywords:
   - reComputer

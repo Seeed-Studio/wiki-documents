@@ -1,5 +1,5 @@
 ---
-title: "M8 Capa de ejecución: gimbal y visión activa"
+title: "Robot móvil NVIDIA Jetson M08: gimbal PTZ y visión activa"
 description: "Curso integral de robótica móvil: M8 Capa de ejecución: gimbal y visión activa"
 keywords:
   - reComputer

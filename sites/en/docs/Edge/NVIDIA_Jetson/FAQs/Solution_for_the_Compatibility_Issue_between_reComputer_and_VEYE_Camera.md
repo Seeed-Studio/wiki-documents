@@ -45,5 +45,5 @@ $ ./run_2822_ver.sh
 Please do not hesitate to submit issues into our [forum](https://forum.seeedstudio.com/).
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="New product note in Tech Support for reComputer and VEYE camera compatibility" /></a></p>
 </div>

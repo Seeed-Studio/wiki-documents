@@ -1,5 +1,5 @@
 ---
-title: "1.4 ROS 2 Humble 入门"
+title: "面向移动机器人的 Jetson ROS 2 Humble 快速入门"
 description: "移动机器人全栈课程：1.4 ROS 2 Humble 入门"
 keywords:
   - reComputer

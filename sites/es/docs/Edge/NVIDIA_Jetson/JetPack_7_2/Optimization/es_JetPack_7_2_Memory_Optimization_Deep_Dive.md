@@ -1,6 +1,6 @@
 ---
 description: "Memoria económica para LLM en JetPack 7.2: menor huella al arranque, límites del runtime TensorRT Edge-LLM, reutilización de la caché KV y margen medido en Orin."
-title: 'Optimización de memoria en JetPack 7.2: avances de software y presupuesto para desplegar un LLM'
+title: "Optimización de memoria de Jetson JetPack 7.2 y presupuesto de implementación de LLM"
 keywords:
   - JetPack 7.2
   - optimización de memoria

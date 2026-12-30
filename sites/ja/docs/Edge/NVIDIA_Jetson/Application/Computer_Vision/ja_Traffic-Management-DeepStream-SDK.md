@@ -1,6 +1,6 @@
 ---
-description: 交通管理 DeepStream SDK
-title: 交通管理 DeepStream SDK
+description: Jetson DeepStream SDK は CCTV 映像から車両と歩行者を検出し、混雑状況に応じて信号機を制御することで、インテリジェントな交通管理を実現します。
+title: インテリジェント交通管理向け Jetson DeepStream SDK
 keywords:
   - Edge
   - reComputer Application
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/ja/Traffic-Management-DeepStream-SDK/
 
 # DeepStream SDK を使用したインテリジェント交通管理システム
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="検出した車両とトラッキングオーバーレイを示す最適化済みインテリジェント交通管理デモ" /></div>
 
 ## 概要
 
@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/ja/Traffic-Management-DeepStream-SDK/
 
 NVIDIAの[DeepStream SDK](https://developer.nvidia.com/deepstream-sdk)は、AIベースのマルチセンサー処理、ビデオ、オーディオ、画像理解のための完全なストリーミング分析ツールキットを提供します。DeepStreamは、開発者がC/C++、Pythonで開発するか、Graph Composerを使用したローコードグラフィカルプログラミングを使用するオプションを提供することで、開発の柔軟性をもたらします。DeepStreamには、さまざまなハードウェア加速プラグインと拡張機能が付属しています。
 
-<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" /></div>
+<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" alt="取り込み、デコード、推論、トラッキング、出力の各段階を示す DeepStream SDK ワークフロー図" /></div>
 
 DeepStreamは開発者と企業の両方向けに構築されており、SSD、YOLO、FasterRCNN、MaskRCNNなどの最先端の人気物体検出・セグメンテーションモデルに対する広範なAIモデルサポートを提供します。DeepStreamにカスタム関数やライブラリを統合することも可能です。
 
@@ -177,7 +177,7 @@ sudo deepstream-app -c deepstream_app_source1_dashcamnet_vehiclemakenet_vehiclet
 
 接続されたHDMIディスプレイで以下のようにデモを視覚化できるようになりました
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="設定変更後の最適化済み交通管理デモ出力" /></div>
 
 **/opt/nvidia/deepstream/deepstream/samples/configs/tao_pretrained_models/** 配下にある他のデモを試したい場合は、以下のように簡単に実行できます
 

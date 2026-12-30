@@ -1,5 +1,5 @@
 ---
-title: "6.3 动态避障与行人预测"
+title: "NVIDIA Jetson 动态避障与行人预测"
 description: "移动机器人全栈课程：6.3 动态避障与行人预测"
 keywords:
   - reComputer

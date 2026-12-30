@@ -1,5 +1,5 @@
 ---
-title: "6.3 Evasión de obstáculos dinámicos y predicción de peatones"
+title: "Evitación dinámica de obstáculos y predicción de peatones en NVIDIA Jetson"
 description: "Curso integral de robótica móvil: 6.3 Evasión de obstáculos dinámicos y predicción de peatones"
 keywords:
   - reComputer

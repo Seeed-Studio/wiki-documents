@@ -25,7 +25,7 @@ A placa Wi-Fi no reComputer Super possui duas portas de antena — uma para a an
 
 **O que você precisa:**
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}} alt="Chassi do reComputer Super com os conectores de antena SMA destacados"/></div>
 
 - Unidade reComputer Super
 - Placa Wi-Fi M.2 (se ainda não estiver instalada)
@@ -37,7 +37,7 @@ A placa Wi-Fi no reComputer Super possui duas portas de antena — uma para a an
 
 Desparafuse a tampa inferior. Se a placa Wi-Fi ainda não estiver instalada, encaixe-a agora no slot M.2 na placa carrier.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}} alt="Mão rosqueando uma antena SMA em um conector do reComputer Super"/></div>
 
 ---
 
@@ -45,7 +45,7 @@ Desparafuse a tampa inferior. Se a placa Wi-Fi ainda não estiver instalada, enc
 
 Desparafuse e remova o conjunto de dissipador/ventoinha superior.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}} alt="Cabo de antena roteado ao longo do suporte de montagem do reComputer Super"/></div>
 
 ---
 
@@ -53,7 +53,7 @@ Desparafuse e remova o conjunto de dissipador/ventoinha superior.
 
 Com o dissipador removido, localize o tampão de borracha no painel traseiro do chassi. Remova-o e passe o cabo da antena pela abertura de fora para dentro.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}} alt="Fixação da base da antena do reComputer Super com parafusos"/></div>
 
 ---
 
@@ -61,7 +61,7 @@ Com o dissipador removido, localize o tampão de borracha no painel traseiro do 
 
 Encaixe o conector do cabo da antena na porta de antena da placa Wi-Fi. Repita para a segunda antena, se necessário. Em seguida, reinstale o módulo de dissipador de calor e a tampa inferior.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}} alt="Instalação concluída da antena do reComputer Super no gabinete"/></div>
 
 :::tip
 Ambas as portas de antena na placa Wi-Fi são intercambiáveis — qualquer cabo pode ir para a porta principal ou auxiliar.
@@ -83,7 +83,7 @@ Passe o conector da antena pela abertura no painel traseiro do chassi e prenda-o
 
 Retire a placa carrier do chassi. Conecte a outra extremidade do cabo da antena ao módulo 4G no **lado de trás** da placa carrier.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}} alt="chassi do reComputer Classic com o conector de antena SMA destacado"/></div>
 
 ---
 
@@ -91,7 +91,7 @@ Retire a placa carrier do chassi. Conecte a outra extremidade do cabo da antena 
 
 Abaixe cuidadosamente a placa carrier de volta no chassi. Certifique-se de que o cabo da antena passe **ao longo da borda da placa** — não deixe que ele fique preso sob a placa.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}} alt="Mão conectando uma antena SMA ao conector do reComputer Classic"/></div>
 
 :::caution
 Passe o cabo da antena ao longo da borda lateral da placa carrier antes de fechar o chassi. Se o cabo ficar prensado ou dobrado, isso pode afetar a qualidade do sinal.

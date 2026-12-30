@@ -1,5 +1,5 @@
 ---
-description: Gravar o JetPack no Kit NVIDIA® Jetson AGX Orin 32GB H01
+description: O Jetson AGX Orin 32GB H01 Kit oferece suporte à gravação do JetPack com fonte de 5V, slot de ventoinha otimizado e módulo Wi-Fi BL-M8822CP1 para uso estável dos acessórios.
 title: Kit NVIDIA® Jetson AGX Orin 32GB H01 32GB
 tags:
   - NVIDIA Jetson H01
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/pt-br/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 <!-- # Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit  -->
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png" alt="Visão geral do kit Jetson AGX Orin 32GB H01 com placa carrier e módulo"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong></a>
@@ -43,14 +43,14 @@ Este wiki irá guiá-lo sobre como instalar o JetPack no Jetson AGX Orin 32GB H0
 
 - **Passo 1:** Há um botão de recuperação na placa, que fica no meio dos três botões, como mostrado na imagem abaixo. Mantenha pressionado o botão de recuperação e, em seguida, conecte a placa à fonte de alimentação para entrar no modo force recovery.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg" alt="Botão do modo de recuperação forçada e configurações de jumper no Jetson AGX Orin H01"/></div>
 
 - **Passo 2:** Conecte o Jetson AGX Orin 32GB H01 Kit ao PC host com Ubuntu com um cabo de transmissão de dados USB Type-C.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg" alt="Localizações dos pinos do header do modo de recuperação na placa portadora Jetson AGX Orin H01"/></div>
 
 - **Passo 3:** Use o comando `lsusb` na máquina host Ubuntu para verificar se o dispositivo entrou no modo de recuperação.
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png" alt="Saída do terminal confirmando via lsusb que o Jetson está em modo de recuperação"/></div>
 
 :::info
 Se `0955:7223 NVIDIA Corp.` aparecer nos logs, isso indica que o dispositivo entrou no modo de recuperação.
@@ -142,11 +142,11 @@ Aqui usaremos: **NVIDIA L4T 35.1** para instalar o **Jetpack 5.0.2** ou **NVIDIA
 
 - **Passo 1:** Baixe os drivers NVIDIA apropriados no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Saída de terminal do comando de gravação iniciando a gravação do Jetson AGX Orin H01"/></div>
 
 - **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png" alt="Log de progresso da gravação do bootloader e rootfs do Jetson AGX Orin H01"/></div>
 
 - **Passo 3:** Extraia **Jetson_Linux_R35.1.0_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R35.1.0_aarch64.tbz2** navegando até a pasta que contém esses arquivos e aplique as alterações
 
@@ -169,7 +169,7 @@ unzip AGX-Orin-32GB-H01-JP5.0.2.zip
 
 Aqui será perguntado se deseja substituir os arquivos. Digite **A** e pressione **ENTER** para substituir os arquivos necessários
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg" alt="Terminal mostrando a execução do script de gravação no PC host para o Jetson AGX Orin"/></div>
 
 - **Passo 5:** Grave o sistema na eMMC
 
@@ -180,7 +180,7 @@ sudo ./flash.sh jetson‐agx‐orin‐devkit mmcblk0p1
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg" alt="Mensagem de conclusão da gravação do Jetson AGX Orin 32GB H01"/></div>
 
 ### Erros encontrados
 
@@ -227,7 +227,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 jetson-agx-orin-devkit external
 ```
 
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png" alt="Log do terminal indicando flash bem-sucedido após resolver o erro do modo de recuperação"/></div>
 
 Após a conclusão da gravação, o dispositivo será reiniciado automaticamente.
 
@@ -241,13 +241,13 @@ Aqui usaremos **NVIDIA L4T 36.3** para instalar o **Jetpack 6.0** no Kit Jetson 
 - **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r363) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Log de erro mostrando que o dispositivo USB não foi detectado durante a gravação do Jetson"/>
 </div>
 
 - **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png" alt="Pasta de arquivos BSP baixados para o pacote de gravação do Jetson AGX Orin H01"/>
 </div>
 
 - **Passo 3:** Extraia **Jetson_Linux_R36.3.0_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** navegando até a pasta que contém esses arquivos e aplique as alterações:
@@ -272,7 +272,7 @@ sudo unzip AGX-Orin-H01-JP6.0.zip
 Aqui será perguntado se deseja substituir os arquivos. Digite **A** e pressione **ENTER** para substituir os arquivos necessários
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png" alt="Comando de terminal extraindo o pacote de drivers NVIDIA Jetson"/>
 </div>
 
 - **Passo 5:** Grave o sistema na eMMC
@@ -285,7 +285,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Saída de terminal da gravação bem-sucedida após a correção da extração do driver"/>
 </div>
 
 </TabItem>
@@ -297,20 +297,20 @@ Aqui usaremos **NVIDIA L4T 36.4** para instalar o **Jetpack 6.1** no Kit Jetson 
 - **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3640) os drivers NVIDIA no PC host com Ubuntu. Os drivers necessários são mostrados abaixo:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Log de erro de gravação com ausência de rootfs ou de configuração de partição"/>
 </div>
 
 - **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Log de erro da gravação do Jetson AGX Orin H01 com JetPack 6.1"/>
 </div>
 
 :::note
 Você pode usar o seguinte comando para verificar se o arquivo baixado está completo.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="Verificação de checksum do arquivo BSP do Jetson baixado"/>
 </div>
 :::
 
@@ -343,7 +343,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Saída de gravação bem-sucedida após verificar os arquivos BSP baixados"/>
 </div>
 
 :::info
@@ -364,7 +364,7 @@ Aqui usaremos **NVIDIA L4T 36.4** para instalar o **Jetpack 6.2** no Kit Jetson 
 - **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3643) os drivers NVIDIA no PC host com Ubuntu. Os drivers necessários são mostrados abaixo:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Log da segunda tentativa de gravação mostrando erro de conexão no modo de recuperação"/>
 </div>
 
 - **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
@@ -374,14 +374,14 @@ Semelhante ao processo de gravação do Jetpack 6.1！
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Erro de gravação do JetPack 6.1 para a placa Jetson AGX Orin H01"/>
 </div>
 
 :::note
 Você pode usar o seguinte comando para verificar se o arquivo baixado está completo.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="Comando de terminal verificando a integridade do pacote de flash baixado"/>
 </div>
 :::
 
@@ -414,7 +414,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Log de gravação concluída com sucesso após corrigir o modo de recuperação"/>
 </div>
 
 :::info
@@ -435,7 +435,7 @@ Aqui usaremos **NVIDIA L4T 39.2.0** para instalar o **JetPack 7.2** no Kit Jetso
 - **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2#:~:text=Jetson%20Linux%2039.2%20%286%2F02%2F2026%29) os pacotes NVIDIA BSP e RootFS no PC host com Ubuntu. Os arquivos necessários do Jetson Linux 39.2.0 são mostrados abaixo:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png" alt="Log de erro da gravação do Jetson AGX Orin H01 com JetPack 7.2"/>
 </div>
 
 Você também pode baixar os arquivos com os seguintes comandos:
@@ -448,7 +448,7 @@ wget https://developer.nvidia.com/downloads/embedded/L4T/r39_Release_v2.0/releas
 - **Passo 2:** Baixe o pacote de drivers periféricos JetPack 7.2 do Kit Jetson AGX Orin 32GB H01 [605_jp72.tbz2](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAOW5tcK2vPTagiGOFw9oMcAYITLgRqj_dXQJMchlUeGOk?e=8ar0lu) e coloque-o na mesma pasta que os pacotes NVIDIA BSP e RootFS. Agora você verá três arquivos compactados na mesma pasta.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png" alt="Pasta de arquivos BSP baixados do Seeed AGX Orin Dev Kit JP7.2"/>
 </div>
 
 - **Passo 3:** Extraia **Jetson_Linux_R39.2.0_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R39.2.0_aarch64.tbz2**, depois aplique os binários NVIDIA:
@@ -481,7 +481,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Saída final do terminal da gravação bem-sucedida do Jetson AGX Orin H01"/>
 </div>
 
 :::info

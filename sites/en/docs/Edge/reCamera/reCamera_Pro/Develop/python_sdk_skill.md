@@ -16,9 +16,10 @@ slug: /recamera_pro_python_sdk_skill
 aliases:
   - /recamera_pro_development_cpp_skill
 sku: 10003420
-sidebar_position: 4.5
+sidebar_position: 3
+sidebar_label: 'Develop with AI Coding Agents'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Go
 url: https://wiki.seeedstudio.com/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'

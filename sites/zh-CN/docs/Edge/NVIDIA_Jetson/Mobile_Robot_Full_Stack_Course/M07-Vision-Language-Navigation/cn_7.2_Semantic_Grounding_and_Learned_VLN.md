@@ -1,5 +1,5 @@
 ---
-title: "7.2 理解 LightNav-0"
+title: "面向学习型 VLN 的 Jetson LightNav-0 语义接地"
 description: "移动机器人全栈课程：7.2 理解 LightNav-0"
 keywords:
   - reComputer

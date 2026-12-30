@@ -1,5 +1,5 @@
 ---
-title: "2.3 相机标定：从理解内参和外参到完成双目标定"
+title: "Jetson 相机标定：内参、外参与双目设置"
 description: "移动机器人全栈课程：2.3 相机标定：从理解内参和外参到完成双目标定"
 keywords:
   - reComputer

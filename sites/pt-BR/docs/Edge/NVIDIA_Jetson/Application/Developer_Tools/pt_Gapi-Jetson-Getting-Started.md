@@ -1,6 +1,6 @@
 ---
 description: Este artigo apresenta como usar o Gapi em dispositivos NVIDIA Jetson, um API gateway incorporável projetado para transformar rapidamente as conquistas do Jetson AI Lab em aplicações do mundo real por meio de um mecanismo de fluxo de trabalho low‑code e um framework de microsserviços.
-title: Primeiros Passos com o Gapi
+title: Primeiros passos com Gapi em dispositivos NVIDIA Jetson
 tags:
   - Otimização de modelo de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/pt-br/gapi_getting_started-with_jetson/
 
 O objetivo do projeto é acelerar a velocidade de criação de pilotos e demos das conquistas do Jetson AI Lab em ambientes do mundo real. IA generativa "On Device" não significa que ela tenha que viver em uma ilha!
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiGIF.gif"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiGIF.gif" alt="Demonstração animada do fluxo de trabalho Gapi em dispositivos NVIDIA Jetson"/></div>
 
 - Mecanismo de fluxo de trabalho com interface low code, com dezenas de integrações abertas e clientes personalizáveis para web móvel e desktop.
 - Framework de microsserviços para encapsular contêineres Jetson (Ollama, Whisper, Piper TTS, etc. já estão prontos, com mais a caminho). Ou encapsule seus próprios modelos/códigos e integre-os aos Workflows.
@@ -30,7 +30,7 @@ O objetivo do projeto é acelerar a velocidade de criação de pilotos e demos d
 
 Software de API gateway incorporável que roda em segundo plano com uma interface de fluxo de trabalho low code para testes. O servidor é um hub de mensagens e máquina de estados para os "nós" do fluxo de trabalho que se comunicam com os Microsserviços. Pense nele como um tecido conectivo para aplicações.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiDiagram3.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiDiagram3.png" alt="Diagrama de arquitetura do servidor Gapi mostrando componentes e conexões"/></div>
 
 :::note
 Um Microsserviço é um processo que executa alguns scripts wrapper em python que integram códigos/modelos personalizados em Workflows usando uma API de streaming.
@@ -71,15 +71,15 @@ echo "You may need to hit Enter now. Afterwards the Docker container 'gapi' s
 
 Os Workflows conectam visualmente a execução e o fluxo de dados entre os Nós.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/gapi-diagram-pic.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/gapi-diagram-pic.png" alt="Diagrama de fluxo de trabalho do Gapi mostrando etapas e interações"/></div>
 
 Uma Transação (ou disparo único) possui dados de "Rolling Input" que acumula conforme as etapas de Nó para Nó se comunicam com Microsserviços e APIs. Todos os Nós aproveitam variáveis e controle de fluxo usando conceitos familiares de json e javascript.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/switchproperties.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/switchproperties.png" alt="Painel de propriedades do interruptor de fluxo de trabalho com opções configuráveis"/></div>
 
 Cada Nó pode anexar ou referenciar os dados em andamento na Transação enquanto toma decisões ao longo do caminho.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/visualfeedback.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/visualfeedback.png" alt="Tela de feedback visual do fluxo de trabalho mostrando status e resultados"/></div>
 
 Veja as Transações ao vivo enquanto elas se iniciam a partir de clientes, webhooks e mensagens publicadas por Microsserviços, com feedback visual e depuração.
 
@@ -87,21 +87,21 @@ Veja as Transações ao vivo enquanto elas se iniciam a partir de clientes, webh
 
 Um Microsserviço é um processo que executa um script wrapper em python que integra seus códigos/modelos personalizados para que possam ser integrados aos Workflows do Gapi.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices2.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices2.png" alt="Diagrama de arquitetura de microsserviços com interações entre serviços"/></div>
 
 Você pode executar um Microsserviço onde quiser e conectá-lo a um Gapi Server por meio do protocolo de mensagens de streaming híbrido binário+json.
 
 Existem alguns “Microsserviços da Comunidade" prontos para uso que nós integramos, testamos e empacotamos em imagens Docker. Quando você os executa, eles se integram automaticamente, carregam as camadas NVIDIA corretamente e oferecem logging para o sistema host.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices3.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices3.png" alt="Diagrama de implantação de microsserviços mostrando contêineres e serviços"/></div>
 
 Ainda melhor, crie o seu próprio! Basta implementar um handler on_message em Python para processar solicitações e responder. O restante é tratado para você.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices4.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices4.png" alt="Interface de gerenciamento de microsserviços listando serviços e status"/></div>
 
 Pense em um Microsserviço como um simples wrapper para algum código ou modelo que você tenha. Ele funciona da mesma forma que qualquer outro Nó dentro de um Workflow. Quando chega a vez do seu Nó de Microsserviço, sua função on_message será chamada. Seu script recebe os dados em andamento da Transação para contexto e então você publica seus dados diretamente de volta no fluxo.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices1.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices1.png" alt="Diagrama de visão geral de microsserviços com serviços independentes"/></div>
 
 ## Executando os Microsserviços da Comunidade
 
@@ -120,7 +120,7 @@ Pense em um Microsserviço como um simples wrapper para algum código ou modelo 
 
 ## Parabéns! Agora você pode seguir as Dicas de Workflow
 
-<div align="center"><img width ="1000" src="https://genainerds.com/assets/img/WorkflowsHome.png"/></div>
+<div align="center"><img width ="1000" src="https://genainerds.com/assets/img/WorkflowsHome.png" alt="Página inicial do Workflows com dicas e status de integração concluído"/></div>
 
 ## Suporte Técnico & Discussão de Produto
 

@@ -1,6 +1,6 @@
 ---
 description: Reserved guide for the JetPack 7.2 unified Orin and Thor platform, ISO installation workflow, and SBSA architecture considerations.
-title: JetPack 7.2 Unified Platform, ISO, and SBSA
+title: "Jetson JetPack 7.2 Unified ISO and SBSA Setup"
 keywords:
   - JetPack 7.2
   - unified ISO

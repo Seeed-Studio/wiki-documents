@@ -1,6 +1,6 @@
 ---
-description: 在 A205E 迷你电脑上刷写 Jetpack
-title: A205E 迷你电脑
+description: A205E Mini PC 和载板可通过两种方式为 NVIDIA Jetson Xavier NX 模块刷写 JetPack 系统，自定义硬件需要安装 Seeed 驱动。
+title: 为 Jetson Xavier NX 的 A205E Mini PC 或载板刷写 JetPack 系统
 tags:
   - Mini PC 刷写 JetPack
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -36,10 +36,10 @@ tags:
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt alt="搭载 Jetson Xavier NX 的 A205E JetPack 烧录指南，步骤 5.7.1" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt alt="搭载 Jetson Xavier NX 的 A205E JetPack 烧录指南，步骤 1.9.2" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -77,10 +77,10 @@ tags:
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt alt="A205E 天线、DC 插孔、IO 控制器和 20 针排针连接器" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt alt="A205E 强制恢复硬件准备，步骤 2.8.3" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -104,23 +104,23 @@ ID 取决于载板上的模块，信息显示如下：
 
 - 对于 Jetson Xavier NX：**0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="显示处于恢复模式的 Jetson NX 的 lsusb 输出" /></div>
 
 ## 通过命令行刷写 JetPack 操作系统
 
 以下是使用命令行脚本刷写 Jetpack 操作系统的工作流程：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="A205E 命令行 JetPack 刷写，步骤 17.3" /></div>
 
 ### 步骤 1. 下载合适的 NVIDIA Linux 驱动包
 
 在 **Linux 主机电脑** 上，我们需要打开浏览器并访问 <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>。首先我们应该检查 Jetson Linux 的版本是否受支持。在这种情况下，我们使用 NVIDIA L4T 35.1.0（相当于 Jetpack 5.0.2）
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="为 A205E 选择 NVIDIA Linux 驱动包 35.1" /></div>
 
 找到合适的版本后，点击进入下载页面。找到并点击"L4T Driver Package (BSP)"和"Sample Root Filesystem"来下载驱动文件。文件名类似于 `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` 和 `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="A205E 的 NVIDIA Linux driver package 下载文件" /></div>
 
 以此为例，我们选择 NVIDIA L4T 35.1.0 版本，文件名应该是：
 
@@ -166,7 +166,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="向 A205E 开发板刷写 JetPack 系统，步骤 19" /></div>
 
 ## 技术支持与产品讨论
 

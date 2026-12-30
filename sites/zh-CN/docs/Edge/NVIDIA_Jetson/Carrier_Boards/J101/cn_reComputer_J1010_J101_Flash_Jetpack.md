@@ -1,6 +1,6 @@
 ---
-description: reComputer J1010 | J101
-title: J101 载板
+description: reComputer J1010 使用兼容 NVIDIA Jetson Nano 的 J101 载板，可通过 SDK Manager 或 Linux 驱动包命令刷写 JetPack 系统。
+title: 在 reComputer J1010 Jetson 载板上刷写 JetPack 系统
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_J1010_J101_Flash_Jetpack
 sku: 110061362,102991694,110061441,110061481
@@ -54,7 +54,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
       <th align="center">描述</th>
     </tr>
     <tr>
-      <td rowSpan="{6}"><div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/4_3.jpg" /></div></td>
+      <td rowSpan="{6}"><div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/4_3.jpg" alt="reComputer J101 强制恢复模式按钮或跳线示意图 4" /></div></td>
       <td align="center">1</td>
       <td align="center">PWR BTN</td>
       <td align="center">7</td>
@@ -95,14 +95,14 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 **步骤 3.** 使用 Type-C 线缆为 reComputer 供电，连接到 reComputer 左侧，并使用另一根线缆连接到 reComputer 右侧的 Linux 主机 PC。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ1010_J101_flash_Jetpack.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ1010_J101_flash_Jetpack.png" alt="reComputer J1010 与 J101 烧录 JetPack 的硬件准备横幅" /></div>
 
 !!!Attention
     在接线之前，请注意电源连接器和数据连接器，请不要将数据连接器直接连接到直流电源。
 
 **步骤 4.** 在主机的命令行窗口下，输入命令 `lsusb`。当返回的内容中包含 `ID 0955:7f21 NVidia Corp.` 时，说明 reComputer 处于强制恢复模式，我们可以继续进行后续操作。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5.png" alt="reComputer J101 强制恢复模式连接步骤示意图 5" /></div>
 
 :::caution
 Jetson-Nano 上的 SPI 接口默认与 GPIO 复用且未启用。请参考[**此指南**](/cn/enable_spi_interface_on_jetsonnano)了解如何启用它。
@@ -112,13 +112,13 @@ Jetson-Nano 上的 SPI 接口默认与 GPIO 复用且未启用。请参考[**此
 
 接下来我们将介绍通过 NVIDIA SDK Manager 安装系统的教程。NVIDIA SDK Manager 是一个集成工具，它捆绑了开发者软件并为 NVIDIA SDK 提供端到端的开发环境设置解决方案。因此，推荐初学者使用。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" alt="reComputer J101 通过 SDK Manager 烧录 JetPack OS 的工作流程图 5" /></div>
 
 ### 步骤 1. 在 Linux 主机 PC 上安装 NVIDIA SDK Manager
 
 我们需要在 Linux 主机 PC 上打开浏览器，从 NVIDIA 官方网站<a href="https://developer.nvidia.com/nvidia-sdk-manager" target="_blank"><span>下载 NVIDIA SDK Manager</span></a>。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk.png" alt="reComputer Jetson 系列的 NVIDIA SDK Manager 安装页面" /></div>
 
 ### 步骤 2. 打开 NVIDIA SDK Manager 并登录
 
@@ -126,7 +126,7 @@ Jetson-Nano 上的 SPI 接口默认与 GPIO 复用且未启用。请参考[**此
 
 `sdkmanager`
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_system_installation1.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_system_installation1.png" alt="用于 reComputer 系统安装的 SDK Manager 登录界面" /></div>
 
 第一次使用 NVIDIA SDK Manager 时，会弹出一个网页提示您使用之前注册的 NVIDIA 账户登录。
 
@@ -136,7 +136,7 @@ Jetson-Nano 上的 SPI 接口默认与 GPIO 复用且未启用。请参考[**此
 
 reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可以选择第一个。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/6.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/6.jpg" alt="reComputer J101 的 SDK Manager 目标设备选择界面" /></div>
 
 在第一个屏幕中有更多选项供您选择：
 
@@ -145,7 +145,7 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 - 在目标操作系统面板中，我们可以选择不同的**操作系统**和 **JetPack 版本**。但要注意 JetPack 的版本，不同的模块可能支持不同类型的 JetPack。我们在这里推荐"JetPack 4.6.1"。
 - 在附加 SDK 中，由于 eMMC 的存储空间只有 16GB，如果我们在这里安装 DeepStream，将会出现内存不足的情况。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" alt="reComputer J101 在 SDK Manager 中的目标设备选择选项 7" /></div>
 
 点击继续进入下一步。
 
@@ -153,22 +153,22 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 从**详细信息和许可证**中，您可以展开主机组件和目标组件面板来查看将安装在您系统上的组件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" alt="用于 reComputer JetPack 安装的 SDK Manager 组件查看界面" /></div>
 
 如果您只需要安装系统，可以取消选中 SDK 组件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" alt="reComputer J101 8 的 SDK Manager 所需组件清单" /></div>
 
 !!!Tip
     在选择要安装的组件时，您可能需要关注使用的容量。内置 eMMC 大小只有 16GB，请根据您的实际需求明智地分配和使用这个空间。
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" alt="适用于 reComputer J101 的 SDK Manager JetPack 组件选择摘要" /></div>
     经过实际测试，安装完整套 SDK 组件后，eMMC 空间只剩下约 500MB。
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" alt="以 reComputer J101 为目标 10 的 SDK Manager 组件查看界面" /></div>
     如果您想了解如何解决容量不足的问题，请参考[故障排除](https://wiki.seeedstudio.com/cn/reComputer_Jetson_Series_Initiation/#q1-the-remaining-space-in-the-emmc-in-the-received-recomputer-jetson-is-only-about-2gb-how-can-i-solve-the-problem-of-insufficient-space)。
 
 如果您希望 SDK Manager 将所有文件下载到默认路径以外的位置，请转到屏幕底部的下载和安装选项，然后选择您希望使用的路径。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" alt="reComputer J101 11 的 SDK Manager 组件安装计划" /></div>
 
 选择继续进入下一步。
 
@@ -176,11 +176,11 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 在安装开始之前，SDK Manager 会提示您输入 `sudo` 密码。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" alt="reComputer J101 的 SDK Manager 系统安装进度界面" /></div>
 
 过一会儿，我们将被要求为我们的 reComputer 设置新系统。由于我们手动强制进入恢复模式，我们在这里选择 `Manual setup: set the target to Force Recovery Mode via manual operations`。同时，我们选择默认的 **Pre-Config**。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" alt="SDK Manager 向 reComputer J101 刷写 JetPack OS 的进度 13" /></div>
 
 之后，我们需要输入新 Jetson 系统的用户名和密码到我们的 reComputer 中，这是由您自己设置的。
 
@@ -188,7 +188,7 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 显示屏会显示软件下载和安装的进度。请耐心等待安装完成。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" alt="reComputer J101 14 的 SDK Manager 安装完成界面" /></div>
 
 ### （可选）步骤 6. 安装 SDK 组件
 
@@ -196,7 +196,7 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 稍等片刻，您将能够看到 NVIDIA SDK Manager 中弹出一个新窗口，提示您需要通过 IP 地址连接到您的设备。这意味着系统已经安装完成，组件安装将继续进行。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" alt="SDK Manager 可选 JetPack SDK 组件安装界面 15" /></div>
 
 在这种情况下，我们可以**拔出跳线**并重启 reComputer。然后我们需要通过 HDMI 将 reComputer 连接到显示器，输入您在**步骤 4**中输入的密码，并登录到主界面。
 
@@ -204,11 +204,11 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 回到 Linux 主机 PC 并输入您刚才获得的 IP 地址。NVIDIA SDK Manager 将尝试连接到 Jetson 设备并继续完成下一个 SDK 组件的安装。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" alt="reComputer J101 在 SDK Manager 中选择安装 SDK 组件 16" /></div>
 
 当您看到以下窗口出现时，安装已经完成。您可以开始使用 Jetson 或继续按照以下步骤完成新系统的一些基本配置。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" alt="reComputer J101 的 SDK Manager 可选组件安装进度" /></div>
 
 !!!Attention
     在重新上电进入系统之前，请务必拔掉跳线并退出强制恢复模式。
@@ -217,17 +217,17 @@ reComputer J1010 配备了 **NVIDIA Jetson Nano 4GB 模块**，所以我们可�
 
 由于可以自由定制 BSP（NVIDIA Linux 驱动程序包），对于具有 Linux 知识基础的用户来说，通过命令行刷写 JetPack 操作系统会非常简单。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="reComputer J101 的命令行 JetPack OS 刷写流程 17" /></div>
 
 ### 步骤 1. 下载合适的 NVIDIA Linux 驱动程序包
 
 在 **Linux 主机 PC** 上，我们需要打开浏览器并访问 <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>。首先我们应该检查 Jetson Linux 的版本是否支持我们的 reComputer Jetson 模块。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk1.png" alt="reComputer Jetson 系列的 NVIDIA Linux Driver Package 下载页面" /></div>
 
 找到合适的版本后，点击进入下载页面。找到并点击"L4T Driver Package (BSP)"和"Sample Root Filesystem"来下载驱动文件。文件名类似于 `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` 和 `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk2.png" alt="reComputer Jetson 系列 SDK 下载的驱动软件包选择 2" /></div>
 
 作为示例，我们选择 NVIDIA L4T 32.7.1 版本，因为它包含在 JetPack4.6.1 中并支持 Jetson Nano 模块。文件名为：
 
@@ -260,7 +260,7 @@ cd ..
 sudo ./apply_binaries.sh
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" alt="解压驱动包并组装 reComputer rootfs 的命令行步骤" /></div>
 
 ### 步骤 3. 将系统刷写到 reComputer
 
@@ -270,7 +270,7 @@ sudo ./apply_binaries.sh
 sudo ./flash.sh jetson-nano-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="通过命令行将 JetPack OS 刷写到 reComputer J101，步骤 19" /></div>
 
 刷写 L4T 大约需要 10 分钟，在较慢的主机上可能需要更长时间。
 
@@ -345,17 +345,17 @@ sudo ./nvmflash.sh --showlogs
 
     b. 当您找到失败的组件时，点击安装错误右侧的详细信息图标，将重定向到终端选项卡，该选项卡将显示确切的错误。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/31.png" alt="reComputer J101 31 的 SDK Manager 安装故障排除界面" /></div>
 
 2. 如果错误与环境问题相关，例如损坏的 apt 存储库或缺少先决条件，请尝试手动修复，然后点击重试失败项目按钮。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/32.png" alt="reComputer JetPack 安装中常见的 SDK Manager 刷写错误" /></div>
 
 3. 重试安装还可以通过其他两种方式进行：
 
     a. 从**使用 SDK Manager 刷写到 eMMC -- 步骤 3**，使用修复/卸载按钮进入管理 NVIDIA SDK 页面。如果需要，展开状态为"损坏"的 SDK，然后点击相关部分（主机或目标）的修复。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/33.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/33.png" alt="适用于 reComputer J101 的 SDK Manager 设备检测故障排除步骤" /></div>
 
 4. 在**使用 SDK Manager 刷写到 eMMC -- 步骤 3**，选择所需的 SDK 并再次运行安装。
 
@@ -367,11 +367,11 @@ sudo ./nvmflash.sh --showlogs
 
 如果您在**使用命令行刷写到 eMMC -- 步骤 2**中遇到下面显示的错误，您可能没有成功让 Jetson-101 载板进入强制恢复模式。请特别注意，不要在 Jetson-101 载板通电的情况下进入强制恢复模式，因为这是无效的。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/34.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/34.jpg" alt="reComputer J101 命令行刷写排查步骤 34" /></div>
 
 如果您在**使用命令行刷写到 eMMC -- 步骤 3**中无法进入系统并卡在启动显示命令行，您可能没有退出强制恢复模式。同样，在 Jetson-101 载板通电时拔掉跳线来退出强制恢复模式是无效的，这些都需要在断电时完成。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/35.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/35.jpg" alt="reComputer 35 的 Rootfs 组装与刷写命令行故障排除" /></div>
 
 :::note
 如果需要更多存储空间，我们可以使用 SD 卡来扩展容量，或者将系统烧录到 SD 卡上，您可以参考我们推荐的解决方案[在 SD 卡上刷写系统](https://wiki.seeedstudio.com/cn/J1010_Boot_From_SD_Card/)

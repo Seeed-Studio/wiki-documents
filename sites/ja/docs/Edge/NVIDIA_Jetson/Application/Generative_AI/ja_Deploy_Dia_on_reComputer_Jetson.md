@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" alt="reComputer Jetson へのデプロイを紹介する Dia ロゴ" />
 </div>
 
 <div style={{textAlign: 'justify', textJustify: 'inter-word'}}>
@@ -46,7 +46,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Dia のデプロイの前提条件として示される reComputer J4012 ハードウェア" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -70,7 +70,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" alt="reComputer Jetson で Dia の依存関係をインストールしているターミナル出力" />
 </div>
 
 2. Jetsonデバイス上で、ターミナルで以下のコマンドを実行してインストールします：
@@ -102,7 +102,7 @@ vim pyproject.toml
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" alt="Dia のダウンロードとインストール中に 1 行がコメントアウトされたコードスニペット" />
 </div>
 
 :::note
@@ -125,7 +125,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" alt="reComputer Jetson へのインストール後に Dia を起動するターミナルコマンド" />
 </div>
 
 :::info

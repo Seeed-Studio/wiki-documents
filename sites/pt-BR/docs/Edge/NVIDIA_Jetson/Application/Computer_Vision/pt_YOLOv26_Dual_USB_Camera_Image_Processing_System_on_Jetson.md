@@ -28,7 +28,7 @@ Com o rápido avanço da inteligência artificial e da tecnologia de computaçã
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" />
+     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" alt="Saída de detecção YOLOv26 das câmeras GMSL duplas no Jetson" />
 </div>
 
 Neste wiki, implantaremos modelos **YOLOv26** otimizados com **TensorRT** no **reComputer Robotics J5011** para alcançar análise de visão em múltiplas tarefas em tempo real. O sistema utiliza câmeras GMSL (Gigabit Multimedia Serial Link) para transmissão de vídeo de alta largura de banda e baixa latência, tornando-o ideal para aplicações industriais em ambientes desafiadores. Executaremos simultaneamente três variantes de modelo YOLOv26: Detecção de Objetos, Estimativa de Pose e Segmentação de Instâncias, todas aceleradas por TensorRT para rendimento máximo na poderosa GPU do Jetson Orin.
@@ -55,7 +55,7 @@ O [Guia Jetson da Ultralytics](https://docs.ultralytics.com/guides/nvidia-jetson
 
 <div align="center">
     <img width={600}
-    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Visão geral do hardware do sistema de processamento de imagens de câmera GMSL dupla do Jetson" />
 </div>
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Robotics-J5011-with-GMSL-extension-board-p-6681.html" target="_blank">
@@ -79,7 +79,7 @@ O sistema usa a arquitetura **YOLOv26** para visão computacional em tempo real.
 
 Executamos três variantes de modelo simultaneamente:
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png" alt="Visão geral da arquitetura do modelo YOLOv26 para processamento de câmeras GMSL duplas"/></div>
 
 1.  **Detecção de Objetos (`yolov26n`)**:
     -   **Tarefa**: Detecção e classificação por caixas delimitadoras.
@@ -126,7 +126,7 @@ v4l2-ctl -d /dev/video1 --list-formats-ext
 
 Este comando exibirá a taxa de quadros máxima da câmera em diferentes resoluções. Usando a câmera SG3S-ISX031C-GMSL2F como exemplo, a saída mostra:
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png" alt="Etapas de configuração de implantação do Jetson para o sistema GMSL duplo YOLOv26"/></div>
 
 :::note
 <mark>O limite de 30fps na resolução 1920x1536 é uma limitação de hardware da câmera, não o teto de desempenho do AGX Orin.</mark> O AGX Orin é capaz de processar taxas de quadros muito maiores com resolução mais baixa ou modelos mais leves. Se você estiver usando um modelo de câmera diferente, consulte seu datasheet para a taxa de quadros máxima na resolução desejada.
@@ -139,7 +139,7 @@ cd /home/seeed
 git clone https://github.com/bleaaach/yolov26_jetson.git
 cd yolov26_jetson
 ```
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png" alt="Fluxo de trabalho de instalação e configuração do sistema GMSL duplo YOLOv26 no Jetson"/></div>
 
 **Etapas Detalhadas de Instalação**
 

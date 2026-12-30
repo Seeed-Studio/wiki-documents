@@ -1,5 +1,5 @@
 ---
-description: reComputer Jetson ボードで 40 ピン GPIO を使用する方法
+description: reComputer Jetson ボードは、デジタル I/O、PWM、I2C、SPI、UART 制御用の 40 ピン GPIO ヘッダーを備え、センサー、LED、ボタン、カスタムハードウェアの統合を可能にします。
 title: reComputer Jetson ボードで 40 ピン GPIO を使用する方法
 keywords:
   - Edge
@@ -54,13 +54,13 @@ reComputer Jetson デバイスで 40 ピン GPIO を使用する前に知って�
 
 **ステップ 2:** **40 Pin Expansion Header - J10** セクションに移動します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" alt="reComputer Jetson 40 ピン GPIO ヘッダーのピン配置図" /></div>
 
 **ステップ 3:** **Default Usage / Description** 列で、デフォルトの使用法が **GPIO** である **Header Pin #** の名前を見つけます
 
 例えば、**Header Pin 15** を確認してください。その **Default Usage** は **GPIO** です
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" alt="reComputer Jetson 40 ピンヘッダーの GPIO 名前マッピング表" /></div>
 
 **ステップ 4:** 同じピンについて、**Module Pin Name** 列の下の名前を見つけます。この例では、**GPIO12** です
 
@@ -81,7 +81,7 @@ cat /sys/kernel/debug/gpio
 
 **ステップ 2:** 前に取得した**モジュールピン名**に対応する**GPIO番号**を見つける
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" alt="方法 1 で GPIO 名を調べるターミナルコマンド" /></div>
 
 この場合、**GPIO12**に対応するのは**gpio-268**です
 
@@ -127,7 +127,7 @@ echo 268 > unexport
 
 **ステップ 2:** 以前に取得したモジュールピン名に対応する GPIO ラベル（Customer Usage 列の下）を見つけます。例えば、**GPIO12** の場合、それは **GPIO3_PN.01** であり、ここでは **PN.01** を参照します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="reComputer Jetson 方法 2 の GPIO チップ名出力" /></div>
 
 **ステップ 3:** Jetson デバイスのターミナルに入り、このコマンドを実行します
 
@@ -138,7 +138,7 @@ cat /sys/kernel/debug/gpio
 
 **ステップ 4:** 前に取得した**GPIOラベル**に対応する**GPIO番号**を見つける
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" alt="reComputer Jetson 方法 2 の GPIO ライン一覧出力" /></div>
 
 この場合、**PN.01**に対応する**gpio-433**であり、これは**GPIO12**と等しい
 
@@ -183,7 +183,7 @@ echo 433 > unexport
 
 **ステップ2:** 前に取得したModule Pin Nameに対応するGPIOラベル（Customer Usage列の下）を見つけます。例えば、**GPIO12**の場合、それは**GPIO3_PN.01**であり、ここでは**PN.01**を参照します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="reComputer Jetson の Jetpack 6 GPIO チップ名出力" /></div>
 
 **ステップ3:** Jetsonデバイスのターミナルに入り、このコマンドを実行します
 
@@ -197,8 +197,8 @@ gpioinfo
 **ステップ 4:** 前に取得した**GPIOラベル**に対応する**GPIO番号**を見つける
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" />
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" alt="Jetpack 6 上の GPIO チップを一覧表示する gpioinfo の出力" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" alt="Jetpack 6 上の GPIO ライン詳細を示す gpioinfo の出力" />
 </div>
 
 この場合、**PN.01**に対応するのは**gpiochip0 line85**で、これは**GPIO12**と等しくなります

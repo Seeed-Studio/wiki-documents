@@ -1,6 +1,6 @@
 ---
 description: このwikiでは、reComputer J401-Miniキャリアボードのハードウェアとインターフェースを紹介します。これはreComputer J30/40 Miniと同じインターフェース使用方法を共有しています。
-title: インターフェース使用方法
+title: Jetson reComputer J401-Mini キャリアボードのハードウェアインターフェース
 tags:
   - J401 Mini キャリアボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/ja/j401_mini_carrierboard_hardware_interfaces_
 # reComputer Mini ハードウェアとインターフェース使用方法
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="ポートとインターフェースの使用を含む reComputer Mini ハードウェア概要"/>
 </div>
 
 このwikiでは、reComputer J401-Miniキャリアボード上のさまざまなハードウェアとインターフェース、およびそれらを使用してプロジェクトアイデアを拡張する方法について紹介します。

@@ -15,7 +15,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" />
+     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" alt="适用于 Orin Nano 或 NX 8GB 的 Jetson-Claw 载板正面视图" />
 </div>
 
 本教程将带你完成一个面向 **Jetson Orin Nano 8GB** 与 **Jetson Orin NX 8GB** 的实用 Jetson-Claw 入门搭建。整套方案完全在 Jetson 本地运行：我们将安装 `nanobot`，扩展交换分区以便更安全地加载模型，用 CUDA 编译 `llama.cpp`，下载一个本地 `Qwen3.5 4B` GGUF 模型，将 `nanobot` 切换到本地 `llama.cpp` 后端，并最终把机器人接入 **飞书（Feishu）**，这样你就可以通过聊天来控制它。
@@ -29,7 +29,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" />
+     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" alt="Jetson Orin Nano 与 NX 8GB 性能的基准测试结果图表" />
 </div>
 
 ## 你将构建什么
@@ -49,7 +49,7 @@ updatedAt: '2026-04-03'
 本指南使用 **reComputer Super J3011** 作为参考 Jetson 平台：
 
 <div align="center">
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}} alt="面向 Jetson Orin Nano 的 Seeed reComputer Super J3010 Nano 8GB 边缘 AI 盒子"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -166,7 +166,7 @@ mkdir -p ~/llama.cpp/models/Qwen3.5-4B-GGUF
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" alt="用于下载量化权重的 Qwen3.5 4B GGUF 模型文件列表" />
 </div>
 
 如果仓库中使用的文件名与本指南示例相同，你也可以通过以下方式下载：
@@ -392,28 +392,28 @@ cp -r ~/JetsonClaw-SKILLS/person-detection ~/.nanobot/workspace/skills/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" alt="向 Jetson-Claw 监控机器人提问的飞书聊天消息" />
 </div>
 
 如果未检测到人，监控结果可能如下所示：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" alt="显示摄像头画面中未检测到人员的飞书监控结果" />
 </div>
 
 如果检测到人，Jetson-Claw 可以通过飞书返回告警：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" alt="显示摄像头画面中检测到人员的飞书监控结果" />
 </div>
 
 监控技能还可以回传捕获到的结果图像：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" alt="显示 Jetson-Claw 人员检测监控结果的飞书卡片" />
 </div>
 
 ## 故障排查

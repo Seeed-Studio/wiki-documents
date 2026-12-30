@@ -1,6 +1,6 @@
 ---
 description: 在 NVIDIA Jetson 设备上使用 alwaysAI 进行数据上传和标注
-title: alwaysAI 入门指南
+title: NVIDIA Jetson 设备上的 alwaysAI 入门指南
 tags:
   - 数据标注
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/alwaysAI-Jetson-Getting-Started/
 
 # 在 NVIDIA® Jetson 设备上使用 alwaysAI 入门指南
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif" alt="包含仪表板和设备的 alwaysAI Jetson 入门缩略图"/></div>
 
 [alwaysAI](https://alwaysai.co) 是一个重要的计算机视觉开发平台，用于在边缘设备（如 NVIDIA® Jetson 设备）上创建和部署机器学习应用程序。开发和部署这些应用程序过于复杂和耗时，需要对大量计算机视觉技术和技巧有深入的了解，这些技术对专家来说更相关和易于理解，而不是普通开发者。alwaysAI 消除了这些障碍，使创建计算机视觉应用程序变得简单、快速和有效。
 
@@ -122,7 +122,7 @@ su - $USER
 docker run hello-world
 ```
 
-<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png"/></div>
+<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png" alt="在 Jetson 设备上设置 alwaysAI 环境的终端截图"/></div>
 
 ### 注册 alwaysAI 账户
 
@@ -136,17 +136,17 @@ docker run hello-world
 
 **步骤 1.** 访问 [alwaysAI 仪表板](https://console.alwaysai.co/dashboard)，点击 **New Project** 按钮创建新项目
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png" alt="包含名称和模板字段的 alwaysAI 仪表板 Create Project 表单"/></div>
 
 **步骤 2.** 选择 **Object Detection** 作为起始模板，输入项目名称并点击 **Create Project**
 
-<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png"/></div>
+<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png" alt="alwaysAI 仪表板的项目模板选择列表"/></div>
 
 **步骤 3.** 点击 **Click Here To View Your Project** 进入新创建的项目
 
 现在您将看到新创建项目的信息，如使用的模型和其他有用的详细信息
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png" alt="alwaysAI 仪表板中创建后的项目概览"/></div>
 
 对于默认的 **Object Detection Project**，使用 **mobilenet_ssd** 作为模型，该模型已使用 **Pascal VOC 数据集**进行训练。这意味着，此应用程序可以识别 **20 个对象类别**，如人、鸟、猫、牛、狗、马、羊、飞机、自行车、船、公交车、汽车、摩托车、火车、瓶子、椅子、餐桌、盆栽植物、沙发、电视/显示器。
 
@@ -154,21 +154,21 @@ docker run hello-world
 
 **步骤 4.** 点击模型旁边的三个点，然后点击 **Delete**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png" alt="alwaysAI 仪表板项目编辑器及工作流模块"/></div>
 
 **步骤 5.** 点击 **Add New Model**，然后点击 **Go to Model Catalog** 进入 alwaysAI 模型目录
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png" alt="alwaysAI 仪表板的模块配置面板"/></div>
 
 **步骤 6.** 在搜索框中输入 **ssd_mobilenet_v1_coco_2018_01_28_xavier_nx**，然后点击 **+ Use this Model**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png" alt="alwaysAI 仪表板的模型选择下拉菜单"/></div>
 
 这个模型已使用 **COCO 数据集**进行训练，可以识别 **80 个对象类别**，如人、自行车、汽车、摩托车、飞机、公交车、火车、卡车、船、交通灯、消防栓、停车标志、停车计时器、长椅、鸟、猫、狗、马、羊、牛、大象、熊、斑马、长颈鹿、背包、雨伞、手提包、领带、手提箱、飞盘、滑雪板、雪板、运动球、风筝、棒球棒、棒球手套、滑板、冲浪板、网球拍、瓶子、酒杯、杯子、叉子、刀、勺子、碗、香蕉、苹果、三明治、橙子、西兰花、胡萝卜、热狗、披萨、甜甜圈、蛋糕、椅子、沙发、盆栽植物、床、餐桌、厕所、电视、笔记本电脑、鼠标、遥控器、键盘、手机、微波炉、烤箱、烤面包机、水槽、冰箱、书、时钟、花瓶、剪刀、泰迪熊、吹风机、牙刷
 
 **步骤 7.** 选择之前创建的项目（在本例中为 My First Project），然后点击 **Add To Project**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png" alt="alwaysAI 仪表板的发布项目按钮"/></div>
 
 现在我们已经成功将模型添加到项目中！
 
@@ -188,27 +188,27 @@ aai app configure
 
 **步骤 2.** 选择您之前在 alwaysAI 仪表板上创建的项目
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png" alt="开发计算机上运行 alwaysAI deploy 命令的终端"/></div>
 
 **步骤 3.** 选择**远程设备**作为**目标**
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png" alt="alwaysAI 仪表板中用于部署的设备选择"/></div>
 
 **步骤 4.** 按 **Y** 创建私钥文件
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png" alt="alwaysAI 仪表板中的 Jetson 设备连接状态"/></div>
 
 **步骤 5.** 点击**添加新设备**将您的 Jetson 设备添加为远程设备
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png" alt="Jetson 设备的部署进度对话框"/></div>
 
 **步骤 6.** 选择**设备模式**为**开发**
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png" alt="在 Jetson 上部署 alwaysAI 期间的终端日志"/></div>
 
 **步骤 7.** 输入**设备名称**
 
-<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png"/></div>
+<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png" alt="alwaysAI 仪表板部署页面及项目状态"/></div>
 
 **步骤 8.** 输入 Jetson 设备的**用户名**以及**主机名/IP 地址**，如下所示
 
@@ -216,7 +216,7 @@ aai app configure
 lakshanthad@192.168.2.156
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png"/></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png" alt="alwaysAI 仪表板中的 Jetson 设备详情面板"/></div>
 
 :::note
 这里 Jetson 设备的用户名是 **lakshanthad**，IP 地址是 **192.168.2.156**
@@ -224,15 +224,15 @@ lakshanthad@192.168.2.156
 
 **步骤 9.** 在提示时输入 Jetson 设备的**密码**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png" alt="alwaysAI 仪表板中的运行项目按钮"/></div>
 
 **步骤 10.** 当询问运行应用程序的**位置**时，保留默认位置并按 **ENTER**。这里默认位置设置为 **alwaysai/test**。这是 Jetson 设备内的项目目录
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png" alt="已部署项目的实时视频预览面板"/></div>
 
 现在我们已经成功通过 SSH 使用开发计算机在 Jetson 设备上初始化了项目
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png" alt="实时摄像头画面上的目标检测叠加层"/></div>
 
 在继续在 Jetson 设备上安装应用程序之前，我们需要对主代码进行小的更改，以更改模型名称和推理引擎类型。
 
@@ -251,7 +251,7 @@ aai app install
 
 如果安装成功，您将看到以下输出
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png" alt="alwaysAI 仪表板中的部署成功通知"/></div>
 
 :::note
 如果在此步骤遇到错误，您可以首先尝试使用 `aai app install --clean` 方法重新部署。仔细检查 jetpack 版本是否为**所需的 4.6 版本。可以通过输入命令 `sudo apt-cache show nvidia-jetpack` 来检查。如果版本号正确，请确保您完成了 Jetson 系统安装以及**Jetson SDK 组件**。这将帮助您解决大多数问题。
@@ -271,7 +271,7 @@ aai app start
 
 现在您将在命令行中看到以下输出
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png" alt="在检测到的物体周围显示边界框的实时摄像头画面"/></div>
 
 **步骤 3.** 打开网页浏览器并输入 **http://localhost:5000** 来打开视频流
 
@@ -279,11 +279,11 @@ aai app start
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif" alt="带边界框的较小人物检测缩略图"/></div>
 
 如您所见，人员正在被实时检测，每个标签的置信度百分比都显示在界面上。同时在 **Jetson Xavier** 上的推理时间为 **0.009秒，约为 111 fps**。
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif" alt="带边界框的小型汽车检测缩略图"/></div>
 
 上面是使用相同模型的另一个演示。
 
@@ -378,13 +378,13 @@ aai app configure
 
 **步骤 6.** 选择 **Create new project**
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg" alt="alwaysAI 仪表板中的 License Plate Detector 项目"/></div>
 
 **步骤 7.** 输入 **Project Name**
 
 **步骤 8.** 选择初始化项目 **As an empty app**
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg" alt="带车牌边界框的车牌检测预览"/></div>
 
 **步骤 9.** 重复与 **使用开发计算机在 Jetson 设备上部署项目** 部分相同的步骤，从 **步骤 3** 开始直到 **步骤 11**
 
@@ -396,7 +396,7 @@ aai app start
 
 现在您将在命令行中看到以下输出
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg"/></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg" alt="License Plate Detector 配置设置"/></div>
 
 如您所见，我们正在使用 **vehicle_license_mobilenet_ssd 模型**，该模型能够识别车辆和车牌。
 
@@ -406,7 +406,7 @@ aai app start
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif" alt="检测器输出的车牌文字"/></div>
 
 在这个演示中，推理正在对[这里](https://github.com/alwaysai/license-plate-detector/tree/main/video)的2个视频进行处理，如您所见，视频流中的车辆和车牌正在被检测，每个标签的置信度百分比都显示在界面上。
 
@@ -445,31 +445,31 @@ alwaysAI 还有企业版，具有以下功能：
 
 **步骤 1.** 准备您的数据集进行训练。确保您的数据集采用 **PascalVOC 格式**，然后将所有图像和标签整理到 2 个目录中，并按如下方式压缩文件
 
-<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg"/></div>
+<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg" alt="alwaysAI 用于自定义模型训练的数据集上传界面"/></div>
 
 **步骤 2.** 前往 [alwaysAI 仪表板](https://console.alwaysai.co/dashboard)，点击左侧导航栏中的 **Datasets**，然后点击 **Upload a Dataset**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg" alt="自定义模型训练进度仪表板"/></div>
 
 **步骤 3.** 数据集上传完成后，点击 **Train**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg" alt="将训练好的自定义模型部署到 Jetson 设备"/></div>
 
 **步骤 4.** 在这里您可以根据您的偏好更改训练设置，然后点击 **Start training**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg" alt="alwaysAI 自定义模型训练与部署工作流截图"/></div>
 
 训练完成后，您将看到以下输出
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg" alt="alwaysAI 用于自定义部署的模型训练配置界面"/></div>
 
 现在训练好的模型在您的账户中可用。您可以在目标检测项目中使用此模型，如下所示
 
 **步骤 5.** 导航到 `Models > My Models` 并点击我们刚刚训练的模型
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png" alt="alwaysAI 已训练自定义模型的部署选项界面"/></div>
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png" alt="alwaysAI 已部署自定义模型的监控或推理界面"/></div>
 
 **步骤 6.** 如您所见，您可以在目标检测应用程序的根目录中使用以下命令
 

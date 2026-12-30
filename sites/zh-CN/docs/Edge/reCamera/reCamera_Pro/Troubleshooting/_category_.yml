@@ -1,5 +1,8 @@
 position: 7 # float position is supported
-label: '7. 故障排查'
+label: '问答'
 collapsible: true # make the category collapsible
 collapsed: true # keep the category collapsed by default
 className: recamera_pro_troubleshooting
+link:
+  type: doc
+  id: Edge/reCamera/reCamera_Pro/Troubleshooting/cn_recamera_pro_faq

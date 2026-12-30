@@ -1,6 +1,6 @@
 ---
-description: MaskCam
-title: MaskCam
+description: O MaskCam usa um Jetson Nano e IA na borda para monitorar o uso de máscaras em multidões, capturando imagens e detectando máscaras para aplicações de saúde pública.
+title: Monitoramento do uso de máscaras em multidões com MaskCam no Jetson Nano
 keywords:
   - Borda
   - Aplicação reComputer
@@ -66,7 +66,7 @@ Neste projeto, usaremos o [NVIDIA® Jetson Nano™ 4GB Developer Kit](https://ww
 sudo docker pull maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
+![Etapa de configuração tu12 do Jetson Nano: comandos de terminal que instalam as dependências do MaskCam no Nano.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
 
 - #### **Passo 2.** Encontre o endereço IP do Jetson Nano com o comando ```ifconfig```
 
@@ -74,7 +74,7 @@ sudo docker pull maskcam/maskcam-beta
 sudo ifconfig
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
+![Etapa de configuração tu5 do Jetson Nano: conexão da câmera e da rede à placa Jetson Nano.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
 
 - #### **Passo 3.** Inicie o MaskCam com docker
 
@@ -84,7 +84,7 @@ Lembre-se de conectar seu Jetson Nano a uma câmera USB e, em seguida, digite o 
 sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
+![Etapa de configuração tu1 do Jetson Nano: layout inicial do hardware com portas de alimentação, HDMI e USB.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
 
 **Nota:** Substitua ```<your-jetson-ip>``` pelo endereço IP do seu próprio Jetson Nano neste comando.
 
@@ -110,7 +110,7 @@ sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_INPUT=v4l2:
 Streaming at rtsp://aaa.bbb.ccc.ddd:8554/maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
+![Etapa de configuração tu3 do Jetson Nano: inicialização ou gravação do Jetson Nano para a configuração do MaskCam.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
 
 **Nota:**  ```aaa.bbb.ccc.ddd``` é o endereço que você forneceu anteriormente em ```MASKCAM_DEVICE_ADDRESS```.
 
@@ -151,7 +151,7 @@ Descompacte-o no caminho ```e:\maskcam``` :
 Expand-Archive e:\maskcam.zip -DestinationPath e:\maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
+![Etapa tu14 de configuração do servidor MQTT: arquivo de configuração do broker para mensagens MQTT do MaskCam.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
 
 Vá para a pasta do servidor maskcam, que possui quatro contêineres: o broker Mosquitto, a API backend, o banco de dados e o frontend Streamlit.
 
@@ -175,7 +175,7 @@ notepad database.env
 
 Substitua os campos ```<DATABASE_USER>```, ```<DATABASE_PASSWORD>``` e ```<DATABASE_NAME>``` por seus próprios valores
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
+![Etapa tu15 de configuração do servidor MQTT: testar tópicos de publicação e assinatura MQTT do MaskCam.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
 
 - #### **Passo3.** Compile e execute o servidor local
 
@@ -185,19 +185,19 @@ Após editar o arquivo de ambiente do banco de dados, você está pronto para co
 sudo docker-compose up -d
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
+![Etapa tu6 de configuração do servidor MQTT: instalar o software do broker MQTT no servidor.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
 
 Em seguida, abra um navegador da web e insira o IP do servidor para acessar a página frontend:
 
 ```http://<server IP>:8501/```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
+![Etapa tu8 de configuração do servidor MQTT: configurar autenticação ou configurações de acesso MQTT.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
 
 **Note:** Replace ```<server IP>``` with your own IP address.
 
 If you see a ```ConnectionError``` in the frontend, wait a couple more seconds and reload the page. The backend container can take some time to finish the database setup.
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
+![Etapa tu7 de configuração do servidor MQTT: abrir portas do servidor MQTT ou regras de firewall.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
 
 If you wait a couple more seconds and reload the page but it is still a ```ConnectionError``` in the frontend, please make sure the ports: `5432` and `80` are not being occupied or listened up.
 
@@ -211,17 +211,17 @@ Return to your Jetson Nano's terminal, and then run the maskcam container with t
 sudo docker run --runtime nvidia --privileged --rm -it --env MQTT_BROKER_IP=<server IP> --env MQTT_DEVICE_NAME=my-jetson-1 --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
+![Etapa tu9 de configuração do servidor MQTT: executar o serviço do broker MQTT e verificar o status.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
 
 **Note:** Replace ```<server IP>``` and ```<your-jetson-ip>``` with your own server and Jetson Nano's IP address.
 
 After that, you can choose your device on webpage as shown below:
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
+![Etapa tu10 de configuração do servidor MQTT: conectar o cliente MaskCam ao servidor MQTT.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
 
 Finally, you can see the data collected by Jetson Nano transmitting to the Server.
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
+![Etapa tu11 de configuração do servidor MQTT: monitorar logs ou painel MQTT do MaskCam.](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
 
 ## Tech Support & Product Discussion
 

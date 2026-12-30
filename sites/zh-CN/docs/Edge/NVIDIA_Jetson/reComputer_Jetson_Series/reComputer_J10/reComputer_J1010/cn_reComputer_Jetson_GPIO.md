@@ -1,5 +1,5 @@
 ---
-description: 如何在 reComputer Jetson 开发板上使用 40 引脚 GPIO
+description: reComputer Jetson 开发板提供 40 针 GPIO 排针，可用于数字 I/O、PWM、I2C、SPI 和 UART 控制，便于集成传感器、LED、按键和自定义硬件。
 title: 如何在 reComputer Jetson 开发板上使用 40 引脚 GPIO
 keywords:
   - Edge
@@ -54,13 +54,13 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 **步骤 2：** 导航到 **40 Pin Expansion Header - J10** 部分
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" alt="reComputer Jetson 40 针 GPIO 排针引脚定义图" /></div>
 
 **步骤 3：** 找到 **Header Pin #** 的名称，确保其在 **Default Usage / Description** 列下的默认用途是 **GPIO**
 
 例如，查看 **Header Pin 15**。它的 **Default Usage** 是 **GPIO**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" alt="reComputer Jetson 40 针排针的 GPIO 名称映射表" /></div>
 
 **步骤 4：** 对于同一个引脚，在 **Module Pin Name** 列下找到名称。在我们的例子中，它是 **GPIO12**
 
@@ -81,7 +81,7 @@ cat /sys/kernel/debug/gpio
 
 **步骤 2：** 找到与我们之前获得的**模块引脚名称**对应的**GPIO编号**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" alt="使用方法 1 查找 GPIO 名称的终端命令" /></div>
 
 在这种情况下，对应**GPIO12**的是**gpio-268**
 
@@ -127,7 +127,7 @@ echo 268 > unexport
 
 **步骤 2：** 找到与我们之前获得的模块引脚名称对应的 GPIO 标签（在 Customer Usage 列下）。例如，对于 **GPIO12**，它是 **GPIO3_PN.01**，这里我们参考 **PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="reComputer Jetson 方法 2 的 GPIO 芯片名称输出" /></div>
 
 **步骤 3：** 进入 Jetson 设备的终端并执行此命令
 
@@ -138,7 +138,7 @@ cat /sys/kernel/debug/gpio
 
 **步骤 4：** 找到与我们之前获得的 **GPIO 标签** 对应的 **GPIO 编号**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" alt="reComputer Jetson 方法 2 的 GPIO 线路列表输出" /></div>
 
 在这种情况下，它是对应于 **PN.01** 的 **gpio-433**，这也等于 **GPIO12**
 
@@ -183,7 +183,7 @@ echo 433 > unexport
 
 **步骤2：** 找到与我们之前获得的模块引脚名称对应的GPIO标签（在Customer Usage列下）。例如，对于**GPIO12**，它是**GPIO3_PN.01**，这里我们参考**PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="reComputer Jetson 的 Jetpack 6 GPIO 芯片名称输出" /></div>
 
 **步骤3：** 进入Jetson设备的终端并执行此命令
 
@@ -197,8 +197,8 @@ gpioinfo
 **步骤 4：** 找到与我们之前获得的 **GPIO 标签** 对应的 **GPIO 编号**
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" />
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" alt="在 Jetpack 6 上列出 GPIO 芯片的 gpioinfo 输出" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" alt="在 Jetpack 6 上显示 GPIO 线路详细信息的 gpioinfo 输出" />
 </div>
 
 在这种情况下，**gpiochip0 line85** 对应 **PN.01**，这也等于 **GPIO12**

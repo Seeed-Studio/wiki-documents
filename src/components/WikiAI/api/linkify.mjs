@@ -589,18 +589,6 @@ function copyCodeRanges(text) {
   return mergeRanges(blocks.concat(inlineCodeRanges(text, blocks)));
 }
 
-function stripOutsideRanges(text, ranges, transform) {
-  let result = '';
-  let cursor = 0;
-  for (const [start, end] of ranges) {
-    result += transform(text.slice(cursor, start));
-    result += text.slice(start, end);
-    cursor = end;
-  }
-  result += transform(text.slice(cursor));
-  return result;
-}
-
 function citationIndex(sources) {
   const byId = new Map();
   if (!Array.isArray(sources)) {
@@ -645,7 +633,7 @@ function confirmedPlainCitation(label, next, byId) {
   return Boolean(source && source.kind === 'knowledge-base' && source.url == null);
 }
 
-function isEscaped(text, index) {
+export function isEscaped(text, index) {
   let count = 0;
   for (let cursor = index - 1; cursor >= 0 && text[cursor] === '\\'; cursor -= 1) {
     count += 1;
@@ -730,8 +718,7 @@ function removeCitationRanges(text, ranges) {
   return result;
 }
 
-function stripProseCitations(text, byId) {
-  const ranges = [];
+function collectProseCitations(text, byId, offset, ranges) {
   let index = 0;
   while (index < text.length) {
     if (text[index] === '!' && text[index + 1] === '[') {
@@ -752,7 +739,7 @@ function stripProseCitations(text, byId) {
     const link = parseMarkdownLink(text, index);
     if (link) {
       if (confirmedLinkCitation(link, byId)) {
-        ranges.push([index, link.end]);
+        ranges.push([offset + index, offset + link.end]);
       }
       index = link.end;
       continue;
@@ -779,13 +766,12 @@ function stripProseCitations(text, byId) {
       }
     }
     if (confirmedPlainCitation(current.label, text[current.end], byId)) {
-      ranges.push([index, current.end]);
+      ranges.push([offset + index, offset + current.end]);
       index = current.end;
       continue;
     }
     index += 1;
   }
-  return removeCitationRanges(text, ranges);
 }
 
 export function stripConfirmedCitations(text, sources) {
@@ -796,5 +782,14 @@ export function stripConfirmedCitations(text, sources) {
   if (byId.size === 0) {
     return text;
   }
-  return stripOutsideRanges(text, copyCodeRanges(text), (prose) => stripProseCitations(prose, byId));
+  // Scan only prose, but join against the full answer so inline code is
+  // never mistaken for the beginning or end of a line.
+  const ranges = [];
+  let cursor = 0;
+  for (const [start, end] of copyCodeRanges(text)) {
+    collectProseCitations(text.slice(cursor, start), byId, cursor, ranges);
+    cursor = end;
+  }
+  collectProseCitations(text.slice(cursor), byId, cursor, ranges);
+  return removeCitationRanges(text, ranges);
 }

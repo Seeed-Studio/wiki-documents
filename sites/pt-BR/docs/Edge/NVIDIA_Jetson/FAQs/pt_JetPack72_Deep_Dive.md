@@ -1,6 +1,6 @@
 ---
 description: Esta FAQ explica as principais mudanças do JetPack 7.2 para o Jetson AGX Orin, resume a comparação de inferência entre JetPack 7.2 e JetPack 6.2 feita pela Seeed e mostra como atualizar com o Seeed Jetson DevelopTool.
-title: Análise Detalhada do JetPack 7.2
+title: Análise aprofundada da inferência do JetPack 7.2 no Jetson AGX Orin
 keywords:
   - Jetson
   - JetPack 7.2
@@ -25,7 +25,7 @@ Esta FAQ resume por que o JetPack 7.2 é importante para usuários de Jetson AGX
 A plataforma de teste usada pela Seeed é o reComputer Jetson AGX Orin Developer Kit GMSL Bundle.
 
 <div align="center">
-  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" />
+  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" alt="kit de desenvolvimento e26020301 reComputer Jetson AGX Orin com pacote GMSL" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -102,7 +102,7 @@ Modos de desempenho mais altos aumentam os requisitos de energia e térmicos. An
 O Seeed Jetson DevelopTool fornece um fluxo de trabalho guiado para download de firmware do Jetson, gravação, conexão do dispositivo e operações de OTA.
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" alt="Página de gravação do Seeed Jetson DevelopTool para atualizar para o JetPack 7.2" />
 </div>
 
 Para uma migração de versão principal, como de JetPack 6.x para JetPack 7.x, é recomendada uma gravação completa, a menos que a Seeed forneça explicitamente um caminho OTA validado para o seu produto exato e imagem de origem.

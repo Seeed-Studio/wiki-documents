@@ -1,0 +1,5 @@
+position: 7
+label: 'Tela e áudio'
+collapsible: true
+collapsed: true
+className: recamera_pro_display_audio

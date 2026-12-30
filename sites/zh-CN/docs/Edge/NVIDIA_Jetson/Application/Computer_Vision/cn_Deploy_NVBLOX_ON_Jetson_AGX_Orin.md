@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_nvblox_jetson_agx_orin/
 
 <div align="center">
     <img width={700}
-     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif"/>
+     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif" alt="带有人体化身的 Isaac Sim NVBlox 场景"/>
 </div>
 
 ## 介绍
@@ -42,7 +42,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_nvblox_jetson_agx_orin/
 </div>
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Jetson AGX Orin 与 Orbbec 摄像头硬件概览"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -61,7 +61,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_nvblox_jetson_agx_orin/
 - 需要安装 Isaac ROS
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg" alt="列出前置条件的 NVBlox 文档页面"/>
 </div>
 
 ## 技术亮点
@@ -267,7 +267,7 @@ sudo nvidia-ctk cdi generate --mode=csv --output=/etc/cdi/nvidia.yaml
 
 成功启动容器后，你应当会看到类似如下的界面：
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg" alt="Isaac ROS NVBlox 构建流程"/>
 </div>
 
 安装额外依赖：
@@ -307,7 +307,7 @@ source install/setup.bash
 
 编译完成后，你应当会看到类似如下的结果：
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg" alt="NVBlox 编译成功后的终端输出"/>
 </div>
 
 ### 启动 NVBlox
@@ -369,12 +369,12 @@ ros2 launch nvblox_examples_bringup orbbec_example.launch.py
 
 你可以在 RViz 中看到 NVBlox 输出的 3D 占用栅格和网格：
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg" alt="RViz 显示的 Orbbec Gemini2 深度点云"/>
 </div>
 
 RViz 可以按如下方式进行配置。启用你想要的可视化结果，并选择可用的主题名称：
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg" alt="RViz 通过 LAN 可视化 Orbbec Gemini2"/>
 </div>
 
 最后，通过将 AGX Orin 和 Orbbec 相机安装在移动 AGV 上，你可以实现视频中所示的效果：🎥

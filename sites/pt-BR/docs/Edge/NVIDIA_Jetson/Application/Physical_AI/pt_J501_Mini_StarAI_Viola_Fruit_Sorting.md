@@ -1,6 +1,6 @@
 ---
 description: Este wiki demonstra como usar o J501 Mini com o braço robótico StarAI Viola para tarefas de classificação de frutas usando o framework LeRobot e o modelo ACT.
-title: Classificação de Frutas com J501 Mini e Braço StarAI Viola
+title: Classificação de frutas com Jetson AGX Orin J501 Mini e StarAI Viola
 keywords:
   - J501 mini
   - Robótica
@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/pt-br/j501_mini_starai_viola_fruit_sorting/
 Este wiki demonstra como usar o **J501 Mini (Jetson AGX Orin)** com o **braço robótico StarAI Viola** para realizar tarefas de classificação de frutas usando o **framework LeRobot**. O projeto apresenta um fluxo de trabalho de ponta a ponta, desde a coleta de dados até a implantação, permitindo que o robô agarre e organize frutas de forma inteligente.
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png" alt="Vista frontal do reComputer J501 Mini com o braço StarAI Viola"/>
 </div>
 
 <div class="table-center">
@@ -38,8 +38,8 @@ Este wiki demonstra como usar o **J501 Mini (Jetson AGX Orin)** com o **braço r
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}}/></div></td>
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}}/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}} alt="Placa carrier reComputer Mini J501 para Jetson AGX Orin"/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}} alt="Braço robótico StarAI Viola usado na configuração de classificação de frutas"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -60,7 +60,7 @@ Este wiki demonstra como usar o **J501 Mini (Jetson AGX Orin)** com o **braço r
 - 🚀 Implantação do modelo treinado para classificação autônoma de frutas
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png" alt="Fruta sendo pega pelo braço StarAI Viola durante a demonstração de classificação"/>
 </div>
 
 <p></p>

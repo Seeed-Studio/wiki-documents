@@ -1,6 +1,6 @@
 ---
 description: Desplegar YOLOv8 en NVIDIA Jetson usando TensorRT y DeepStream SDK - Etiquetado de Datos, Entrenamiento de Modelo de IA, Despliegue de Modelo de IA
-title: Desplegar YOLOv8 con TensorRT y DeepStream SDK
+title: Implementar YOLOv8 en NVIDIA Jetson con TensorRT y DeepStream
 tags:
   - Etiquetado de datos
   - Entrenamiento de modelos de IA
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/es/YOLOv8-DeepStream-TRT-Jetson/
 
 Esta guía explica cómo desplegar un modelo de IA entrenado en la plataforma NVIDIA Jetson y realizar inferencia usando TensorRT y DeepStream SDK. Aquí usamos TensorRT para maximizar el rendimiento de inferencia en la plataforma Jetson.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/car.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/car.gif" style={{width:1000, height:'auto'}} alt="Salida de detección de vehículos de YOLOv8 en Jetson"/></div>
 
 ## Prerrequisitos
 
@@ -308,13 +308,13 @@ uri=file:///opt/nvidia/deepstream/deepstream/samples/streams/sample_1080p_h264.m
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-1.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-1.gif" style={{width:1000, height:'auto'}} alt="Salida de terminal de inferencia FP32 para YOLOv8"/></div>
 
 El resultado anterior se ejecuta en Jetson AGX Orin 32GB H01 Kit con FP32 y YOLOv8s 640x640. Podemos ver que los FPS están alrededor de 60 y ese no es el FPS real porque cuando configuramos **type=2** bajo **[sink0]** en el archivo **deepstream_app_config.txt**, los FPS están limitados a los fps del monitor y el monitor que usamos para esta prueba es un monitor de 60Hz. Sin embargo, si cambias este valor a **type=1**, podrás obtener los FPS máximos, pero no habrá salida de detección en vivo.
 
 Para la misma fuente de video y el mismo modelo usado anteriormente, después de cambiar **type=1** bajo **[sink0]**, se puede obtener el siguiente resultado.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-no-screen.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-no-screen.gif" style={{width:1000, height:'auto'}} alt="Resultados de inferencia FP32 sin salida de visualización"/></div>
 
 Como puedes ver, podemos obtener unos fps de aproximadamente 139 que se relaciona con el valor real de fps.
 
@@ -399,7 +399,7 @@ network-mode=1
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/2.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/2.png" style={{width:1000, height:'auto'}} alt="Salida de terminal de calibración INT8 para YOLOv8"/></div>
 
 ¡Aquí obtenemos un valor de FPS de aproximadamente 350!
 
@@ -437,7 +437,7 @@ num-sources=9
 
 Ahora si ejecutas la aplicación nuevamente con el comando **deepstream-app -c deepstream_app_config.txt**, verás la siguiente salida
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/7.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/7.jpg" style={{width:1000, height:'auto'}} alt="Fragmento de configuración DeepStream de múltiples flujos"/></div>
 
 ## Herramienta trtexec
 
@@ -470,7 +470,7 @@ Por ejemplo:
 
 Esto mostrará resultados de rendimiento como sigue junto con un archivo **.engine** generado. Por defecto convertirá ONNX a un archivo optimizado de TensorRT en precisión **FP32** y puedes ver la salida como sigue
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/3.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/3.png" style={{width:1000, height:'auto'}} alt="Salida de referencia del motor TensorRT de trtexec"/></div>
 
 Aquí podemos tomar la latencia media como 7.2ms que se traduce a 139FPS. Este es el mismo rendimiento que obtuvimos en la demostración anterior de DeepStream.
 
@@ -480,7 +480,7 @@ Sin embargo, si quieres precisión **INT8** que ofrece mejor rendimiento, puedes
 ./trtexec --onnx=/home/nvidia/yolov8s.onnx --int8 --saveEngine=/home/nvidia/yolov8s.engine 
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/4.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/4.jpg" style={{width:1000, height:'auto'}} alt="Salida de conversión del motor FP16 de trtexec"/></div>
 
 Aquí podemos tomar la latencia media como 3.2ms que se traduce a 313FPS.
 
@@ -488,13 +488,13 @@ Aquí podemos tomar la latencia media como 3.2ms que se traduce a 313FPS.
 
 Hemos realizado benchmarks de rendimiento para diferentes modelos YOLOv8 ejecutándose en [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html), [AGX Orin 32GB H01 Kit](https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html) y [reComputer J2021](https://www.seeedstudio.com/reComputer-J2021-p-5438.html)
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/14.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/14.png" style={{width:1000, height:'auto'}} alt="Tabla o gráfico de resultados de referencia de YOLOv8"/></div>
 
 Para aprender sobre más benchmarks de rendimiento que hemos realizado usando modelos YOLOv8, por favor revisa [nuestro blog](https://www.seeedstudio.com/blog/2023/03/30/yolov8-performance-benchmarks-on-nvidia-jetson-devices).
 
 ## Benchmarks de Modelo Multistream
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/YOLOv8-DeepStream-TRT-Jetson/1.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/YOLOv8-DeepStream-TRT-Jetson/1.jpg" style={{width:1000, height:'auto'}} alt="Gráfico de referencia del modelo YOLOv8 de múltiples flujos"/></div>
 
 Después de ejecutar varias aplicaciones deepstream en productos de la serie reComputer Jetson Orin, hemos realizado benchmarks con los modelos YOLOv8s.
 

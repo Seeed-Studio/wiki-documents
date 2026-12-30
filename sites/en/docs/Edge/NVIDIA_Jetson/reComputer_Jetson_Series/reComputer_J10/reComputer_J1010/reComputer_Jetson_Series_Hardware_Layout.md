@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: "reComputer J1010 Jetson Series hardware layout shows carrier-board interfaces, core-board removal, and installation options for cameras, M.2 Wi-Fi modules, and storage."
 title: Hardware Layout for reComputer Series
 keywords:
   - Edge
@@ -108,15 +108,15 @@ Both reComputer carrier boards have two CSI interfaces. The interfaces are usual
 
 Select the CSI connector you want to use, then gently flip up the black retention slots on both sides.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" alt="Unlocking reComputer CSI connector before inserting camera ribbon cable" /></div>
 
 Make sure to set the black slot aside before inserting the cable into the slot.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" alt="Inserting camera module ribbon cable into reComputer CSI connector" /></div>
 
 Watch out the direction of the cable. You can see that the side of the cable pin is facing the carrier board, and the blue side is facing out.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" alt="Locking reComputer CSI connector after camera ribbon cable insertion" /></div>
 
 - **Step 2**. Power on and start reComputer.
 
@@ -132,7 +132,7 @@ ls /dev/video0
 
 If the output shows as below, it means that the camera has been successfully detected.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" alt="Camera module connected to reComputer using CSI ribbon cable" /></div>
 
 If you don't see the device file, check whether your ribbon is oriented correctly and make sure your Raspberry Pi camera is V2 version as the V1 version is not recognized.
 
@@ -151,7 +151,7 @@ You can use the following commands in the command line window to test the usage 
 
 After running this command, reComputer will display the screen captured by the camera in full screen until you press `Ctrl+C`.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" alt="Terminal commands selecting camera sensor_id 0 or 1 on Jetson Nano B01" /></div>
 
 If you have more camera usage needs, you can refer to the [CSI-Camera project](https://github.com/JetsonHacksNano/CSI-Camera) to explore and learn by yourself.
 

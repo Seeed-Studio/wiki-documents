@@ -24,7 +24,7 @@ vision language models（VLM）は、画像、動画、テキストをサポー�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" alt="reComputer 上の VLM 推論アニメーションデモ" />
 </div>
 
 ## 要件
@@ -33,7 +33,7 @@ vision language models（VLM）は、画像、動画、テキストをサポー�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="VLM に必要な reComputer J4012 ハードウェア" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -104,7 +104,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" alt="reComputer 上の VLM の入門図" />
 </div>
 
 ## RTSP ストリーム入力の追加

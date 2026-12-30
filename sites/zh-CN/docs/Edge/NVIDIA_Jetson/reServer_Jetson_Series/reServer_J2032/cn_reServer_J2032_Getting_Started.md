@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: reServer J2032 是一款紧凑型 Jetson Xavier NX 边缘 AI 服务器，最高 21 TOPS，可选 8GB 或 16GB GPU 内存，配备双以太网端口，并支持多模型 AI 工作负载。
 title: reServer J2032 入门指南
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Getting_Started

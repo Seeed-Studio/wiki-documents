@@ -34,12 +34,12 @@ Este wiki implementa uma demonstração de referência de **monitoramento de seg
   <tr>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}} alt="Diagrama de visão geral da introdução ao monitoramento de visão industrial"/>
       </div>
     </td>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}} alt="Configuração de hardware reservado do Industrial J4011 na introdução"/>
       </div>
     </td>
   </tr>
@@ -99,7 +99,7 @@ cd industrial-inspection
 
 `./run.sh` copia `.env` se estiver ausente, baixa os modelos, cria a imagem Docker (primeira execução **15–30 min**) e inicia os containers.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}} alt="Saída do terminal ao executar o serviço de monitoramento de visão industrial"/></div>
 
 Depois abra:
 
@@ -139,17 +139,17 @@ CAMERA_PIPELINE=sw    # sw (default) or hw
 
 ## Resultados da demonstração
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}} alt="UI do painel de monitoramento de visão industrial em chinês"/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}} alt="UI do painel de monitoramento de visão industrial em inglês"/></div>
 
 Interface ociosa antes de o fluxo da câmera iniciar.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}} alt="Visualização do painel de monitoramento de visão industrial no celular"/></div>
 
 Alerta de comportamento do VLM — uso de telefone na área de trabalho.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}} alt="Alerta de monitoramento de visão industrial para trabalhador sem capacete"/></div>
 
 Alerta de EPI do YOLO — ausência de capacete de segurança.
 

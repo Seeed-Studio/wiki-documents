@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/local_voice_llm_on_recomputer_jetson_for_re
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" alt="在 reComputer Mini 上为 Reachy Mini 部署本地语音 LLM 的工作流程图" />
 </div>
 
 ## 前提条件
@@ -32,12 +32,12 @@ url: https://wiki.seeedstudio.com/cn/local_voice_llm_on_recomputer_jetson_for_re
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}} alt="用作前提条件的适用于 Jetson AGX Orin 的 reComputer Mini J501 载板"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}} alt="Reachy Mini 机器人设置的世界坐标系示意图"/>
             </div>
         </td>
     </tr>
@@ -88,7 +88,7 @@ ollama pull llama3.2-vision:11b
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" alt="拉取所需语音 LLM 模型的 Ollama 终端命令" />
 </div>
 
 **步骤 2.** 安装对话应用程序。
@@ -134,7 +134,7 @@ python main.py
 ```
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" alt="reComputer Mini 上的语音助手应用启动界面" />
 </div>
 
 :::info

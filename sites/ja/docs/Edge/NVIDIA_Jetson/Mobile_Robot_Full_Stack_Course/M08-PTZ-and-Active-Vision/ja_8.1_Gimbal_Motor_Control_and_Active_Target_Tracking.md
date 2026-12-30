@@ -1,5 +1,5 @@
 ---
-title: "8.1 ジンバルモーター制御とアクティブターゲット追跡"
+title: "NVIDIA Jetson の PTZ ジンバルモータ制御と能動目標追跡"
 description: "移動ロボットのフルスタックコース：8.1 ジンバルモーター制御とアクティブターゲット追跡"
 keywords:
   - reComputer

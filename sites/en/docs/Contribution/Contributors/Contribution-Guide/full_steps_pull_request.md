@@ -39,7 +39,7 @@ git pull
 
 ### 3. Modify the contents of existed files
 
-All the files on the wiki platform are stored in the "docs" folder.
+English source documents are stored in `sites/en/docs/`. Translated documents are stored in their respective language directories, including `sites/zh-CN/docs/`, `sites/ja/docs/`, `sites/es/docs/`, and `sites/pt-BR/docs/`. When contributing changes to an existing English page, edit the corresponding file under `sites/en/docs/`.
 
 <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/wiki-platform/contributor/PR_Guide/2.jpg" /></div>
 
@@ -62,6 +62,8 @@ Once you done updating, you can use the command below to see whether it shows fi
 ```
 yarn start
 ```
+
+Note: Files stored in the root-level `Contributor_Files/` folder are contribution staging files and are not automatically included in the local Docusaurus website. To preview a new page, temporarily place a working copy in its intended location under `sites/en/docs/`. Remove the temporary preview copy before submitting the contribution package in `Contributor_Files/`.
 
 On the edit platform:
 

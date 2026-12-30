@@ -1,6 +1,6 @@
 ---
-description: 使用 YOLOv8 训练和部署自定义分类模型
-title: 使用 YOLOv8 训练和部署自定义分类模型
+description: Jetson 开发板可使用 Python、PyTorch 和 NVIDIA CUDA 训练并部署自定义 YOLOv8 图像分类模型，用于计算机视觉应用。
+title: 在 Jetson 上训练并部署 YOLOv8 自定义分类模型
 keywords:
   - yolov8
   - custom classification model
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/cn/train_and_deploy_a_custom_classification_mo
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="reComputer J4012 硬件设置，已连接端口与 Jetson 载板" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -69,13 +69,13 @@ X 转发是 SSH 的一个选项，可以在我们连接的这一端运行一些�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" alt="reComputer J4012 启动模式开关位置" />
 </div>
 这很好，但我们不需要图形界面，在空闲模式下，它消耗大约 1.5GB 的内存。
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" alt="启动模式更改的串口控制台输出" />
 </div>
 
 我们将让它启动到命令行界面。
@@ -118,7 +118,7 @@ sudo nvpmodel -q
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" alt="选择 Jetson 电源模式的终端命令" />
 </div>
 
 让我们为模型训练选择最大功率模式
@@ -129,14 +129,14 @@ sudo nvpmodel -m 0
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" alt="列出可用 Jetson 电源模式的输出" />
 </div>
 
 重启后，我们可以确认正在以全功率运行
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" alt="终端中已确认的 Jetson 功耗模式状态" />
 </div>
 
 ## 训练模型
@@ -175,14 +175,14 @@ sudo nvpmodel -m 0
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" alt="YOLOv8 分类模型结构和训练概览" />
 </div>
 
 接下来，在格式中选择 *Folder Structure*，然后选择 *show download code*。
 
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" alt="YOLOv8 自定义模型的训练进度曲线" />
 </div>
 
 接下来，如果您要使用 Jupyter Notebook，请选择 *Jupyter*，如果您计划在终端中执行此操作，请选择 *Terminal*。
@@ -190,7 +190,7 @@ sudo nvpmodel -m 0
 我选择了 Jupyter，在 Jupyter notebook 中使用。复制代码。
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" alt="YOLOv8 分类的模型评估结果" />
 </div>
 
 ## 创建环境
@@ -273,12 +273,12 @@ python setup.py install
 一段时间后，它将被编译和安装。
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" alt="提供可用预训练权重的 YOLOv8 模型页面" />
 </div>
 安装完成后，让我们看看 Cuda 是否可用。
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" alt="准备 YOLOv8 模型文件的终端输出" />
 </div>
 
 从命令行
@@ -317,7 +317,7 @@ dataset = version.download("folder")
 YOLOv8 将知道类别，不仅从我们稍后创建的配置文件中，还从目录中。
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" alt="安装 Ultralytics YOLOv8 软件包的终端输出" />
 </div>
 
 ### 训练
@@ -352,7 +352,7 @@ names: ["Barn Swallow","Common Firecrest","Common Nightingale","Eurasian Chaffin
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" alt="自定义数据集类别名称示例 13" />
 </div>
 
 这些模型已经在 ImageNet 上进行了训练，并针对分类任务进行了微调。
@@ -378,21 +378,21 @@ yolo task=classify mode=train model=yolov8l-cls.pt data=Bird-Classification-1 ep
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" alt="自定义数据集类别名称示例 14" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" alt="自定义数据集类别名称示例 15" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" alt="自定义数据集类别名称示例 16" />
 </div>
 
 几个小时后，训练完成了。
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" alt="自定义数据集类别名称示例 17" />
 </div>
 
 现在，让我们看看模型的表现如何。让我们测试一下。
@@ -404,30 +404,30 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 这将使 yolo 进入测试目录并尝试预测每个
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" alt="自定义数据集类别名称示例 18" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" alt="自定义数据集类别名称示例 19" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" alt="自定义数据集类别名称示例 20" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" alt="自定义数据集类别名称示例 21" />
 </div>
 
 结果都是正确的。让我们尝试两张它从未见过的图像。
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" alt="自定义数据集类别名称示例 22" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" alt="自定义数据集类别名称示例 23" />
 </div>
 
 ```bash
@@ -436,7 +436,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" alt="自定义数据集类别名称示例 24" />
 </div>
 
 ```bash
@@ -445,7 +445,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" alt="自定义数据集类别名称示例 25" />
 </div>
 
 我要说这些结果非常棒
@@ -560,7 +560,7 @@ cv2.destroyAllWindows
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" alt="连接到 reComputer J4012 用于分类推理的摄像头模块" />
 </div>
 
 现在，让我们尝试在视频流上运行推理，显示概率较高的类别

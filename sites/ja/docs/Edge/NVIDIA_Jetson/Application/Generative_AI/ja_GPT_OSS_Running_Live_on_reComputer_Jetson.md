@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_gptoss_on_jetson/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" alt="reComputer Jetson 上で動作する GPT-OSS のデプロイ概要" />
 </div>
 
 [NVIDIA Jetson](https://www.seeedstudio.com/tag/nvidia.html)シリーズは、優れた電力効率とコンパクトなフォームファクターで有名な、プレミアムエッジコンピューティングプラットフォームとして位置づけられています。一方、[GPT-OSS-20B](https://github.com/openai/gpt-oss)は、自由に利用可能なオープンソース大規模言語モデルの最先端を表しています。これらの融合は、エッジデバイスの未開拓の可能性を示すだけでなく、オフラインAIアプリケーションの新しい可能性を開拓します。
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_gptoss_on_jetson/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" alt="GPT-OSS を実行するための reComputer Jetson デバイスと前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -79,7 +79,7 @@ cmake --build build --parallel
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" alt="reComputer Jetson に llama.cpp をインストールするターミナルコマンド" />
 </div>
 
 :::note
@@ -92,7 +92,7 @@ cmake --build build --parallel
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" alt="GPT-OSS モデルファイルを reComputer Jetson にダウンロードしている様子" />
 </div>
 
 ステップ2. モデル変換に必要な依存関係をインストールします。
@@ -132,7 +132,7 @@ python convert_hf_to_gguf.py --outfile /home/seeed/Downloads/gpt-oss /home/seeed
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" alt="llama.cpp サーバーで GPT-OSS 推論を起動するターミナル" />
 </div>
 
 ## WebUIでの推論（オプション）
@@ -155,14 +155,14 @@ OpenWebUIの起動により依存関係がインストールされ、モデル�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" alt="GPT-OSS 向けに reComputer Jetson 上で動作する Open WebUI 画面" />
 </div>
 
 次に、ブラウザを開いて `http://<ip-of-jetson>:8080` にアクセスし、Open WebUIを起動します。
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" alt="GPT-OSS 用の Open WebUI チャットを表示するブラウザウィンドウ" />
 </div>
 
 :::info
@@ -173,7 +173,7 @@ OpenWebUIの起動により依存関係がインストールされ、モデル�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" alt="GPT-OSS に設定された Open WebUI モデルセレクター" />
 </div>
 
 ## 効果実演

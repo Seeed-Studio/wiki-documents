@@ -1,6 +1,6 @@
 ---
-description: 描述 Seeed 和 NVIDIA 之间 L4T 的差异
-title: Seeed 和 NVIDIA 之间 L4T 的差异
+description: Jetson L4T BSP 差异对比了 Seeed 驱动和功能与 NVIDIA 官方 Linux for Tegra 35.3.1、35.5、36.3、36.4 和 36.4.3 版本。
+title: Seeed 与 NVIDIA 的 Jetson L4T BSP 差异
 keywords:
   - jetson
   - BSP

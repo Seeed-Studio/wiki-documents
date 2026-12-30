@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool 支持的 Seeed Studio Jetson 设备及 L4T 固件版本完整列表。
-title: 支持的设备
+title: Seeed Jetson DevelopTool 支持的设备与 L4T 版本
 keywords:
   - reComputer
   - Jetson

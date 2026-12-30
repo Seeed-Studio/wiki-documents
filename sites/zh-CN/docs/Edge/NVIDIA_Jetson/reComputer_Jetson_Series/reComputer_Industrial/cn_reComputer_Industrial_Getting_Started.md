@@ -1,5 +1,5 @@
 ---
-description: reComputer Industrial 入门指南
+description: reComputer Industrial Jetson 系统搭载 Jetpack 5.1.3，提供 20 至 100 TOPS AI 性能，适用于视频分析、目标检测、NLP、医学影像和机器人。
 title: reComputer Industrial 入门指南
 keywords:
   - reComputer
@@ -18,7 +18,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # reComputer Industrial 入门指南
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png" alt="reComputer Industrial 入门概览"/></div>
 
 reComputer industrial 系列提供包含 NVIDIA Jetson™ Xavier NX / Orin Nano / Orin NX 模组的完整系统，AI 性能范围从 20 TOPS 到 100 TOPS。预装 Jetpack 5.1.3，reComputer industrial 简化了开发流程，非常适合构建视频分析、目标检测、自然语言处理、医学影像和机器人等应用，为智慧城市、安全、工业自动化、智能工厂等行业带来数字化转型。
 
@@ -243,11 +243,11 @@ reComputer industrial 具有 2 个 RJ45 GbE 接口，其中一个是 PoE PSE 接
 
 ### 完整系统
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg" alt="reComputer Industrial 整机外壳视图"/></div>
 
 ### 载板
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg" alt="reComputer Industrial 载板元件视图"/></div>
 
 ## 刷写 JetPack
 
@@ -321,7 +321,7 @@ reComputer Industrial 预装了 JetPack 5.1.3 于 128GB SSD 上，并包含必�
 3. 将附带的 **2-Pin 端子电源连接器** 连接到板上的电源接口，并连接附带的电源适配器和电源线以开启开发板。
 4. 松开恢复按键。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png" alt="reComputer Industrial 强制恢复模式步骤"/></div>
 
 :::note
 请确保在按住 RECOVERY 按键的同时给设备上电，否则将无法进入恢复模式
@@ -436,17 +436,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始把系统镜像烧录到开发板。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="刷写到 Jetson 的命令终端输出"/></div>
 
 - **步骤 4：** 使用板载 HDMI 接口将开发板连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="刷写到 Jetson 的进度终端输出"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="刷写到 Jetson 的设备选择界面"/></div>
 
 之后，开发板会重启并准备就绪，可以开始使用了！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="刷写到 Jetson 的刷写状态界面"/></div>
   </TabItem>
 <TabItem value="Method 2" label="Method 2">
 
@@ -497,7 +497,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **步骤 2：** 将下载的外设驱动程序移动到与 **Linux_For_Tegra** 目录相同的文件夹中
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png" alt="刷写到 Jetson 的完成日志界面"/></div>
 
 - **步骤 3：** 解压下载的驱动程序 .zip 文件。这里我们另外安装用于解压 .zip 文件所需的 **unzip** 软件包
 
@@ -508,7 +508,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 此时会询问是否替换文件。输入 A 并按 ENTER 键以替换必要的文件
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png" alt="刷写到 Jetson 的刷写后验证界面"/></div>
 
 - **步骤 4：** 进入 **Linux_for_Tegra** 目录并按如下方式执行烧录命令
 
@@ -524,17 +524,17 @@ sudo ADDITIONAL_DTB_OVERLAY_OPT="BootOrderNvme.dtbo" ./tools/kernel_flash/l4t_in
 
 现在将开始向板卡烧录系统镜像。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 5：** 使用板载 HDMI 接口将板卡连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX 烧录进度终端输出"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX 烧录设备选择界面"/></div>
 
 之后，板卡会重启，你将看到如下界面
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX 烧录状态界面"/></div>
 
 - **步骤 6：** 在设备中打开一个终端窗口，执行以下命令，设备将重启并准备就绪！
 
@@ -631,11 +631,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始向板卡烧录系统镜像。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -706,17 +706,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始把系统镜像烧录到板卡上。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 4：** 使用板载的 HDMI 接口将板卡连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX 烧录进度终端输出"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX 烧录设备选择界面"/></div>
 
 之后，板卡会重启并准备就绪，可以开始使用！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX 烧录状态界面"/></div>
 </TabItem>
 
 <TabItem value="Jetpack 6.1" label="Jetpack6.1">
@@ -782,11 +782,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始把系统镜像烧录到板卡上。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 4：** 使用板载的 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -866,11 +866,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始把系统镜像烧录到板卡上。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 4：** 使用板载的 HDMI 接口将板卡连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -878,7 +878,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 - **步骤 4：** 使用板载的 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -949,11 +949,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在系统镜像将开始烧录到板卡上。如果烧录成功，您会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX 烧录命令终端输出"/></div>
 
 - **步骤 4：** 使用板载 HDMI 接口将板卡连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据您的需求完成 **System Configuration**。

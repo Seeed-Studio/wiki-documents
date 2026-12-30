@@ -1,5 +1,5 @@
 ---
-description: reComputer Rugged J40 入门指南
+description: reComputer Rugged J40 将坚固的工业外壳与可选 NVIDIA Jetson 模块结合，适用于边缘 AI、机器人、视觉和恶劣环境部署。
 title: reComputer Rugged 系列入门指南 
 keywords:
   - reComputer Rugged

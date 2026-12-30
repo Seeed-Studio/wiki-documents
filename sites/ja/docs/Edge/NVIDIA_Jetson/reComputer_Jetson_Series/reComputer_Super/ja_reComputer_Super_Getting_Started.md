@@ -1,5 +1,5 @@
 ---
-description: reComputer Super 入門ガイド
+description: reComputer Super Jetson エッジ AI コンピュータは Jetson Orin Nano または NX モジュールを採用し、最大 157 TOPS を提供して LLM、ロボティクス、Jetpack 6.2 に対応します。
 title: reComputer Super 入門ガイド
 keywords:
   - reComputer Super
@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 # reComputer Super 入門ガイド
 
 <div align="center">
-  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
+  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super 製品概要"/>
 </div>
 
 reComputer Super シリーズは、reComputer Classic を大幅に強化し、AI 性能を最大 1.7 倍の 157 TOPS に引き上げます。Jetson Orin Nano（11410311、11410312）および Jetson Orin NX（11410313、11410314）を搭載したモデルがあります。
@@ -450,7 +450,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 **ステップ 1.** スイッチを RESET モードに切り替えます。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg" alt="強制リカバリーモードのフラッシュ手順"/>
 </div>
 
 **ステップ 2.** 電源ケーブルを接続して reComputer Super の電源を入れます。
@@ -467,7 +467,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 以下の画像は Orin Nano 8GB の例です
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="NVIDIA リカバリーデバイスを示す lsusb のターミナル出力"/>
 </div>
 
 </details>
@@ -493,7 +493,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 書き込みが成功すると、以下の出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルコマンド cd mfi_recomputer-orin-super-j401"/></div>
 
 :::note
 書き込みコマンドの実行には2～10分かかる場合があります。
@@ -502,7 +502,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **ステップ 3：** HDMI ケーブルを使用してモニターを接続し、reComputer Super システムの初期設定を完了します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Orin Super J401 用の JetPack 6 設定"/>
 </div>
 
 :::info

@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 的应用
+description: Jetson reComputer Mini J401 v2 应用展示了基于紧凑型 NVIDIA Jetson Orin Nano 平台的边缘 AI、机器人和工业自动化。
 title: reComputer Mini J401 v2 应用
 keywords:
   - reComputer Mini

@@ -114,10 +114,10 @@ python3 ollama_run.py
 **例：**
 
 ターミナル使用  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700" alt="Jetson コンテナツールのセットアップ中に Ollama をインストールしているターミナル出力"/>
 
 Python統合  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700" alt="Jetson container tools のセットアップに Ollama パッケージを使う Python スニペット"/>
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "4.5 ネイティブ NVlabs FoundationPose：RGB-D から 6D 姿勢へ"
+title: "Jetson ネイティブ NVlabs FoundationPose：RGB-D から 6D 姿勢推定へ"
 description: "移動ロボットのフルスタックコース：4.5 ネイティブ NVlabs FoundationPose：RGB-D から 6D 姿勢へ"
 keywords:
   - reComputer

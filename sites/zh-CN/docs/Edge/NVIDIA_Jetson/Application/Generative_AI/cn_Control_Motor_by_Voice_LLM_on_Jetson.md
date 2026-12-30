@@ -39,17 +39,17 @@ url: https://wiki.seeedstudio.com/cn/control_motor_by_voice_llm_on_jetson/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg" style={{width:250, height:'auto'}} alt="用于 Jetson 语音电机控制的 reComputer Robotics 2 硬件套件"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-respeaker-xvf3800-4-mic-array-with-xiao-esp32s3.jpg" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-respeaker-xvf3800-4-mic-array-with-xiao-esp32s3.jpg" style={{width:250, height:'auto'}} alt="搭配 Seeed XIAO ESP32S3 的 Respeaker XMOS XVF3800 4 麦克风阵列"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-motor.png" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-motor.png" style={{width:250, height:'auto'}} alt="用于 Jetson 语音控制项目的 DC 电机和驱动模块"/>
             </div>
         </td>
     </tr>
@@ -82,7 +82,7 @@ url: https://wiki.seeedstudio.com/cn/control_motor_by_voice_llm_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/hardware_connect.jfif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/hardware_connect.jfif" alt="连接 Jetson、麦克风、电机驱动器和电源的接线图" />
 </div>
 
 ## 开始使用
@@ -111,7 +111,7 @@ cmake --build build -j --config Release
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/whisper.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/whisper.png" alt="Jetson 上 Whisper 语音转文字服务器设置界面" />
 </div>
 
 然后我们启动 Whisper 推理服务：
@@ -122,7 +122,7 @@ cmake --build build -j --config Release
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/launch_whisper.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/launch_whisper.png" alt="启动 Whisper 语音识别服务器的终端命令" />
 </div>
 
 ### 安装 Ollama
@@ -152,7 +152,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/motor_control.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/motor_control.png" alt="控制机器人电机的电机控制脚本终端输出" />
 </div>
 
 

@@ -1,5 +1,5 @@
 ---
-title: "3.1 LiDAR の統合と点群の前処理"
+title: "Jetson の LiDAR 統合と点群前処理"
 description: "移動ロボットのフルスタック講座：3.1 LiDAR の統合と点群の前処理"
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
 description: ejecutar la carrier board Jetson A603 completamente sin cabeza por USB, compartirle el internet del host y recuperarse de configuraciones de arranque defectuosas sin teclado
-title: Configuración sin cabeza, uso compartido de Internet y recuperación de arranque para la A603
+title: Configuración sin pantalla, uso compartido de Internet y recuperación de arranque de Jetson A603
 keywords:
   - reComputer
   - A603

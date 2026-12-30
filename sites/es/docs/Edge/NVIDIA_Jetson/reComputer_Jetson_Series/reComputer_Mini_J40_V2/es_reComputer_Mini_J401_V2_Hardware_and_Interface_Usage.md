@@ -1,6 +1,6 @@
 ---
 draft: true
-description: Uso del hardware y las interfaces de reComputer Mini J401 v2
+description: La descripción del hardware de reComputer Mini J401 v2 Jetson cubre interfaces, conectores, alimentación y puertos para implementar aplicaciones compactas de IA con NVIDIA Jetson.
 title: Uso del hardware y las interfaces de reComputer Mini J401 v2
 keywords:
   - reComputer Mini

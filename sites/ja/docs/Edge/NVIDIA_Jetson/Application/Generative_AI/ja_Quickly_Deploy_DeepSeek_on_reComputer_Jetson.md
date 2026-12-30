@@ -25,7 +25,7 @@ DeepSeekは、効率性、精度、リアルタイム処理に最適化された
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" alt="reComputer Jetson でモデルをデプロイするための DeepSeek ロゴ" />
 </div>
 
 このwikiでは、エッジでの効率的なAI推論のためにreComputer Jetsonデバイス上に[DeepSeek](https://www.deepseek.com/)モデルをデプロイするためのステップバイステップガイドを提供します。
@@ -41,7 +41,7 @@ DeepSeekは、効率性、精度、リアルタイム処理に最適化された
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="reComputer J4012 Jetson AI モジュールの製品ビュー" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -71,7 +71,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" alt="Ollama 推論エンジンをインストールするターミナルコマンド" />
 </div>
 
 このスクリプトは自動的にOllamaをダウンロードしてシステムにセットアップし、AIアプリケーションのシームレスなローカル推論を可能にします。
@@ -82,7 +82,7 @@ Ollamaは現在、DeepSeekモデルの様々なバージョンをサポートし
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" alt="DeepSeek モデルを取得または実行している Ollama 端末セッション" />
 </div>
 
 ```bash
@@ -93,7 +93,7 @@ ollama run deepseek-r1
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" alt="Ollama で DeepSeek モデルを読み込んでいるターミナル出力" />
 </div>
 
 ## 効果のデモンストレーション

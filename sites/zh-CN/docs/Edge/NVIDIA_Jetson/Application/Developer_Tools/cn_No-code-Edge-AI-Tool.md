@@ -1,6 +1,6 @@
 ---
-description: 无代码边缘AI工具
-title: 无代码边缘AI工具
+description: 在 reComputer Jetson Nano 上部署无代码边缘 AI 目标识别流程，使用简单命令监控实时视频，并以三个模块输出结果。
+title: 在 reComputer Jetson Nano 上进行无代码边缘 AI 目标识别
 keywords:
   - Edge
   - reComputer Application
@@ -36,7 +36,7 @@ url: https://wiki.seeedstudio.com/cn/No-code-Edge-AI-Tool/
 
 在这个示例中，我们将介绍如何在全新的NVIDIA Jetson系统下下载和安装所需的内容，然后打开边缘AI工具并使用实时摄像头执行物体检测。以下是步骤概览。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" alt="连接 reComputer Jetson Nano 的初始准备步骤" /></div>
 
 1. 下载和部署
 2. 放置块
@@ -55,11 +55,11 @@ url: https://wiki.seeedstudio.com/cn/No-code-Edge-AI-Tool/
   </thead>
   <tbody>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} alt="reComputer Jetson Nano 边缘 AI 硬件概览" /></td>
       <td><a href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html">reComputer J1010 with Jetson Nano module</a><br />或 <br /><a href="https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html">reComputer J1020 with Jetson Nano module</a></td>
     </tr>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} alt="Jetson Nano 边缘 AI 设置的硬件要求清单" /></td>
       <td>Logitech C270 HD Webcam<br />或<br /><a href="https://developer.nvidia.com/embedded/jetson-partner-supported-cameras?t1_camera-interface=USB&t1_max-resolution=4K&t1_supported-jetson-products=Nano" target="_blank" rel="noopener noreferrer">其他Jetson支持的V4L2 USB摄像头</a></td>
     </tr>
   </tbody>
@@ -78,7 +78,7 @@ url: https://wiki.seeedstudio.com/cn/No-code-Edge-AI-Tool/
 cat /etc/nv_tegra_release
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" alt="在 Jetson Nano 上检查 JetPack 版本的终端命令" /></div>
 
 **注意：** R32.7.1 对应 JetPack 4.6.1
 
@@ -113,11 +113,11 @@ sudo ./docker-ubuntu.sh
 
 您也可以在地址栏中输入IP地址加端口号（1880）来访问操作页面。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" alt="可放置无代码 Edge AI 块的 Node-RED 调色板" /></div>
 
 我们可以在下图中看到Edge AI工具操作的分布。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" alt="从面板将 AI 块拖到 Node-RED 画布上" /></div>
 
 - **块区域：** 此区域包含许多可供用户操作的块。
 
@@ -127,7 +127,7 @@ sudo ./docker-ubuntu.sh
 
 在块区域中，有一个名为**seeed recomputer**的部分，我们将重点关注这三个块的使用。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" alt="用于 Edge AI 配置的 Node-RED 块属性面板" /></div>
 
 - **video input：** 此块用于从摄像头输入获取视频流。此块可以设置为选择网络摄像头或本地V4L2 USB摄像头等。
 
@@ -137,27 +137,27 @@ sudo ./docker-ubuntu.sh
 
 接下来我们可以看一下块的组成。以构建块**video input**为例。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" alt="画布上已放置并连线的多个 Edge AI 块" /></div>
 
 在此块的左侧有一个方形蓝色区域。当此区域隐藏时，表示视频流输入已关闭。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" alt="为 Edge AI 图像输入放置的摄像头块" /></div>
 
 当此区域显示时，表示视频流输入已开启。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" alt="为目标检测工作流选中的模型块" /></div>
 
 同样，video view块在右侧也有这样的方形块。隐藏会关闭视频流输出的显示，反之亦然。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" alt="已配置为显示检测结果的输出块" /></div>
 
 如果块的右上角有蓝点，这是提醒该块已被编辑但尚未部署。顺便说一下，整个项目运行需要用块编程并部署后才能显示结果。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" alt="用于运行无代码 Edge AI 工作流的部署按钮" /></div>
 
 块右侧的灰色方块是块连接的地方。在这里左键单击并将其拖动到下一个块的左侧连接处，然后您可以连接两个块以形成程序流。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" alt="Edge AI 工作流运行产生的 Node-RED 调试输出" /></div>
 
 需要注意的是，程序流按照**从左到右**的顺序执行，左侧连接只能连接到右侧连接。
 
@@ -165,15 +165,15 @@ sudo ./docker-ubuntu.sh
 
 像**object detection**这样有两个连接的块，意味着可以向该块输出几种不同的内容。然后可以同时输出视频流和日志。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" alt="显示 Edge AI 检测状态的仪表板界面" /></div>
 
 块的使用也非常简单快捷。您可以通过长按鼠标左键拖动要使用的块，然后将其拖动到主屏幕的编程区域。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" alt="无代码 Edge AI 工具的模块库分类" /></div>
 
 基于上述对块的描述，我们可以设计一个简单的块程序如下。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" alt="已完成的无代码 Edge AI 工作流，各块已连接" /></div>
 
 上面显示的程序是从摄像头获取输入视频流，然后使用模型检测来输入识别对象的结果。
 
@@ -183,7 +183,7 @@ sudo ./docker-ubuntu.sh
 
 让我们首先设置**video input**块。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" alt="带目标检测边界框的实时视频画面" /></div>
 
 - **Device type：** 在这里您可以设置摄像头的类型，目前支持两种类型的摄像头：网络摄像头和本地摄像头。
 
@@ -191,13 +191,13 @@ sudo ./docker-ubuntu.sh
 
 - **URL：** 如果您选择了网络摄像头，Video字段将变为URL。请在这里填写网络摄像头的输入源。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" alt="列出检测到的物体和分数的结果面板" /></div>
 
 - **Resolution：** 在这里选择您的摄像头分辨率。选择错误的分辨率可能导致运行时错误。
 
 对于**object detection**块，设置如下。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" alt="Edge AI 目标检测的标注图像帧" /></div>
 
 - **Model name：** 在这里您选择用于对象识别的模型名称，目前仅支持COCO数据集。
 
@@ -213,15 +213,15 @@ sudo ./docker-ubuntu.sh
     - 每张图像5个标题
     - 250,000个带关键点的人物
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png"/></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png" alt="显示 FPS 和延迟的性能指标面板"/></div>
 
 完成后，点击界面右上角的**部署**按钮，程序流将开始运行。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" alt="由检测到的目标物体触发的告警面板" /></div>
 
 如果一切正常，您可以看到视频流识别的对象被框圈起来并给出置信度值。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" alt="Edge AI 工作流保存的检测输出" /></div>
 
 ## 深入操作
 
@@ -235,15 +235,15 @@ sudo ./docker-ubuntu.sh
 
 在右侧的设置区域中，有一个更多选项按钮，我们选择**管理调色板**。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" alt="Edge AI 工具的 Blocks 下载界面" /></div>
 
 在弹出页面中，您可以看到已安装的块，选择**安装**来下载更多块。这里，我们以邮箱块为例。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" alt="正在将附加块下载到 Node-RED 面板" /></div>
 
 安装后，可以在块部分的底部看到新安装的块。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" alt="Node-RED 面板中可见已安装的 Edge AI 模块" /></div>
 
 ### 导入其他项目
 
@@ -251,11 +251,11 @@ sudo ./docker-ubuntu.sh
 
 在右侧的设置区域中，有一个更多选项按钮，我们选择**导入**。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" alt="边缘 AI 工作流文件的导入项目对话框" /></div>
 
 接下来我们可以在弹出窗口中粘贴我们已分享或获得的代码。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" alt="选择 JSON 文件以导入 Edge AI 项目" /></div>
 
 在这个例子中，我们将与您分享一个精彩的项目，该项目专注于通过摄像头实时检测是否有人进入环境的能力，如果检测到人员则发送电子邮件通知。
 
@@ -406,17 +406,17 @@ sudo ./docker-ubuntu.sh
 
 当一切准备就绪后，程序块开始工作，并在检测到活动时向您推送邮件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" alt="显示在 Node-RED 画布上的已导入边缘 AI 项目" /></div>
 
 在这个项目中，使用了两个新的程序块：**switch** 和 **email**。
 
 switch 构建块是根据您设置的判断信息来决定程序走向的地方。例如，在这个程序中，我将 switch 块命名为 **person intrusion detected**，并填入了属性 **payload.labels**。**payload.labels** 是前一个块 **object detection** 的键值。当属性值等于 **person** 时，执行 switch 后连接的块。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" alt="用于导入现有 Edge AI 工作流的项目列表" /></div>
 
 email 块的设置相对简单一些，您只需要根据您的邮箱支持的协议，填入您想要接收消息的邮件地址和服务器地址。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" alt="导入 Edge AI 项目后的确认消息" /></div>
 
 当然，如果您直接复制代码并完成代码更改，您可以不对块进行进一步的更改。如果您更习惯使用图形界面，您也可以在块设置中完成这些元素的配置。
 
@@ -440,7 +440,7 @@ sudo docker-compose --file docker-compose.yaml up
 sudo docker image ls
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" alt="用于结果缺失或错误排查的无代码 Edge AI 调试界面" /></div>
 
 如果安装与图像匹配，则使用以下命令检查已启动的 docker 的运行状态。
 
@@ -448,7 +448,7 @@ sudo docker image ls
 sudo docker ps
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" alt="无法观察到结果时的无代码 Edge AI 工具调试日志或错误视图" /></div>
 
 如果没有如上图所示启动的 docker，请尝试重启 docker 或检查设备的型号和系统版本是否符合要求。
 

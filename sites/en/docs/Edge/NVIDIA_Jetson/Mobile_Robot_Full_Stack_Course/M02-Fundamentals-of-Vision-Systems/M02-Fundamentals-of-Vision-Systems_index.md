@@ -1,5 +1,5 @@
 ---
-title: "M02 Fundamentals of Vision Systems"
+title: "Jetson Vision Systems: GMSL2, Depth Cameras, Calibration, BEV"
 description: "Mobile robot full-stack course: M02 Fundamentals of Vision Systems"
 keywords:
   - reComputer

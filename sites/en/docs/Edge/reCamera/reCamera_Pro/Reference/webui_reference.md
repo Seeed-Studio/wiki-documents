@@ -11,9 +11,9 @@ keywords:
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_webui_reference
 sku: 10003420
-sidebar_position: 3
+sidebar_position: 2
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_webui_reference/
 createdAt: '2026-09-21'
@@ -145,7 +145,7 @@ Details: [Network, Time and Access](/recamera_pro_device_info/), [Firmware Updat
 - **System Log** — real-time operation logs; filter by level or keywords, clear, or download log files for analysis and support
 - **Terminal console** — log in to the device shell from the browser without an SSH tool (default `root` / `recamera`)
 
-Details: [Terminal, SSH and Debug UART](/recamera_pro_terminal/); log collection for support: [Collect Logs](/recamera_pro_collect_logs/).
+Details: [Terminal, SSH and Debug UART](/recamera_pro_terminal/); log collection for support: [Collect Logs](/recamera_pro_qa/#collect-logs-for-support).
 
 <!-- TODO(verify): confirm default Web UI login credentials and firmware-shipped defaults against the current release; confirm exact module labels in the shipping firmware UI. -->
 

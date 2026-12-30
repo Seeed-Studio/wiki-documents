@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool の Device Management モジュールを使用して、診断を実行し、周辺機器を検出し、リアルタイムのデバイスステータスを監視します。
-title: デバイス管理
+title: ハードウェア診断向け Jetson デバイス管理ダッシュボード
 keywords:
   - reComputer
   - Jetson
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_device_management/
 
 **Device Management** モジュールは、接続された Jetson デバイスの現在の状態をすばやく把握するためのダッシュボードを提供します。ハードウェア診断、周辺機器の検出、ライブシステムメトリクスを、ターミナルを開くことなく確認できます。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}} alt="接続済みデバイスを一覧表示するデバイス管理インターフェース"/></div>
 
 ## デバイスへの接続
 
@@ -31,7 +31,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_device_management/
 
 接続が完了すると、ダッシュボードには次の情報が表示されます：
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}} alt="ハードウェアと OS の詳細を表示するデバイスシステム情報カード"/></div>
 
 | 情報 | 説明 |
 |------|-------------|
@@ -56,19 +56,19 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_device_management/
 
 **Run All Checks** をクリックすると、ワンクリックでヘルスチェックを実行できます。このツールは Network、GPU / Torch、Docker、jtop、USB Camera、Boot Disk などの主要コンポーネントを自動的にチェックし、それぞれの結果を合否ステータスとクイック修正ショートカット付きでインライン表示します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}} alt="完全なクイック診断結果を表示するデバイス診断パネル"/></div>
 
 ### 周辺機器の検出
 
 **Peripherals Only** をクリックすると、USB-WiFi、5G モジュール、Bluetooth、NVMe SSD、カメラ、HDMI ディスプレイなど、接続されているハードウェアのみをスキャンし、フル診断スイートは実行しません。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}} alt="接続済みデバイスを一覧表示する周辺機器検出ビュー"/></div>
 
 ### PyTorch のインストール
 
 **GPU / Torch** チェックが「Not installed」と表示された場合は、**Install PyTorch** ボタンをクリックしてインストールウィザードを開きます。ツールが JetPack バージョンを自動検出し、対応する NVIDIA PyTorch ホイールを選択します。Python のターゲット環境（システム Python または新しい Miniforge conda 環境）を選択することもできます。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}} alt="セットアップオプション付きのデバイス PyTorch インストール画面"/></div>
 
 **Start Install** をクリックして開始します。インストールはバックグラウンドで実行されるため、**Run in Background** をクリックすると、完了を待たずにツールを使い続けることができます。
 

@@ -1,5 +1,5 @@
 ---
-title: "M02 Fundamentos de Sistemas de Visão"
+title: "Sistemas de visão Jetson: GMSL2, câmeras de profundidade, calibração e BEV"
 description: "Curso full-stack de robótica móvel: M02 Fundamentos de Sistemas de Visão"
 keywords:
   - reComputer

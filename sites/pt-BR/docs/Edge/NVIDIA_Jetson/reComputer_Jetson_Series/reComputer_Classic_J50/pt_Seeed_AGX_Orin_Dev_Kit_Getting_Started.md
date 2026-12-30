@@ -26,7 +26,7 @@ O reComputer Classic J501 é um computador compacto de alto desempenho para IA n
 O produto oferece suporte ao JetPack 7.2 (compatível com JetPack 6.2), à gravação do BSP oficial da NVIDIA e a atualizações do sistema via `sudo apt upgrade`, além de ser compatível com conjuntos de ferramentas e frameworks como CUDA, TensorRT, DeepStream, Isaac ROS, PyTorch e ROS 2/1, acelerando o desenvolvimento de sistemas de IA na borda, como robôs autônomos, visão inteligente e fusão de múltiplos sensores.
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg" alt="Visão geral do reComputer J501 para flash do JetPack e uso das interfaces"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -93,7 +93,7 @@ Os valores do J5011 acima se aplicam ao **modo Super do JetPack 7.2**, usando um
 **Vista lateral 1** — Botões / Alimentação / Rede / Tela:
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png" alt="Vista lateral do hardware do reComputer J501 com portas e conectores"/>
 </div>
 
 1. Botão de alimentação  2. Botão de recuperação  3. Botão de reinicialização  4. LED - alimentação/ACT  5. USB Type-C - alimentação  6. CC 5525 9~20V (conector de alimentação CC)  7. 10 GbE (porta Ethernet de 10 Gigabit)  8. USB Type-A × 2  9. Porta DisplayPort
@@ -101,7 +101,7 @@ Os valores do J5011 acima se aplicam ao **modo Super do JetPack 7.2**, usando um
 **Vista lateral 2** — Interfaces de expansão:
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png" alt="Vista lateral alternativa do reComputer J501 mostrando portas e pontos de montagem"/>
 </div>
 
 1. Expansão PCIe x16  2. USB Type-C para gravação  3. Conector de 40 pinos (conector de expansão de 40 pinos)  4. USB 3.2 Type-A × 2
@@ -109,7 +109,7 @@ Os valores do J5011 acima se aplicam ao **modo Super do JetPack 7.2**, usando um
 **Vista inferior** — Interfaces internas da placa de suporte:
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png" alt="Vista inferior do reComputer J501 mostrando as aberturas de ventilação do dissipador e os furos de montagem"/>
 </div>
 
 1. Conector de automação (J42)  2. Conector da bateria RTC (J13)  3. Conector JTAG (J502)  4. M.2 Key E (módulo WiFi/BT incluído)  5. Conector de áudio (J511)  6. Conector de câmera (J509)  7. M.2 Key M (SSD de 128G incluído)
@@ -220,7 +220,7 @@ Os valores SHA256 das imagens do JetPack 6.2.2 não foram fornecidos.
 Em um computador host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor do hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido na wiki, isso confirma que o firmware baixado está completo e intacto.
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png" alt="Saída do terminal verificando a imagem do JetPack com o checksum sha256sum"/>
 </div>
 :::
 
@@ -243,7 +243,7 @@ Antes de prosseguir com as etapas de instalação, precisamos garantir que a pla
 | Outras portas USB     | Type-C (alimentação) / Micro-B (depuração) / 4× USB 3.2 Type-A   | **Não conecte à porta errada em vez da porta de recuperação**                                |
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png" alt="Localização do botão de recuperação do reComputer J501 para o modo de recuperação forçada"/>
 </div>
 
 **Etapa 1.** Conecte a porta **USB Type-C para gravação** da placa de expansão (vista lateral 2, indicação nº 2) ao PC host com Ubuntu usando um cabo de dados USB Type-C.
@@ -262,7 +262,7 @@ Antes de prosseguir com as etapas de instalação, precisamos garantir que a pla
 A imagem abaixo é um exemplo para o AGX Orin 64GB:
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png" alt="saída do lsusb mostrando o dispositivo de recuperação Jetson antes do flash"/>
 </div>
 
 </details>
@@ -278,7 +278,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png" alt="Comando de terminal extraindo o arquivo tar.gz da imagem JetPack"/>
 </div>
 
 **Etapa 2:** Execute o comando a seguir para gravar o sistema JetPack no SSD NVMe:
@@ -290,13 +290,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png" alt="Comando cd no terminal entrando no diretório de flash do JetPack"/>
 </div>
 
 Se o processo de gravação for bem-sucedido, você verá a seguinte saída (`Successfully flashed the QSPI` / `Successfully flashed the eMMC` / `Flashing success`):
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png" alt="Saída do terminal mostrando que a gravação do JetPack foi concluída com sucesso"/>
 </div>
 
 :::note
@@ -306,7 +306,7 @@ O comando de gravação pode levar de 2 a 10 minutos para ser executado.
 **Etapa 3:** Conecte um monitor usando um cabo DP (ou o cabo DP→HDMI incluído), ligue o dispositivo e conclua a configuração inicial do sistema (idioma, nome de usuário, rede etc.).
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png" alt="Área de trabalho do reComputer J501 após a inicialização e o login do JetPack"/>
 </div>
 
 ## 🔌 Uso das interfaces
@@ -330,7 +330,7 @@ O J501 inclui 1 slot M.2 Key M (J4), compatível com **SSDs PCIe Gen4 x4 NVMe** 
 A localização do M.2 Key M é mostrada na vista inferior da "Visão geral do hardware", indicação 7. Após remover os parafusos do gabinete, insira o SSD NVMe no slot e fixe-o com o parafuso.
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg" alt="Slot M.2 Key M com SSD NVMe instalado para expansão de armazenamento"/>
 </div>
 
 ### Instruções de uso
@@ -350,7 +350,7 @@ sudo nvme smart-log /dev/nvme0n1
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png" alt="Saída do terminal verificando o status do SSD NVMe no M.2 Key M"/>
 </div>
 
 **Etapa 3.** Teste o desempenho de gravação:
@@ -368,7 +368,7 @@ dd if=~/ssd/test of=/dev/null bs=1024M
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png" alt="Saída do terminal mostrando os resultados do teste de velocidade do SSD NVMe"/>
 </div>
 
 :::danger
@@ -382,7 +382,7 @@ O slot M.2 Key E (J5) é compatível com módulos M.2 2230 Wi-Fi / Bluetooth par
 ### Conexão de hardware
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg" alt="Slot M.2 Key E com módulo Wi-Fi instalado para conectividade sem fio"/>
 </div>
 
 :::tip
@@ -417,7 +417,7 @@ iw phy phy0 info | grep -E "Band [0-9]"
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png" alt="Saída do terminal ao testar a interface Wi-Fi do módulo M.2 Key E"/>
 </div>
 
 **Teste de desempenho:**
@@ -448,7 +448,7 @@ sudo ethtool end0
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png" alt="saída de terminal do ethtool mostrando a velocidade de enlace Ethernet e o duplex"/>
 </div>
 
 Para testar a velocidade da porta Ethernet, use `iperf3` conforme indicado a seguir (é necessário um cabo Ethernet conectado a um servidor remoto):
@@ -481,7 +481,7 @@ lsusb -t
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png" alt="saída de terminal do lsusb mostrando a topologia de dispositivos USB"/>
 </div>
 
 ### Teste de velocidade USB-A
@@ -561,7 +561,7 @@ Usando essa porta serial e um cabo Micro-USB, você pode monitorar as informaç�
 **Passo 3.** Selecione a porta serial correspondente, defina a taxa de transmissão como **115200** e clique em "OK".
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png" alt="Sessão serial do MobaXterm conectada à porta de depuração do reComputer"/>
 </div>
 
 **Passo 4.** Faça login no seu reComputer Classic J501 com o nome de usuário e a senha.
@@ -613,13 +613,13 @@ O conector de 40 pinos do Classic J501 (J30, veja a vista lateral 2 da "Visão g
 A localização física do conector é mostrada na figura abaixo (indicada pela seta verde, ao lado das portas USB Type-A):
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png" alt="Conector de expansão de 40 pinos do reComputer J501 na placa"/>
 </div>
 
 A pinagem é mostrada na figura abaixo:
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png" alt="Diagrama de pinagem do conector de 40 pinos para GPIO, I2C, SPI, UART, CAN, I2S e PWM"/>
 </div>
 
 :::note

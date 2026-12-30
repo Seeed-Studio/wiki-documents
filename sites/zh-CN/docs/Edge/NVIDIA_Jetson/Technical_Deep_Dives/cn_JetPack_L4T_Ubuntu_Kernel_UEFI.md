@@ -1,6 +1,6 @@
 ---
 description: 使用软件栈示意图，厘清 Jetson 软件生态中 JetPack、Jetson Linux / L4T、Ubuntu、Linux Kernel 和 UEFI 之间的分层关系。
-title: JetPack、L4T、Ubuntu、Kernel 和 UEFI 之间是什么关系？
+title: Jetson 中 JetPack、L4T、Ubuntu、内核与 UEFI 的关系
 keywords:
   - jetson
   - jetpack
@@ -52,7 +52,7 @@ JetPack
 └── ...
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png" alt="显示各层和组件的 JetPack 软件架构栈"/></div>
 
 这张图并不完整，但足以展示本文中涉及的各个术语之间的关系。更完整的架构图会在文章末尾给出。
 
@@ -190,7 +190,7 @@ Firmware
 
 在 Jetson 上，你可以直接运行 `cat /etc/os-release` 来查看 Ubuntu 版本。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png" alt="显示 Jetson 用户空间版本详情的 Ubuntu os-release 输出"/></div>
 
 ---
 
@@ -253,7 +253,7 @@ seeed@ubuntu:~$ uname -r
 
 在 Jetson 终端中运行 `cat /sys/class/dmi/id/bios_version` 来检查 UEFI 版本：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png" alt="显示当前 Jetson UEFI 版本的 UEFI 固件版本输出"/></div>
 
 ---
 
@@ -261,7 +261,7 @@ seeed@ubuntu:~$ uname -r
 
 当然，我们今天所讲的只是 Jetson 启动相关话题中的一小部分。你可以在 NVIDIA 的网站上找到更多内容。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png" alt="关联 UEFI、L4T、JetPack 与 Ubuntu 的 NVIDIA Jetson 生态图"/></div>
 
 图片来源：https://developer.nvidia.com/embedded/jetpack
 

@@ -48,7 +48,7 @@ OpenClaw 是一个智能体框架，可以根据您的部署需求与云端 LLM 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="显示接口和主要组件的 reComputer Jetson 硬件概览" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -86,7 +86,7 @@ curl http://localhost:11434/api/tags
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" alt="在 reComputer Jetson 上安装 Ollama 的终端输出" />
 </div>
 
 ## 步骤 2：拉取本地模型
@@ -105,7 +105,7 @@ ollama list
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" alt="显示已拉取本地模型的 Ollama list 输出" />
 </div>
 
 ## 步骤 3：安装 OpenClaw（Clawdbot）
@@ -126,7 +126,7 @@ OpenClaw 下载完成后，将自动进入配置页面。请按照终端窗口�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" alt="已针对本地 Ollama 模型编辑的 OpenClaw 配置文件" />
 </div>
 
 如果您看到上面的页面，说明 OpenClaw 已成功安装和配置。接下来，我们将继续设置本地模型。
@@ -343,7 +343,7 @@ http://127.0.0.1:18789/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" alt="正在验证本地模型回复的 OpenClaw WebUI 聊天界面" />
 </div>
 
 如果页面无法加载，请检查 Gateway 是否正在运行。

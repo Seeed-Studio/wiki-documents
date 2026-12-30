@@ -1,5 +1,5 @@
 ---
-title: "4.3 Segmentación semántica: de las clases de píxeles a los candidatos a suelo"
+title: "Segmentación semántica en Jetson para el análisis del área transitable"
 description: "Curso integral de robótica móvil: 4.3 Segmentación semántica: de las clases de píxeles a los candidatos a suelo"
 keywords:
   - reComputer

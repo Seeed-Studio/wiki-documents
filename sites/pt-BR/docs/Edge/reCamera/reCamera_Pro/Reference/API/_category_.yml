@@ -1,4 +1,4 @@
-position: 6 # float position is supported
+position: 3
 label: 'Referência da API'
 collapsible: true # make the category collapsible
 collapsed: true # keep the category collapsed by default

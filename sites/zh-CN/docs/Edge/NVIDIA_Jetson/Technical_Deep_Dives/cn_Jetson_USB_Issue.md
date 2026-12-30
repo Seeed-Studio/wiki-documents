@@ -21,7 +21,7 @@ last_update:
 
 比如，你插入了一个 USB 3.0 相机，但运行 `lsusb -t` 后发现速度只有 `480M`。也就是说，这个原生支持 USB 3.0 的设备，在 Jetson 上实际上只以 USB 2.0 在跑。此时很多人的第一反应是：是不是 USB 3.0 驱动没工作？但事情往往没这么简单。因为从 Jetson SoC 到你手里的 USB 设备，中间其实隔了不少东西。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png" alt="Jetson USB 数据路径示意图，显示主机、控制器和设备连接"/></div>
 
 这些层级中任何一层出问题，都可能导致一个 USB 3.x 设备最终只能以 USB 2.0 工作。
 
@@ -40,7 +40,7 @@ last_update:
 
 我们先从 NVIDIA Jetson 模组的规格说起。每个模组都有固定的资源，我们通常称之为原生接口。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png" alt="Jetson Orin NX 模块，含 USB 端口数量和连接器位置"/></div>
 
 图片来源: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/
 
@@ -62,13 +62,13 @@ last_update:
 
 在 J401 的 Datasheet 中，这块板最终为用户提供了 4 路 USB 3.2 Type-A 和 1 路 USB 2.0 Type-C。Type-C 口工作在 Device 模式，主要用于烧录系统；4 个 Type-A 口工作在 Host 模式，用于连接外设。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png" alt="带前后连接器的 reComputer Classic J401 USB 端口布局"/></div>
 
 但这里有一个很有意思的问题：Orin NX 只有 3 个原生 USB3 口，为什么 J401 上会有 4 个 USB3 Type-A 口？
 
 答案已经写在这块板开源的[原理图](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf)里了：**一个 USB Hub。**
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png" alt="reComputer J401 框图，展示 USB 端口路由与控制器"/></div>
 
 载板把一条 USB3.2 通道扩展成了 4 个 USB 3.2 Type-A 口。继续往下看原理图，你会发现这个 Hub 是一颗 `VL822-Q7`。
 
@@ -111,7 +111,7 @@ last_update:
 
 我们再回到载板原理图。VL822-Q7 既有 HSD0+/HSD0-，也有 SSTX0+/SSTX0- 和 SSRX0+/SSRX0-。这里 HSD 对应的是 USB2 High-Speed 通道，而 SSTX / SSRX 对应的是 USB SuperSpeed 通道。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png" alt="显示带嵌入 USB2 差分对的 USB3 端口接线的 VL822 原理图"/></div>
 
 所以 J401 的真实 USB 架构，其实更接近于：
 
@@ -173,7 +173,7 @@ Link Speed
 
 在我的 reComputer Classic J4012 上，我连接了一颗支持 USB 3.0 的 Orbbec 相机，并运行了 `lsusb -t` 命令，得到如下图所示的信息。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png" alt="列出已连接 USB 摄像头设备的 Linux lsusb 输出"/></div>
 
 这里你可以很清楚地看到两条总线，分别对应 USB2 Root Hub 和 SuperSpeed Root Hub 的两套逻辑拓扑。
 
@@ -250,7 +250,7 @@ Orbbec Camera
 
 ## 现在我们来看 480M 总线
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png" alt="显示总线上 480 Mbps USB2 设备的 lsusb 输出"/></div>
 
 注意下面还有内容：
 

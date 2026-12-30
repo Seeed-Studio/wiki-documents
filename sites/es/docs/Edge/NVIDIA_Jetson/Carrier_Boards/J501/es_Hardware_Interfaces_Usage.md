@@ -1,6 +1,6 @@
 ---
-description: Uso de Hardware e Interfaces para la placa portadora J501
-title: Uso de Interfaces
+description: La placa portadora reServer Industrial J501 para NVIDIA Jetson AGX Orin cubre las interfaces de hardware y la expansión GMSL con MAX96724, lo que permite hasta 8 cámaras.
+title: Uso de las interfaces de hardware de la placa portadora Jetson J501
 tags:
   - J501
   - Jetson
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/j501_carrier_board_interfaces_usage/
 ---
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png" alt="Descripción general de la disposición de puertos de interfaz de J501"/>
 </div>
 
 Este wiki presenta los diversos hardware e interfaces diferentes en la Placa Portadora J501 y cómo usarlos para expandir las ideas de tu proyecto.
@@ -26,7 +26,7 @@ Este wiki presenta los diversos hardware e interfaces diferentes en la Placa Por
 Necesitamos combinar la placa portadora J501 con la [placa de expansión GMSL](https://www.seeedstudio.com/reServer-Industrial-J501-GMSL-extension-board-p-5949.html) para activar la funcionalidad GMSL. La Placa de Extensión GMSL J501 está diseñada para conectar hasta 8 cámaras GMSL con la placa portadora reServer Industrial J501, que es compatible con NVIDIA® Jetson AGX Orin™. Esta placa de extensión utiliza el deserializador 'MAX96724'.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png" alt="Disposición de conectores de la interfaz de cámara GMSL"/>
 </div>
 
 ### Cámaras Compatibles
@@ -35,7 +35,7 @@ Necesitamos combinar la placa portadora J501 con la [placa de expansión GMSL](h
 ### Conexión de Hardware
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png" alt="Diagrama de conexión de hardware de la cámara GMSL"/>
 </div>
 
 - **Paso1.** Instalar cilindros de cobre en la placa portadora J501.
@@ -55,7 +55,7 @@ ls /dev/video*
 ```
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png" alt="Salida de terminal que lista los dispositivos de cámara"/>
 </div>
 
 **Paso 2.** Instala las herramientas de configuración de interfaz de video.
@@ -102,7 +102,7 @@ gst-launch-1.0 v4l2src device=/dev/video6  ! xvimagesink -ev
 gst-launch-1.0 v4l2src device=/dev/video7  ! xvimagesink -ev 
 ```
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png" alt="Salida del resultado de la prueba de la cámara GMSL"/>
 </div>
 
 
@@ -113,7 +113,7 @@ Hay 2 puertos Ethernet en el J501.
 - eth1: Puerto Ethernet de 10 Gigabits.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png" alt="Conector Gigabit Ethernet con estado de internet"/>
 </div>
 
 Hay 2 LEDs (verde y amarillo) en cada puerto Ethernet:
@@ -126,14 +126,14 @@ Hay 2 LEDs (verde y amarillo) en cada puerto Ethernet:
 La placa base reServer J501 soporta 2x SATA 2.5" HDD/SSD y viene con conectores tanto de datos como de alimentación SATA. Puedes conectar HDD/SSD de la siguiente manera:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg" alt="Conector SATA y conexión del cable"/>
 </div>
 
 ### Instrucciones de Uso
 Después de que el sistema del dispositivo Jetson arranque, puedes verificar las unidades SATA conectadas con `lsblk`.
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png" alt="salida de lsblk que muestra los dispositivos de almacenamiento SATA"/>
 </div>
 
 
@@ -156,7 +156,7 @@ sudo dd if=/dev/zero of=tempfile bs=1M count=1024 conv=fdatasync
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png" alt="Salida del comando de prueba NVMe"/>
 </div>
 
 :::danger
@@ -172,7 +172,7 @@ Recomendamos usar el módulo Intel Dual Band Wireless-Ac 8265 w/Bluetooth 8265.N
 ### Conexión de Hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg" alt="Conexión de hardware de la antena Wi-Fi"/>
 </div>
 
 ### Instrucciones de Uso
@@ -180,7 +180,7 @@ Recomendamos usar el módulo Intel Dual Band Wireless-Ac 8265 w/Bluetooth 8265.N
 Después de instalar el módulo Wi-Fi y encender el dispositivo, podemos configurar los ajustes de Wi-Fi y Bluetooth del dispositivo.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="Salida de la prueba de Wi-Fi y Bluetooth de J401"/>
 </div>
 
 Por supuesto, también podemos verificar el estado de funcionamiento del dispositivo usando los siguientes comandos.
@@ -189,7 +189,7 @@ ifconfig
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png" alt="salida de ifconfig que muestra la interfaz Wi-Fi"/>
 </div>
 
 ```bash
@@ -197,7 +197,7 @@ bluetoothctl
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png" alt="salida de bluetoothctl al escanear dispositivos Bluetooth"/>
 </div>
 
 ## M.2 Key B
@@ -207,7 +207,7 @@ La placa portadora J501 viene con un conector M.2 Key B que soporta módulos 4G 
 ### Conexión de Hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png" alt="Conexión de hardware del módulo 5G"/>
 </div>
   
 
@@ -220,7 +220,7 @@ La placa portadora J501 viene con un conector mini PCIe que soporta módulos 4G 
 #### Conexión de Hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg" alt="Instalación del módulo Mini PCIe 4G"/>
 </div>
 
 
@@ -254,13 +254,13 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 **Paso 4.** Ingresa el comando "AT" y presiona enter. Si ves la respuesta como "OK", el módulo 4G está funcionando correctamente.
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="Salida de terminal de instrucciones de uso, paso 22"/>
 </div>
 
 **Paso 5.** Ingresa el comando "ATI" para verificar la información del módulo.
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="Salida de terminal de instrucciones de uso, paso 23"/>
 </div>
 
 ## DI/DO/CAN
@@ -268,7 +268,7 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 La placa portadora J501 soporta 4 canales de entrada digital y 4 canales de salida digital, todos los cuales están ópticamente aislados para proteger efectivamente la placa principal de picos de voltaje u otras perturbaciones eléctricas. También hay dos interfaces CAN en este mismo conector que discutiremos más adelante en este wiki.
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg" alt="Descripción general de la distribución de pines del conector DI/DO/CAN"/>
 </div>
 
 <table>
@@ -360,7 +360,7 @@ La placa portadora J501 soporta 4 canales de entrada digital y 4 canales de sali
 Podemos hacer la conexión para DI siguiendo el diagrama a continuación. Es mejor agregar una resistencia en serie para la línea DI. Aquí hemos probado con una resistencia de 4.7kΩ conectada al pin DI1.
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png" alt="Descripción general de la conexión de entrada digital DI"/>
 </div>
 
 ### Instrucciones de Uso para DI
@@ -396,7 +396,7 @@ Si devuelve 0, significa que hay entrada de 12V. Si devuelve 1, significa que no
 Podemos realizar la conexión para DO siguiendo el diagrama a continuación. Es mejor añadir una resistencia en serie para la línea DO. Aquí hemos probado con una resistencia de 4.7kΩ.
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png" alt="Descripción general de la conexión de salida digital DO"/>
 </div>
 
 ### Instrucciones de Uso para DO 
@@ -436,7 +436,7 @@ La interfaz CAN usa una fuente de alimentación aislada, lo que significa que la
 Para probar e interactuar con el bus CAN, conecta un adaptador USB a CAN a los conectores CAN en la placa como se muestra a continuación:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png" alt="Resumen de la conexión del adaptador USB a CAN"/>
 </div>
 
 Aquí hemos usado [Adaptador Analizador USB a CAN](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) con Cable USB disponible en nuestro Bazaar.
@@ -487,31 +487,31 @@ sudo chmod +x can_init.sh
 **Paso 4.** Escribe ifconfig en la terminal y verás que la interfaz CAN está habilitada.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png" alt="Salida del comando de uso del adaptador USB a CAN"/>
 </div>
 
 **Paso 5.** Abre el software CAN que instalaste anteriormente. En este caso, abriremos el software que instalamos según el adaptador CAN que estamos usando.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="Salida de uso de USB a CAN, paso 42"/>
 </div>
 
 **Paso 6.** Conecta el adaptador USB a CAN al PC y abre el **Administrador de dispositivos** buscándolo en la barra de búsqueda de Windows. Ahora verás el adaptador conectado bajo **Puertos (COM y LPT)**. Anota el puerto serie que aparece aquí. Según la imagen de abajo, el puerto serie es **COM9**.
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="Salida de uso de USB a CAN, paso 43"/>
 </div>
 
 **Paso 7.** Abre el software CAN, haz clic en **Refresh** junto a la sección **COM**, haz clic en el menú desplegable y selecciona el puerto serie según el adaptador conectado. Mantén el **COM bps** en el valor predeterminado y haz clic en **Open**.
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="Salida de uso de USB a CAN, paso 44"/>
 </div>
 
 **Paso 8.** Mantén el **Mode** y **CAN bps** en los valores predeterminados, cambia el **Type** a **Standard frame** y haz clic en **Set and Start**.
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="Salida de uso de USB a CAN, paso 45"/>
 </div>
 
 **Paso 9.** En reComputer Industrial, ejecuta el siguiente comando para enviar una señal CAN al PC:
@@ -523,7 +523,7 @@ cansend can0 123#abcdabcd
 Ahora verás la señal anterior recibida por el software como se muestra a continuación
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="Salida de uso de USB a CAN, paso 46"/>
 </div>
 
 **Paso 10.** En reComputer Industrial, ejecuta el siguiente comando para esperar a recibir señales CAN desde la PC:
@@ -535,13 +535,13 @@ candump can0 &
 **Paso 11.** En el software CAN, haz clic en **Send a single frame**:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="Salida de uso de USB a CAN, paso 47"/>
 </div>
 
 Ahora verás que es recibido por reComputer Industrial de la siguiente manera:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="Salida de uso de USB a CAN, paso 50"/>
 </div>
 
 :::info
@@ -557,7 +557,7 @@ La placa portadora reServer J501 tiene un total de 5 puertos USB: 3 puertos USB 
 Podemos ingresar `watch -n 1 lsusb -tv` en la terminal de Jetson para sondear los puertos USB. Una vez que se conecta un dispositivo USB, la información detallada sobre ese puerto se mostrará aquí.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png" alt="salida de lsusb que enumera los dispositivos USB conectados"/>
 </div>
 
 Además, puedes consultar [M.2 Key M](#m2-key-m) para probar la velocidad de lectura y escritura de dispositivos de almacenamiento USB.
@@ -585,7 +585,7 @@ import TabItem from '@theme/TabItem';
 Conecta una batería de celda de moneda CR1220 de 3V al socket RTC en la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la batería esté mirando hacia arriba.
 
 <div align="center">
-  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg"/>
+  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg" alt="Diagrama de conexión del puerto Ethernet que muestra el cable enchufado en el dispositivo"/>
 </div>
 
 </TabItem>
@@ -595,7 +595,7 @@ Conecta una batería de celda de moneda CR1220 de 3V al socket RTC en la placa c
 Conecta una batería de celda de moneda CR2302 de 3V con conector JST al socket JST **de 2 pines de 1.25mm** en la placa como se muestra a continuación
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg" alt="Diagrama de conexión de alimentación USB-C que muestra el adaptador enchufado al dispositivo"/>
 </div>
 
 </TabItem>
@@ -610,7 +610,7 @@ Conecta una batería de celda de moneda CR2302 de 3V con conector JST al socket 
 **Paso 3.** En el escritorio de Ubuntu, haz clic en el menú desplegable en la esquina superior derecha, navega a `Settings > Date & Time`, conéctate a una red a través de un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha/hora automáticamente.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="Pasos de uso para conectar el dispositivo al monitor y a los periféricos"/>
 </div>
 
 :::note
@@ -626,7 +626,7 @@ sudo hwclock
 Verás una salida similar a la siguiente que no es la fecha/hora correcta:
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="Captura del comando de terminal para comprobar las interfaces de red"/>
 </div>
 
 **Paso 5.** Cambia la hora del reloj de hardware a la hora actual del reloj del sistema ingresando el siguiente comando:
@@ -717,7 +717,7 @@ Para más información, por favor consulta [aquí](https://docs.nvidia.com/jetso
 Adicionalmente, podemos establecer manualmente la velocidad del ventilador usando la herramienta jtop.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="captura de la herramienta jtop que muestra la velocidad del ventilador y el uso de recursos del sistema"/>
 </div>
 
 ## HDMI 

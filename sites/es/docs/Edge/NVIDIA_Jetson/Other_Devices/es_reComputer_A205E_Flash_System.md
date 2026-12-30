@@ -1,6 +1,6 @@
 ---
-description: Flash Jetpack en A205E Mini PC
-title: A205E Mini PC
+description: El Mini PC y la placa portadora A205E permiten flashear el sistema JetPack en módulos NVIDIA Jetson Xavier NX mediante dos métodos y requieren controladores Seeed para el hardware personalizado.
+title: Flashear el sistema JetPack en el Mini PC o la placa portadora A205E para Jetson Xavier NX
 tags:
   - Flasheo de JetPack en Mini PC
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -36,10 +36,10 @@ En este wiki, te mostraremos cómo flashear el SO Jetpack a la Placa Portadora A
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt alt="Guía de flasheo de JetPack para A205E con Jetson Xavier NX, paso 5.7.1" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt alt="Guía de flasheo de JetPack para A205E con Jetson Xavier NX, paso 1.9.2" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -77,10 +77,10 @@ Antes de que podamos proceder con los pasos de instalación, necesitamos asegura
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt alt="Conectores de antena, jack DC, controlador IO y conector de 20 pines de A205E" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt alt="Preparación de hardware de recuperación forzada A205E, paso 2.8.3" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -105,25 +105,25 @@ El ID depende de los módulos en la placa portadora y la información se muestra
 
 - Para Jetson Xavier NX: **0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="salida de lsusb que muestra Jetson NX en modo de recuperación" /></div>
 
 ## Flasheo del SO JetPack vía Línea de Comandos
 
 Aquí está el flujo de trabajo para usar el script de línea de comandos para flashear el SO Jetpack:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="Flasheo de JetPack por línea de comandos en A205E, paso 17.3" /></div>
 
 
 ### Paso 1. Descargar el Paquete de Controladores Linux de NVIDIA apropiado
 
 En la **PC host Linux**, necesitamos abrir un navegador e ir al <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Archivo de Jetson Linux</span></a>. Primero debemos verificar si la versión de Jetson Linux es compatible. En este caso estamos usando NVIDIA L4T 35.1.0 (equivalente a Jetpack 5.0.2)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="Selección del paquete de controladores NVIDIA Linux 35.1 para A205E" /></div>
 
 
 Una vez que encuentres la versión apropiada, haz clic para ir a la página de descarga. Encuentra y haz clic en "L4T Driver Package (BSP)" y "Sample Root Filesystem" para descargar los archivos de controladores. Los nombres de los archivos son como `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` y `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="Archivos de descarga del NVIDIA Linux driver package para A205E" /></div>
 
 
 Como ejemplo, elegimos la versión NVIDIA L4T 35.1.0. Los nombres de los archivos deberían ser:
@@ -170,7 +170,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="Flasheo del sistema JetPack a la placa A205E, paso 19" /></div>
 
 
 ## Soporte Técnico y Discusión de Productos

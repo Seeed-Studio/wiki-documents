@@ -26,7 +26,7 @@ updatedAt: '2026-09-23'
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" alt="安装在机械臂上用于 OpenClaw 控制的 SO-Arm 爪式夹爪" />
 </div>
 
 :::note
@@ -59,12 +59,12 @@ updatedAt: '2026-09-23'
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="展示 SO-Arm 套件组件和配件的设备清单照片"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}} alt="已组装的 SO-Arm 101 Pro 套件，含机械臂与底座"/>
             </div>
         </td>
     </tr>
@@ -107,7 +107,7 @@ ls /dev/ttyACM*
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" alt="显示 SO-Arm 串口状态的上电检查清单" />
 </div>
 
 ## 在 Jetson Thor 上进行系统设置
@@ -133,7 +133,7 @@ source ~/.bashrc
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" alt="正在安装 OpenClaw 依赖的 Conda 环境创建界面" />
 </div>
 
 创建 LeRobot 环境：
@@ -357,7 +357,7 @@ http://127.0.0.1:18789/wiki
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" alt="用于控制 SO-Arm 的 OpenClaw web UI 配置页面" />
 </div>
 
 ## 连接并标定 SO-Arm

@@ -25,7 +25,7 @@ NVIDIA の `NemoClaw` は、OpenClaw の常時稼働アシスタントをより�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" alt="Jetson Thor 上で NemoClaw を使ってロボットアームを制御するプロジェクト概要図" />
 </div>
 
 ## 2. ハードウェア要件
@@ -46,12 +46,12 @@ NVIDIA の `NemoClaw` は、OpenClaw の常時稼働アシスタントをより�
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="NemoClaw を用いた Jetson Thor ロボットアームセットアップのハードウェア要件画像"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Jetson Thor ロボットアームに必要なハードウェアコンポーネントを示すキット画像"/>
             </div>
         </td>
     </tr>
@@ -81,7 +81,7 @@ NVIDIA の `NemoClaw` は、OpenClaw の常時稼働アシスタントをより�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" alt="Jetson Thor をロボットアーム周辺機器に接続するハードウェア接続図" />
 </div>
 
 :::info
@@ -99,7 +99,7 @@ ls /dev/video*
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" alt="ハードウェアセットアップ後に接続デバイスを確認するターミナル出力" />
 </div>
 
 ## 4. システムおよび依存関係のセットアップ
@@ -115,7 +115,7 @@ ollama pull nemotron3:33b
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" alt="Jetson Thor で Ollama を使って LLM モデルをダウンロードするターミナル出力" />
 </div>
 
 ### 4.2 NemoClaw のインストール
@@ -436,7 +436,7 @@ nemoclaw my-assistant connect
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" alt="Jetson Thor へのインストール後の NemoClaw WebUI 画面" />
 </div>
 
 :::info
@@ -459,7 +459,7 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" alt="GPU 対応 PyTorch ランタイムライブラリを設定するターミナル出力" />
 </div>
 
 ## 5. デバイス権限の設定
@@ -497,7 +497,7 @@ uv run rebot-arm-service
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" alt="Jetson Thor でバックエンドが起動したことを示すロボットアーム WebUI" />
 </div>
 
 ### 6.2 キーボードリスナーの起動（オプション）

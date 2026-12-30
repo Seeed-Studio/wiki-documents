@@ -1,6 +1,6 @@
 ---
-description: Desplegar Riva y Llama2 en reComputer
-title: Chatbot de Voz Local
+description: Jetson reComputer ejecuta un chatbot de voz local con Riva ASR y Llama2 para reconocimiento de voz sin conexión, respuestas naturales y conversaciones de IA centradas en la privacidad.
+title: Implementar Riva y Llama2 en Jetson para un chatbot de voz local
 keywords:
   - reComputer
   - LLM
@@ -24,7 +24,7 @@ A medida que la tecnología de inteligencia artificial evoluciona rápidamente, 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" alt="Diagrama de flujo de trabajo del chatbot de voz local desde la entrada del micrófono hasta la salida TTS" />
 </div>
 
 Este proyecto tiene como objetivo abordar estos problemas construyendo un chatbot de voz que opera localmente. Utilizando [Nvidia Riva](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-start-guide.html) y [Meta Llama2](https://huggingface.co/meta-llama), hemos desarrollado un sistema de interacción por voz seguro, privado y de respuesta rápida.
@@ -39,7 +39,7 @@ Este proyecto tiene como objetivo abordar estos problemas construyendo un chatbo
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" alt="Requisitos previos de hardware del kit de desarrollo Jetson AGX Orin para el chatbot de voz local" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ Por favor consulta [aquí](https://docs.nvidia.com/deeplearning/riva/user-guide/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" alt="Comandos de terminal para instalar Riva Server en Jetson AGX Orin" />
 </div>
 
 **Paso2.** Obtén la Clave API de NGC.
@@ -72,7 +72,7 @@ Por favor consulta [aquí](https://docs.nvidia.com/deeplearning/riva/user-guide/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" alt="Salida del script de instalación de Riva Server que configura contenedores y servicios de Docker" />
 </div>
 
 :::info
@@ -95,7 +95,7 @@ Ingresa la información relevante en la interfaz interactiva del terminal.
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" alt="Registros de configuración de Riva Server que descargan modelos de voz e inician servicios" />
 </div>
 
 **Paso 4.** Instala y ejecuta el servidor Riva en reComputer.
@@ -565,7 +565,7 @@ sudo bash riva_start.sh
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" alt="Edición de la configuración de Riva Server en Vim, mostrando los pasos de guardado ESC y Shift+Z Z" />
 </div>
 
 :::info
@@ -592,7 +592,7 @@ Puedes obtener el token de hugging face [aquí](https://huggingface.co/docs/hub/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" alt="Terminal que instala e inicia un servidor LLM local en Jetson AGX Orin" />
 </div>
 
 :::info

@@ -171,7 +171,7 @@ sudo apt remove nvidia-l4t-kernel-rt
 
 実験中、干渉スレッドは対象コアを jtop 上で常に 100% に張り付ける一方、他のコアはほぼアイドル状態のままです:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png" alt="テストセットアップ中に CPU3 負荷下で実行中の GPIO デモ"/></div>
 
 ### Cyclictest レイテンシ
 
@@ -195,7 +195,7 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 下の画像は標準カーネルでの一例です。各スレッドの平均レイテンシは 8〜21 µs の範囲に収まっており、一見するとリアルタイムカーネルとほとんど変わらないように見えます。しかし最大レイテンシは 1,909 µs までスパイクしており、リアルタイムカーネルの上限値の **60 倍以上** に達し、いつ発生するか予測することはできません:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="PREEMPT_RT カーネルの Cyclictest レイテンシ結果"/></div>
 
 リアルタイムカーネルには最大レイテンシのハードな上限があります。負荷がどれだけ重くなっても、制御不能に陥ることはありません。この決定性こそが、リアルタイムカーネルの目的です。
 
@@ -213,11 +213,11 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 標準カーネル — スピンロックが保持されている間、矩形波が歪んだり停止したりします:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png" alt="標準カーネル上の GPIO 方形波ジッタ"/></div>
 
 リアルタイムカーネル — 連続した矩形波（タイムベース 500 µs/div）:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png" alt="リアルタイムカーネル上の GPIO 方形波ジッタ"/></div>
 
 ### EtherCAT サーボモータ制御
 

@@ -1,6 +1,6 @@
 ---
 description: 使用 Seeed Jetson DevelopTool 中的 Flash Center，将 JetPack 固件刷写到 Seeed Studio Jetson 设备的分步指南。
-title: 刷写固件
+title: 使用 Seeed Flash Center 刷写 Jetson 固件
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_flash_firmware/
 
 **Flash Center** 模块让你可以通过单一工作流，将官方 JetPack 固件下载并刷写到任意受支持的 Seeed Studio Jetson 设备上——无需使用命令行 BSP 脚本。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="用于管理固件刷写任务的 Flash Center 界面"/></div>
 
 ## 演示：完整刷机教程
 
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_flash_firmware/
 
 在 **Flash Center** 选项卡中，从下拉菜单中选择你的设备型号（例如 `J4012s`）和目标 L4T 版本。完整兼容列表请参见 [支持的设备](/cn/jetson_developtool_supported_devices)。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="刷写工作流步骤 1：选择目标设备"/></div>
 
 **步骤 2. 下载并校验固件。**
 
@@ -51,7 +51,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_flash_firmware/
 - 通过 SHA256 校验和验证下载完整性
 - 自动解压 BSP
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="刷写工作流步骤 1：准备板级支持包"/></div>
 
 **步骤 3. 将设备置于 Recovery 模式。**
 

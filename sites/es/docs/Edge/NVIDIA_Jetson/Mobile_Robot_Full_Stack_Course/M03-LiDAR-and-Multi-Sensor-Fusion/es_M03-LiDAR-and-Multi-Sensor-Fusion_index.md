@@ -1,5 +1,5 @@
 ---
-title: "M03 Capa de percepción: LiDAR y fusión multisensor"
+title: "LiDAR y fusión multisensor en Jetson para robots móviles"
 description: "Curso integral de robótica móvil: M03 Capa de percepción: LiDAR y fusión multisensor"
 keywords:
   - reComputer

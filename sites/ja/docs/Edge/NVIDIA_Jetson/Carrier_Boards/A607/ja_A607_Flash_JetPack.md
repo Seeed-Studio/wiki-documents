@@ -1,6 +1,6 @@
 ---
-description: A607 Carrier Board
-title: A607 Carrier Board
+description: A607 キャリアボードは、NVIDIA Jetson Orin NX および Orin Nano モジュール向けに JetPack OS を NVMe SSD へ書き込めます。
+title: A607 Jetson Orin NX/Nano キャリアボードに JetPack OS を書き込む
 keywords:
   - Edge
   - reComputer
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/ja/reComputer_A607_Flash_System/
 
 # A607 Carrier Board に JetPack OS をフラッシュする（NVIDIA Jetson Orin NX/Nano 対応）
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" alt="JetPack OS フラッシュ準備が整った Jetson Orin NX/Nano 搭載 A607 キャリアボード" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A607-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5634.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ購入取 🖱️</font></span></strong></a>
@@ -37,11 +37,11 @@ url: https://wiki.seeedstudio.com/ja/reComputer_A607_Flash_System/
 
 **ステップ 1.** ボード上のType-Cコネクタとホスト Linux PC の間にUSBケーブルを接続します
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" alt="強制リカバリーモード用の A607 キャリアボード FC REC ジャンパキャップ" /></div>
 
 **ステップ 2.** RECOVERYボタンを押し、そのボタンを押し続けながら、ボードの電源を入れるためにDC JACKに電源アダプタを接続します
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" alt="A607 キャリアボード強制リカバリーモードの FC REC ジャンパ位置" /></div>
 
 **ステップ 3.** Linux ホストPCでターミナルウィンドウを開き、`lsusb`コマンドを入力します。使用するJetson SoMに応じて、返される内容に以下の出力のいずれかがある場合、ボードはforce recoveryモードになっています。
 
@@ -52,7 +52,7 @@ url: https://wiki.seeedstudio.com/ja/reComputer_A607_Flash_System/
 
 以下の画像はOrin NX 16GBの場合です
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A607 キャリアボード強制リカバリーモードの FC REC ジャンパと USB-C 接続" /></div>
 
 **ステップ 4.** ジャンパーワイヤを取り外します
 
@@ -148,11 +148,11 @@ import TabItem from '@theme/TabItem';
 
 **ステップ1:** ホストPCにNVIDIAドライバーを[ダウンロード](https://developer.nvidia.com/embedded/jetson-linux-r3531)します。必要なドライバーは以下の通りです：
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A607 キャリアボードに搭載された Jetson Orin NX モジュール" /></div>
 
 **ステップ2:** 前にダウンロードした周辺機器ドライバーを、NVIDIAドライバーと同じフォルダに移動します。これで、同じフォルダに3つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" alt="Jetson Orin NX A607 キャリアボードのコネクタとリカバリピン" /></div>
 
 **ステップ3:** これらのファイルが含まれているフォルダに移動して、**Jetson_Linux_R35.3.1_aarch64.tbz2**と**Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2**を展開し、変更を適用して必要な前提条件をインストールします
 
@@ -174,7 +174,7 @@ unzip A607-Orin-NX-JP5.1.1.zip
 
 ここで、ファイルを置き換えるかどうかを尋ねられます。**A** を入力して **ENTER** を押し、必要なファイルを置き換えてください
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" alt="USB-C と FC REC ジャンパを備えた Jetson Orin NX A607 キャリアボード" /></div>
 
 **ステップ 5:** ユーザー名、パスワード、ホスト名を設定して、デバイスの起動完了後にUbuntuインストールウィザードを入力する必要がないようにします
 
@@ -210,7 +210,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 フラッシュプロセスが成功すると、以下の出力が表示されます
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="JetPack 書き込みのために A607 キャリアボードに接続された USB メモリ" /></div>
 
 ### Jetson Orin Nano
 
@@ -218,11 +218,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 **ステップ 1:** ホスト PC に NVIDIA ドライバを[ダウンロード](https://developer.nvidia.com/embedded/jetson-linux-r3531)します。必要なドライバは以下の通りです：
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A607 キャリアボードに搭載された Jetson Orin Nano モジュール" /></div>
 
 **ステップ 2:** 以前にダウンロードした周辺機器ドライバを、NVIDIA ドライバと同じフォルダに移動します。これで、同じフォルダに 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" alt="Jetson Orin Nano A607 キャリアボードのコネクタとリカバリピン" /></div>
 
 **ステップ 3:** これらのファイルが含まれているフォルダに移動して、**Jetson_Linux_R35.3.1_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** を展開し、変更を適用して必要な前提条件をインストールします
 
@@ -247,7 +247,7 @@ unzip A607-Orin-Nano-4GB-JP5.1.1.zip
 
 ここで、ファイルを置き換えるかどうかを尋ねられます。**A** を入力して **ENTER** を押し、必要なファイルを置き換えてください
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" alt="4GB Jetson Orin Nano A607 キャリアボードの USB フラッシュドライブ設定" /></div>
 
 **ステップ 5:** ユーザー名、パスワード、ホスト名を設定して、デバイスの起動完了後にUbuntuインストールウィザードを入力する必要がないようにします
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 フラッシュプロセスが成功した場合、以下の出力が表示されます
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A607 キャリアボードの USB ポートに挿入された USB メモリ" /></div>
 </TabItem>
 
 <TabItem value="JP6.0" label="JP6.0">
@@ -292,11 +292,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 **ステップ 1:** ホスト PC に NVIDIA ドライバーを[ダウンロード](https://developer.nvidia.com/embedded/jetson-linux-r363)します。必要なドライバーは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="書き込み中に A607 キャリアボードに接続された USB メモリ" /></div>
 
 **ステップ 2:** 以前にダウンロードした周辺機器ドライバーを NVIDIA ドライバーと同じフォルダに移動します。これで同じフォルダに 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" alt="USB フラッシュドライブにコピーされた圧縮済み JetPack OS ファイル" /></div>
 
 **ステップ 3:** これらのファイルが含まれているフォルダに移動して **Jetson_Linux_R36.3.0_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** を展開し、変更を適用して必要な前提条件をインストールします
 
@@ -318,7 +318,7 @@ sudo unzip A607-JP6.0.zip
 
 ここで、ファイルを置き換えるかどうかを尋ねられます。**A** を入力して **ENTER** を押し、必要なファイルを置き換えます：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" alt="USB フラッシュドライブ上の JetPack OS ファイルの置き換え" /></div>
 
 **ステップ 5:** システムをNVMe SSDにフラッシュします：
 
@@ -329,7 +329,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュプロセスが成功すると、以下の出力が表示されます：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="リカバリー書き込みのために A607 キャリアボードに接続された USB メモリ" /></div>
 
 </TabItem>
 
@@ -339,17 +339,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 **ステップ 1:** ホスト PC に NVIDIA ドライバーを[ダウンロード](https://developer.nvidia.com/embedded/jetson-linux-r3640)します。必要なドライバーは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="JetPack OS インストールのために A607 キャリアボードに挿入された USB メモリ" /></div>
 
 **ステップ 2:** 以前にダウンロードした周辺機器ドライバーを、NVIDIA ドライバーと同じフォルダに移動します。これで、同じフォルダに 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" alt="USB フラッシュドライブ上の A607 JetPack 6.1 フラッシュファイル" /></div>
 
 :::note
 以下のコマンドを使用して、ダウンロードしたファイルが完全であることを確認できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp" alt="USB フラッシュドライブ上のダウンロード済み JetPack OS ファイルの確認"/>
 </div>
 :::
 
@@ -381,7 +381,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュプロセスが成功すると、以下の出力が表示されます：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="OS 書き込みのために A607 キャリアボードに接続された USB メモリ" /></div>
 
 </TabItem>
 

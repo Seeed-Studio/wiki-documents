@@ -1,5 +1,5 @@
 ---
-description: Treinamento completo de modelo YOLOv8 no reComputer
+description: O NVIDIA Jetson reComputer permite treinar e implantar o YOLOv8 para visão computacional na borda usando conjuntos de dados, modelos exportados e inferência em tempo real em dispositivos compactos.
 title: Como treinar e implantar YOLOv8 no reComputer
 keywords:
   - reComputer
@@ -23,7 +23,7 @@ Diante de desafios cada vez mais complexos e dinâmicos, a aplicação de inteli
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="Computador de IA de borda reComputer J4012 mostrado na introdução ao fluxo de trabalho YOLOv8" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -114,7 +114,7 @@ para anotar as imagens.
 **Etapa 1.** Coletar dados brutos:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" alt="Imagens brutas do conjunto de dados para treinamento de detecção de objetos YOLOv8 no reComputer" />
 </div>
 
 **Etapa 2.** Instalar e executar a ferramenta de anotação:
@@ -134,7 +134,7 @@ docker run -it -p 8080:8080 -v $(pwd)/label_studio_data:/label-studio/data heart
 [Label Studio Reference Documentation](https://labelstud.io/blog/quickly-create-datasets-for-training-yolo-object-detection-with-label-studio/#output-the-dataset-in-yolo-format)
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" alt="Interface de rotulagem mostrando caixas delimitadoras anotadas para o conjunto de dados YOLOv8" />
 </div>
 
 Após concluir a anotação, você pode exportar o conjunto de dados no formato YOLO e organizar os dados anotados junto com os dados baixados. A abordagem mais simples é copiar todas as imagens para a pasta train/images do conjunto de dados público e os arquivos de texto de anotação gerados para a pasta train/labels do conjunto de dados público.
@@ -237,13 +237,13 @@ Em seguida, vem o longo processo de espera. Considerando a possibilidade de fech
 multiplexador de terminal. Assim, a interface que vejo durante o processo se parece com isto:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" alt="Progresso de treinamento do YOLOv8 no reComputer com métricas de perda e precisão" />
 </div>
 
 O uso do Tmux é opcional; o importante é que o modelo esteja treinando normalmente. Após a conclusão do programa de treinamento, você pode encontrar os arquivos de pesos do modelo salvos durante o processo de treinamento na pasta designada:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" alt="Pesos do modelo YOLOv8 e artefatos de treinamento salvos após o treinamento do modelo" />
 </div>
 
 ## Validação
@@ -260,7 +260,7 @@ yolo detect predict \
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" alt="Comando de terminal executando a inferência do YOLOv8 no conjunto de validação" />
 </div>
 
 **Passo 2.** Examine os resultados da inferência.
@@ -268,7 +268,7 @@ yolo detect predict \
 A partir dos resultados da detecção, pode-se observar que o modelo treinado atinge o desempenho de detecção esperado.
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" alt="Resultados de inferência do YOLOv8 com objetos detectados em imagens de validação" />
 </div>
 
 ## Implantação
@@ -326,7 +326,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" alt="Execução de inferência YOLOv8 usando um arquivo de modelo .pt antes da implantação" />
 </div>
 
 O resultado indica que a velocidade de inferência do modelo antes da quantização é de 21,9 FPS
@@ -341,7 +341,7 @@ yolo export model=/home/nvidia/Everything_Happens_Locally/runs/detect/train2/wei
 Após a conclusão do programa (cerca de 10–20 minutos), um arquivo `.engine` será gerado no mesmo diretório do modelo de entrada. Este arquivo é o modelo quantizado.
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" alt="Modelo YOLOv8 exportado para arquivo de engine TensorRT para implantação no reComputer" />
 </div>
 
 **Passo 4.** Teste a velocidade de inferência usando o modelo quantizado.
@@ -359,7 +359,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" alt="Inferência do YOLOv8 usando o arquivo de engine TensorRT no reComputer J4012" />
 </div>
 
 Do ponto de vista da eficiência de inferência, o modelo quantizado apresenta uma melhoria significativa na velocidade de inferência.

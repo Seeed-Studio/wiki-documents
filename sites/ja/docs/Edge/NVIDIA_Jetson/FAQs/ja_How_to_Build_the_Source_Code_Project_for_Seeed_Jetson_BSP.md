@@ -1,5 +1,5 @@
 ---
-description: Seeed の Jetson BSP のソースコードプロジェクトをビルドする方法
+description: Seeed Jetson BSP のソースコードワークフローにより、L4T 36.4.3 またはその他の Jetson バージョンを取得、整理、コンパイルし、対応デバイスへ書き込めます。
 title: Seeed の Jetson BSP のソースコードプロジェクトをビルドする方法
 keywords:
   - jetson
@@ -26,13 +26,13 @@ url: https://wiki.seeedstudio.com/ja/how_to_build_the_source_code_project_for_se
 L4T バージョンと JetPack バージョンの関係がわからない場合は、このリンクを参照してください：
 https://developer.nvidia.com/embedded/jetpack-archive
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Jetson BSP ワークスペース設定用の L4T バージョン選択を示す NVIDIA JetPack ページ"/></div>
 
 コンパイルしたい特定の **L4T (Linux for Tegra)** リリースを検索します。例：
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="NVIDIA Jetson Linux BSP ドキュメントへの L4T リンクの Google 検索結果"/></div>
 
 <!-- After clicking on the web, download and prepare the sample root file system, NVIDIA's official BSP and the toolchain used for cross-compilation, as shown below.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="BSP、rootfs、ツールチェーンパッケージをワークスペースにダウンロードするコマンドシーケンス"/></div> -->
 
 NVIDIA の公式 BSP を展開すると、`Linux_for_Tegra` という名前のディレクトリが得られます。次に、ルートファイルシステムアーカイブを公式の `Linux_for_Tegra` ディレクトリに展開します：
 
@@ -61,7 +61,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git -b r36.4.3 --depth
 
 Seeed の Jetson 用 BSP ソースコードは **この [GitHub リポジトリ](https://github.com/Seeed-Studio/Linux_for_Tegra/tree/main)** で入手できます。
 各ブランチが異なる L4T リリースに対応しているため、異なるブランチをチェックして希望する L4T バージョンを見つけることができます。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg" alt="Jetson BSP プロジェクトセットアップで使用する L4T ソースコードの GitHub リポジトリページ"/></div>
 
 次に、元のソースコードを上書きします：
 
@@ -128,7 +128,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 
 `recomputer-orin-j401` を、使用しているデバイスの名前に置き換えてください。パラメータとして有効な `device name` を提供する必要があります。これは `Linux_for_Tegra` のルートディレクトリにある .conf ファイル名を確認することで見つけることができます。これらのファイル名のプレフィックスが、有効な `device name` パラメータに対応しています。
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png
-"/></div>
+" alt="Seeed Jetson BSP ソースプロジェクトのデバイス名を設定するターミナルコマンド"/></div>
 
 したがって、**L4T 36.4.3** で利用可能なデバイス名パラメータは以下の通りです。**j40** と **j30** シリーズは同じ設定ファイルを使用します：
 

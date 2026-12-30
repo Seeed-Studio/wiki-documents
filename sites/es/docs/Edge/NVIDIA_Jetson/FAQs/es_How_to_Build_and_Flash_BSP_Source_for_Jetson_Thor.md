@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/es/how_to_build_and_flash_bsp_source_for_jetso
 # Cómo Compilar y Flashear el Código Fuente BSP para Jetson Thor
 
 <div align="center">
-  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png"/>
+  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" alt="Componentes del kit de compilación y flasheo del BSP de Jetson Thor"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -90,13 +90,13 @@ Usa `sudo tar xpf` al extraer el paquete para que la propiedad y los permisos de
 Primero conecta el PC host al **puerto de flasheo USB Type-C cerca del conector HDMI**:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png" alt="Configuración de la placa de desarrollo Thor para el flasheo de BSP en modo de recuperación USB"/>
 </div>
 
 Los botones laterales se muestran a continuación:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png" alt="Botón lateral JAT blanco en la placa de desarrollo Thor para el modo de recuperación"/>
 </div>
 
 Definiciones de botones en la imagen:
@@ -129,7 +129,7 @@ Thor en modo de recuperación USB normalmente se enumera como:
 Imagen de referencia:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png" alt="Indicador de la placa de desarrollo Thor al entrar en modo de recuperación USB"/>
 </div>
 
 ## 3. Compilar y Flashear
@@ -279,7 +279,7 @@ sudo apt install nvidia-jetpack
 Si Thor no arranca normalmente y la pantalla muestra un error `mmap` como la imagen de abajo, vuelve a entrar en modo de recuperación USB y reflashea la placa:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png" alt="Registro de arranque de Jetson Thor que muestra un error mmap durante el inicio"/>
 </div>
 
 Ejecuta el siguiente comando desde el espacio de trabajo de flasheo:

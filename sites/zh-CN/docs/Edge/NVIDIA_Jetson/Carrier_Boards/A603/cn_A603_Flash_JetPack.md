@@ -1,6 +1,6 @@
 ---
-description: A603 载板
-title: A603 载板
+description: A603 Jetson Orin 载板支持 Orin Nano 和 NX 模块，提供 1GbE、M.2 SSD、HDMI 和 USB，并可将 JetPack 系统安装到 NVMe 或 USB 存储。
+title: 为 A603 Jetson Orin 载板刷写 JetPack 系统
 keywords:
   - Edge
   - Jetson Orin
@@ -20,7 +20,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # 将 JetPack 操作系统刷写到 A603 载板
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" alt="用于刷写 JetPack OS 的 A603 Carrier Board 产品视图" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A603-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5635.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
@@ -48,7 +48,7 @@ A603 载板是一款功能强大的扩展板，支持 Jetson Orin™ NX/Nano 模
 在我们进行安装步骤之前，我们需要确保板子处于强制恢复模式。
 :::
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" alt="A603 载板上的强制恢复模式按钮或跳线位置" /></div>
 
 <details>
 
@@ -56,15 +56,15 @@ A603 载板是一款功能强大的扩展板，支持 Jetson Orin™ NX/Nano 模
 
 **步骤 1.** 在板子上的 micro-USB 连接器和 Linux 主机 PC 之间连接 USB 线
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" alt="A603 强制恢复模式步骤 2：USB 连接到主机" /></div>
 
 **步骤 2.** 在 14 针排针的第 3 针和第 4 针之间连接跳线
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" alt="A603 强制恢复模式步骤 3：按下恢复按钮" /></div>
 
 **步骤 3.** 将电源适配器连接到板子上的 DC 插座以给板子供电
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" alt="A603 强制恢复模式步骤 4：主机终端中检测到设备" /></div>
 
 **步骤 4.** 在 Linux 主机 PC 上，打开终端窗口并输入命令 `lsusb`。如果返回的内容根据您使用的 Jetson SoM 有以下输出之一，则板子处于强制恢复模式。
 
@@ -75,7 +75,7 @@ A603 载板是一款功能强大的扩展板，支持 Jetson Orin™ NX/Nano 模
 
 下图是 Orin NX 16GB 的示例。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A603 强制恢复模式步骤 4：恢复模式状态输出" /></div>
 
 **步骤 5.** 移除跳线。
 
@@ -190,11 +190,11 @@ import TabItem from '@theme/TabItem';
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson 刷写步骤 2：终端命令执行" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" alt="A603 Jetson 刷写步骤 6：刷写进度输出" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.3.1_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2**，应用更改并安装必要的先决条件
 
@@ -216,7 +216,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 这里会询问是否替换文件。输入 **A** 并按 **ENTER** 键来替换必要的文件
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" alt="A603 Jetson 刷写步骤 7：刷写完成输出" /></div>
 
 **步骤 5：** 配置您的用户名、密码和主机名，这样设备启动完成后就不需要进入 Ubuntu 安装向导。
 
@@ -242,7 +242,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 如果刷写过程成功，您将看到以下输出
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson 刷写步骤 10：终端命令输出" /></div>
 
 </TabItem>
 <TabItem value="JP5.1.1 for Jetson Orin Nano" label="JP5.1.1 for Jetson Orin Nano">
@@ -251,11 +251,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson 刷写步骤 2：恢复模式验证" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" alt="A603 Jetson 刷写步骤 8：刷写日志输出" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.3.1_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2**，应用更改并安装必要的先决条件
 
@@ -277,7 +277,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 这里会询问是否替换文件。输入 **A** 并按 **ENTER** 键来替换必要的文件
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" alt="A603 Jetson 刷写步骤 9：刷写进度条" /></div>
 
 **步骤 5：** 配置您的用户名、密码和主机名，这样设备启动完成后就不需要进入 Ubuntu 安装向导
 
@@ -302,7 +302,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 如果刷写过程成功，您将看到以下输出。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson 刷写步骤 10：最终刷写状态" /></div>
 
 </TabItem>
 
@@ -312,11 +312,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3541) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson 刷写步骤 2：命令行说明" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" alt="JetPack 5.1.2 烧录文件目录列表" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来提取 **Jetson_Linux_R35.4.1_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64.tbz2**，应用更改并安装必要的先决条件。
 
@@ -356,7 +356,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果刷写过程成功，您将看到以下输出。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Jetson 刷写成功的终端输出" /></div>
 
 </TabItem>
 
@@ -426,11 +426,11 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r363) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson 刷写步骤 2：执行刷写脚本" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" alt="JetPack 6.0 烧录文件目录列表" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹，解压 **Jetson_Linux_R36.3.0_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2**。
 
@@ -478,7 +478,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果刷写过程成功，您将看到以下输出。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="JetPack 6.0 的 Jetson 刷写成功输出" /></div>
 
 </TabItem>
 
@@ -560,7 +560,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v4.3/releas
 
 请注意，我们需要将 Nvidia 驱动程序和外设驱动程序放在同一个目录中，然后在该目录中打开终端并执行以下代码：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" alt="A603 驱动文件目录结构" /></div>
 
 ```bash
 tar xf Jetson_Linux_r36.4.3_aarch64.tbz2
@@ -812,8 +812,8 @@ sudo devmem2 0x0c303018 w 0xc458
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png"/>
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png" alt="CAN 接口 send1 命令输出"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png" alt="CAN 接口 send2 命令输出"/>
 </div>
 
 **步骤3.** 加载内核模块：
@@ -826,7 +826,7 @@ sudo modprobe mttcan
 
 加载这些模块后，您应该能够在 `sudo dmesg` 中看到这些日志：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png" alt="CAN 接口状态检查输出"/>
 </div>
 
 **步骤4.** 启动 can0 接口：
@@ -844,26 +844,26 @@ sudo ip link set can0 up
 使用 `ifconfig` 检查接口：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png" alt="显示 CAN 接口的 ifconfig 输出"/>
 </div>
 
 **步骤5.** 发送数据（需要安装 can-utils）。在另一端，我们使用带有 CAN 扩展板的 MCU 来接收数据。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png" alt="CAN 硬件接口配置输出"/>
 </div>
 
 在 jetson 终端运行 `cansend can0 123#11.22.33.50`：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png" alt="发送 CAN 帧的 cansend 命令"/>
 </div>
 
 **步骤6.** 接收数据。在另一端，我们使用带有 CAN 扩展板的 MCU 来发送数据。
 
 在 jetson 终端运行 `candump can0`：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png" alt="接收 CAN 帧的 candump 命令"/>
 </div>
 
 

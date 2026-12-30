@@ -1,5 +1,5 @@
 ---
-title: "M6 Camada de Decisão: Localização, Navegação e Planejamento de Trajetória"
+title: "Localização, navegação e planejamento de caminho M6 de robô móvel Jetson"
 description: "Curso full-stack de robótica móvel: M6 Camada de Decisão: Localização, Navegação e Planejamento de Trajetória (4 horas-aula)"
 keywords:
   - reComputer

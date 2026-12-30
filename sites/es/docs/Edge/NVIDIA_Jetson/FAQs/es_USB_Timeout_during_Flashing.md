@@ -1,6 +1,6 @@
 ---
-description: Errores comunes al flashear Jetson y cómo solucionarlos.
-title: Errores Comunes de Flasheo y Cómo Solucionarlos
+description: La solución de problemas de flasheo de Jetson ayuda a resolver errores de tiempo de espera USB, montaje NFS, entorno del host, herramientas faltantes y configuración OEM del primer arranque durante la recuperación.
+title: Tiempo de espera agotado al flashear Jetson por USB y corrección de errores comunes
 keywords:
   - reComputer
   - Jetson
@@ -34,7 +34,7 @@ Antes de solucionar un error específico, confirma lo siguiente:
 ## Error: Tiempo de espera de USB durante el flasheo
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png" alt="Salida de terminal del problema de tiempo de espera por fallo de flasheo USB"/>
 </div>
 
 Los síntomas típicos incluyen mensajes como:
@@ -69,7 +69,7 @@ Recomendamos encarecidamente utilizar un host físico dedicado con Ubuntu para e
 ## Error: Fallo de montaje NFS durante el flasheo
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png" alt="Salida de terminal que muestra un fallo de montaje NFS durante el flasheo"/>
 </div>
 
 Los registros típicos pueden incluir:
@@ -135,7 +135,7 @@ Utiliza Ubuntu 20.04 o Ubuntu 22.04 como host de flasheo en lugar de Ubuntu 24.0
 ## Error: `could not find tegrarcm_v2`
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg" alt="Error de terminal could not find tegrarcm_v2 durante el flasheo"/>
 </div>
 
 Registro típico:
@@ -155,7 +155,7 @@ Utiliza un PC host x86 con Ubuntu para el flasheo.
 ## Error: Bloqueado en la configuración OEM después del primer arranque
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png" alt="Dispositivo bloqueado en la configuración OEM después del primer arranque"/>
 </div>
 
 Mensaje típico:

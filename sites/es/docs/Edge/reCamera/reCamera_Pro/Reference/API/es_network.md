@@ -10,7 +10,7 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -132,7 +132,7 @@ Respuesta:
 GET /network/wifi
 ```
 
-La estructura de la respuesta es la misma que la de la configuración LAN/WLAN.
+La estructura de la respuesta es la misma que la de la configuración de LAN/WLAN.
 
 ## Activación de Wi-Fi
 
@@ -345,8 +345,8 @@ Respuesta:
 |---|---|
 | `sEnable` | Indica si el servicio FTP está habilitado |
 | `sFtpPort` | Puerto FTP |
-| `sFtpUser` | Nombre de usuario de FTP |
-| `sFtpPassword` | Contraseña de FTP |
+| `sFtpUser` | Nombre de usuario FTP |
+| `sFtpPassword` | Contraseña FTP |
 
 ### Establecer la configuración
 
@@ -380,7 +380,7 @@ Códigos de error:
 
 | Código | Descripción |
 |---:|---|
-| `10001` | Contraseña de FTP demasiado débil |
+| `10001` | Contraseña FTP demasiado débil |
 | `10004` | Puerto FTP fuera de rango |
 | `10005` | Puerto FTP ya en uso |
 
@@ -388,11 +388,11 @@ Códigos de error:
 
 ### No se puede acceder al dispositivo después de cambiar la configuración de red, ¿qué debo hacer?
 
-Es posible que la dirección IP haya cambiado. Al cambiar a DHCP, comprueba `sExpectedIp` en la respuesta y espera a que se resuelva `sDnsPending`; después, consulta `GET /network/lan` o `GET /network/wifi` desde la nueva dirección. Si se pierde el acceso al dispositivo, recupéralo mediante una conexión de red directa o la dirección AP predeterminada `192.168.42.1`.
+Es posible que la dirección IP haya cambiado. Al cambiar a DHCP, comprueba `sExpectedIp` en la respuesta y espera a que se resuelva `sDnsPending`; después, consulta `GET /network/lan` o `GET /network/wifi` desde la nueva dirección. Si no encuentras el dispositivo, recupera el acceso mediante una conexión de red directa o la dirección AP predeterminada `192.168.42.1`.
 
 ### Wi-Fi se conecta, pero no hay acceso a Internet, ¿cómo puedo comprobarlo?
 
-Llama a `POST /network/wifi-internet` y examina `sState`. Si no es `reachable`, comprueba el router de acceso, la configuración DNS (`dLink.sDNS1` / `sDNS2`) y la intensidad de la señal (`iRssi` de `/network/wifi-list`).
+Llama a `POST /network/wifi-internet` e inspecciona `sState`. Si no es `reachable`, verifica el router de acceso, la configuración DNS (`dLink.sDNS1` / `sDNS2`) y la intensidad de la señal (`iRssi` de `/network/wifi-list`).
 
 ### Cómo exportar registros para soporte
 
@@ -416,11 +416,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte](/es/recamera_pro_collect_logs/) para conocer otras formas de recopilar registros.
+Envía el archivo de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte](/es/recamera_pro_qa/#recopilar-registros-para-soporte) para conocer más formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -25,7 +25,7 @@ reComputer Super 中的 Wi-Fi 网卡有两个天线接口——一个用于主�
 
 **你需要准备：**
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}} alt="高亮显示 SMA 天线连接器的 reComputer Super 机箱"/></div>
 
 - reComputer Super 主机
 - M.2 Wi-Fi 网卡（如果尚未安装）
@@ -37,7 +37,7 @@ reComputer Super 中的 Wi-Fi 网卡有两个天线接口——一个用于主�
 
 拧下底盖。如果 Wi-Fi 网卡尚未安装，请现在将其插入载板上的 M.2 插槽中。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}} alt="用手将 SMA 天线拧到 reComputer Super 连接器上"/></div>
 
 ---
 
@@ -45,7 +45,7 @@ reComputer Super 中的 Wi-Fi 网卡有两个天线接口——一个用于主�
 
 拧下螺丝并取下顶部的散热器/风扇组件。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}} alt="沿 reComputer Super 安装支架走线的天线线缆"/></div>
 
 ---
 
@@ -53,7 +53,7 @@ reComputer Super 中的 Wi-Fi 网卡有两个天线接口——一个用于主�
 
 拆下散热器后，在机箱后面板上找到橡胶塞。将其取下，然后从外向内将天线线缆穿过该开口。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}} alt="用螺丝固定 reComputer Super 天线底座"/></div>
 
 ---
 
@@ -61,7 +61,7 @@ reComputer Super 中的 Wi-Fi 网卡有两个天线接口——一个用于主�
 
 将天线线缆的连接器压接到 Wi-Fi 网卡的天线接口上。如需安装第二根天线，请重复此操作。然后重新安装散热模块和底盖。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}} alt="已完成的 reComputer Super 机箱天线安装"/></div>
 
 :::tip
 Wi-Fi 网卡上的两个天线接口是可以互换的——任意一根线缆都可以接到主天线或辅助天线接口。
@@ -83,7 +83,7 @@ reComputer Classic 使用的载板在其背面安装有 4G 模块。重新装配
 
 将载板从机箱中取出。将天线线缆的另一端连接到载板**背面**的 4G 模块上。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}} alt="突出显示 SMA 天线连接器的 reComputer Classic 机箱"/></div>
 
 ---
 
@@ -91,7 +91,7 @@ reComputer Classic 使用的载板在其背面安装有 4G 模块。重新装配
 
 小心地将载板放回机箱内。确保天线线缆沿着**载板边缘**走线——不要让线缆被压在载板下面。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}} alt="用手将 SMA 天线安装到 reComputer Classic 连接器"/></div>
 
 :::caution
 在关闭机箱前，请将天线线缆沿载板侧边布线。如果线缆被压住或严重弯折，可能会影响信号质量。

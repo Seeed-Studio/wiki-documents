@@ -1,5 +1,5 @@
 ---
-title: 'M8 Execution Layer: Gimbal and Active Vision'
+title: "NVIDIA Jetson Mobile Robot M08: PTZ Gimbal and Active Vision"
 description: 'Mobile robot full-stack course: M8 Execution Layer: Gimbal and Active Vision'
 keywords:
   - reComputer

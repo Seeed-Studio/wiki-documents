@@ -1,6 +1,6 @@
 ---
-description: J101 Habilitar Tarjeta SD
-title: J101 Habilitar Tarjeta SD
+description: Habilite el arranque desde tarjeta SD en el NVIDIA Jetson reComputer J1010 flasheando el sistema JetPack en una tarjeta SD, de modo que la placa portadora pueda ejecutarse desde almacenamiento extraíble.
+title: Habilitar la tarjeta SD en NVIDIA Jetson reComputer J1010
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J101_Enable_SD_Card
 last_update:
@@ -22,7 +22,7 @@ El método consiste en flashear el SO NVIDIA JetPack a la tarjeta SD en la Placa
 
 Al principio, necesitamos encender el reComputer e ir al escritorio como se muestra a continuación:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/S.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/S.png" alt="Captura de pantalla S de configuración del controlador que habilita el soporte de tarjeta SD" /></div>
 
 
 ### Paso 1 . Clonar el repositorio
@@ -49,7 +49,7 @@ sed -i '17s#JETSON_COMPATIBLE#\"nvidia,p3449-0000-b00+p3448-0002-b00\"\, \"nvidi
 
 <!-- Así como esto.
 
-<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/change.png"/></div> -->
+<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/change.png" alt="Terminal que compila el código fuente del árbol de dispositivos jetson-sdmmc-overlay"/></div> -->
 
 Y luego compilamos el archivo que cambiamos para asegurarnos de que estén correctamente modificados.
 
@@ -96,7 +96,7 @@ Después de ejecutar estos comandos anteriores, deberíamos obtener una salida *
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -n "reComputer sdmmc"
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/fix01.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/fix01.png" alt="Diálogo de asignación de nombre del dispositivo que completa la instalación del controlador fix01" /></div>
 
 
 !!!Note
@@ -112,7 +112,7 @@ git clone https://github.com/limengdu/bootFromUSB
 
 Segundo, necesitamos asegurarnos de que la tarjeta SD esté en formato ext4, lo cual se puede ver visualmente en la herramienta "disk", si no está en ext4 necesitamos formatearla y cambiarla al formato ext4.
 
-<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png"/></div>
+<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" alt="Vista de disco 1 que muestra el dispositivo de tarjeta SD durante la instalación del controlador"/></div>
 
 Y luego, ir al directorio del script, ejecutar el siguiente comando así
 
@@ -137,7 +137,7 @@ Se supone que debemos cambiar la configuración en "/boot/extlinux/extlinux.conf
 
     **Antes del reinicio Modifica "/boot/extlinux/extlinux.conf" Después del reinicio ve "/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf"**
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" alt="Menú de configuración de arranque que selecciona la tarjeta SD como dispositivo de arranque"></div>
 
     !!!Note
         Nuestro archivo de configuración después de arrancar el sistema desde la tarjeta sd está en "/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf" y el archivo de configuración después de arrancar el sistema desde el emmc integrado está en "/boot/extlinux/extlinux.conf". Son los mismos archivos desde los cuales el dispositivo lee la configuración y elige dónde arrancar el sistema después del encendido, y las rutas relativas cambian cuando el sistema ha terminado de arrancar.
@@ -148,17 +148,17 @@ Se supone que debemos cambiar la configuración en "/boot/extlinux/extlinux.conf
 
     **Antes del reinicio Modifica "/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf" Después del reinicio ve "/boot/extlinux/extlinux.conf"**
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" alt="Ajustes de prioridad del dispositivo de arranque con la tarjeta SD habilitada"></div>
 
 Finalmente, encontramos que realmente funciona bien.
 
 - Arrancar desde emmc
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" alt="salida de terminal de lsblk que enumera los dispositivos de almacenamiento eMMC"></div>
 
 - Arrancar desde tarjeta sd
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png"></div> -->
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" alt="salida de terminal de lsblk que enumera los dispositivos de bloque de la tarjeta SD"></div> -->
 
 ## Más
 
@@ -167,7 +167,7 @@ Finalmente, encontramos que realmente funciona bien.
 Proporcionamos función de tarjeta SD en <a href="https://wiki.seeedstudio.com/es/install_NVIDIA_software_to_Jetson-101" target="_blank"><span>placa portadora reComputer J101</span></a>, que soporta Frecuencia CLK 48MHz. El CLK aquí está diseñado para lograr certificaciones (como CE/FCC). Si quieres aumentar CLK por ti mismo, puedes usar la instrucción a continuación.
 
 <div>
-  <p style={{}}><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank" /></p><div align="center"><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank"><img width={300} src="https://files.seeedstudio.com/wiki/seeed_logo/github.png" /></a></div><p />
+  <p style={{}}><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank" /></p><div align="center"><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank"><img width={300} src="https://files.seeedstudio.com/wiki/seeed_logo/github.png" alt="Página de GitHub para la configuración de velocidad de I/O de la tarjeta SD" /></a></div><p />
 </div>
 
 

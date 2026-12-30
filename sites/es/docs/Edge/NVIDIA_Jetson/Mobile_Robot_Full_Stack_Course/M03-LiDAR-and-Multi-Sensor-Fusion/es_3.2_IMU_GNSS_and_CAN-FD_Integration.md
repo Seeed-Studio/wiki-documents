@@ -1,5 +1,5 @@
 ---
-title: "3.2 Integración de sensores IMU, GPS y CAN-FD"
+title: "Integración de sensores IMU, GPS y CAN-FD en Jetson"
 description: "Curso integral de robótica móvil: 3.2 Integración de sensores IMU, GPS y CAN-FD"
 keywords:
   - reComputer

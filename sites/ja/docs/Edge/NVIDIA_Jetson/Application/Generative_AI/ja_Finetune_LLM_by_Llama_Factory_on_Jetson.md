@@ -1,6 +1,6 @@
 ---
-description: Jetson上でRivaとLlama2をデプロイする
-title: Llama-Factoryでファインチューニング
+description: Llama Factory を使って NVIDIA Jetson 上でローカルの大規模言語モデルをファインチューニングし、組み込み開発とエッジ推論向けのカスタムなプライベート AI ワークフローを実現します。
+title: NVIDIA Jetson 上で Llama Factory を使って LLM をファインチューニングする
 keywords:
   - reComputer
   - LLM
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/Finetune_LLM_on_Jetson/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" alt="Llama-Factory 紹介におけるコマンドライン実行出力" />
 </div>
 
 Llama-Factoryは、一般的な大規模言語モデル、データセット、ファインチューニング手法をサポートする非常に便利な大規模言語モデルファインチューニングツールを提供します。このプラットフォームを使用することで、プライベート大規模言語モデルを簡単にカスタマイズできます。
@@ -45,7 +45,7 @@ Llama-Factoryは、一般的な大規模言語モデル、データセット、�
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="前提条件用の Jetson AGX Orin 開発キット" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -87,7 +87,7 @@ reComputer run llama-factory
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" alt="Jetson ターミナルでの Llama-Factory コマンドの実行" />
 </div>
 
 その後、Webブラウザを開いてアドレスにアクセスし、WebUIを開くことができます：
@@ -102,14 +102,14 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" alt="Llama-Factory の学習を実行するターミナルコマンド" />
 </div>
 
 最後に、`start` ボタンをクリックしてトレーニングを開始します。
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" alt="ファインチューニングの学習進捗ログ" />
 </div>
 
 :::note
@@ -120,7 +120,7 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" alt="ファインチューニング後の学習結果の要約" />
 </div>
 
 ### ファインチューニングされたモデルのテスト
@@ -133,14 +133,14 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" alt="Llama-Factory でファインチューニング済みモデルを読み込み中" />
 </div>
 
 **ステップ2.** `Input` テキストボックスに中国語のプロンプトを入力し、`Submit` ボタンをクリックして、`Chatbot` テキストボックスで大規模言語モデルの出力結果を確認します。
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" alt="プロンプト応答でファインチューニング済みモデルをテスト" />
 </div>
 
 テスト結果から、ファインチューニングされたモデルがすでに中国語で人間と会話する能力を持っていることがわかります。モデルにより高度な能力を持たせたい場合は、より多様なファインチューニングデータセットを使用してモデルをトレーニングしてみてください！

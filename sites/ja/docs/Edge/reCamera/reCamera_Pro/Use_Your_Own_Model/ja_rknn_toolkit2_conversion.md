@@ -1,5 +1,5 @@
 ---
-description: ONNX モデルを reCamera Pro 用の RKNN 形式に変換し、代表的なキャリブレーションデータセットを使用して INT8 量子化モデルを作成します。
+description: ONNX モデルを reCamera Pro 向けの RKNN 形式に変換し、代表的なキャリブレーションデータセットを使用して INT8 量子化モデルを作成します。
 title: モデルの変換と量子化
 keywords:
   - reCamera
@@ -7,17 +7,18 @@ keywords:
   - RKNN
   - RKNN-Toolkit2
   - RV1126B
-  - モデル量子化
+  - モデルの量子化
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_rknn_model_conversion
 sku: 10003420
 sidebar_position: 4
+sidebar_label: 'RKNN-Toolkit2 による変換と量子化'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_rknn_model_conversion/
 createdAt: '2026-08-28'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # reCamera Pro 向けモデルの変換と量子化（RKNN-Toolkit2 使用）

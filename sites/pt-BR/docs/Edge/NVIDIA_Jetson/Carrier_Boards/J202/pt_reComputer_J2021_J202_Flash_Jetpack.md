@@ -1,6 +1,6 @@
 ---
-description: reComputerJ2021 | J202
-title: Placa Carrier J202
+description: O reComputer J202 é uma placa carrier Jetson para módulos Nano, Xavier NX e TX2 NX, com USB 3.2, slots M.2 Key E e Key M, RTC, CAN e GPIO de 40 pinos para a configuração do JetPack.
+title: Primeiros passos com a placa carrier Jetson reComputer J202
 keywords:
   - Edge
   - Jetson
@@ -22,7 +22,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 # Primeiros Passos com o reComputer J202
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/carrier_board-Photoroom.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/carrier_board-Photoroom.png" alt="Foto do produto da placa carrier reComputer J202"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -124,9 +124,9 @@ Como o Jetson Nano possui apenas uma faixa PCIe, se o módulo usar o Jetson Nano
 
 ## Visão Geral de Hardware
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/J202_1.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/J202_1.jpg" alt="Vista superior da placa carrier J202 com slot SoM e conectores"/></div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/J202_2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/J202_2.jpg" alt="Vista inferior da placa carrier J202 com furos de montagem e conectores"/></div>
 
 ## Módulo Suportado
 
@@ -173,7 +173,7 @@ Antes de podermos prosseguir para as etapas de instalação, precisamos garantir
       <th align="center">Descrição</th>
     </tr>
     <tr>
-      <td rowSpan={6}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/J202-b.png" /></div></td>
+      <td rowSpan={6}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/J202-b.png" alt="Localização do botão de recuperação FCREC da placa carrier J202" /></div></td>
       <td align="center">1</td>
       <td align="center">PWR BTN</td>
       <td align="center">7</td>
@@ -213,11 +213,11 @@ Antes de podermos prosseguir para as etapas de instalação, precisamos garantir
 
 **Passo 3.** Ligue o reComputer com o cabo DC 12V/5A à esquerda do reComputer e use um cabo Type-C para conectar o PC Host Linux à direita do reComputer.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ2021_J202_Flash_Jetpack.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ2021_J202_Flash_Jetpack.png" alt="Conexão em modo de recuperação do J202 com cabo USB-C ao host" /></div>
 
 **Passo 4.** Na tela do PC host Linux, podemos clicar com o botão direito do mouse para abrir um Terminal e inserir o comando `lsusb`. Quando o conteúdo retornado tiver `ID 0955:xxxx NVidia Corp.` nele, significa que sua Placa Carrier J202 está em modo force recovery e você pode prosseguir para as operações subsequentes.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5.png" alt="saída do lsusb mostrando NVIDIA APX após a recuperação" /></div>
 
 :::note
 
@@ -249,7 +249,7 @@ O NVIDIA SDK Manager é uma ferramenta tudo‑em‑um que agrupa softwares de de
  Neste tutorial, usaremos o sistema operacional Ubuntu 18.04 LTS no computador host e a versão do Jetpack a ser instalada é a 4.6.1 neste guia.
 :::
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" alt="Captura de tela do progresso da gravação da etapa 5.3 do SDK Manager" /></div>
 
 **Passo 1.**  Instalar o NVIDIA SDK Manager no PC Host Linux
 
@@ -274,10 +274,10 @@ Como já conectamos o reComputer J2021, haverá uma janela pop‑up para você s
 O reComputer J2021 está equipado com o **módulo NVIDIA Jetson Xavier 8GB**, então podemos escolher `Jetson Xavier NX` (a primeira opção).
 
 <!-- <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/select_target_device.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/select_target_device.png" alt="Tela de seleção do dispositivo de destino do SDK Manager" />
 </div> -->
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/1.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J202/1.png" alt="Tela de instalação do passo 1 do SDK Manager"/></div>
 
 :::info
 Observe que a interface de diferentes versões do SDK Manager pode variar ligeiramente. Escolha as opções apropriadas com base na sua situação real.
@@ -290,7 +290,7 @@ Existem mais seleções para você escolher na primeira tela:
 - No painel Target Operating System, podemos selecionar diferentes **sistemas operacionais** e **versões do JetPack**. Mas tenha cuidado com a versão do JetPack, diferentes módulos podem suportar tipos diferentes de JetPack, como `JetPack 4.6.1`, `JetPack 5.1.x` e assim por diante. Recomendamos **JetPack 4.6.1** aqui.
 - Em Additional SDKs, como o espaço de armazenamento da eMMC é de apenas 16GB, a memória ficará esgotada se instalarmos o DeepStream aqui.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" alt="Tela de configuração da etapa 7 do SDK Manager" /></div>
 
 Clique em Continue para prosseguir para a próxima etapa.
 
@@ -298,17 +298,17 @@ Clique em Continue para prosseguir para a próxima etapa.
 
 Em **Details and License**, você pode expandir os painéis de componentes do host e de componentes de destino para revisar os componentes que serão instalados no seu sistema.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" alt="Tela de seleção de componentes da etapa 8 do SDK Manager" /></div>
 
 Se você só precisa instalar o sistema, pode desmarcar o componente SDK.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" alt="Tela de seleção do dispositivo de destino da etapa 8.1 do SDK Manager" /></div>
 
 :::tip
 Ao escolher quais componentes instalar, você deve ficar de olho na capacidade usada. O tamanho da eMMC integrada é de apenas 16GB, portanto, aloque e use esse espaço com sabedoria de acordo com suas necessidades reais.
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" alt="Tela do contrato de licença da etapa 9 do SDK Manager" /></div>
 Após testes reais, resta apenas cerca de 500MB de espaço na eMMC depois de instalar o conjunto completo de componentes do SDK.
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" alt="Tela de progresso da instalação da etapa 10.1 do SDK Manager" /></div>
 Se você quiser verificar como resolver o problema de capacidade insuficiente, consulte:
 
 https://wiki.seeedstudio.com/pt-br/reComputer_Jetson_Series_Initiation/#q1-o-espaço-restante-no-emmc-no-recomputer-jetson-recebido-é-de-apenas-2gb-como-posso-resolver-o-problema-de-espaço-insuficiente .
@@ -316,7 +316,7 @@ https://wiki.seeedstudio.com/pt-br/reComputer_Jetson_Series_Initiation/#q1-o-esp
 
 Se você quiser que o SDK Manager baixe todos os arquivos para um local diferente do caminho padrão, vá para Download & Install Options localizado na parte inferior da tela e selecione o caminho que deseja usar.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" alt="Tela de status da gravação da etapa 11 do SDK Manager" /></div>
 
 Selecione Continue para prosseguir para a próxima etapa.
 
@@ -324,11 +324,11 @@ Selecione Continue para prosseguir para a próxima etapa.
 
 Antes de a instalação começar, o SDK Manager solicita que você insira sua senha `sudo`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" alt="Tela de saída do log de gravação da etapa 12 do SDK Manager" /></div>
 
 Depois de um tempo, será solicitado que configure o novo sistema para o nosso reComputer. Como forçamos manualmente a entrada no modo de recuperação, selecionamos `Manual setup: set the target to Force Recovery Mode via manual operations` aqui. Enquanto isso, escolhemos o **Pre-Config** padrão.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" alt="Tela de solução de erros da etapa 13 do SDK Manager" /></div>
 
 Depois disso, precisamos inserir o nome e a senha do nosso novo sistema Jetson no nosso reComputer; isso é definido por você mesmo.
 
@@ -336,7 +336,7 @@ Quando estiver pronto, clique em `Flash` para continuar.
 
 A tela mostra o progresso do download e da instalação do software. Aguarde pacientemente até a conclusão da instalação.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" alt="Tela de configuração de nova tentativa da etapa 14 do SDK Manager" /></div>
 
 **(Optional)Step 6.** Install the SDK components
 
@@ -344,7 +344,7 @@ Se você marcou a instalação do componente no **step 4** anterior, precisará 
 
 Depois de um momento, você verá uma nova janela aparecer no NVIDIA SDK Manager, informando que você precisa se conectar ao seu dispositivo via endereço IP. Isso significa que o sistema já foi instalado e a instalação dos componentes será continuada.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" alt="Tela de conexão do dispositivo da etapa 15 do SDK Manager" /></div>
 
 Neste caso, podemos **puxar o jumper para fora** e reiniciar o reComputer. Em seguida, precisamos conectar o reComputer a um monitor via HDMI, inserir a senha que você digitou no **step 4** e fazer login na interface principal.
 
@@ -352,11 +352,11 @@ Neste ponto, você precisa conectar o reComputer à mesma LAN que o PC host Linu
 
 Volte para o PC host Linux e insira o endereço IP que você acabou de obter. O NVIDIA SDK Manager tentará se conectar ao dispositivo Jetson e prosseguirá para concluir a instalação dos próximos componentes do SDK.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" alt="Tela de download do JetPack da etapa 16 do SDK Manager" /></div>
 
 Quando você vir a seguinte janela aparecer, a instalação foi concluída. Você pode começar a usar o Jetson ou continuar a seguir as etapas abaixo para concluir algumas configurações básicas do seu novo sistema.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" alt="Tela de conclusão da gravação da etapa 17 do SDK Manager" /></div>
 
 :::note
 Certifique-se de desconectar o jumper e sair do modo de recuperação forçada antes de ligar o sistema novamente.
@@ -371,11 +371,11 @@ Graças à liberdade de personalizar o BSP (NVIDIA Linux Driver Package), gravar
 
 No **Linux host PC**, precisamos abrir um navegador e acessar o <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>. Primeiro devemos verificar se a versão do Jetson Linux é compatível com o nosso módulo reComputer Jetson.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ2021_J202_Flash_Jetpack2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputerJ2021_J202_Flash_Jetpack2.png" alt="Diagrama de configuração de gravação do JetPack para J202" /></div>
 
 Depois de encontrar a versão correta, clique para ir à página de download. Localize e clique em "L4T Driver Package (BSP)" e "Sample Root Filesystem" para baixar os arquivos de driver. Os nomes dos arquivos são como `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` e `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk2.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk2.png" alt="Guia de gravação do SDK Manager da série Jetson" /></div>
 
 Como exemplo, escolhemos a versão NVIDIA L4T 35.1, pois ela está incluída como parte do JetPack 5.0.2 e oferece suporte ao módulo Jetson Xavier NX. Os nomes dos arquivos:
 
@@ -414,7 +414,7 @@ sudo ./apply_binaries.sh
 
 A saída deve ser semelhante a:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" alt="Tela de reinicialização após a gravação da etapa 18 do SDK Manager" /></div>
 
 **Step 3.**  Flash the System to reComputer
 
@@ -430,7 +430,7 @@ Se você usar o módulo Jetson nano, o comando de gravação será:
 sudo ./flash.sh jetson-nano-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="Tela de gravação bem-sucedida da etapa 19 do SDK Manager" /></div>
 
 :::note
 Gravar o L4T leva cerca de 10 minutos, ou mais em um computador host lento.
@@ -554,7 +554,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flash-jetpack.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flash-jetpack.png" alt="Captura de tela do terminal ao gravar o JetPack para o J202"/></div>
 
 :::note
 O comando de gravação pode ser executado por 2 a 10 minutos.
@@ -562,7 +562,7 @@ O comando de gravação pode ser executado por 2 a 10 minutos.
 
 **Etapa 4:** Conecte o J20 a um monitor usando o conector HDMI na placa e finalize a configuração inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Captura de tela do arquivo de configuração do JetPack 6 para J202"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -584,17 +584,17 @@ Há muitas causas para vários erros de instalação. Abaixo está uma lista de 
 
     b. Quando encontrar o componente com falha, clique no ícone de detalhes à direita de Install Error para ser redirecionado para a aba Terminal, que exibirá o erro exato.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/31.png" alt="Captura de tela do erro da etapa 31 de solução de problemas do SDK Manager" /></div>
 
 2. Se o erro estiver relacionado a um problema de ambiente, como um repositório apt corrompido ou pré-requisito ausente, tente corrigi-lo manualmente e clique no botão Retry Failed Items.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/32.png" alt="Captura de tela da conexão da etapa 32 de solução de problemas do SDK Manager" /></div>
 
 3. A repetição da instalação também está disponível de outras duas maneiras:
 
     a. Em **Flashing to eMMC with SDK Manager -- Step 3**, use o botão Repair/Uninstall para ir para a página Manage NVIDIA SDKs. Se necessário, expanda o SDK que está com status "Broken" e clique em Repair para a parte relevante (Host ou Target).
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/33.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/33.png" alt="Captura de tela de recuperação da etapa 33 de solução de problemas do SDK Manager" /></div>
 
 4. Em **Flashing to eMMC with SDK Manager -- Step 3**, selecione o SDK necessário e execute novamente a instalação.
 
@@ -606,11 +606,11 @@ O método de instalação pela linha de comando é relativamente simples e costu
 
 Se você encontrar o erro mostrado abaixo em **Flashing to eMMC with command-line -- Step 2**, provavelmente não conseguiu colocar a Jetson-202 Carrier Board em modo de recuperação forçada. Por favor, preste atenção especial: não entre no modo de recuperação forçada com a Jetson-202 Carrier Board ligada, pois isso não é válido.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/34.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/34.jpg" alt="Comandos de terminal para solucionar problemas de instalação da placa carrier J202" /></div>
 
 Se você não conseguir entrar no sistema em **Flashing to eMMC with command-line -- Step 3** e ficar travado na linha de comando exibida durante a inicialização, provavelmente você não saiu do modo de recuperação forçada. Da mesma forma, não é válido remover o jumper para sair do modo de recuperação forçada enquanto a Jetson-202 Carrier Board estiver ligada; tudo isso precisa ser feito enquanto o dispositivo estiver desligado.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/35.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/35.jpg" alt="Saída de comandos de solução de problemas de instalação da placa carrier J202" /></div>
 
 :::note
 Se for necessário mais espaço de armazenamento, podemos usar um cartão SD para expandir a capacidade ou gravar o sistema no cartão SD. Você pode consultar nossa solução recomendada [Flash System on SD card](/pt-br/J101_Enable_SD_Card)

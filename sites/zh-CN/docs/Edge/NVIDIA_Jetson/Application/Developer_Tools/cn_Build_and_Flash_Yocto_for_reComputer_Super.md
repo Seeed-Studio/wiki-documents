@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/cn/build_and_flash_yocto_for_recomputer_super/
 本示例使用 `seeed-image-jetson-development`。该镜像在目标端提供一个开发环境，包含 CUDA Toolkit 和 `nvcc`、CUDA/cuDNN/TensorRT/VPI/OpenCV 开发文件、构建和调试工具、NVIDIA 示例以及测试软件包。
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super Yocto 构建与烧录概览" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -129,7 +129,7 @@ Module SKU: 0000
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" alt="显示当前构建目录位置的终端输出" />
 </div>
 
 :::warning
@@ -152,7 +152,7 @@ Module SKU: 0000
 当四个阶段全部成功完成后，终端输出类似如下：
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" alt="reComputer Super 完整 Yocto 构建完成的终端输出" />
 </div>
 
 成功构建后，部署目录为：
@@ -172,7 +172,7 @@ seeed-image-jetson-development-recomputer-orin-super-j401.rootfs.tegraflash-tar.
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" alt="构建输出中显示的已生成 Yocto 镜像文件名" />
 </div>
 
 `.tegraflash-tar.zst` 文件是用于烧录的自包含压缩包。
@@ -257,7 +257,7 @@ Successfully finished
 Yocto 桌面应当从已烧录的 NVMe 硬盘启动：
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" alt="reComputer Super 首次启动时引导 Yocto 镜像" />
 </div>
 
 开发镜像允许以 `root` 用户在本地登录，初始密码为空。请立即设置密码：

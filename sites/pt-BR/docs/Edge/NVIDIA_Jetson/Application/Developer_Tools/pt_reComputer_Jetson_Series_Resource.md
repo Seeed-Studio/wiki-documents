@@ -1,5 +1,5 @@
 ---
-description: Recurso Jetson
+description: Os módulos e kits de desenvolvimento NVIDIA Jetson compartilham uma mesma pilha de software, com o SDK do JetPack, as bibliotecas CUDA-X e os drivers do Jetson Linux para desenvolvimento de IA na borda.
 title: Recurso Jetson
 keywords:
   - Borda

@@ -171,7 +171,7 @@ Why a kernel thread and not a busy-loop user process? User-space load is always 
 
 During the experiments, the interference thread keeps the target core pinned at 100% in jtop, while the other cores stay mostly idle:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png" alt="GPIO demo running under CPU3 load during test setup" /></div>
 
 ### Cyclictest Latency
 
@@ -195,7 +195,7 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 The image below shows an example run on the standard kernel: every thread's average latency stays between 8 and 21 µs — deceptively close to the real-time kernel — but the maximum latency spikes to 1,909 µs, more than **60 times** the real-time kernel's ceiling, with no way to predict when it happens:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="Cyclictest latency results for PREEMPT_RT kernel" /></div>
 
 The real-time kernel has a hard ceiling on the maximum latency: no matter how heavy the load gets, it never runs out of control. This determinism is exactly what a real-time kernel is for.
 
@@ -213,11 +213,11 @@ On the standard kernel, edges that fall inside the spinlock window are delayed o
 
 Standard kernel — the square wave distorts and stops whenever the spinlock is held:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png" alt="GPIO square wave jitter on standard kernel" /></div>
 
 Real-time kernel — a continuous square wave (time base 500 µs/div):
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png" alt="GPIO square wave jitter on realtime kernel" /></div>
 
 ### EtherCAT Servo Motor Control
 

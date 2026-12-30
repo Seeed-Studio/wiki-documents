@@ -31,7 +31,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_fisheye_surround_view_demo/
 
 {/* <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" alt="Jetson AGX Thor 上の 4 カメラ魚眼サラウンドビューデモ概要" />
 </div> */}
 
 <div class="video-container">
@@ -59,12 +59,12 @@ YOLO は **ターゲットがどこにあるか** に答えます。VLM は **�
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}} alt="Robotics J601 キャリアボードの入門概要"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}} alt="3MP GMSL2 190度魚眼カメラモジュール"/>
             </div>
         </td>
     </tr>
@@ -131,7 +131,7 @@ J601 上での GMSL 立ち上げについては、[Robotics J601 Hardware Interf
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" alt="Jetson AGX Thor 上の 4 台の魚眼カメラのハードウェア接続図" />
 </div>
 
 :::tip
@@ -220,7 +220,7 @@ http://<board-ip>:8787/
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" alt="Jetson 魚眼サラウンドビューデモのキャリブレーション Web UI" />
 </div>
 
 キャリブレーション UI は次の用途に使用します：

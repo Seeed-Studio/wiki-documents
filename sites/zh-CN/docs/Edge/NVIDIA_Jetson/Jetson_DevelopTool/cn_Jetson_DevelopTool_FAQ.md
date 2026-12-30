@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool 常见问题与故障排查技巧——涵盖刷机、SSH、VNC、网络共享等内容。
-title: 常见问题
+title: Jetson 开发工具常见问题：设备检测与恢复
 keywords:
   - reComputer
   - Jetson

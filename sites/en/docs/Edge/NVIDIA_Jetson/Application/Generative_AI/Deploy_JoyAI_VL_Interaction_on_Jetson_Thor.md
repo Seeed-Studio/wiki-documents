@@ -28,7 +28,7 @@ As of **July 7, 2026**, the upstream JoyAI-VL-Interaction repository states that
 
 <div align="center">
     <img width={900}
-     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" />
+     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" alt="JoyAI-VL system architecture diagram for Jetson Thor deployment" />
 </div>
 
 ## Prerequisites
@@ -51,12 +51,12 @@ This guide assumes that your Jetson Thor system is already flashed, boots normal
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Kit 3 hardware bundle for JoyAI-VL prerequisites on Jetson Thor" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="x10 USB camera for JoyAI-VL prerequisites on Jetson Thor" />
             </div>
         </td>
     </tr>
@@ -139,7 +139,7 @@ This script creates the shared virtual environment under `services/.venv` and in
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" alt="Terminal screenshot installing JoyAI-VL runtime environment on Jetson Thor" />
 </div>
 
 :::note
@@ -196,7 +196,7 @@ You can check the runtime logs in Terminal 2 using the following command:
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" alt="Terminal output launching minimal JoyAI stack on Jetson Thor" />
 </div>
 
 - Terminal3:
@@ -233,7 +233,7 @@ https://<jetson-thor-ip>:8099
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" alt="JoyAI-VL WebUI interface opened in browser on Jetson Thor" />
 </div>
 
 The WebUI uses a self-signed certificate by default, so your browser may show a certificate warning on the first visit. Accept the warning and continue.

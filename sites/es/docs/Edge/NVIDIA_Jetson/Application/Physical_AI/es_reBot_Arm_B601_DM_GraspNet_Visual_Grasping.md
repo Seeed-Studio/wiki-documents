@@ -29,7 +29,7 @@ Este wiki explica cómo desplegar la **demo de agarre visual reBot Arm B601-DM**
 La versión 1.0 de esta guía se centra en un despliegue fiable con un solo Jetson y en el flujo de operación diaria. La configuración predeterminada usa **Orbbec Gemini 2** como cámara RGB-D, **YOLO11n-seg TensorRT** para el filtrado de objetivos y **GraspNet** para la generación genérica de poses de agarre 6-DoF.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" alt="Vista frontal de la configuración de agarre visual GraspNet de reBot Arm B601-DM" />
 </div>
 
 <div class="table-center">
@@ -40,7 +40,7 @@ La versión 1.0 de esta guía se centra en un despliegue fiable con un solo Jets
   <tr>
     <td>
       <div style={{ textAlign: 'center' }}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} />
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} alt="paquete reBot Arm B601-DM con Jetson Thor para agarre visual GraspNet" />
       </div>
     </td>
   </tr>
@@ -391,7 +391,7 @@ http://<jetson_ip>:8090
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" alt="UI de demostración web de GraspNet basada en navegador para reBot Arm B601-DM" />
 </div>
 
 Utiliza el modo de vista previa para confirmar el flujo de la cámara, las detecciones de YOLO, el filtrado de objetivos y la generación de puntos de agarre. Haz clic en el control de inferencia o actualización en la interfaz Web para actualizar la vista previa de GraspNet.

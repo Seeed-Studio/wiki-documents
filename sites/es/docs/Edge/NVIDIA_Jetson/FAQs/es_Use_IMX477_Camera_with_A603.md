@@ -1,5 +1,5 @@
 ---
-description: usar cámara IMX477 con placa portadora A603 Jetson
+description: Use la cámara IMX477 de 12.3MP con la placa portadora A603 Jetson descargando el paquete de controladores y volviendo a flashear JetPack para habilitar la entrada de cámara.
 title: Usar Cámara IMX477 con Placa Portadora A603 Jetson
 keywords:
   - reComputer
@@ -37,7 +37,7 @@ Después de que se complete el flasheo del sistema, conecta la cámara CSI y usa
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="Módulo de cámara IMX477 conectado a la placa portadora Jetson A603 en Jetpack 6.0" /></div>
 
 
 ## Jetpack 6.2

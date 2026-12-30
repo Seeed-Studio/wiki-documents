@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/cn/rtl8822ce_wireless_module_for_jetson/
 ---
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png" alt="用于 Jetson 载板的 RTL8822CE 无线 NIC 模块"/>
 </div>
 
 
@@ -108,7 +108,7 @@ RTL8822CE 是一款紧凑的双频 WLAN+蓝牙组合 M.2 卡，集成了带有 P
 步骤 2. 将无线模块插入 M.2 Key E 端口。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg" alt="已连接到 Jetson 硬件的 RTL8822CE 无线模块"/>
 </div>
 
 ## 配置无线模块
@@ -116,7 +116,7 @@ RTL8822CE 是一款紧凑的双频 WLAN+蓝牙组合 M.2 卡，集成了带有 P
 我们可以直接访问 Jetson 桌面，通过 `Settings` --> `WiFi` 连接到 wifi 网络。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png" alt="Jetson 桌面 WiFi 连接界面，正在选择 RTL8822CE 网络"/>
 </div>
 
 我们也可以通过 `Settings` --> `Bluetooth` 配置蓝牙。
@@ -125,7 +125,7 @@ RTL8822CE 是一款紧凑的双频 WLAN+蓝牙组合 M.2 卡，集成了带有 P
 此外，我们可以通过命令行配置无线模块，例如使用 `bluetoothctl` 命令配置蓝牙设备。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="配备 RTL8822CE 的 reComputer J401 蓝牙测试界面"/>
 </div>
 
 :::

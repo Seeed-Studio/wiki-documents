@@ -1,5 +1,5 @@
 ---
-description: reComputer Robotics J50 Mini 入門ガイド
+description: reComputer Robotics J50 Mini は NVIDIA Jetson AGX Orin 32GB または 64GB、128GB NVMe SSD、8 チャネル GMSL ボードを採用し、コンパクトなエッジ AI ロボティクス開発に対応します。
 title: reComputer Robotics J50 Mini 入門ガイド
 keywords:
   - reComputer Robotics
@@ -241,7 +241,7 @@ Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマ
 **ステップ 1.** **REC** ボタンを押し続けます。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" alt="強制リカバリーモードに入るための reComputer Mini J501 書き込みインターフェース 2" />
 </div>
 
 **ステップ 2.** 電源ケーブルを接続してキャリアボードの電源を入れ、その後 **REC** ボタンを離します。
@@ -249,7 +249,7 @@ Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマ
 **ステップ 3.** USB Type-C データ転送ケーブルで、ボードを Ubuntu ホスト PC に接続します。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" alt="強制リカバリーモードに入るための reComputer Mini J501 書き込みインターフェース 1" />
 </div>
 
 **ステップ 4.** Linux ホスト PC でターミナルウィンドウを開き、`lsusb` コマンドを入力します。使用している Jetson SoM に応じて、返された内容に次のいずれかの出力が含まれていれば、ボードは強制リカバリーモードになっています。
@@ -260,7 +260,7 @@ Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマ
 以下の画像は AGX Orin 32GB の例です:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="reComputer J501 が Force Recovery Mode であることを確認する lsusb の出力"/>
 </div>
 
 </details>
@@ -286,7 +286,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="mfi_recomputer-mini-agx-orin-32g-j501 ビルドディレクトリ向けターミナル cd コマンド"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -295,7 +295,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **ステップ 3:** reComputer Robotics J50 Mini を HDMI でディスプレイに接続し、初期システム設定を完了します:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Mini J501 AGX Orin 32G 用の JetPack 6 設定ファイル"/>
 </div>
 
 :::info

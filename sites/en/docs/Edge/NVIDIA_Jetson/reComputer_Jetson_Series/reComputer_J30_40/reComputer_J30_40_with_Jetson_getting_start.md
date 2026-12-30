@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack to reComputer J4012 (J401 carrier board)
+description: "reComputer J30/40 with Jetson Orin delivers up to 100 TOPS AI performance, includes a production module, heatsink, power adapter, and preinstalled Jetpack 5.1.3."
 title: Getting start with reComputer J30/40
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-title: "6.3 動的障害物回避と歩行者予測"
+title: "NVIDIA Jetson の動的障害物回避と歩行者予測"
 description: "移動ロボットフルスタックコース：6.3 動的障害物回避と歩行者予測"
 keywords:
   - reComputer

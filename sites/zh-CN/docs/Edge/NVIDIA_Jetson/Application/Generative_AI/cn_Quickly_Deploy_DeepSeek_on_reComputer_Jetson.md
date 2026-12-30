@@ -25,7 +25,7 @@ DeepSeek是一个前沿的AI模型套件，针对效率、准确性和实时处�
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" alt="用于在 reComputer Jetson 上部署模型的 DeepSeek 标志" />
 </div>
 
 本wiki提供了在reComputer Jetson设备上部署[DeepSeek](https://www.deepseek.com/)模型的分步指南，用于在边缘进行高效的AI推理。
@@ -41,7 +41,7 @@ DeepSeek是一个前沿的AI模型套件，针对效率、准确性和实时处�
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="reComputer J4012 Jetson AI 模块产品视图" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -71,7 +71,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" alt="安装 Ollama 推理引擎的终端命令" />
 </div>
 
 此脚本将自动下载并在您的系统上设置Ollama，为AI应用程序提供无缝的本地推理。
@@ -82,7 +82,7 @@ Ollama现在支持DeepSeek模型的各种版本，允许我们根据需要部署
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" alt="正在拉取或运行 DeepSeek 模型的 Ollama 终端会话" />
 </div>
 
 ```bash
@@ -93,7 +93,7 @@ ollama run deepseek-r1
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" alt="在 Ollama 中加载 DeepSeek 模型的终端输出" />
 </div>
 
 ## 效果演示

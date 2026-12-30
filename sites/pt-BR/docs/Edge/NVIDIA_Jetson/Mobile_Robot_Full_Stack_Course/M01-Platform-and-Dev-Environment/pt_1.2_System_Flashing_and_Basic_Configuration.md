@@ -1,5 +1,5 @@
 ---
-title: "1.2 Gravação do JetPack e configuração básica"
+title: "Gravação do sistema Jetson JetPack 6.2 e configuração básica"
 description: "Curso completo de robótica móvel: 1.2 Gravação do JetPack e configuração básica"
 keywords:
   - reComputer

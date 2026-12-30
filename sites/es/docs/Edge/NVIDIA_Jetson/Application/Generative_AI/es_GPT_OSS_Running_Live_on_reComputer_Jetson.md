@@ -26,7 +26,7 @@ Esto es mucho más que un simple ejercicio de portabilidad técnica: es una expl
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" alt="Descripción general de la implementación de GPT-OSS en ejecución en reComputer Jetson" />
 </div>
 
 La serie [NVIDIA Jetson](https://www.seeedstudio.com/tag/nvidia.html) se destaca como una plataforma de computación de borde premier, reconocida por su excepcional eficiencia energética y factor de forma compacto. Mientras tanto, [GPT-OSS-20B](https://github.com/openai/gpt-oss) representa la vanguardia de los modelos de lenguaje grandes de código abierto disponibles gratuitamente. Su convergencia no solo muestra el potencial sin explotar de los dispositivos de borde, sino que también pionera nuevas posibilidades para aplicaciones de IA sin conexión.
@@ -43,7 +43,7 @@ En esta wiki, lograremos las siguientes tareas usando el [reComputer Super J4012
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" alt="Dispositivo reComputer Jetson y requisitos previos para ejecutar GPT-OSS" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -79,7 +79,7 @@ Después de la compilación, todos los archivos ejecutables para llama.cpp se ge
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" alt="Comandos de terminal que instalan llama.cpp en reComputer Jetson" />
 </div>
 
 :::note
@@ -92,7 +92,7 @@ Paso 1. Descarga el [GPT-OSS-20B](https://huggingface.co/openai/gpt-oss-20b/tree
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" alt="Descarga de archivos del modelo GPT-OSS a reComputer Jetson" />
 </div>
 
 Paso 2. Instala las dependencias requeridas para la conversión del modelo.
@@ -132,7 +132,7 @@ Por favor reemplaza la ruta del modelo según sea necesario.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" alt="Terminal que inicia la inferencia de GPT-OSS con el servidor llama.cpp" />
 </div>
 
 ## Inferencia con WebUI (Opcional)
@@ -154,14 +154,14 @@ Una vez que la configuración esté completa, deberías ver logs similares a est
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" alt="Interfaz de Open WebUI ejecutándose en reComputer Jetson para GPT-OSS" />
 </div>
 
 Luego, abre tu navegador y navega a `http://<ip-del-jetson>:8080` para lanzar Open WebUI.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" alt="Ventana del navegador que muestra el chat de Open WebUI para GPT-OSS" />
 </div>
 
 :::info
@@ -172,7 +172,7 @@ Ve a ⚙️ Configuración de Administrador → Conexiones → Conexiones OpenAI
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" alt="Selector de modelos de Open WebUI configurado en GPT-OSS" />
 </div>
 
 

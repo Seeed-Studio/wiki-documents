@@ -1,5 +1,5 @@
 ---
-description: Uso de la Interfaz de Hardware Industrial de reServer
+description: Los sistemas reServer Industrial J30/J40 Jetson usan 2 bahías SATA de 2.5 pulgadas, cinco puertos Ethernet, RS232/422/485, CAN, USB3.1 y DI/DO aislados para análisis de vídeo sin ventilador.
 title: Uso de la Interfaz de Hardware Industrial de reServer
 keywords:
   - reServer
@@ -19,9 +19,9 @@ import TabItem from '@theme/TabItem';
 
 # Uso del Hardware e Interfaces
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="Archivo 2: descripción general del uso de hardware e interfaces de reServer"/></div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="Archivo 3: etiquetas de puertos de uso de hardware e interfaces de reServer"/></div>
 
 reServer Industrial incorpora 2 bahías para unidades SATA HDD/ SSD de 2,5" para almacenar fácilmente cientos de grabaciones de vídeo locales en una aplicación de análisis de vídeo. También permite múltiples opciones de conectividad, incluyendo 5 puertos Ethernet RJ-45, 1 RS232/422/485, 4 DI/DO aislados, 1 CAN, 4× USB3.1. El diseño sin ventilador con opciones de montaje versátiles permite el despliegue de -20 a 60 ℃, lo que es ideal para entornos más duros y cargas más pesadas.
 
@@ -49,7 +49,7 @@ En primer lugar, es mejor desmontar la carcasa exterior para acceder a todas las
 
 Hay 5 puertos Ethernet en el reServer Industrial con especificación de 10/100/1000Mbps y 4 de ellos están clasificados como PSE 802.3 af 15 W donde puedes conectar directamente cámaras PoE a estos puertos (LAN1-LAN4). Estos están conectados a través de un módulo PCIe a Ethernet (LAN7430-I/Y9X). Sin embargo, el puerto Ethernet restante (LAN0) en el lado más a la izquierda solo se utiliza para conectarse a un router para internet.
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="Archivo 5: primer plano del conector RJ45 Gigabit Ethernet de reServer"/></div>
 
 Hay 2 LED (verde y amarillo) en cada puerto Ethernet que indican lo siguiente
 
@@ -133,7 +133,7 @@ Hay 2 LED (verde y amarillo) en cada puerto Ethernet que indican lo siguiente
 
 reServer Industrial es compatible con 2 HDD/SSD SATA de 2,5" y viene con conectores tanto de datos como de alimentación SATA. Puedes conectar a HDD/ SSD de la siguiente manera
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg" alt="Archivo 23: conectores SATA e interfaz de almacenamiento de reServer"/></div>
 
 ### Uso
 
@@ -143,7 +143,7 @@ Después de que el sistema se inicie, puedes verificar las unidades SATA conecta
 lsblk
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png" alt="Archivo 28: salida de terminal del comando de uso SATA de reServer"/></div>
 
 ## RTC
 
@@ -155,13 +155,13 @@ reServer Industrial está equipado con 2 formas diferentes de conectarse a una b
 
 Conecta una **batería de botón CR1220 de 3V** al zócalo RTC en la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la batería esté orientado hacia arriba
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg" alt="Archivo 6: diagrama de interfaces de la descripción general de conexión de reServer"/></div>
 
 - Método 2:
 
 Conecta una **batería de botón CR2302 de 3V con conector JST** al zócalo JST de 2 pines y 1.25mm en la placa como se muestra a continuación
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg" alt="Archivo 7: esquema de cableado de la descripción general de conexión de reServer"/></div>
 
 ### Uso
 
@@ -171,7 +171,7 @@ Conecta una **batería de botón CR2302 de 3V con conector JST** al zócalo JST 
 
 - **Paso 3:** En el Escritorio de Ubuntu, haz clic en el menú desplegable en la esquina superior derecha, navega a `Settings > Date & Time`, conéctate a una red mediante un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha y hora automáticamente
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="Archivo 13: captura de pantalla de la salida del comando de uso de reServer"/></div>
 
 :::note
 Si no te has conectado a internet mediante Ethernet, puedes configurar manualmente la fecha y hora aquí
@@ -185,7 +185,7 @@ sudo hwclock
 
 Verás una salida similar a la siguiente, que no es la fecha y hora correctas
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="Archivo 14: captura de pantalla de la terminal de configuración de uso de reServer"/></div>
 
 - **Paso 5:** Cambia la hora del reloj de hardware a la hora actual del reloj del sistema introduciendo el siguiente comando
 
@@ -273,11 +273,11 @@ Si quieres retirar el SSD incluido e instalar uno nuevo, puedes seguir los pasos
 
 - **Paso 1:** Retira el tornillo del SSD preinstalado
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg" alt="Archivo 8: foto de hardware de la descripción general de conexión de reServer"/></div>
 
 - **Paso 2:** Retira el SSD deslizándolo fuera del conector SSD
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg" alt="Archivo 9: diagrama de disposición de cables de la descripción general de conexión de reServer"/></div>
 
 - **Paso 3:** Inserta un nuevo SSD y vuelve a apretar el tornillo
 
@@ -310,19 +310,19 @@ Actualmente esta placa es compatible con los módulos EC25EUXGA y EC20CEHCLG.
 
 - **Paso 2:** Retira el separador incluido. Este separador solo es necesario si estás utilizando la interfaz M.2 Key B
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg" alt="Archivo 10: diagrama de descripción general de la conexión del módulo 4G de reServer"/></div>
 
 - **Paso 3:** Inserta el módulo 4G en la ranura mini PCIe, utiliza los tornillos preinstalados y atorníllalos en los 2 orificios para fijar el módulo 4G en su lugar
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg" alt="Archivo 11: disposición de conexión de SIM y antena del módulo 4G de reServer"/></div>
 
 - **Paso 4:** Conecta una antena al conector de antena etiquetado como **MAIN**. Aquí necesitas usar un conector IPEX
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg" alt="Archivo 12: foto de la conexión de hardware del módulo 4G de reServer"/></div>
 
 - **Paso 5:** Inserta una tarjeta nano SIM con capacidad 4G en la ranura SIM de la placa asegurándote de que la superficie dorada de la tarjeta SIM mire hacia arriba. Inserta la tarjeta hasta el fondo para que rebote después de golpear el muelle interno y quede bloqueada en su lugar.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="Archivo 13: salida de terminal de la descripción general de la conexión del módulo 4G de reServer"/></div>
 
 :::note
 Si quieres retirar la tarjeta SIM, empuja la tarjeta hacia dentro hasta golpear el muelle interno para que la SIM salga de la ranura
@@ -330,7 +330,7 @@ Si quieres retirar la tarjeta SIM, empuja la tarjeta hacia dentro hasta golpear 
 
 - **Paso 6:** Añade un jumper entre los pines **SIM_MUX_SEL** y **GND** en el **Header J8 (Control and UART)**
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg" alt="Archivo 14: captura de pantalla del comando de descripción general de la conexión del módulo 4G de reServer"/></div>
 
 - **Paso 6:** Enciende la placa
 
@@ -351,7 +351,7 @@ echo 1 > value
 
 Para el módulo EC25, el LED2 se encenderá en verde tan pronto como la placa se inicie. Para el módulo EC20, el LED2 se encenderá en verde después de reiniciar el módulo como se explicó anteriormente
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="Archivo 15: terminal de comandos AT de marcación de prueba del módulo 4G de reServer"/></div>
 
 - **Paso 2:** Instala minicom
 
@@ -370,11 +370,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **Paso 5:** Introduce el comando **"AT"** y pulsa intro. Si ves la respuesta "OK", el módulo 4G está funcionando correctamente
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="Archivo 22: salida del comando de marcación de prueba del módulo 4G de reServer"/></div>
 
 - **Paso 6:** Introduce el comando **"ATI"** para comprobar la información del módulo
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="Archivo 23: salida de éxito de la prueba de marcación del módulo 4G de reServer"/></div>
 
 - **Paso 7:** Para probar el módulo, introduce el siguiente comando para llamar a otro número de teléfono
 
@@ -384,7 +384,7 @@ ATD<phone_number>;
 
 Y verás la siguiente salida
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg" alt="Archivo 24: captura de pantalla de la configuración de la prueba de marcación del módulo 4G de reServer"/></div>
 
 Si el número de teléfono introducido puede recibir la llamada, el módulo está funcionando como se espera
 
@@ -400,7 +400,7 @@ Si estás utilizando el módulo EC25, sigue los pasos siguientes
 AT+CGDCONT=1,"IP","YOUR_APN"
 ```
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg" alt="Archivo 89: salida del comando de conexión a internet del módulo 4G de reServer"/></div>
 
 Si la conexión es correcta, debería mostrar **OK** como puedes ver en la imagen anterior
 
@@ -416,7 +416,7 @@ Ahora perderás la conexión con el módulo 4G en los terminales serie
 
 - **Paso 4:** Escribe **ifconfig** y verás una dirección IP en la interfaz **usb0**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png" alt="Archivo 93: captura de pantalla del estado de conexión a internet del módulo 4G de reServer"/></div>
 
 - **Paso 5:** Puedes intentar hacer ping a un sitio web como se indica a continuación para comprobar si hay conectividad a Internet
 
@@ -424,7 +424,7 @@ Ahora perderás la conexión con el módulo 4G en los terminales serie
 ping -I usb0 www.bing.com -c 5
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png" alt="Archivo 94: salida de terminal de la conexión a internet del módulo 4G de reServer"/></div>
 
 ##### Módulo EC20
 
@@ -448,11 +448,11 @@ AT+CGDCONT=1,"IP","YOUR_APN"
 
 - **Paso 6:** Escribe **ifconfig** y verás una dirección IP en la interfaz **usb1**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg" alt="Archivo 90: resultado de la prueba de conexión a internet del módulo 4G de reServer"/></div>
 
 - **Paso 7:** Puedes intentar hacer ping a una URL como se indica a continuación para comprobar si hay conectividad a Internet
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png" alt="Archivo 92: configuración de conexión a internet del módulo 4G de reServer"/></div>
 
 #### Uso del módulo 4G - Conectarse al GPS
 
@@ -495,11 +495,11 @@ Actualmente esta placa es compatible con el módulo WM1302 SPI. Puedes usar la [
 
 - **Paso 2:** Inserta el módulo LoRa en la ranura mini PCIe y utiliza los tornillos preinstalados y atorníllalos en los 2 orificios para fijar el módulo LoRa en su lugar
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg" alt="Archivo 16: diagrama de descripción general de la conexión del módulo LoRa de reServer"/></div>
 
 - **Paso 3:** Conecta una antena al conector de antena. Aquí necesitas usar un conector IPEX
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg" alt="Archivo 17: disposición de conexión de antena y hardware del módulo LoRa de reServer"/></div>
 
 :::note
 Asegúrate de que no haya ningún jumper entre los pines **SIM_MUX_SEL** y **GND** en el **Header J8 (Control and UART)**. Este jumper solo es necesario cuando se utilizan módulos 4G
@@ -519,7 +519,7 @@ i2cdetect -r -y 7
 
 Si ves la siguiente salida, el sistema ha detectado el módulo
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png" alt="Archivo 29: salida de terminal del comando de prueba RF LoRa de reServer"/></div>
 
 - **Paso 2:** Introduce los siguientes comandos para compilar y construir la herramienta de transmisión de señales LoRa
 
@@ -534,7 +534,7 @@ sudo ./test_loragw_hal_tx -r 1250 -m LORA -f 867.1 -s 12 -b 125 -n 1000 -z 100 -
 
 Si ves el siguiente resultado y el LED del módulo LoRa se vuelve ROJO, significa que el módulo está transmitiendo señales RF correctamente
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg" alt="Archivo 78: captura de pantalla de la configuración de prueba RF LoRa de reServer"/></div>
 
 Para dejar de transmitir, puedes pulsar **CTRL + C** en el teclado.
 
@@ -571,31 +571,31 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 Después de ejecutar el comando anterior, verás la siguiente salida con la última línea mostrando la información del **concentrator EUI**. Por favor guarda esta información porque la usaremos más tarde al configurar la gateway con TTN
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg" alt="Archivo 79: diagrama de conexión de hardware del módulo USB EU868 de reServer"/></div>
 
 - **Paso 3:** Visita [este enlace](https://console.cloud.thethings.network) para entrar en la consola de TTN y selecciona la región de tu preferencia
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png" alt="Diagrama 1 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 4:** Inicia sesión si ya tienes una cuenta, o regístrate para una nueva cuenta si aún no tienes una
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png" alt="Diagrama 2 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 5:** Haz clic en **Go to gateways**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png" alt="Diagrama 3 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 6:** Haz clic en **+ Register gateway**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png" alt="Diagrama 4 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 7:** Introduce el **Concentrator EUI** que obtuviste antes dentro de la sección **Gateway EUI** y haz clic en **Confirm**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg" alt="Diagrama 5 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 8:** Introduce el **Frequency plan** de acuerdo con el módulo LoRa que estés utilizando. Aquí estamos usando la versión US915 del módulo y por lo tanto hemos seleccionado **United Stated 902-928 MHz, FSB 2 (used by TTN)**. Después de eso haz clic en **Register gateway**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg" alt="Diagrama 6 de conexión del módulo USB EU868 de reServer"/></div>
 
 :::note
 El **Gateway ID** se ha rellenado automáticamente por ti. Sin embargo, puedes cambiarlo a lo que prefieras. **Gateway name** no es obligatorio de rellenar. Sin embargo, también puedes rellenarlo según tu preferencia
@@ -603,7 +603,7 @@ El **Gateway ID** se ha rellenado automáticamente por ti. Sin embargo, puedes c
 
 - **Paso 9:** Toma nota de la **Gateway Server Address** en la página principal de la gateway
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg" alt="Diagrama 7 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 9:** En la reTerminal Industrial, edita el archivo **global_conf_json** que usamos junto con el comando **lora_pkt_fwd**. Aquí necesitas cambiar las opciones **gateway_ID**, **server_address**, **serv_port_up** y **serv_port_down** como se indica a continuación
 
@@ -612,7 +612,7 @@ El **Gateway ID** se ha rellenado automáticamente por ti. Sin embargo, puedes c
   - serv_port_up: 1700
   - serv_port_down: 1700
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png" alt="Diagrama 8 de conexión del módulo USB EU868 de reServer"/></div>
 
 - **Paso 10:** Vuelve a ejecutar el packet forwarder
 
@@ -622,7 +622,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.US915
 
 Si ves la siguiente salida, significa que el dispositivo se ha conectado correctamente con TTN
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg" alt="Diagrama 9 de conexión del módulo USB EU868 de reServer"/></div>
 
 ## M.2 Key B
 
@@ -634,19 +634,19 @@ reServer Industrial viene con un conector M.2 Key B que soporta módulos 4G y 5G
 
 - **Paso 2:** Asegúrate de que el separador esté en su lugar y luego retira el tornillo superior del separador
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg" alt="Diagrama 1 de descripción general de la conexión del módulo 5G de reServer"/></div>
 
 - **Paso 2:** Inserta el módulo 5G en la ranura M.2 Key B y atornilla el tornillo del separador para fijar el módulo 5G en su lugar (hablar sobre el separador)
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg" alt="Diagrama 2 de descripción general de la conexión del módulo 5G de reServer"/></div>
 
 - **Paso 3:** Conecta 4 antenas a los conectores de antena del módulo. Aquí necesitas usar un conector IPEX 4
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg" alt="Diagrama 3 de descripción general de la conexión del módulo 5G de reServer"/></div>
 
 - **Paso 4:** Inserta una tarjeta nano SIM habilitada para 5G en la ranura de la tarjeta SIM de la placa asegurándote de que la superficie dorada de la tarjeta SIM esté hacia abajo. Aquí inserta la tarjeta hasta el fondo para que rebote después de golpear el muelle interno y quede bloqueada en su lugar.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="Diagrama 4 de descripción general de la conexión del módulo 5G de reServer"/></div>
 
 :::note
 Si quieres retirar la tarjeta SIM, empuja la tarjeta hacia dentro para golpear el muelle interno de modo que la SIM salga de la ranura
@@ -702,7 +702,7 @@ Cuando se utiliza el módulo 5G SIM8202G-M2, el módulo no se iniciará automát
 
 Una vez que lo anterior se ejecute, el LED2 se encenderá en verde
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="Captura de pantalla 1 del terminal de marcación de prueba del módulo 5G de reServer"/></div>
 
 - **Paso 2:** Instala minicom
 
@@ -719,11 +719,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **Paso 4:** Introduce el comando **"AT"** y pulsa intro. Si ves la respuesta "OK", el módulo 5G está funcionando correctamente
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png" alt="Captura de pantalla 2 del terminal de marcación de prueba del módulo 5G de reServer"/></div>
 
 - **Paso 6:** Introduce el comando **"ATI"** para comprobar la información del módulo
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png" alt="Captura de pantalla 3 del terminal de marcación de prueba del módulo 5G de reServer"/></div>
 
 - **Paso 7:** Para probar el módulo, introduce el siguiente comando para llamar a otro número de teléfono
 
@@ -733,7 +733,7 @@ ATD<phone_number>;
 
 Y verás la siguiente salida
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png" alt="Captura de pantalla 4 del terminal de marcación de prueba del módulo 5G de reServer"/></div>
 
 ### Uso del módulo 5G - Conectarse a Internet
 
@@ -743,7 +743,7 @@ Próximamente
 
 reServer Industrial soporta 4 canales de entrada digital y 4 canales de salida digital, todos los cuales están ópticamente aislados para proteger eficazmente la placa principal de picos de tensión u otras perturbaciones eléctricas. También hay una interfaz CAN en este mismo conector que trataremos más adelante en este wiki
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png" alt="Descripción general de la conexión de la interfaz DI/DO de reServer"/></div>
 
 ### Tabla de asignación de pines DI/ DO
 
@@ -856,7 +856,7 @@ reServer Industrial soporta 4 canales de entrada digital y 4 canales de salida d
 
 Puedes realizar la conexión para DI siguiendo el diagrama de abajo. Es mejor añadir una resistencia en serie para la línea DI. Aquí hemos probado con una resistencia de 4,7kΩ conectada al pin DI1.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png" alt="Descripción general de la conexión DI de reServer con bloque de terminales"/></div>
 
 ### Uso para DI
 
@@ -902,7 +902,7 @@ gpioinfo gpiochip0
 ```
 Encuentra el **line offset** correspondiente según el número BGA. El **line offset** de DI1 es `105`.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg" alt="Salida de prueba de terminal del uso de DI de reServer"/></div>
 
 
 :::note
@@ -925,7 +925,7 @@ El formato del comando es el siguiente `sudo gpioset <gpiochip> <line>`.
 
 Puedes realizar la conexión para DO siguiendo el diagrama de abajo. Es mejor añadir una resistencia en serie para la línea DO. Aquí hemos probado con una resistencia de 4.7kΩ
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png" alt="Descripción general de la conexión DO de reServer con bloque de terminales"/></div>
 
 ### Uso para DO
 
@@ -969,7 +969,7 @@ gpioinfo gpiochip0
 ```
 Encuentra el **line offset** correspondiente según el número BGA. El **line offset** de DO1 es `51`.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg" alt="Salida de prueba de terminal del uso de DO de reServer"/></div>
 
 
 
@@ -1003,7 +1003,7 @@ Nota: La interfaz CAN utiliza una fuente de alimentación aislada, lo que signif
 
 Para probar e interconectarse con el bus CAN, conecta un adaptador USB a CAN a los conectores CAN de la placa como se muestra a continuación
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png" alt="Descripción general de la conexión del adaptador USB a CAN de reServer"/></div>
 
 Aquí hemos utilizado el [USB to CAN Analyzer Adapter with USB Cable](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) disponible en nuestro Bazaar.
 
@@ -1023,23 +1023,23 @@ sudo ip link set can0 up
 
 - **Paso 4:** Escribe **ifconfig** en el terminal y verás que la interfaz CAN está habilitada
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="Captura de pantalla 1 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 5:** Abre el software CAN que has instalado antes. En este caso, abriremos el software que instalamos según el adaptador CAN que estamos utilizando
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="Captura de pantalla 2 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 6:** Conecta el adaptador USB a CAN al PC y abre el **Device Manager** buscándolo en la barra de búsqueda de Windows. Ahora verás el adaptador conectado bajo **Ports (COM & LPT)**. Toma nota del puerto serie que aparece aquí. Según la imagen de abajo, el puerto serie es **COM9**
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="Captura de pantalla 3 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 7:** Abre el software CAN, haz clic en **Refresh** junto a la sección **COM**, haz clic en el menú desplegable y selecciona el puerto serie según el adaptador conectado. Mantén **COM bps** por defecto y haz clic en **Open**
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="Captura de pantalla 4 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 8:** Mantén **Mode** y **CAN bps** por defecto, cambia **Type** a **Standard frame** y haz clic en **Set and Start**
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="Captura de pantalla 5 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 9:** En el reServer Industrial, ejecuta el siguiente comando para enviar una señal CAN al PC
 
@@ -1049,7 +1049,7 @@ cansend can0 123#abcdabcd
 
 Ahora verás la señal anterior recibida por el software como se muestra a continuación
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="Captura de pantalla 6 del uso del adaptador USB a CAN de reServer"/></div>
 
 - **Paso 10:** En el reServer Industrial, ejecuta el siguiente comando para esperar a recibir señales CAN desde el PC
 
@@ -1059,11 +1059,11 @@ candump can0 &
 
 - **Paso 11:** En el software CAN, haz clic en **Send a single frame**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="Captura de pantalla 7 del uso del adaptador USB a CAN de reServer"/></div>
 
 Ahora verás que es recibido por el reServer Industrial como se indica a continuación
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="Adaptador USB a CAN conectado a reServer Industrial para el uso de CAN"/></div>
 
 #### Descripción general de la conexión con reTerminal DM
 
@@ -1071,7 +1071,7 @@ Si tienes acceso a un [reTerminal DM](https://www.seeedstudio.com/reTerminal-DM-
 
 Consulta la imagen de abajo para conectar reServer Industrial y reTerminal DM mediante CAN
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png" alt="Descripción general de la conexión de reServer Industrial a reTerminal DM"/></div>
 
 ### Uso con reTerminal DM
 
@@ -1103,7 +1103,7 @@ sudo ip link set can0 up
 
 - **Paso 5:** Si escribes **ifconfig** en ambos dispositivos, verás que las interfaces CAN están habilitadas
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="reServer Industrial conectado a reTerminal DM para su uso"/></div>
 
 - **Paso 6:** En el reTerminal DM, ejecuta lo siguiente para esperar a recibir señales CAN desde el reServer Industrial
 
@@ -1119,7 +1119,7 @@ cansend can0 123#abcdabcd
 
 Ahora verás que es recibido por el reTerminal DM como se muestra a continuación
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="Uso de puertos de reServer Industrial con reTerminal DM"/></div>
 
 - **Paso 8:** Repite el **paso 6 y el paso 7** pero intercambiando los dispositivos. Usa el reTerminal DM para enviar señales CAN y usa el reServer Industrial para recibirlas
 
@@ -1129,7 +1129,7 @@ reServer Industrial tiene un conector DB9 que admite los protocolos de comunicac
 
 Puedes ver el panel de interruptores DIP como se muestra a continuación:
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg" alt="Puertos de interfaz RS232, RS422 y RS485 en reServer Industrial"/></div>
 
 Y la siguiente tabla explica los diferentes modos según las posiciones de los interruptores DIP
 
@@ -1256,7 +1256,7 @@ Aquí usaremos adaptadores USB a RS232, RS485 y RS422 para probar las interfaces
 
 - **Paso 1:** Visita [este sitio web](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) y descarga Putty de acuerdo con la arquitectura de tu PC
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png" alt="Diagrama de cableado de la interfaz RS232/RS422/RS485"/></div>
 
 Aquí hemos seleccionado Putty de acuerdo con el PC que usamos, que es una máquina Windows X86 de 64 bits
 
@@ -1266,7 +1266,7 @@ Aquí hemos seleccionado Putty de acuerdo con el PC que usamos, que es una máqu
 
 Puedes consultar la numeración de pines del conector DB9 y la tabla para realizar las conexiones
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png" alt="Descripción general de conexión de las interfaces serie de reServer Industrial"/></div>
 
 <table>
   <thead>
@@ -1349,7 +1349,7 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos utiliz
 
 - **Paso 2:** Aquí tenemos 2 opciones para configurar los interruptores DIP. Ya sea en modo 001 o en modo 101. Las posiciones de los interruptores para cada modo se muestran a continuación
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png" alt="Descripción general de la conexión RS232 para reServer Industrial"/></div>
 
 - **Paso 3:** Conecta el adaptador USB a RS232 al conector DB9
 
@@ -1361,7 +1361,7 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos utiliz
 
 - **Paso 1:** Es posible que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de dispositivos escribiendo **Device Manager** dentro de la búsqueda de Windows y comprueba si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg" alt="Ejemplo de uso de RS232 en reServer Industrial"/></div>
 
 - **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador de acuerdo con el adaptador que estás usando. Generalmente puedes encontrar estos controladores en el sitio web del fabricante. Para el adaptador que estamos usando, puedes visitar [esta página](https://www.ugreen.com/pages/download), buscar **20201** como número de modelo y descargar el controlador en consecuencia
 
@@ -1370,11 +1370,11 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos utiliz
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Uso de la comunicación serie RS232 en reServer Industrial"/></div>
 
 - **Paso 4:** Selecciona **Session**, bajo **Coonection type**, selecciona **Serial**, establece el número de puerto serie según lo que veas en **Device Manager**, mantén la velocidad por defecto (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg" alt="Uso de la configuración del dispositivo RS232 en reServer Industrial"/></div>
 
 - **Paso 4:** En la ventana de terminal del reServer Industrial, escribe lo siguiente para enviar una señal desde el reServer Industrial al PC
 
@@ -1385,7 +1385,7 @@ sudo echo "RS232 message from reServer Industrial" > /dev/ttyTHS0
 
 Ahora verás este mensaje mostrado en Putty
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg" alt="Uso de transmisión de datos RS232 en reServer Industrial"/></div>
 
 - **Paso 5:** En la ventana de terminal del reTerminal Industrial, escribe lo siguiente para esperar a recibir señales desde el PC
 
@@ -1395,7 +1395,7 @@ sudo cat /dev/ttyTHS0
 
 - **Paso 6:** En Putty, escribe cualquier cosa, presiona **ENTER** y se mostrará en la ventana de terminal del reServer Industrial
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png" alt="Uso de la aplicación de terminal RS232 en reServer Industrial"/></div>
 
 ### Descripción general de la conexión RS422
 
@@ -1405,11 +1405,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos utiliz
 
 - **Paso 2:** Aquí tenemos 2 opciones para configurar los interruptores DIP. Ya sea en modo 000 o modo 100. Las posiciones de los interruptores para cada modo se muestran a continuación
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png" alt="Descripción general de la conexión RS422 para reServer Industrial"/></div>
 
 - **Paso 3:** Conecta el adaptador de USB a RS422 al conector DB9 usando cables Jumper como se muestra a continuación. Aquí hemos conectado el adaptador que hemos mencionado arriba
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png" alt="Diagrama de conexión del puerto serie RS422"/></div>
 
 - **Paso 4:** Conecta el otro extremo a uno de los puertos USB de tu PC
 
@@ -1419,7 +1419,7 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos utiliz
 
 - **Paso 1:** Es posible que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de dispositivos escribiendo **Device Manager** dentro de la búsqueda de Windows y comprueba si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="Uso de la comunicación serie RS422 en reServer Industrial"/></div>
 
 - **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador de acuerdo con el adaptador que estás usando. Generalmente puedes encontrar estos controladores en la página web del fabricante. Para el adaptador que estamos usando, puedes consultar [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1428,11 +1428,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos utiliz
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Uso de transmisión de datos RS422 en reServer Industrial"/></div>
 
 - **Paso 4:** Selecciona **Session**, bajo **Coonection type**, selecciona **Serial**, establece el número de puerto serie de acuerdo con lo que ves en **Device Manager**, mantén la velocidad por defecto (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="Uso de la aplicación de terminal RS422 en reServer Industrial"/></div>
 
 - **Paso 4:** En la ventana de terminal de reServer Industrial, escribe lo siguiente para enviar una señal desde el reServer Industrial al PC
 
@@ -1459,11 +1459,11 @@ Aquí puedes usar un adaptador de USB a RS422 para probar la interfaz. Hemos uti
 
 - **Paso 2:** Aquí tenemos 3 opciones para configurar los interruptores DIP. Ya sea en modo 010 o modo 011 o modo 110. Las posiciones de los interruptores para cada modo se muestran a continuación
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png" alt="Descripción general de la conexión RS485 para reServer Industrial"/></div>
 
 - **Paso 3:** Conecta el adaptador de USB a RS422 al conector DB9 usando cables Jumper como se muestra a continuación. Aquí hemos conectado el adaptador que hemos mencionado arriba
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png" alt="Diagrama de conexión del puerto serie RS485"/></div>
 
 - **Paso 4:** Conecta el otro extremo a uno de los puertos USB de tu PC
 
@@ -1473,7 +1473,7 @@ Aquí puedes usar un adaptador de USB a RS422 para probar la interfaz. Hemos uti
 
 - **Paso 1:** Es posible que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de dispositivos escribiendo **Device Manager** dentro de la búsqueda de Windows y comprueba si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="Uso de la comunicación serie RS485 en reServer Industrial"/></div>
 
 - **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador de acuerdo con el adaptador que estás usando. Generalmente puedes encontrar estos controladores en la página web del fabricante. Para el adaptador que estamos usando, puedes consultar [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1482,11 +1482,11 @@ Aquí puedes usar un adaptador de USB a RS422 para probar la interfaz. Hemos uti
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Uso de transmisión de datos RS485 en reServer Industrial"/></div>
 
 - **Paso 4:** Selecciona **Session**, bajo **Coonection type**, selecciona **Serial**, establece el número de puerto serie de acuerdo con lo que ves en **Device Manager**, mantén la velocidad por defecto (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="Uso de la aplicación de terminal RS485 en reServer Industrial"/></div>
 
 - **Paso 4:** En la ventana de terminal de reServer Industrial, escribe lo siguiente para enviar una señal desde el reServer Industrial al PC
 
@@ -1549,7 +1549,7 @@ sudo dd if=/dev/$1 of=/dev/null bs=100M count=10
 
 Hay un LED de color verde ubicado en la placa como se muestra a continuación. Por defecto actúa como el LED que muestra que el dispositivo está funcionando correctamente. Sin embargo, también puedes programar este LED para encenderlo y apagarlo mediante el sistema
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg" alt="Indicador LED configurable en reServer Industrial"/></div>
 
 ### Uso
 
@@ -1613,7 +1613,7 @@ jtop
 
 Ahora la aplicación **jtop** se abrirá como se muestra a continuación
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png" alt="Panel de supervisión del rendimiento del sistema para reServer Industrial"/></div>
 
 - **Paso 4:** Aquí puedes recorrer las diferentes páginas de las aplicaciones y explorar todas las funciones.
 
@@ -1621,13 +1621,13 @@ Ahora la aplicación **jtop** se abrirá como se muestra a continuación
 
 reServer Industrial viene con una interfaz TPM para conectar un módulo TPM externo. Aquí hemos probado con un módulo TPM2.0 basado en Infineon SLB9670.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg" alt="Conexión del módulo TPM en reServer Industrial"/></div>
 
 ### Descripción general de la conexión
 
 Conecta el módulo TPM al conector TPM como se muestra a continuación
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg" alt="Descripción general de la conexión de hardware de reServer Industrial"/></div>
 
 ### Uso
 
@@ -1640,7 +1640,7 @@ ls /dev/tpm* -l
 
 Y verás la salida como se muestra a continuación
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png" alt="Diagrama de uso de la interfaz de hardware de reServer Industrial"/></div>
 
 ## Rendimiento máximo en reServer Industrial
 
@@ -1652,7 +1652,7 @@ Si quieres habilitar el rendimiento máximo en el reServer Industrial, sigue las
 sudo nvpmodel -m 0
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg" alt="Configuración de máximo rendimiento para reServer Industrial"/></div>
 
 Aquí pedirá escribir **YES** para reiniciar la placa  
 
@@ -1907,5 +1907,5 @@ gpiochip0: GPIOs 348-511, parent: platform/2200000.gpio, tegra234-gpio:
 No dudes en enviar incidencias en nuestro [foro](https://forum.seeedstudio.com/).
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="Información de soporte técnico de producto nuevo para reServer Industrial" /></a></p>
 </div>

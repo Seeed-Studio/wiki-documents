@@ -34,10 +34,10 @@ This tutorial uses MobaXterm.
 2. Connect the USB2TTL module to the computer with the serial port debugging tool installed.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png" alt="reComputer J30/J40 hardware connection diagram for system log retrieval" />
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png" alt="reComputer J30/J40 debug UART pinout for serial system log connection" />
 </div>
 
 ## Get System Log
@@ -49,13 +49,13 @@ If your computer is running Windows, you can find the recognized identification 
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png" alt="Windows Device Manager showing reComputer serial COM port for system log" />
 </div>
 
 **Setp2.** Open the serial port debugging tool, configure the serial port number, and set the baud rate to `115200`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png" alt="PuTTY serial configuration for reComputer COM port to capture system log" />
 </div>
 
 **Setp3.** Power on the Jetson. If everything is working correctly, you should see the system boot logs in the serial port debugging tool window.

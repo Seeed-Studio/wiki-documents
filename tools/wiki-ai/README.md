@@ -1,10 +1,12 @@
-# Seeed Wiki AI 0.4.7
+# Seeed Wiki AI 0.4.8
 
-这是当前版本的维护说明。前端版本号 `0.4.7-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。网关源码基线是 V0.5.0，说明在 `docs/V0.5.0-SYNC-NOTES.md`。
+这是当前版本的维护说明。前端版本号 `0.4.8-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。网关源码基线是 V0.5.0，说明在 `docs/V0.5.0-SYNC-NOTES.md`。
 
-0.4.7 调整参考来源的展示和复制。每条回答的参考来源默认折叠，数量按展示分组计算。同一网页只忽略章节锚点后合并成一张卡片，查询参数、协议、域名和路径不同的地址仍分开。卡片标题打开去掉锚点的页面，每个证据编号仍打开原来的完整 URL。无公开链接的知识库编号集中在 Seeed Knowledge Base 区域，不表示它们来自同一份文档。复制回答时保留 Markdown 正文、普通链接、列表、表格和代码，并去掉已经和 sources 对上的文献引用，不附带底部来源列表。
+0.4.8 增加欢迎气泡，并把已确认的数字引用改成段尾来源胶囊。Wiki AI 正常可用后，欢迎气泡立即和悬浮按钮一起出现，约 250ms 淡入，实际展示 15 秒后自动隐藏。页面进入后台、鼠标悬停或键盘聚焦时暂停倒计时。普通展示后 24 小时内不重复展示，主动关闭后 7 天内不重复展示，主动打开聊天后 30 天内不重复展示；近期已有聊天消息的会话按 30 天抑制。多种限制同时存在时，要等全部到期。记录使用独立 localStorage 键 `seeed-wiki-ai:welcome-invite:v1`。服务繁忙、关闭或已有等待提示时不展示。欢迎气泡本身不创建 Agent 会话，也不增加网络请求。支持五语言和深浅色。本地清除方法只在非 production 的 `localhost` 或 `127.0.0.1` 开发页可用：打开浏览器控制台执行 `window.__wikiAiClearWelcomeInvite()`。它只删除欢迎气泡记录，不改聊天记录。
 
-网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时保留合法证据编号和 URL。只有 `source` 精确等于 `Bazaar catalog`、URL 是 HTTPS 的 Seeed 公开商品页，并且标题通过长度、单行和内容检查时，才额外给出 `publicTitle`。SKU、HTML、邮箱、路径、内部文件名和其他来源的标题不会发出。`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、`publicTitle`、source、needId 或 provenance。白名单包含精确来源 `Agent knowledge · legacy`。`Agent knowledge` 不在白名单里。这次要部署到正式网关的程序文件只有 `agentMock.cjs`，同时发布前端构建，然后重启网关。模型、鉴权、额度、限流和地区策略没有变化。
+已确认的公开引用和知识库引用会从正文移到当前 Markdown 块末尾，并按网站归组。同一网站的多篇文献在来源预览浮层中分别展示，同一网页不同章节仍保留原来的完整跳转链接。点击公开胶囊打开来源预览；知识库胶囊不可点击，光标为默认样式，尺寸和位置与公开胶囊一致。回答底部不再显示 Sources 折叠区域，但消息里的原始 `wiki-agent-sources` 数据仍保留。没有在正文中作为已确认引用出现的来源不额外展示。编号和 URL 对不上、未知编号、代码、行内代码、普通链接和转义文本保持原样。复制回答时继续保留 Markdown 正文、普通链接、列表、表格和代码，并去掉已经和 sources 对上的文献引用，不复制胶囊名称或来源浮层内容，也不附带底部来源列表。0.4.7 曾把参考来源做成默认折叠的卡片列表，并在正文中保留数字引用；这些展示规则已由 0.4.8 的段尾胶囊替代。
+
+网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时保留合法证据编号和 URL。只有 `source` 精确等于 `Bazaar catalog`、URL 是 HTTPS 的 Seeed 公开商品页，并且标题通过长度、单行和内容检查时，才额外给出 `publicTitle`。SKU、HTML、邮箱、路径、内部文件名和其他来源的标题不会发出。`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、`publicTitle`、source、needId 或 provenance。白名单包含精确来源 `Agent knowledge · legacy`。`Agent knowledge` 不在白名单里。0.4.8 只更新前端展示和本地维护说明，不需要额外部署或重启正式网关。模型、鉴权、额度、限流和地区策略没有变化。
 
 正式网关默认关闭。本仓库的测试不部署、不监听公网，也不连接真实写入接口。浏览器不持有 API Key 或 conversationToken。
 
@@ -147,12 +149,12 @@ ssh -N -L 127.0.0.1:18787:127.0.0.1:<agent-port> <ssh-user>@<ssh-host>
 - `simulate-activity-replay`：第一次是完整流，同一 turnId 再次发送只返回 result。
 - `simulate-activity-invalid`：重复、未知阶段和非法 `elapsedMs` 被丢掉，回答仍然完成。
 - `simulate-activity-error`：上游 `error` 字段里的路径和堆栈不会传到浏览器。
-- `simulate-sources-wiki`：只有公开 Wiki 链接卡片。
-- `simulate-sources-knowledge`：只有无公开链接的知识库卡片。
-- `simulate-sources-mixed`：同一条回答里同时有公开链接和知识库卡片。
-- `simulate-sources-many`：约 20 个引用。同一 Grove 页面的不同章节会合并，带查询参数的地址不合并，可信的 Bazaar 商品名会显示，SKU、邮箱和内部文件名不会显示，无链接知识库集中在一个区域。正文里有普通链接、连续引用和代码块，用来核对复制结果。
+- `simulate-sources-wiki`：只有公开 Wiki 链接，正文确认引用会变成段尾来源胶囊。
+- `simulate-sources-knowledge`：只有无公开链接的知识库引用，显示不可点击的知识库胶囊。
+- `simulate-sources-mixed`：同一条回答里同时有公开链接和知识库胶囊。
+- `simulate-sources-many`：约 20 个引用。同一 Markdown 块内按网站归组；同一 Grove 页面的不同章节在浮层中分别保留原跳转链接，带查询参数的地址不并进无参数页面。可信的 Bazaar 商品名可在浮层标题中显示，SKU、邮箱和内部文件名不会显示。无链接知识库合成一枚不可点击胶囊。正文里有普通链接、连续引用和代码块，用来核对复制结果。未在正文确认出现的来源不会额外生成胶囊。
 
-验收折叠、标题、分组和复制时，先按上面的方式启动英文站和本地代理，确认代理仍是模拟上游。打开页面后进入 Test，选择 Wiki Agent，发送 `simulate-sources-many`。来源默认是一行，数量小于 20。展开后 Grove 章节在同一张卡片里，商品卡片显示 Seeed Studio XIAO ESP32S3，知识库编号没有链接。点复制后，正文仍有加粗、教程链接、表格和代码块，散文里的 `[E1]`、`[E14]` 这类已确认引用不在剪贴板里。刷新后同一条回答重新折叠。
+验收欢迎气泡、来源胶囊和复制时，先按上面的方式启动英文站和本地代理，确认代理仍是模拟上游。欢迎气泡应在 Wiki AI 可用后立即出现，不创建会话。需要重新看到气泡时，只在本地开发页控制台执行 `window.__wikiAiClearWelcomeInvite()`。打开页面后进入 Test，选择 Wiki Agent，发送 `simulate-sources-many`。回答底部没有 Sources 折叠区域。已确认引用出现在对应段尾：同一网站合成一枚胶囊，点击后可分别打开各篇文献和章节链接；知识库胶囊不可点击。未知编号 `[E99]`、普通教程链接和代码块中的引用保持原样。点复制后，正文仍有加粗、教程链接、表格和代码块，散文里的 `[E1]`、`[E14]` 这类已确认引用不在剪贴板里，胶囊名称和浮层内容也不在剪贴板里。刷新后同一条回答仍按胶囊展示，原始 sources 数据仍在。
 
 输入框和发送按钮之间有 Thinking 胶囊按钮，默认关闭。生成回答时不能切换。切换只改变下一次请求的 `model`，不新建会话，不清空历史、当前输入或五轮额度。刷新后保留当前会话里的选择，新建会话回到 Flash。同一 `turnId` 的失败重试继续使用原来的 `message` 和 `model`。旧版本地记录里没有 `model` 的未完成请求按 default 处理，不会被当成 Flash 并复用原来的 `turnId`。本地 Mock 不连接真实 Agent 就能验证 Flash 和 Pro：`result.model` 只保留 `default`、`flash`、`pro`，活动、评价和工单仍然可用。
 

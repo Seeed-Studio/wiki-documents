@@ -12,8 +12,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sdk_setup
 sku: 10003420
 sidebar_position: 2
+sidebar_label: 'Set Up the SDK and Run a Minimal Application'
 last_update:
-  date: 10/12/2026
+  date: 12/28/2026
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/recamera_pro_sdk_setup/
 createdAt: '2026-09-21'

@@ -1,5 +1,5 @@
 ---
-title: "5.2 SLAM completo: fechamento de loop e otimização do mapa global"
+title: "Fechamento de loop SLAM e otimização global do mapa no Jetson"
 description: "Curso completo de robótica móvel: 5.2 SLAM completo: fechamento de loop e otimização do mapa global"
 keywords:
   - reComputer

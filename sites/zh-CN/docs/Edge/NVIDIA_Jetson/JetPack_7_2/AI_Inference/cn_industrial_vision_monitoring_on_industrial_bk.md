@@ -41,12 +41,12 @@ import Head from '@docusaurus/Head';
   <tr>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}} alt="工业视觉监控概览图"/>
       </div>
     </td>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}} alt="reComputer J4011 预订与初始设置概览"/>
       </div>
     </td>
   </tr>
@@ -106,7 +106,7 @@ cd industrial-inspection
 
 `./run.sh` 会在缺失时复制 `.env`，下载模型，构建 Docker 镜像（首次运行约 **15–30 分钟**），并启动容器。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}} alt="reComputer 上工业视觉监控服务启动"/></div>
 
 然后打开：
 
@@ -146,17 +146,17 @@ CAMERA_PIPELINE=sw    # sw (default) or hw
 
 ## 演示结果
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}} alt="中文界面下的工业视觉监控仪表板"/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}} alt="英文界面下的工业视觉监控仪表板"/></div>
 
 摄像头画面开始推流前的空闲界面。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}} alt="工业视觉监控仪表盘的手机视图"/></div>
 
 VLM 行为告警——在作业区域使用手机。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}} alt="未戴安全帽工人的视觉监控告警"/></div>
 
 YOLO PPE 告警——未佩戴安全帽。
 

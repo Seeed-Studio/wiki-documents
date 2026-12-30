@@ -1,5 +1,5 @@
 ---
-title: "9.1 SO-101 によるピックアンドプレース"
+title: "Jetson SO-101 ロボットアームのピックアンドプレース実験"
 description: "移動ロボットのフルスタックコース：9.1 SO-101 によるピックアンドプレース"
 keywords:
   - reComputer

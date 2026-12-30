@@ -1,6 +1,6 @@
 ---
-description: SeeedとNVIDIAのL4Tの違いについて説明します
-title: SeeedとNVIDIAのL4Tの違い
+description: Jetson L4T BSP の違いは、Seeed のドライバーと機能を NVIDIA 公式の Linux for Tegra リリース 35.3.1、35.5、36.3、36.4、36.4.3 と比較します。
+title: Seeed と NVIDIA の Jetson L4T BSP の違い
 keywords:
   - jetson
   - BSP

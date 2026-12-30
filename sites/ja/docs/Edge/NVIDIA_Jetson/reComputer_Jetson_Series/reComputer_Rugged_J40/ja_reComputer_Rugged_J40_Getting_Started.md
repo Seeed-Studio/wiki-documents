@@ -1,5 +1,5 @@
 ---
-description: reComputer Rugged J40 のセットアップ
+description: reComputer Rugged J40 は堅牢な産業用筐体と選択可能な NVIDIA Jetson モジュールを組み合わせ、エッジ AI、ロボティクス、ビジョン、過酷環境でのデプロイに対応します。
 title: reComputer Rugged シリーズのセットアップ
 keywords:
   - reComputer Rugged

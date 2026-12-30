@@ -1,5 +1,5 @@
 ---
-title: "M6 决策层：定位、导航与路径规划"
+title: "Jetson 移动机器人 M6 定位、导航与路径规划"
 description: "移动机器人全栈课程：M6 决策层：定位、导航与路径规划（4 课时）"
 keywords:
   - reComputer

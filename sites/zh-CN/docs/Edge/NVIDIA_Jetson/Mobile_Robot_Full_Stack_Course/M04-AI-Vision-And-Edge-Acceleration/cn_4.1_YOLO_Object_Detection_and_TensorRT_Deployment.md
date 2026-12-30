@@ -1,5 +1,5 @@
 ---
-title: "4.1 YOLO 目标检测：从预训练模型到 TensorRT"
+title: "面向移动机器人的 Jetson YOLO 目标检测与 TensorRT 部署"
 description: "移动机器人全栈课程：4.1 YOLO 目标检测：从预训练模型到 TensorRT"
 keywords:
   - reComputer

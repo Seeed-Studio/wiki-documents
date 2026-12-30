@@ -1,5 +1,5 @@
 ---
-description: Ferramentas de Desenvolvedor Jetson AI
+description: As ferramentas de desenvolvimento de IA para Jetson conectam o hardware da Seeed, parceiros de software e recursos da comunidade para implantar aplicações de ML na borda voltadas a educadores, desenvolvedores e empresas.
 title: Ferramentas de Desenvolvedor Jetson AI
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson-AI-developer-tools

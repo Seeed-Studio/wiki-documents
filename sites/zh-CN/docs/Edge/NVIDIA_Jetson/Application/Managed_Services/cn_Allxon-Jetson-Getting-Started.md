@@ -1,6 +1,6 @@
 ---
-description: 在 NVIDIA Jetson 设备上使用 Allxon 进行远程管理
-title: Allxon 入门指南
+description: Allxon 边缘设备管理可为 NVIDIA Jetson AI 和 IoT 部署提供远程监控、OTA 更新和安全连接。
+title: NVIDIA Jetson 设备上的 Allxon 入门指南
 tags:
   - 远程管理
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

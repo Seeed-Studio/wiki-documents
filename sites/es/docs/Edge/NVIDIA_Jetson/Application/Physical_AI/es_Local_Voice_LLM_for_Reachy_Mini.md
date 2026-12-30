@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/local_voice_llm_on_recomputer_jetson_for_re
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/workflow.png" alt="Diagrama de flujo de trabajo para desplegar un LLM de voz local en reComputer Mini para Reachy Mini" />
 </div>
 
 ## Prerrequisitos
@@ -32,12 +32,12 @@ url: https://wiki.seeedstudio.com/es/local_voice_llm_on_recomputer_jetson_for_re
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" style={{width:400, height:'auto'}} alt="Placa portadora reComputer Mini J501 para Jetson AGX Orin usada como requisito previo"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/world_frame.png" style={{width:400, height:'auto'}} alt="Diagrama de coordenadas del marco mundial para la configuración del robot Reachy Mini"/>
             </div>
         </td>
     </tr>
@@ -88,7 +88,7 @@ La descarga del modelo tomará aproximadamente 10 minutos. Por favor, espera pac
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/ollama.png" alt="Comando de terminal de Ollama que descarga el modelo LLM de voz requerido" />
 </div>
 
 **Paso2.** Instalar aplicación de conversación.
@@ -134,7 +134,7 @@ python main.py
 ```
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reachy_mini/launch_app.png" alt="Pantalla de inicio de la aplicación de asistente de voz en reComputer Mini" />
 </div>
 
 :::info

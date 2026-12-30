@@ -1,6 +1,6 @@
 ---
-description: Gravar Jetpack no Mini PC A205E
-title: Mini PC A205E
+description: O Mini PC e a placa carrier A205E permitem gravar o sistema JetPack nos módulos NVIDIA Jetson Xavier NX por dois métodos e exigem drivers Seeed para o hardware personalizado.
+title: Gravar o sistema JetPack no Mini PC ou na placa carrier A205E para Jetson Xavier NX
 tags:
   - Gravação de Jetpack em Mini PC
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -36,10 +36,10 @@ Neste wiki, mostraremos como gravar o Jetpack OS na A205E Carrier Board ou no Mi
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt alt="Guia de gravação do JetPack para A205E com Jetson Xavier NX, etapa 5.7.1" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt alt="Guia de gravação do JetPack para A205E com Jetson Xavier NX, etapa 1.9.2" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -77,10 +77,10 @@ Antes de podermos avançar para as etapas de instalação, precisamos ter certez
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt alt="Conectores de antena, conector DC, controlador IO e header de 20 pinos do A205E" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt alt="Preparação de hardware de recuperação forçada A205E, etapa 2.8.3" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -104,23 +104,23 @@ O ID depende dos módulos na carrier board e as informações são mostradas com
 
 - Para Jetson Xavier NX: **0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="saída do lsusb mostrando o Jetson NX em modo de recuperação" /></div>
 
 ## Gravando o JetPack OS via linha de comando
 
 Aqui está o fluxo de trabalho usando script de linha de comando para gravar o Jetpack OS:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="Gravação do JetPack por linha de comando no A205E, etapa 17.3" /></div>
 
 ### Passo 1. Baixar o pacote adequado do NVIDIA Linux Driver
 
 No **PC host Linux**, precisamos abrir um navegador e ir para o <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>. Primeiro devemos verificar se a versão do Jetson Linux é suportada. Neste caso estamos usando o NVIDIA L4T 35.1.0 (equivalente ao Jetpack 5.0.2)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="Seleção do pacote de drivers NVIDIA Linux 35.1 para A205E" /></div>
 
 Depois de encontrar a versão adequada, clique para ir à página de download. Encontre e clique em "L4T Driver Package (BSP)" e "Sample Root Filesystem" para baixar os arquivos de driver. Os nomes dos arquivos são como `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` e `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="Arquivos de download do NVIDIA Linux driver package para A205E" /></div>
 
 Como exemplo, escolhemos a versão NVIDIA L4T 35.1.0. Os nomes dos arquivos devem ser:
 
@@ -166,7 +166,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="Gravação do sistema JetPack na placa A205E, etapa 19" /></div>
 
 ## Suporte Técnico e Discussão de Produto
 

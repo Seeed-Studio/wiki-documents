@@ -1,6 +1,6 @@
 ---
-description: 在 reComputer 上部署 Riva 和 Llama2
-title: 本地语音聊天机器人
+description: Jetson reComputer 使用 Riva ASR 和 Llama2 运行本地语音聊天机器人，支持离线语音识别、自然回复以及注重隐私的 AI 对话。
+title: 在 Jetson 上部署 Riva 和 Llama2 以构建本地语音聊天机器人
 keywords:
   - reComputer
   - LLM
@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/cn/Local_Voice_Chatbot/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" alt="从麦克风输入到 TTS 输出的本地语音聊天机器人工作流图" />
 </div>
 
 本项目旨在通过构建本地运行的语音聊天机器人来解决这些问题。利用 [Nvidia Riva](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-start-guide.html) 和 [Meta Llama2](https://huggingface.co/meta-llama)，我们开发了一个安全、私密且响应快速的语音交互系统。
@@ -39,7 +39,7 @@ url: https://wiki.seeedstudio.com/cn/Local_Voice_Chatbot/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" alt="本地语音聊天机器人的 Jetson AGX Orin 开发套件硬件前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ url: https://wiki.seeedstudio.com/cn/Local_Voice_Chatbot/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" alt="在 Jetson AGX Orin 上安装 Riva Server 的终端命令" />
 </div>
 
 **步骤2.** 获取 NGC API 密钥。
@@ -72,7 +72,7 @@ url: https://wiki.seeedstudio.com/cn/Local_Voice_Chatbot/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" alt="正在配置 Docker 容器和服务的 Riva Server 安装脚本输出" />
 </div>
 
 :::info
@@ -95,7 +95,7 @@ ngc config set
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" alt="正在下载语音模型并启动服务的 Riva Server 设置日志" />
 </div>
 
 **步骤4.** 在reComputer上安装并运行Riva服务器。
@@ -562,7 +562,7 @@ sudo bash riva_start.sh
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" alt="使用 Vim 编辑 Riva Server 配置，显示 ESC 和 Shift+Z Z 保存步骤" />
 </div>
 
 :::info
@@ -589,7 +589,7 @@ text-generation-launcher --model-id meta-llama/Llama-2-7b-chat-hf --port 8899
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" alt="终端正在 Jetson AGX Orin 上安装并启动本地 LLM 服务器" />
 </div>
 
 :::info

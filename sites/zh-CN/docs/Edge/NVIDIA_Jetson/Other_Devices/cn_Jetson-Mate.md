@@ -1,5 +1,5 @@
 ---
-description: Jetson Mate
+description: Jetson Mate 是最多可安装四个 Jetson Nano 或 NX 模块的载板，配备 5 口千兆交换机、独立供电和 65W/90W PD 充电，适合构建紧凑集群。
 title: Jetson Mate
 keywords:
   - Edge
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/cn/Jetson-Mate/
 
 # Jetson Mate 入门指南
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" alt="带产品品牌标识的 Jetson Mate 入门横幅" /></div>
 
 **Jetson Mate** 是一款载板，最多可以安装 **4 个 Nvidia Jetson Nano/NX SoM**。板载 **5 端口千兆交换机，使 4 个 SoM 能够相互通信**。所有 3 个外围 SoM 都可以单独开启或关闭电源。使用 65W 2 端口 PD 充电器（适用于 Jetson Nano SoM）或 90W 2 端口 PD 充电器（适用于 Jetson NX SoM），以及一根以太网线，开发者可以轻松构建自己的 Jetson 集群。
 
@@ -38,9 +38,9 @@ url: https://wiki.seeedstudio.com/cn/Jetson-Mate/
 
 ## 硬件概述
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" alt="Jetson Mate 硬件概览产品照片" /></div>
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" alt="Jetson Mate 硬件概览，显示设备外观和端口" /></div>
 
 ## 入门指南
 
@@ -366,7 +366,7 @@ kubectl get nodes
 
 以下是示例输出：
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" alt="在 Jetson Mate 上配置 Kubernetes 的终端截图" /></div>
 
 标记为工作节点的标签。
 
@@ -376,7 +376,7 @@ kubectl label node se3 node-role.kubernetes.io/worker=worker
 kubectl label node se4 node-role.kubernetes.io/worker=worker
 ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" alt="确认 Kubernetes 配置状态的终端输出" /></div>
 
 ## 验证 EGX 2.0 安装是否成功
 
@@ -511,11 +511,11 @@ Create a jupyter GPU pod:
  kubectl expose deployment cluster-deployment --port=8888 --type=LoadBalancer 
  ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" alt="在 Kubernetes 上运行的 Jupyter notebook 界面" /></div>
 
 在这里你可以看到 jupyter 集群在端口 31262 上有外部访问权限。所以我们使用 `http://se1.local:31262` 来访问 jupyter。
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" alt="在 Kubernetes 上配置 Jupyter 服务的终端输出" /></div>
 
 我们可以使用以下代码来检查可用的 GPU 数量，我们只有 3 个工作节点，可用的 GPU 数量是 3。
 

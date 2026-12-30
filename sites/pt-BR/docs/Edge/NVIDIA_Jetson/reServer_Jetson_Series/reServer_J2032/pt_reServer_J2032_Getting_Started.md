@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: O reServer J2032 é um servidor compacto de IA na borda com Jetson Xavier NX, até 21 TOPS, RAM de GPU opcional de 8GB ou 16GB, portas Ethernet duplas e suporte a cargas de trabalho de IA multimodelo.
 title: Primeiros passos com o reServer J2032
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Getting_Started

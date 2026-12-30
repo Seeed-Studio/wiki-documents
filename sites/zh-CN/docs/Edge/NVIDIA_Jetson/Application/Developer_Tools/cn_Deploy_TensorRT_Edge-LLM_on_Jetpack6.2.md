@@ -1,6 +1,6 @@
 ---
 description: 本文档介绍如何在 JetPack 6.2 上部署 NVIDIA TensorRT Edge-LLM，包括在 x86 Linux 主机上的模型准备、ONNX 导出、在 Jetson 上生成 TensorRT 引擎以及 LLM 推理验证。
-title: 在 Jetpack6.2 上部署 TensorRT Edge-LLM
+title: 在搭载 JetPack 6.2 的 Jetson 上部署 TensorRT Edge-LLM
 keywords:
   - Jetson
   - TensorRT

@@ -1,6 +1,6 @@
 ---
 description: Guía reservada de compatibilidad de cámara JetPack 7.2, GMSL, CSI, multimedia y vídeo acelerado para dispositivos Jetson de Seeed Studio.
-title: Compatibilidad de cámara y multimedia en JetPack 7.2
+title: Compatibilidad de cámara y multimedia de Jetson JetPack 7.2
 keywords:
   - JetPack 7.2
   - cámara

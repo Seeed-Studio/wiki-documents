@@ -1,6 +1,6 @@
 ---
-title: "4.2 多目标跟踪"
-description: "移动机器人全栈课程：4.2 多目标跟踪"
+title: "面向移动机器人的 NVIDIA Jetson 多目标跟踪"
+description: "NVIDIA Jetson 多目标跟踪模块使用 GitHub 实验代码和 ROS 工作空间构建，为移动机器人 AI 视觉检测、跟踪并可视化多个目标。"
 keywords:
   - reComputer
   - Jetson

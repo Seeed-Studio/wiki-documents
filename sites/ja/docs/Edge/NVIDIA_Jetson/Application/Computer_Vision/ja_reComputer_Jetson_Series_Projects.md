@@ -1,5 +1,5 @@
 ---
-description: Jetsonコミュニティプロジェクト
+description: Jetson コミュニティプロジェクトは、ロボティクス、検出、推論向けに reComputer Jetson シリーズ上で構築されたコンピュータビジョンおよびエッジ AI アプリケーションを紹介します。
 title: Jetsonコミュニティプロジェクト
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Projects

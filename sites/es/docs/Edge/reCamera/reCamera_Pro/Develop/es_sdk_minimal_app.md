@@ -1,6 +1,6 @@
 ---
 description: Instala el SDK de compilación cruzada de reCamera Pro, compila un pequeño programa en C++ para RV1126B, comprueba el binario y ejecútalo en el dispositivo.
-title: Configurar el SDK de compilación cruzada de reCamera Pro
+title: Configura el SDK de compilación cruzada de reCamera Pro
 keywords:
   - reCamera Pro
   - RV1126B
@@ -12,8 +12,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sdk_setup
 sku: 10003420
 sidebar_position: 2
+sidebar_label: 'Configura el SDK y ejecuta una aplicación mínima'
 last_update:
-  date: 10/12/2026
+  date: 12/28/2026
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/es/recamera_pro_sdk_setup/
 createdAt: '2026-09-21'

@@ -1,6 +1,6 @@
 ---
 description: 在 NVIDIA Jetson Orin 上部署 Whisper 实现实时语音转文本
-title: 使用 Whisper 进行语音转文本
+title: 在 NVIDIA Jetson Orin 上部署 Whisper 以实现实时语音转文本
 keywords:
   - Edge
   - reComputer
@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/cn/Whisper_on_Jetson_for_Real_Time_Speech_to_T
 
 [Whisper](https://github.com/openai/whisper) 是一个利用深度学习的先进 STT 系统，在准确性和效率方面表现出色。[Riva](https://github.com/nvidia-riva) 是 NVIDIA 开发的综合性多模态对话式 AI 框架。通过在 Jetson Orin 上部署 Whisper 或 Riva，开发者可以利用其强大的 GPU 和 CPU 核心，以及 Tensor Cores 等硬件加速技术，实现低延迟的实时 STT。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" alt="带实时语音转文本输出的实时 Whisper 转录界面" /></div>
 
 在本教程中，我们向您介绍 [Jetson 上的实时 Whisper](https://github.com/LJ-Hao/Deploy-Whisper-on-NVIDIA-Jetson-Orin-for-Real-time-Speech-to-Text.git)，这种集成使得语音处理可以直接在设备上进行，无需持续的网络连接，并增强了隐私和安全性。此外，我们还将比较 Whisper 和 Riva 在同一 Jetson Orin 设备上部署时的推理速度。最终，在 Jetson Orin 上部署 Whisper 使开发者能够构建强大、高效的 STT 应用，在从智能家居到工业自动化的各个领域提供高准确性和低延迟。
 
@@ -40,8 +40,8 @@ url: https://wiki.seeedstudio.com/cn/Whisper_on_Jetson_for_Real_Time_Speech_to_T
       <th>reSpeaker（或其他 USB 接口麦克风）</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}} alt="reComputer Industrial J3011 Orin Nano 8GB 模块及端口与连接器布局"/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}} alt="带 USB 连接器的 ReSpeaker Mic Array v2.0 圆形麦克风阵列板"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

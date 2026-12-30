@@ -1,6 +1,6 @@
 ---
-description: Herramienta de IA Edge sin código
-title: Herramienta de IA Edge sin código
+description: Implemente un flujo de reconocimiento de objetos de IA en el borde sin código en un reComputer Jetson Nano, usando comandos sencillos para supervisar vídeo en directo y mostrar resultados en tres bloques.
+title: Reconocimiento de objetos con IA en el borde sin código en reComputer Jetson Nano
 keywords:
   - Edge
   - reComputer Application
@@ -36,7 +36,7 @@ Con solo unos pocos comandos simples, el entorno se puede descargar e implementa
 
 En este ejemplo, repasaremos cómo descargar e instalar lo que necesitamos bajo un sistema NVIDIA Jetson nuevo, luego abrir la Herramienta de IA Edge y realizar detección de objetos con una cámara en vivo. A continuación se muestra una descripción general de los pasos.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" alt="Paso de preparación inicial para conectar reComputer Jetson Nano" /></div>
 
 1. Descargar e implementar
 2. Colocar bloques
@@ -55,11 +55,11 @@ Antes de comenzar, necesitará tener el siguiente hardware listo.
   </thead>
   <tbody>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} alt="Vista general de hardware de IA en el borde reComputer Jetson Nano" /></td>
       <td><a href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html">reComputer J1010 con módulo Jetson Nano</a><br />o <br /><a href="https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html">reComputer J1020 con módulo Jetson Nano</a></td>
     </tr>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} alt="Lista de verificación de requisitos de hardware para la configuración de IA en el borde con Jetson Nano" /></td>
       <td>Logitech C270 HD Webcam<br />o<br /><a href="https://developer.nvidia.com/embedded/jetson-partner-supported-cameras?t1_camera-interface=USB&t1_max-resolution=4K&t1_supported-jetson-products=Nano" target="_blank" rel="noopener noreferrer">otra Cámara USB V4L2 compatible con Jetson</a></td>
     </tr>
   </tbody>
@@ -80,7 +80,7 @@ cat /etc/nv_tegra_release
 
 Y la salida debería verse así
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" alt="Comando de terminal que comprueba la versión de JetPack en Jetson Nano" /></div>
 
 **Nota:** R32.7.1 corresponde a JetPack 4.6.1
 
@@ -115,11 +115,11 @@ Una vez que la instalación esté completa, usa el navegador Google Chrome que v
 
 También puedes introducir la dirección IP más el número de puerto (1880) en la barra de direcciones para acceder a la página de acción.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" alt="Paleta de Node-RED con bloques Edge AI sin código listos para colocar" /></div>
 
 Podemos ver la distribución de las operaciones de Edge AI Tool en el diagrama a continuación.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" alt="Arrastre de un bloque de IA desde la paleta al lienzo de Node-RED" /></div>
 
 - **Área de Bloques:** Esta área alberga una serie de bloques que pueden ser manipulados por el usuario.
 
@@ -129,7 +129,7 @@ Podemos ver la distribución de las operaciones de Edge AI Tool en el diagrama a
 
 En el Área de Bloques, hay una sección llamada **seeed recomputer** donde nos enfocaremos en el uso de estos tres bloques.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" alt="Panel de propiedades del bloque Node-RED para la configuración de Edge AI" /></div>
 
 - **video input:** Este bloque se utiliza para obtener el flujo de video desde la entrada de la cámara. Este bloque puede configurarse para seleccionar una webcam o una cámara USB V4L2 local, etc.
 
@@ -139,27 +139,27 @@ En el Área de Bloques, hay una sección llamada **seeed recomputer** donde nos 
 
 A continuación podemos echar un vistazo a la composición de los bloques. Tomemos como ejemplo el bloque **video input**.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" alt="Varios bloques Edge AI colocados y cableados en el lienzo" /></div>
 
 A la izquierda de este bloque hay un área cuadrada azul. Cuando esta área está oculta, significa que la entrada de flujo de video está desactivada.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" alt="Bloque de cámara colocado para la entrada de imagen de Edge AI" /></div>
 
 Cuando esta área se muestra, significa que la entrada de flujo de video está activada.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" alt="Bloque de modelo seleccionado para el flujo de trabajo de detección de objetos" /></div>
 
 De manera similar, el bloque video view tiene un bloque cuadrado como este en el lado derecho. Ocultar desactiva la visualización de la salida del flujo de video, lo contrario es verdadero.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" alt="Bloque de salida configurado para mostrar los resultados de detección" /></div>
 
 Si hay un punto azul en la parte superior derecha del bloque, esto es un recordatorio de que el bloque ha sido editado, pero no desplegado. Por cierto, todo el proyecto se ejecuta y necesita ser programado con bloques y desplegado antes de que se muestren los resultados.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" alt="Botón de despliegue para ejecutar el flujo de trabajo de Edge AI sin código" /></div>
 
 El cuadrado gris a la derecha del bloque es donde se conectan los bloques. Haz clic izquierdo aquí y arrástralo al siguiente bloque a la izquierda de la conexión, entonces puedes conectar los dos bloques para formar un flujo de programa.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" alt="Salida de depuración de Node-RED de la ejecución del flujo de trabajo Edge AI" /></div>
 
 Debe notarse que el flujo del programa se ejecuta de **izquierda a derecha** en este orden, y que la unión de la izquierda solo puede conectarse a la unión de la derecha.
 
@@ -167,15 +167,15 @@ Si no hay unión a la izquierda del bloque, debe usarse como el nodo de inicio d
 
 Un bloque con dos uniones, como **object detection**, significa que varios contenidos diferentes pueden ser enviados al bloque. Entonces es posible enviar tanto flujos de video como registros.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" alt="Interfaz del panel que muestra el estado de detección de Edge AI" /></div>
 
 Los bloques también son muy fáciles y rápidos de usar. Puedes arrastrar el bloque que quieras usar manteniendo presionado el botón izquierdo del ratón y luego arrastrarlo al Área de Programación de la pantalla principal.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" alt="Categorías de la biblioteca de bloques para herramientas Edge AI sin código" /></div>
 
 Basándose en la descripción anterior de los bloques, podemos diseñar un procedimiento de bloques simple como sigue.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" alt="Flujo de trabajo de Edge AI sin código completado con bloques conectados" /></div>
 
 El programa mostrado arriba es el que toma el flujo de video de entrada desde la cámara y luego usa detección de modelo para introducir el resultado de reconocer el objeto.
 
@@ -185,7 +185,7 @@ Una vez que los bloques han sido colocados, aún necesitamos hacer una configura
 
 Comencemos configurando el bloque **video input**.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" alt="Transmisión de vídeo en vivo con cuadros delimitadores de detección de objetos" /></div>
 
 - **Device type:** Aquí puedes configurar el tipo de cámara que tienes, actualmente se soportan dos tipos de cámara, webcam y cámara local.
 
@@ -193,13 +193,13 @@ Comencemos configurando el bloque **video input**.
 
 - **URL:** Si has seleccionado una webcam, el campo Video se convertirá en una URL. Aquí por favor llena la fuente de entrada de la webcam.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" alt="Panel de resultados que lista los objetos detectados y las puntuaciones" /></div>
 
 - **Resolution:** Selecciona la resolución de tu cámara aquí. Seleccionar la resolución incorrecta puede resultar en un error de tiempo de ejecución.
 
 Para el bloque **object detection**, las configuraciones son las siguientes.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" alt="Fotograma de imagen anotado de la detección de objetos Edge AI" /></div>
 
 - **Model name:** Aquí seleccionas el nombre del modelo para reconocimiento de objetos, actualmente solo se soporta el conjunto de datos COCO.
 
@@ -215,15 +215,15 @@ Para el bloque **object detection**, las configuraciones son las siguientes.
     - 5 subtítulos por imagen
     - 250,000 personas con puntos clave
 
-    <div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png"/></div>
+    <div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png" alt="Panel de métricas de rendimiento que muestra FPS y latencia"/></div>
 
 Una vez que hayas hecho esto, haz clic en el botón **deploy** en la esquina superior derecha de la interfaz y el flujo del programa comenzará a ejecutarse.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" alt="Panel de alerta activado por objetos objetivo detectados" /></div>
 
 Si todo está bien, puedes ver que los objetos identificados por el flujo de video están rodeados por cajas y se les dan valores de confianza.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" alt="Salidas de detección guardadas del flujo de trabajo de Edge AI" /></div>
 
 ## Operación en Profundidad
 
@@ -237,15 +237,15 @@ Además de los bloques en la sección de bloques, podemos descargar tantos bloqu
 
 En el Área de Configuración a la derecha, hay un botón para más opciones, seleccionamos **Manage palette**.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" alt="Interfaz de descarga de Blocks para la herramienta Edge AI" /></div>
 
 En la página emergente, puedes ver los bloques instalados y seleccionar **Install** para descargar más bloques. Aquí, tomamos el ejemplo del bloque de buzón de correo.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" alt="Descarga de bloques adicionales en la paleta de Node-RED" /></div>
 
 Después de la instalación, los bloques recién instalados se pueden ver en la parte inferior de la sección de bloques.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" alt="Bloques Edge AI instalados visibles en la paleta de Node-RED" /></div>
 
 ### Importando proyectos de otros
 
@@ -253,11 +253,11 @@ Hay veces cuando quizás te gustaría compartir tus proyectos interesantes para 
 
 En el Área de Configuración a la derecha, hay un botón para más opciones, seleccionamos **Import**.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" alt="Cuadro de diálogo de importación de proyecto para el archivo de flujo de trabajo de IA en el borde" /></div>
 
 A continuación podemos pegar el código que hemos compartido u obtenido en la ventana emergente.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" alt="Selección del archivo JSON para importar el proyecto de Edge AI" /></div>
 
 En este ejemplo, compartiremos contigo un proyecto maravilloso que se enfoca en la capacidad de detectar, en tiempo real, si alguien ha entrado al ambiente a través de una cámara y enviar una notificación por correo electrónico si se detecta una persona.
 
@@ -408,17 +408,17 @@ Tenga en cuenta que el código no es directamente utilizable, necesitará comple
 
 Cuando todo esté listo, el programa de bloques funciona y le envía un correo electrónico cuando detecta actividad.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" alt="Proyecto de IA en el borde importado mostrado en el lienzo de Node-RED" /></div>
 
 En este proyecto, se utilizan dos nuevos bloques, **switch** y **email**.
 
 El bloque de construcción switch es donde siente que el programa va basándose en la información de juicio que establezca. Por ejemplo, en este programa he nombrado el bloque switch **person intrusion detected** y completé la propiedad **payload.labels**. **payload.labels** es el valor clave del bloque anterior **object detection**. Cuando el valor de la propiedad es igual a **person**, se ejecuta el bloque conectado después de switch.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" alt="Lista de proyectos usada para importar flujos de trabajo de Edge AI existentes" /></div>
 
 El bloque email es un poco más fácil de configurar, solo necesita completar la dirección de correo electrónico y la dirección del servidor del que desea recibir mensajes, dependiendo del protocolo que soporte su buzón de correo.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" alt="Mensaje de confirmación tras importar el proyecto de Edge AI" /></div>
 
 Por supuesto, si copia el código directamente y completa los cambios de código, puede no hacer más cambios a los bloques. Si se siente más cómodo usando la interfaz gráfica, también puede completar la configuración de estos elementos en la configuración de bloques.
 
@@ -442,7 +442,7 @@ Por favor, usa el siguiente comando para ver si la instalación de docker es cor
 sudo docker image ls
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" alt="Pantalla de depuración Edge AI sin código para resultados ausentes o resolución de errores" /></div>
 
 Si la instalación coincide con la imagen, entonces verifica el estado de ejecución del docker lanzado usando el siguiente comando.
 
@@ -450,7 +450,7 @@ Si la instalación coincide con la imagen, entonces verifica el estado de ejecuc
 sudo docker ps
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" alt="Vista de registro de depuración o error de la herramienta Edge AI sin código cuando no se pueden observar los resultados" /></div>
 
 Si no hay docker iniciado como en la imagen anterior, intenta reiniciar el docker o verifica si el modelo y la versión del sistema del dispositivo coinciden con los requisitos.
 

@@ -1,5 +1,5 @@
 ---
-title: "5.4 语义建图：从几何空间到场景理解"
+title: "面向移动机器人场景理解的 Jetson 语义建图"
 description: "移动机器人全栈课程：5.4 语义建图：从几何空间到场景理解"
 keywords:
   - reComputer

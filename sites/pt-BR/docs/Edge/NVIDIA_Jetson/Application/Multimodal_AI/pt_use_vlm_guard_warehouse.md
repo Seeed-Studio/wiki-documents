@@ -1,6 +1,6 @@
 ---
 description: Este wiki fornece um tutorial sobre como usar o Llava no reComputer Industrial J4012 para monitorar o seu armazém e controlar as cores da luz de aviso via RS485, ajudando a garantir a segurança do armazém.
-title: Use Llava para proteger seu armazém
+title: Usar LLaVa no reComputer J4012 para monitoramento de segurança do armazém
 keywords:
   - Multimodal
   - LLava
@@ -26,7 +26,7 @@ Este wiki descreve a implantação de um VLM (Visual Learning Model) no [reCompu
 
 <div align="center">
     <img width={800}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" alt="Pré-requisitos para implantar o guarda de armazém Llava" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

@@ -1,6 +1,6 @@
 ---
 description: 通过选择模板、定义阶段和奖励、注册任务、训练并导出 ONNX，创建自定义 Microduck 动作任务。
-title: 创建自定义 Microduck 动作
+title: 面向 Jetson 机器人的自定义 Microduck 动作训练
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_custom_motion_training
 sku: 114110312, 100006184

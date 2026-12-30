@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack a reComputer J4012 (placa portadora J401)
+description: reComputer J1010 es un ordenador de borde compacto NVIDIA Jetson Nano 4GB con 128 núcleos CUDA, 16GB eMMC, microSD, USB 3.0, HDMI y M.2 Key E para Wi-Fi y LTE.
 title: Comenzando con reComputer J1010
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/es/reComputer_J1010_with_Jetson_getting_start/
 
 # Comenzando con reComputer J1010
 
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg" alt="Vista general del dispositivo reComputer J1010 en la guía de introducción"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html" target="_blank">

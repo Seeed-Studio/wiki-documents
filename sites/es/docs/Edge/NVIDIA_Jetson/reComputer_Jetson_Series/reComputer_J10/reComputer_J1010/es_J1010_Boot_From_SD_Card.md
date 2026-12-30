@@ -1,6 +1,6 @@
 ---
-description: J1010 Boot From SD Card
-title: J1010 Arranque desde Tarjeta SD
+description: La configuración de arranque desde tarjeta SD de reComputer J1010 Jetson requiere flashear Jetpack e instalar el controlador SD, lo que permite arrancar desde una tarjeta SD para almacenamiento externo o inicio del sistema.
+title: Arrancar reComputer J1010 Jetson desde la tarjeta SD
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J1010_Boot_From_SD_Card
 sku: 102991694
@@ -34,17 +34,17 @@ Segundo, necesitamos asegurarnos de que la tarjeta SD esté en formato ext4, lo 
 
 Haz clic en el área azul y luego haz clic en el área verde para seleccionar "Format Partiton"
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" alt="Salida de terminal al ejecutar el comando de reparación de disco de la tarjeta SD después de flashear J101" /></div>
 
 
 Haz clic en el área verde para seleccionar "Internal disk for use with Linux systems only (Ext4)"
 Completa el nombre que desees en "Volume Name" en el área amarilla.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" alt="Segunda salida de terminal que verifica la corrección del disco de la tarjeta SD después de flashear J101" /></div>
 
 Así podemos encontrar que el formato de la tarjeta SD ha sido cambiado a ext4.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" alt="Vista de disco que muestra las particiones de la tarjeta SD después de flashear el sistema J101" /></div>
 
 
 Y luego, ve al directorio del script, ejecuta el siguiente comando así
@@ -70,7 +70,7 @@ Se supone que debemos cambiar la configuración en "/boot/extlinux/extlinux.conf
 
     **Antes del reinicio Modifica "/boot/extlinux/extlinux.conf" Después del reinicio ve "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf"**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" alt="Pantalla de configuración de BIOS que cambia el dispositivo de arranque a la tarjeta SD" /></div>
 
     :::note
     Nuestro archivo de configuración después de arrancar el sistema desde la tarjeta SD es "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf" y el archivo de configuración después de arrancar el sistema desde el emmc integrado está en "/boot/extlinux/extlinux.conf". Son los mismos archivos desde los cuales el dispositivo lee la configuración y elige dónde arrancar el sistema después del encendido, y las rutas relativas cambian cuando el sistema ha terminado de arrancar.
@@ -82,18 +82,18 @@ Se supone que debemos cambiar la configuración en "/boot/extlinux/extlinux.conf
 
     **Antes del reinicio Modifica "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf" Después del reinicio ve "/boot/extlinux/extlinux.conf"**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" alt="Submenú de orden de arranque que selecciona la tarjeta SD como dispositivo de arranque principal" /></div>
 
 
 Finalmente, encontramos que realmente funciona bien.
 
 - Arrancar desde emmc
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" alt="salida de lsblk que enumera los dispositivos de almacenamiento eMMC antes del cambio de arranque" /></div>
 
 - Arrancar desde tarjeta SD
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" alt="salida de lsblk que enumera los dispositivos de almacenamiento de tarjeta SD después del cambio de arranque" /></div>
 
 
 ## Soporte Técnico y Discusión de Productos

@@ -1,5 +1,5 @@
 ---
-description: Compara las cuatro vías de desarrollo para reCamera Pro — API web, desarrollo con SDK nativo, agentes de programación con IA y la imagen experimental de Debian 13 — y elige la más adecuada para tu proyecto.
+description: Compara las cuatro vías de desarrollo para reCamera Pro — API web, desarrollo con el SDK nativo, agentes de programación con IA y la imagen experimental de Debian 13 — y elige la adecuada para tu proyecto.
 title: Elige una vía de desarrollo
 keywords:
   - reCamera
@@ -13,8 +13,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
+sidebar_label: 'Elige tu vía de desarrollo'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/es/recamera_pro_dev_path/
 createdAt: '2026-09-21'

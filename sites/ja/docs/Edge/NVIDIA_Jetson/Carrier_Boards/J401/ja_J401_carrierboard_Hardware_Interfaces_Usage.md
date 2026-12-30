@@ -1,6 +1,6 @@
 ---
-description: J401 キャリアボードのハードウェアとインターフェースの使用方法
-title: インターフェースの使用方法
+description: reComputer J401 は、ギガビットイーサネット、4 つの USB 3.2 Type-A ポート、USB 2.0 Type-C、CAN、SSD および Wi-Fi 用の M.2 スロットなど、Jetson Orin Nano/NX のインターフェースを備えています。
+title: Jetson reComputer J401 ハードウェアインターフェース使用ガイド
 tags:
   - J401 キャリアボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/ja/J401_carrierboard_Hardware_Interfaces_Usage
 
 このボードは **9～19V DC** の広い入力電圧範囲に対応しており、さまざまなコンピューティング用途に柔軟に組み込めます。動作温度範囲は -10°C～60°C です。
 
-<div align="center"><img width ="1000" src="https://wdcdn.qpic.cn/MTY4ODg1NTkyNTI4NTE1NA_356376_xs4inuEPMdjVeyj__1679475367?w=1200&h=1335"/></div>
+<div align="center"><img width ="1000" src="https://wdcdn.qpic.cn/MTY4ODg1NTkyNTI4NTE1NA_356376_xs4inuEPMdjVeyj__1679475367?w=1200&h=1335" alt="Jetson reComputer J401 インターフェースの紹介図"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-J401-Carrier-Board-for-Jetson-Orin-NX-Orin-Nano-p-5636.html" target="_blank">
@@ -37,7 +37,7 @@ url: https://wiki.seeedstudio.com/ja/J401_carrierboard_Hardware_Interfaces_Usage
 
 ### 接続の概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif" alt="reComputer J401 のポートとケーブルの Jetson 接続概要"/></div>
 
 :::note
 正しく接続されていれば、電源アダプターを接続すると電源インジケーターが点灯します。
@@ -59,7 +59,7 @@ M.2 Key M は、PCIe（Peripheral Component Interconnect Express）インター�
 
 付属の SSD を取り外して新しい SSD を取り付ける場合は、以下の手順に従ってください。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif" alt="reComputer J401 への新しい SSD の取り付け"/></div>
 
 ### 使用方法
 
@@ -84,13 +84,13 @@ M.2 Key E は、Wi-Fi や Bluetooth カードなどの無線通信モジュー�
 
 ### 接続の概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif" alt="reComputer J401 に Wi-Fi モジュールを接続"/></div>
 
 ### 使用方法
 
 Wi-Fi/Bluetooth モジュールを取り付けると、右上に Wi-Fi/Bluetooth アイコンが表示されます。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="reComputer J401 の Wi-Fi と Bluetooth 機能のテスト"/></div>
 
 #### Wi-Fi テスト
 
@@ -98,7 +98,7 @@ Wi-Fi/Bluetooth モジュールを取り付けると、右上に Wi-Fi/Bluetooth
 ifconfig
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png" alt="reComputer J401 の Wi-Fi テスト結果またはセットアップ"/></div>
 
 #### Bluetooth テスト
 
@@ -111,7 +111,7 @@ connect xx:xx:xx:xx #connect target bluetooth
 paired-devices #show all paired devices
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="reComputer J401 の Bluetooth テスト結果またはセットアップ"/></div>
 
 ## CSI カメラ
 
@@ -143,7 +143,7 @@ CSI は Camera Serial Interface の略です。イメージセンサーからホ
 
 2つの CSI カメラコネクタには **CAM0 と CAM1** のマークが付いています。2つのコネクタのいずれかにカメラを1台接続するか、両方のコネクタにカメラを同時に2台接続できます。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif" alt="reComputer J401 にカメラモジュールを接続"/></div>
 
 ### 使用方法
 
@@ -153,7 +153,7 @@ CSI は Camera Serial Interface の略です。イメージセンサーからホ
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" alt="reComputer J401 でのカメラ使用またはテスト出力" /></div>
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -350,7 +350,7 @@ RTC はリアルタイムクロックの略です。メインのシステムク�
 
 以下に示すように、**3V CR1220 コイン電池**をボード上の RTC ソケットに接続します。電池の**プラス（+）**側が上を向いていることを確認してください。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif" alt="reComputer J401 の背面パネルにコイン電池を接続"/></div>
 
 </TabItem>
 
@@ -358,7 +358,7 @@ RTC はリアルタイムクロックの略です。メインのシステムク�
 
 以下に示すように、**JST コネクタ付き 3V CR2302 コイン電池**をボード上の2ピン 1.25mm JST ソケットに接続します：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif" alt="reComputer J401 にコイン電池を接続"/></div>
 
 </TabItem>
 </Tabs>
@@ -371,7 +371,7 @@ RTC はリアルタイムクロックの略です。メインのシステムク�
 
 - **ステップ 3：** Ubuntu デスクトップの右上にあるドロップダウンメニューをクリックし、`Settings > Date & Time` に移動します。Ethernet ケーブルでネットワークに接続し、**Automatic Date & Time** を選択して日時を自動的に取得します。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="reComputer J401 インターフェース試験の使用ステップ 13"/></div>
 
 :::note
 Ethernet 経由でインターネットに接続していない場合は、ここで日時を手動で設定できます。
@@ -385,7 +385,7 @@ sudo hwclock
 
 以下のような出力が表示されますが、日時は正しくありません。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png" alt="reComputer J401 でのリアルタイムクロックの設定またはテスト"/></div>
 
 - **ステップ 5：** 以下のコマンドを入力して、ハードウェアクロックの時刻を現在のシステムクロックの時刻に合わせます。
 
@@ -963,13 +963,13 @@ UART インターフェースは以下のピンを使用します。また、J40
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif" alt="reComputer J401 の UART 接続セットアップ"/></div>
 
 #### 使用方法
 
 - **ステップ 1：** Windows ノートパソコンに [PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) をインストールし、以下のように PuTTy を設定します：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png" alt="reComputer J401 向けの Windows UART ターミナル設定"/></div>
 
 - **ステップ 2：** Jetson に PuTTy をインストールし、ターミナルを開いて（ALT+Ctrl+T）、以下のコマンドを入力します。
 
@@ -985,7 +985,7 @@ sudo apt install putty
 
 結果は以下のとおりです：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif" alt="reComputer J401 での UART 通信結果"/></div>
 
 ### I2C
 
@@ -1081,7 +1081,7 @@ I2C インターフェースは以下のピンを使用します。また、J401
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif" alt="reComputer J401 の I2C 接続セットアップ"/></div>
 
 #### テスト
 
@@ -1097,7 +1097,7 @@ i2cdetect -y -r 7
 
 以下のような結果が表示されます。I2C に接続する前はチャンネル 7 に I2C デバイスが検出されませんでしたが、接続後はアドレス 0x19 の I2C デバイスが検出されました：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png" alt="reComputer J401 の I2C テストコマンド出力"/></div>
 
 :::info
 汎用 IO ピンを論理制御に使用する場合は、[こちらの Wiki](/ja/reComputer_Jetson_GPIO)を参照してください。
@@ -1111,7 +1111,7 @@ reComputer J401 シリーズは CAN インターフェースを備えており�
 
 #### 接続の概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.jpg" alt="reComputer J401 の CAN インターフェイス接続概要"/></div>
 
 
 #### 使用方法
@@ -1133,7 +1133,7 @@ candump can0
 cansend can0 123#abcdabcd
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.png" alt="reComputer J401 での CAN インターフェイスの使用またはテスト"/></div>
 
 #### CAN FD
 
@@ -1146,14 +1146,14 @@ sudo apt update && sudo apt install can-utils -y
 sudo ip link set can0 up type can bitrate 500000 dbitrate 2000000 fd on
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd1.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd1.png" alt="データセグメントレート 5Mbps で CAN0 を FD モードで有効化"/></div>
 
 **ステップ 2.** 別のターミナルを開いて信号を送信します。
 ```bash
 cansend can0 123#1122334455667788
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd2.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd2.png" alt="データセグメントレート 5Mbps での CAN0 FD モードの確認"/></div>
 
 ## 技術サポートと製品に関するディスカッション
 

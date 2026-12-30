@@ -34,10 +34,10 @@ Este tutorial usa MobaXterm.
 2. Conecte o módulo USB2TTL ao computador com a ferramenta de depuração de porta serial instalada.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png" alt="Diagrama de conexão de hardware do reComputer J30/J40 para obtenção do log do sistema"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png" alt="Pinagem UART de depuração do reComputer J30/J40 para conexão serial do log do sistema"/>
 </div>
 
 ## Obter Log do Sistema
@@ -49,13 +49,13 @@ Se o seu computador estiver executando Windows, você pode encontrar o número d
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png" alt="Gerenciador de Dispositivos do Windows mostrando a porta COM serial do reComputer para o log do sistema"/>
 </div>
 
 **Passo 2.** Abra a ferramenta de depuração de porta serial, configure o número da porta serial e defina a taxa de baud para `115200`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png" alt="Configuração serial do PuTTY da porta COM do reComputer para capturar o log do sistema"/>
 </div>
 
 **Passo 3.** Ligue o Jetson. Se tudo estiver funcionando corretamente, você deverá ver os logs de boot do sistema na janela da ferramenta de depuração de porta serial.

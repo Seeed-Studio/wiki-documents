@@ -1,6 +1,6 @@
 ---
 description: 本wiki提供了如何在reComputer Jetson上使用NVStreamer进行RTSP视频流传输的教程。
-title: NVStreamer入门指南
+title: 在 Jetson 上使用 NVStreamer 进行 RTSP 流传输
 keywords:
   - reComputer
   - NVStreamer
@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_nvstreamer/
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="reComputer J4012 边缘 AI 计算机概览" />
 </div>
 
 ## 先决条件
@@ -32,7 +32,7 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_nvstreamer/
 在进行设置过程之前，请确保您的系统满足以下先决条件：
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="用于 NVStreamer 的 reComputer J4012 硬件设置" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -92,20 +92,20 @@ http://[reComputer-IP]:31000
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" alt="NVStreamer 上传视频界面截图" />
 </div>
 
 **步骤 2**：选择 **`File Upload`** 并选择您想要作为摄像头测试的视频磁盘文件（支持的编解码器：h264/h265，容器：mp4/mkv）。将其拖放到指定区域。如果视频文件包含 B 帧，NVStreamer 将自动转码该文件，这可能需要几分钟时间，具体取决于文件大小。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" alt="NVStreamer 视频文件选择对话框" />
 </div>
 
 **步骤 3** 文件成功上传后，左下角的绿色进度条将完成，表示上传过程结束。然后，转码过程将开始。完成后，文件名将以灰色显示，并且将自动创建一个以文件名命名的 RTSP 流。
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" alt="NVStreamer 已上传视频列表视图" />
 </div>
 
 RTSP 流媒体教程到此步骤结束。复制或记下 RTSP 地址（包括"rtsp://"；确保前面没有空格）。您需要在下一步讨论的另一个用户界面中输入此地址。
@@ -117,7 +117,7 @@ RTSP 流媒体教程到此步骤结束。复制或记下 RTSP 地址（包括"rt
 您将看到类似这样的 UI：
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" alt="VST 添加 RTSP 流配置对话框" />
 </div>
 
 - 如果启动失败，请在终端中输入以下命令：
@@ -134,13 +134,13 @@ RTSP 流媒体教程到此步骤结束。复制或记下 RTSP 地址（包括"rt
 **步骤 2**：点击 **`Camera Management`** 选项卡并点击 **`RTSP`**，将从 NVStreamer UI 复制的 RTSP 地址粘贴到 **`rtsp url`** 框中。在 **`location`** 和 **`name`** 字段中填入相同的字符串（它将成为摄像头名称）并点击 **`Submit`**。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" alt="VST RTSP 流 URL 输入框" />
 </div>
 
 **步骤 3**：您现在可以点击 **`Streams tab`** 来查看文件。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" alt="VST 流列表中已添加的 RTSP 流" />
 </div>
 
 ## 更多详情

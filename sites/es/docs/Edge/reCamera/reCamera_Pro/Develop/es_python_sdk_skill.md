@@ -1,11 +1,11 @@
 ---
-description: Instala y usa la Skill reCamera Pro Python SDK con agentes de programación con IA para crear aplicaciones recamera_ext y Kit, convertir modelos RKNN, empaquetar y desplegar en el App Center.
+description: Instala y utiliza la Skill del SDK de Python de reCamera Pro con agentes de programación con IA para crear aplicaciones de recamera_ext y Kit, convertir modelos RKNN, empaquetar y desplegar en App Center.
 title: Usar la Skill
 keywords:
   - reCamera
   - reCamera Pro
-  - Python SDK
-  - AI coding agent
+  - SDK de Python
+  - Agente de programación con IA
   - Agent Skills
   - recamera_ext
   - Kit
@@ -16,9 +16,10 @@ slug: /recamera_pro_python_sdk_skill
 aliases:
   - /recamera_pro_development_cpp_skill
 sku: 10003420
-sidebar_position: 4.5
+sidebar_position: 3
+sidebar_label: 'Desarrollar con agentes de programación con IA'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Go
 url: https://wiki.seeedstudio.com/es/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'

@@ -1,5 +1,5 @@
 ---
-title: "4.1 Detecção de objetos com YOLO: de um modelo pré-treinado ao TensorRT"
+title: "Detecção de objetos YOLO no Jetson com TensorRT para robôs móveis"
 description: "Curso completo de robótica móvel: 4.1 Detecção de objetos com YOLO: de um modelo pré-treinado ao TensorRT"
 keywords:
   - reComputer

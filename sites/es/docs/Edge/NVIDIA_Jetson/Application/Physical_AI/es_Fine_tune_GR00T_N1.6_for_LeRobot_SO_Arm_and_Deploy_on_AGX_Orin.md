@@ -38,7 +38,7 @@ Este wiki explica cómo **ajustar NVIDIA Isaac GR00T N1.6** para el **brazo LeRo
     <img
       width="350"
       src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"
-    />
+    alt="Placa portadora reComputer Mini J501 para Jetson AGX Orin" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -59,7 +59,7 @@ Este wiki explica cómo **ajustar NVIDIA Isaac GR00T N1.6** para el **brazo LeRo
     <img
       width="350"
       src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114993668-so-arm101-low-cost-ai-arm-3d-printed-parts-for-lerobot_1.jpg"
-    />
+    alt="Piezas impresas en 3D del brazo de IA de bajo costo SO-101 para LeRobot" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -87,7 +87,7 @@ Este wiki explica cómo **ajustar NVIDIA Isaac GR00T N1.6** para el **brazo LeRo
 - 🛠️ Consejos de solución de problemas y errores comunes  
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png" alt="Formulario de registro de la guía Isaac GR00T N1.6 LeRobot"/>
 </div>
 
 <p></p>
@@ -372,7 +372,7 @@ Puedes descargar los pesos del modelo preentrenado (
 
 Selecciona el contenido mostrado en la imagen a continuación y haz clic en descargar. Coloca los archivos descargados en la misma carpeta.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800" alt="Página de descarga del modelo preentrenado Isaac GR00T N1.6"/>
 </div>
 
 
@@ -390,7 +390,7 @@ python gr00t/experiment/launch_finetune.py --help
 
 Si estás usando una sola GPU para el ajuste fino, necesitas modificar `/Isaac-GR00T/gr00t/data/dataset/factory.py` según la sección resaltada en rojo en la imagen a continuación:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800" alt="Salida de terminal que lista los argumentos de entrenamiento de GR00T"/>
 </div>
 
 ```python
@@ -476,7 +476,7 @@ Donde el parámetro `--robot.port` debe modificarse según el nombre real de tu 
 
 Después de lanzar la solicitud de inferencia, puedes ver la secuencia de acciones generada por GR00T N1.6 en el terminal. Cada inferencia produce ocho acciones:
 
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800" alt="Terminal de inferencia GR00T en Jetson AGX Orin 64G"/> </div>
 
 Los resultados de inferencia del autor de GR00T N1.6 en AGX Orin 64G se muestran en el video a continuación. **La primera mitad muestra** la salida de inferencia en el terminal después de iniciar el programa GR00T N1.6—puedes ver que se generan ocho acciones por inferencia. **La segunda mitad** demuestra el resultado en el mundo real: el brazo robótico agarrando exitosamente fruta y colocándola en un plato.
 <div class="video-container">

@@ -1,5 +1,5 @@
 ---
-title: "1.3 Instalação e configuração de softwares básicos"
+title: "1.3 Instalar ferramentas comuns para um robô móvel Jetson"
 description: "Curso full-stack de robótica móvel: 1.3 Instalação e configuração de softwares básicos"
 keywords:
   - reComputer

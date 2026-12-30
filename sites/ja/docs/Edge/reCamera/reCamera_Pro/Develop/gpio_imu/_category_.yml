@@ -1,0 +1,5 @@
+position: 5
+label: 'GPIO、UART、CAN、IMUを使用する'
+collapsible: true
+collapsed: true
+className: recamera_pro_gpio_imu

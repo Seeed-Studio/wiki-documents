@@ -1,6 +1,6 @@
 ---
-description: JetsonでLangchainを使用してLLMの出力をフォーマットする方法
-title: Langchainで出力をフォーマット
+description: Jetson エッジ AI デバイスは Langchain を使い、大規模言語モデルの出力をスマートホームアシスタントやローカルチャットボット向けの構造化された制御信号に整形します。
+title: NVIDIA Jetson 上で Langchain を使って LLM 出力を整形する
 keywords:
   - reComputer
   - LLM
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/ja/How_to_Format_the_Output_of_LLM_Using_Langc
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" alt="LangChain 出力フォーマット入門用の AI アシスタントチャットインターフェース" />
 </div>
 
 このwikiでは、Langchainを使用して大規模言語モデルの出力をフォーマットし、エッジコンピューティングデバイスにデプロイする方法を学びます。具体的には、大規模言語モデルの強力な理解能力を使用してローカルチャットボットを構築し、その後Langchainツールを利用して大規模モデルの出力フォーマットを固定します。
@@ -161,7 +161,7 @@ if __name__ == '__main__':
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" alt="エッジデバイスへのデプロイ向け LLM 出力形式オプション" />
 </div>
 
 ## 次のステップ計画は？

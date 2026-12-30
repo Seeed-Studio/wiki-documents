@@ -1,6 +1,6 @@
 ---
-description: Primeiros passos com Roboflow em dispositivos NVIDIA Jetson
-title: Primeiros passos com Roboflow
+description: O Roboflow Inference no NVIDIA Jetson implanta modelos de IA treinados e realiza inferência ao vivo com webcam em dispositivos de IA na borda Jetson.
+title: Primeiros passos com Roboflow Inference no NVIDIA Jetson
 tags:
   - Rotulagem de dados
   - Treinamento de modelo de IA
@@ -29,7 +29,7 @@ Este guia wiki explica como fazer o deploy de modelos de IA de forma simples usa
 e modelos base como CLIP e SAM.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/9.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Configuração de hardware NVIDIA Jetson para Roboflow Inference"/></div>
 
 ## Pré-requisitos
 
@@ -72,7 +72,7 @@ O Roboflow oferece mais de 50.000 modelos de IA prontos para uso para que qualqu
 - **Passo 2:** Aqui o nome do modelo seguirá o formato "model_name/version". Neste caso, é **people-detection-general/7**. Usaremos este nome de modelo mais tarde neste wiki quando começarmos a inferência.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/1.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Página do Roboflow Universe mostrando os modelos de visão computacional disponíveis"/></div>
 
 ## Obter a chave de API do Roboflow
 
@@ -83,7 +83,7 @@ Agora precisamos obter uma chave de API do Roboflow para que o servidor de infer
 - **Passo 2:** Faça login na conta, navegue até `Projects > Workspaces > <your_workspace_name> > Roboflow API` e clique em **Copy** ao lado da seção "Private API Key"
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/2.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Painel do Roboflow exibindo as configurações de geração da chave de API"/></div>
 
 Guarde essa chave privada porque vamos precisar dela mais tarde.
 
@@ -168,7 +168,7 @@ inference.Stream(
 Por fim, você verá o resultado a seguir
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/11.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Terminal instalando o pacote Roboflow usando o comando pip"/></div>
 
 ---
 
@@ -190,7 +190,7 @@ sudo docker run --network=host --runtime=nvidia roboflow/roboflow-inference-serv
 Se você vir a seguinte saída, o servidor de inferência foi iniciado com sucesso
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/3.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Configuração do servidor Jetson para Roboflow Inference"/></div>
 
 #### Configuração do cliente - Jetson/ PC
 
@@ -247,7 +247,7 @@ sudo docker ps
 ```
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/5.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Comandos de terminal configurando o servidor Roboflow no Jetson"/></div>
 
 - **Etapa 4:** Inicie um contêiner Docker baseado na imagem Docker que você acabou de criar
 
@@ -258,7 +258,7 @@ docker run --privileged --net=host --runtime=nvidia roboflow/roboflow-inference-
 Se você vir a seguinte saída, o servidor de inferência foi iniciado com sucesso
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/6.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Servidor Roboflow em execução no Jetson com endpoint de inferência"/></div>
 
 #### Configuração do cliente - Jetson/PC
 

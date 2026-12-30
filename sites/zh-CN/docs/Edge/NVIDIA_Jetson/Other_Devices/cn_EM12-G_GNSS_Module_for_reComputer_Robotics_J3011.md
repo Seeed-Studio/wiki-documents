@@ -29,13 +29,13 @@ EM12-G 是一款为定位应用设计的多星座 GNSS 接收模块。它采用�
 - **串口设备名称可能变化**：本维基使用 `/dev/ttyUSB1` 作为默认 NMEA 数据端口，使用 `/dev/ttyUSB2` 作为默认 AT 命令端口。实际的 USB 串口节点取决于内核枚举顺序，因此端口也可能显示为 `ttyUSB0`、`ttyUSB3` 或其他节点。如果命令提示文件不存在，请先运行 `ls /dev/ttyUSB* /dev/ttyACM*`，确认实际设备节点，并在下面的命令中替换端口名称。
 - **需要在户外进行定位**：GNSS 首次定位在室内几乎不可能成功。请在开阔的户外区域完成整个测试。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png" alt="reComputer Robotics J3011 的 EM12-G GNSS 模块使用说明"/></div>
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png" alt="EM12-G GNSS 模组安装与配置的重要说明"/></div>
 
 ## 硬件安装
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg" alt="安装在 reComputer Robotics J3011 硬件上的 EM12-G GNSS 模块"/></div>
 
 将模块安装到设备上后，将**无源天线**连接到模块上标有 `G` 的触点。将设备放置在开阔的户外区域。首次搜星可能需要大约 3 到 5 分钟。
 
@@ -93,7 +93,7 @@ ls /dev/ttyUSB* /dev/ttyACM*
 sudo stdbuf -oL cat /dev/ttyUSB1
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png" alt="EM12-G GNSS 模块的串口设备检测命令输出"/></div>
 
 ## 配置 AT 命令
 
@@ -103,7 +103,7 @@ sudo stdbuf -oL cat /dev/ttyUSB1
 sudo minicom -D /dev/ttyUSB2 -b 115200
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png" alt="为 EM12-G GNSS 模块配置 AT 命令的终端命令"/></div>
 
 进入 `minicom` 后，配置 NMEA 输出并启用 GNSS：
 
@@ -124,7 +124,7 @@ AT+QGPS=1
 
 下面的示例展示了包含有效经纬度数据的定位信息：
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png" alt="在 reComputer J3011 上为 EM12-G 模块启用 GNSS 的命令序列"/></div>
 
 ## 技术支持与产品讨论
 

@@ -1,6 +1,6 @@
 ---
-title: "M10 Capstone Projects"
-description: "Mobile robot full-stack course: M10 Capstone Projects"
+title: "Jetson Mobile Robot M10 Integrated Capstone Projects"
+description: "Jetson mobile robot M10 capstone projects provide GitHub code and settings for camera-based banana detection, fence-aware navigation, and gripper-limited pick-and-place tasks."
 keywords:
   - reComputer
   - Jetson

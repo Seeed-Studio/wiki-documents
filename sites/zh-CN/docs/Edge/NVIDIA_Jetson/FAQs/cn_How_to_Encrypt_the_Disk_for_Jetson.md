@@ -1,5 +1,5 @@
 ---
-description: 如何为 Jetson 加密磁盘
+description: 使用 L4T 36.4.3 和 reComputer J401 加密 Jetson 磁盘存储，需要使用正确构建的镜像源进行刷写并完成系统重新配置。
 title: 如何为 Jetson 加密磁盘
 keywords:
   - jetson
@@ -29,13 +29,13 @@ url: https://wiki.seeedstudio.com/cn/how_to_encrypt_the_disk_for_jetson/
 如果您不确定 L4T 版本和 JetPack 版本之间的关系，可以参考此链接：
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="用于准备 Jetson 工作区的 JetPack L4T SDK 下载页面"/></div>
 
 搜索您想要编译的特定 **L4T (Linux for Tegra)** 版本，例如：
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="工作空间设置中 Jetson L4T 的 Google 搜索结果"/></div>
 
 <!-- After clicking on the web, download and prepare the sample root file system, NVIDIA's official BSP and the toolchain used for cross-compilation, as shown below.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Jetson L4T 工作区的 BSP、rootfs 和 toolchain 下载页面"/></div> -->
 
 从 NVIDIA 提取官方 BSP，您将得到一个名为 `Linux_for_Tegra` 的目录。然后，将根文件系统存档提取到官方 `Linux_for_Tegra` 目录中：
 
@@ -64,7 +64,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git -b r36.4.3 --depth
 
 Seeed 的 Jetson BSP 源代码可在**此 [GitHub 仓库](https://github.com/Seeed-Studio/Linux_for_Tegra/tree/main)** 中获得。
 您可以检查不同的分支以找到您所需的 L4T 版本，因为每个分支对应不同的 L4T 版本。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg" alt="Jetson L4T 源码的 GitHub 仓库页面"/></div>
 
 然后覆盖原始源代码：
 
@@ -151,7 +151,7 @@ openssl rand -hex 32 > oem_k1.key
 ./example.sh
 ```
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/optee-output.png
-"/></div>
+" alt="加密磁盘准备期间终端中的 OP-TEE 构建输出"/></div>
 
 将 `eks_t234.img` 和 `sym2_t234.key` 复制到源文件夹中的指定目录：
 ```python
@@ -171,7 +171,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 ```
 将 `recomputer-orin-j401` 替换为您正在使用的设备名称。您需要提供一个有效的 `device name` 作为参数，您可以通过检查 `Linux_for_Tegra` 根目录中的 .conf 文件名来找到。这些文件名的前缀对应有效的 `device name` 参数。
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png
-"/></div>
+" alt="显示 Jetson 设备名称的终端命令输出"/></div>
 
 :::tip
 对于 JetPack 5，由于文件路径不同，您需要将 `-p` 参数修改为：
@@ -242,12 +242,12 @@ python gen_luks_passphrase.py -k sym2_t234.key -c "551df6eb-fa80-431c-bb54-12148
 
 | BR CID | UUID |
 |:--:|:--:|
-| <img width="400" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/BR CID.png"/> | <img width="340" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/UUID.png"/> |
+| <img width="400" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/BR CID.png" alt="Jetson 设备的电路板版本与 CID 信息"/> | <img width="340" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/UUID.png" alt="Jetson 磁盘分区的 UUID 输出"/> |
 
 `gen_luks_passphrase.py` 将在终端中短暂显示解密密码——请确保在它消失之前立即记录下来。
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/password.png
-"/></div>
+" alt="加密磁盘设置的密码提示"/></div>
 
 ## 资源
 

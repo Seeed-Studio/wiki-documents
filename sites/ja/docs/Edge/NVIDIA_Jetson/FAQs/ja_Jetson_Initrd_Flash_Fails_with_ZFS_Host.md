@@ -1,6 +1,6 @@
 ---
 description: Ubuntu ホストが ZFS ルートファイルシステムを使用している場合に、initrd フラッシュが mount.nfs access denied で失敗する理由と、Seeed Jetson デバイスでの回避方法を説明します。
-title: ZFS ホストでの Initrd フラッシュ失敗（mount.nfs access denied）
+title: ZFS ホストで Jetson の Initrd 書き込みが失敗する（mount.nfs アクセス拒否）
 tags:
   - JetPack
   - フラッシュ

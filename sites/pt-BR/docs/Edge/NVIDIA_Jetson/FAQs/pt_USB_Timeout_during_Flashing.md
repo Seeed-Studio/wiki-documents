@@ -1,6 +1,6 @@
 ---
-description: Erros comuns ao gravar o Jetson e como solucioná-los.
-title: Erros Comuns de Gravação e Como Corrigi-los
+description: A solução de problemas de gravação do Jetson ajuda a resolver erros de tempo esgotado USB, montagem NFS, ambiente do host, ferramentas ausentes e configuração OEM da primeira inicialização durante a recuperação.
+title: Tempo esgotado na gravação USB do Jetson e correção de erros comuns
 keywords:
   - reComputer
   - Jetson
@@ -34,7 +34,7 @@ Antes de solucionar um erro específico, confirme o seguinte:
 ## Erro: Tempo Limite de USB Durante a Gravação
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png" alt="Saída do terminal do problema de tempo limite na falha de gravação USB"/>
 </div>
 
 Sintomas típicos incluem mensagens como:
@@ -69,7 +69,7 @@ Recomendamos fortemente usar um host físico dedicado com Ubuntu para a gravaç�
 ## Erro: Falha de Montagem NFS Durante a Gravação
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png" alt="Saída do terminal mostrando falha de montagem NFS durante a gravação"/>
 </div>
 
 Logs típicos podem incluir:
@@ -135,7 +135,7 @@ Use Ubuntu 20.04 ou Ubuntu 22.04 como host de gravação em vez de Ubuntu 24.04.
 ## Erro: `could not find tegrarcm_v2`
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg" alt="Erro de terminal could not find tegrarcm_v2 durante o flash"/>
 </div>
 
 Log típico:
@@ -155,7 +155,7 @@ Use um PC host x86 com Ubuntu para a gravação.
 ## Erro: Travado na Configuração OEM Após o Primeiro Boot
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png" alt="Dispositivo travado na configuração OEM após a primeira inicialização"/>
 </div>
 
 Mensagem típica:

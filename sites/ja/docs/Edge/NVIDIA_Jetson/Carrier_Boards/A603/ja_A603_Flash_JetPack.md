@@ -1,6 +1,6 @@
 ---
-description: A603 キャリアボード
-title: A603 キャリアボード
+description: A603 Jetson Orin キャリアボードは Orin Nano および NX モジュールに対応し、1GbE、M.2 SSD、HDMI、USB を備え、JetPack OS を NVMe または USB ストレージにインストールできます。
+title: A603 Jetson Orin キャリアボードに JetPack OS を書き込む
 keywords:
   - エッジ
   - Jetson Orin
@@ -20,7 +20,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # JetPack OS を A603 キャリアボードにフラッシュする
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" alt="JetPack OS フラッシュ用の A603 Carrier Board 製品ビュー" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A603-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5635.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a>
@@ -48,7 +48,7 @@ A603 Carrier Board は、Jetson Orin™ NX/Nano モジュールをサポート�
 インストール手順に進む前に、ボードが強制リカバリモードになっていることを確認する必要があります。
 :::
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" alt="A603 キャリアボード上の強制リカバリーモードボタンまたはジャンパー位置" /></div>
 
 <details>
 
@@ -56,15 +56,15 @@ A603 Carrier Board は、Jetson Orin™ NX/Nano モジュールをサポート�
 
 **Step 1.** ボード上の micro-USB コネクタと Linux ホスト PC の間を USB ケーブルで接続します
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" alt="A603 強制リカバリーモード手順 2：ホストへの USB 接続" /></div>
 
 **Step 2.** ジャンパワイヤを 14 ピンヘッダの pin3 と pin4 の間に接続します
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" alt="A603 強制リカバリーモード手順 3：リカバリーボタンを押した状態" /></div>
 
 **Step 3.** 電源アダプタをボード上の DC ジャックに接続して、ボードの電源を入れます
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" alt="A603 強制リカバリーモード手順 4：ホストターミナルでデバイスを検出" /></div>
 
 **Step 4.** Linux ホスト PC でターミナルウィンドウを開き、コマンド `lsusb` を入力します。使用している Jetson SoM に応じて、返された内容に次のいずれかの出力が含まれていれば、ボードは強制リカバリモードになっています。
 
@@ -75,7 +75,7 @@ A603 Carrier Board は、Jetson Orin™ NX/Nano モジュールをサポート�
 
 以下の画像は Orin NX 16GB の例です。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A603 強制リカバリーモード手順 4：リカバリーモード状態の出力" /></div>
 
 **Step 5.** ジャンパワイヤを取り外します。
 
@@ -190,11 +190,11 @@ import TabItem from '@theme/TabItem';
 
 **Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) から NVIDIA ドライバをダウンロードします。必要なドライバは以下の通りです。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson フラッシュ手順 2：ターミナルコマンドの実行" /></div>
 
 **Step 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" alt="A603 Jetson フラッシュ手順 6：フラッシュ進捗の出力" /></div>
 
 **Step 3:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.3.1_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** を展開し、変更を適用して必要な前提パッケージをインストールします
 
@@ -216,7 +216,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために **A** と入力して **ENTER** を押します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" alt="A603 Jetson フラッシュ手順 7：フラッシュ完了の出力" /></div>
 
 **Step 5:** デバイスの起動完了後に Ubuntu インストールウィザードを実行する必要がないように、ユーザー名、パスワード、およびホスト名を設定します。
 
@@ -242,7 +242,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson フラッシュ手順 10：ターミナルコマンド出力" /></div>
 
 </TabItem>
 <TabItem value="JP5.1.1 for Jetson Orin Nano" label="JP5.1.1 for Jetson Orin Nano">
@@ -251,11 +251,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 **ステップ 1:** ホスト PC 上で [NVIDIA ドライバ](https://developer.nvidia.com/embedded/jetson-linux-r3531) をダウンロードします。必要なドライバは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson フラッシュ手順 2：リカバリーモードの確認" /></div>
 
 **ステップ 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" alt="A603 Jetson フラッシュ手順 8：フラッシュログ出力" /></div>
 
 **ステップ 3:** これらのファイルが含まれるフォルダに移動し、**Jetson_Linux_R35.3.1_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** を展開し、変更を適用して必要な前提パッケージをインストールします
 
@@ -277,7 +277,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために **A** と入力し、**ENTER** を押します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" alt="A603 Jetson フラッシュ手順 9：フラッシュ進捗バー" /></div>
 
 **ステップ 5:** デバイスの起動完了後に Ubuntu インストールウィザードに入る必要がないように、ユーザー名、パスワード、およびホスト名を設定します
 
@@ -302,7 +302,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson フラッシュ手順 10：最終フラッシュ状態" /></div>
 
 </TabItem>
 
@@ -312,11 +312,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 **ステップ 1:** ホスト PC 上で [NVIDIA ドライバ](https://developer.nvidia.com/embedded/jetson-linux-r3541) をダウンロードします。必要なドライバは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson フラッシュ手順 2：コマンドライン手順" /></div>
 
 **ステップ 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" alt="JetPack 5.1.2 書き込みファイルのディレクトリ一覧" /></div>
 
 **ステップ 3:** これらのファイルが含まれるフォルダに移動し、**Jetson_Linux_R35.4.1_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64.tbz2** を展開し、変更を適用して必要な前提パッケージをインストールします。
 
@@ -357,7 +357,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Jetson フラッシュ成功のターミナル出力" /></div>
 
 </TabItem>
 
@@ -427,11 +427,11 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 **ステップ 1:** ホスト PC 上で [NVIDIA ドライバ](https://developer.nvidia.com/embedded/jetson-linux-r363) をダウンロードします。必要なドライバは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson フラッシュ手順 2：フラッシュスクリプトの実行" /></div>
 
 **ステップ 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" alt="JetPack 6.0 書き込みファイルのディレクトリ一覧" /></div>
 
 **ステップ 3:** これらのファイルが含まれるフォルダに移動し、**Jetson_Linux_R36.3.0_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** を展開します。
 
@@ -479,7 +479,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="JetPack 6.0 の Jetson フラッシュ成功出力" /></div>
 
 </TabItem>
 
@@ -561,7 +561,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v4.3/releas
 
 Nvidia ドライバと周辺機器ドライバを同じディレクトリに配置し、そのディレクトリでターミナルを開いて、次のコードを実行する必要があることに注意してください：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" alt="A603 ドライバファイルのディレクトリ構成" /></div>
 
 ```bash
 tar xf Jetson_Linux_r36.4.3_aarch64.tbz2
@@ -813,8 +813,8 @@ sudo devmem2 0x0c303018 w 0xc458
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png"/>
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png" alt="CAN インターフェイスの send1 コマンド出力"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png" alt="CAN インターフェイスの send2 コマンド出力"/>
 </div>
 
 **ステップ 3.** カーネルモジュールをロードします：
@@ -827,7 +827,7 @@ sudo modprobe mttcan
 
 これらのモジュールをロードした後、`sudo dmesg` で次のようなログが表示されるはずです：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png" alt="CAN インターフェイスの状態確認出力"/>
 </div>
 
 **ステップ 4.** can0 インターフェースを有効化します：
@@ -845,26 +845,26 @@ sudo ip link set can0 up
 `ifconfig` でインターフェースを確認します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png" alt="CAN インターフェースを示す ifconfig の出力"/>
 </div>
 
 **ステップ 5.** データ送信（can-utils のインストールが必要）。反対側では、CAN 拡張ボード付き MCU を使用してデータを受信しました。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png" alt="CAN ハードウェアインターフェイスの設定出力"/>
 </div>
 
 Jetson のターミナルで `cansend can0 123#11.22.33.50` を実行します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png" alt="CAN フレームを送信する cansend コマンド"/>
 </div>
 
 **Step6.** データの受信。反対側では、CAN 拡張ボード付き MCU を使用してデータを送信しました。
 
 Jetson のターミナルで `candump can0` を実行します：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png" alt="CAN フレームを受信する candump コマンド"/>
 </div>
 
 

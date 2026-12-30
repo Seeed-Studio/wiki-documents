@@ -29,7 +29,7 @@ This wiki explains how to **fine-tune NVIDIA Isaac GR00T N1.5** for the **LeRobo
 - Troubleshooting tips and common pitfalls  
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png" alt="Cover for Isaac GR00T N1.5 fine-tuning on Jetson Thor with SO-101 arm" />
 </div>
 
 <p></p>
@@ -44,12 +44,12 @@ The **NVIDIA® Jetson AGX Thor™ Developer Kit** is a powerhouse for physical A
 
 You can get the Jetson AGX Thor Developer Kit from Seeed Studio here: [Seeed – NVIDIA Jetson AGX Thor™ Developer Kit](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html)
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png" alt="Jetson Thor developer kit shown on a workbench" />
 </div>
 
 The hardware items included in the box are one Thor unit and a power adapter:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg" alt="Physical Jetson Thor module and carrier board components" />
 </div>
 
 ### Flashing the Thor System Image
@@ -66,12 +66,12 @@ Required Items for Flashing:
 First, download the ISO-format system image for Thor from the official NVIDIA website. Click [here](https://developer.nvidia.com/embedded/jetpack/downloads) to visit the download page:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png" alt="Jetson Thor 38.2 system image download page" />
 </div>
 
 Install Balena Etcher on the host machine. To download the installer, click [here](https://etcher.balena.io/#:~:text=DOWNLOAD-,Download%20Etcher,-ASSET) and select the appropriate version based on your host operating system:
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg" alt="Balena Etcher used to flash Jetson Thor system image" />
 </div>
 
 After downloading the ISO image file and successfully installing **Balena Etcher**, insert the USB drive into the host machine. Then, launch **Balena Etcher** to create a bootable USB drive for flashing Thor:
@@ -82,25 +82,25 @@ This process will format the USB drive. Please make sure to back up any importan
 Select the downloaded ISO image file from your local storage, then choose the target device—i.e., your USB drive.
 <mark>Be sure to verify the target device name and mount directory carefully!</mark>  Click `Flash!` and wait for the process to complete. Once finished, the USB drive for flashing the system onto Thor is ready:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300" alt="Balena Etcher step 1 selecting Thor system image file" />
+  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300" alt="Balena Etcher target drive selection for Thor module" />
+  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300" alt="Thor board in USB recovery mode for system flashing" />
 </div>
 
 <p></p>
 
 Next, insert the prepared USB drive, keyboard, display cable (DP/HDMI), and power supply (Type-C) into the Thor board to begin the flashing process.
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg" alt="Inserting USB drive into Jetson Thor for flashing" />
 </div>
 
 <p></p>
 
 Power on the Thor and enter the boot interface. Select `Boot Manager`, then choose the USB drive that was inserted into Thor (based on your USB drive name). Press Esc to return to the previous menu, and select `Continue`:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300" alt="Jetson Thor boot menu for flashing mode" />
+  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300" alt="Selecting USB boot device in Thor boot menu" />
+  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300" alt="Installer continue prompt for Thor system image" />
 </div>
 
 <p></p>
@@ -108,19 +108,19 @@ Power on the Thor and enter the boot interface. Select `Boot Manager`, then choo
 After a brief black screen, the following interface will appear. Select `Jetson Thor options` and press Enter. Then, choose the option
 `Flash Jetson AGX Thor Developer Kit on NVMe 0.2.0-r38.2` to flash the system image onto Thor’s NVMe solid-state drive:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor installation options screen" />
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="Flashing Jetson Thor system image to M.2 SSD" />
 </div>
 
 A large amount of log information will be displayed on the screen. Wait for approximately **15 minutes**. Once this stage is complete, the device will automatically reboot and proceed to the next interface. Wait until the **Update Progress** bar reaches 100%, which indicates the flashing process has been successfully completed:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor installation options menu" />
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="M.2 SSD selection for Thor system flashing" />
 </div>
 
 After flashing, you can proceed with the initial system configuration:
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png" alt="Ubuntu 24 desktop after flashing Jetson Thor" />
 </div>
 
 :::warning
@@ -559,13 +559,13 @@ The data collection procedures are essentially the same for both methods.
 To stream two USB cameras simultaneously on Thor, after connecting one camera to the USB-A port, you’ll also need to use an **external USB hub connected via the USB Type-C port**. This ensures that the second USB camera is mounted to a different USB hub controller within Thor.
  An example of a compatible USB Type-C hub is shown below:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400" alt="SO-101 robot arm hub connected for data collection" />
 </div>
 
 
 The USB Type-C dock must be connected to specific ports on Thor to ensure peripherals function properly, as shown below:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400" alt="Jetson Thor USB Type-C port connected to SO-101 arm" />
 </div>
 
 ### Lerobot Environment Setup (optinal)
@@ -660,27 +660,27 @@ You will need to register an account to use the platform. This section introduce
 - Create a Cloud Server Instance -step 1
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600" alt="Cloud training platform login screen" />
 </div>
 
 - Create a Cloud Server Instance -step 2
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600" alt="Cloud training platform dashboard" />
 </div>
 
 - Create a Cloud Server Instance -step 3
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600" alt="Dataset upload page in cloud training platform" />
 </div>
 
 **Launch the Web-Based Jupyter Notebook**：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600" alt="Jupyter notebook for cloud training setup" />
 </div>
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600" alt="Jupyter notebook cell for training configuration" />
 </div>
 
 ### Training the Model and Exporting from the Server
@@ -738,7 +738,7 @@ The default fine-tuning settings require ~25G of VRAM. If you don't have that mu
 :::
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600" alt="Training job progress in cloud platform" />
 </div>
 
 :::note
@@ -749,7 +749,7 @@ If you want to train or fine-tune Gr00t on a server, you can refer to this [link
 
 Solution is that: First compress the target folder into a `.zip` or `.tar.gz` archive, then download the archive file through the notebook interface. Refer to the figure below for an example.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600" alt="Model export screen for GR00T N1.5 checkpoint" />
 </div>
 
 ## Isaac GR00T N1.5 Inference on Thor
@@ -765,7 +765,7 @@ The pre-trained models of GR00T N1.5 are available via **Hugging Faces**. You ca
 [https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main](https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main)
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600" alt="GR00T dataset directory structure in terminal" />
 </div>
 
 All dependencies required for GR00T inference have been pre-configured in a dedicated Docker image.
@@ -841,7 +841,7 @@ The default fine-tuning settings require ~25G of VRAM. If you don't have that mu
 
 To achieve optimal performance, it is recommended to replicate the real-world setup used during data collection as closely as possible when deploying fine-tuned GR00T models. This is because the model's generalization capabilities are limited.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400" alt="GR00T N1.5 deployment on Jetson Thor with SO-101" />
 </div>
 
 Inside the Docker container, open a terminal and launch the GR00T inference service:
@@ -856,7 +856,7 @@ python scripts/inference_service.py --server \
 
 Upon successful launch, the terminal should display logs similar to:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600" alt="Terminal command starting GR00T N1.5 inference" />
 </div>
 
 Open another terminal, and use the following command to enter the same container from a different shell:
@@ -881,7 +881,7 @@ Replace `index_or_path` with your camera’s index number; you can find it by ru
 
 When the client process starts successfully, the following output should appear:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600" alt="SO-101 arm performing GR00T N1.5 inference task" />
 </div>
 
 :::tip
@@ -892,7 +892,7 @@ Make sure each joint moves to its full range of motion to ensure proper teleoper
 
 Once everything is set up, GR00T N1.5 can be successfully deployed on Jetson AGX Thor. The system and hardware environment are now verified to support full inference:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600" alt="GR00T N1.5 inference output screenshot for SO-101 arm deployment" />
 </div>
 
 ## FAQ
@@ -927,7 +927,7 @@ https://github.com/juliagoda/CH341SER
 
 **Q9: The Type-C port on Thor does not recognize an external hub**  
 To use an external hub via Thor’s Type-C, plug it into the Type-C port closest to the QSFP28 connector. (Both Type-C ports provide power, but only the specified one supports the hub reliably.)
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200" alt="Jetson Thor USB Type-C port diagram referenced in FAQ" /> </div>
 
 **Q10: When flashing with a capture card, the system later says the user password is incorrect**  
 When using a capture-card desktop during flashing, a keyboard input bug may occur (input not matching what’s typed). Double-check the user password as you set it.

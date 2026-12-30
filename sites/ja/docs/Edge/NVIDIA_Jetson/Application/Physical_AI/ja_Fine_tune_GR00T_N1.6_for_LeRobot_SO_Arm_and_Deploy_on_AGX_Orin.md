@@ -38,7 +38,7 @@ url: https://wiki.seeedstudio.com/ja/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
     <img
       width="350"
       src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"
-    />
+    alt="Jetson AGX Orin 向け reComputer Mini J501 キャリアボード" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -59,7 +59,7 @@ url: https://wiki.seeedstudio.com/ja/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
     <img
       width="350"
       src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114993668-so-arm101-low-cost-ai-arm-3d-printed-parts-for-lerobot_1.jpg"
-    />
+    alt="LeRobot 向け SO-101 低コスト AI アームの 3D プリント部品" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -87,7 +87,7 @@ url: https://wiki.seeedstudio.com/ja/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
 - 🛠️ トラブルシューティングのヒントと一般的な落とし穴  
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png" alt="Isaac GR00T N1.6 LeRobot ガイドの登録フォーム"/>
 </div>
 
 <p></p>
@@ -372,7 +372,7 @@ SO-ARMを使用していて、収集したデータセットに `modality.json` 
 
 以下の画像に示されている内容を選択し、ダウンロードをクリックしてください。ダウンロードしたファイルを同じフォルダに配置してください。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800" alt="Isaac GR00T N1.6 事前学習済みモデルのダウンロードページ"/>
 </div>
 
 
@@ -390,7 +390,7 @@ python gr00t/experiment/launch_finetune.py --help
 
 単一GPUでファインチューニングを行う場合は、以下の画像の赤でハイライトされた部分に従って `/Isaac-GR00T/gr00t/data/dataset/factory.py` を修正する必要があります：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800" alt="GR00T の学習引数を一覧表示するターミナル出力"/>
 </div>
 
 ```python
@@ -476,7 +476,7 @@ uv run python gr00t/eval/real_robot/SO100/eval_so100.py \
 
 推論リクエストを起動した後、ターミナルでGR00T N1.6が出力するアクションシーケンスを確認できます。各推論では8つのアクションが生成されます：
 
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800" alt="Jetson AGX Orin 64G 上の GR00T 推論ターミナル"/> </div>
 
 AGX Orin 64G上でのGR00T N1.6の著者の推論結果を以下のビデオで示します。**前半では**GR00T N1.6プログラム開始後のターミナルでの推論出力を示しており、推論ごとに8つのアクションが出力されることがわかります。**後半では**実世界での結果を実演しており、ロボットアームが果物を正常に掴んで皿の上に置くことに成功しています。
 <div class="video-container">

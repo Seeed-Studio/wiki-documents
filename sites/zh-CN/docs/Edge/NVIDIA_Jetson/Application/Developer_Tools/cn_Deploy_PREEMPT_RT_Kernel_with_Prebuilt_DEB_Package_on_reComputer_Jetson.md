@@ -171,7 +171,7 @@ sudo apt remove nvidia-l4t-kernel-rt
 
 在实验过程中，干扰线程会让目标核心在 jtop 中始终保持 100% 占用，而其他核心则大多处于空闲状态：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png" alt="测试设置期间在 CPU3 负载下运行的 GPIO 演示"/></div>
 
 ### Cyclictest 延迟
 
@@ -195,7 +195,7 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 下图展示了在标准内核上的一次示例运行：每个线程的平均延迟保持在 8 到 21 µs 之间——看起来与实时内核“迷之接近”——但最大延迟会飙升到 1,909 µs，比实时内核的上限高出 **60 倍以上**，且无法预测何时会发生：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="PREEMPT_RT 内核的 Cyclictest 延迟结果"/></div>
 
 实时内核对最大延迟有一个硬上限：无论负载多重，它都不会失控。这种确定性正是实时内核存在的意义。
 
@@ -213,11 +213,11 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 标准内核——每当持有自旋锁时，方波会畸变甚至停顿：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png" alt="标准内核上的 GPIO 方波抖动"/></div>
 
 实时内核——连续的方波（时间基准 500 µs/div）：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png" alt="实时内核上的 GPIO 方波抖动"/></div>
 
 ### EtherCAT 伺服电机控制
 

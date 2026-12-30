@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: reServer J2032 はコンパクトな Jetson Xavier NX エッジ AI サーバーで、最大 21 TOPS、オプションの 8GB または 16GB GPU RAM、デュアルイーサネットポートを備え、マルチモデル AI ワークロードに対応します。
 title: reServer J2032 の使用開始
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Getting_Started

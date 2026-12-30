@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a tutorial on how to use NVStreamer for RTSP video streaming on reComputer Jetson.
-title: Getting Started with NVStreamer
+title: "Use NVStreamer for RTSP Streaming on Jetson"
 keywords:
   - reComputer
   - NVStreamer
@@ -24,7 +24,7 @@ This wiki provides a tutorial on how to use NVStreamer for RTSP video streaming 
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="reComputer J4012 edge AI computer overview" />
 </div>
 
 ## Prerequisites
@@ -32,7 +32,7 @@ This wiki provides a tutorial on how to use NVStreamer for RTSP video streaming 
 Before proceeding with the setup process, please ensure that your system meets the following prerequisites:
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="reComputer J4012 hardware setup for NVStreamer" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -92,20 +92,20 @@ http://[reComputer-IP]:31000
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" alt="NVStreamer upload video interface screenshot" />
 </div>
 
 **Step 2**: Select **`File Upload`** and choose the video disk file you want to test as a camera (supported codecs: h264/h265, containers: mp4/mkv). Drag and drop it into the indicated area. If the video file contains B-frames, NVStreamer will automatically transcode the file, which may take a few minutes depending on the file size.
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" alt="NVStreamer video file selection dialog" />
 </div>
 
 **Step 3** Once the file is successfully uploaded, a green progress bar in the bottom left corner will complete, indicating the end of the upload process. Then, the transcoding process will begin. After completion, the file name will be displayed in gray, and an RTSP stream with the file name will be automatically created.
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" alt="NVStreamer uploaded video list view" />
 </div>
 
 The RTSP streaming tutorial ends at this step. Copy or note down the RTSP address (including "rtsp://"; make sure there are no spaces before it). You will need to enter this address into another user interface discussed in the next step.
@@ -117,7 +117,7 @@ The RTSP streaming tutorial ends at this step. Copy or note down the RTSP addres
  You will see a UI similar to this:
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" alt="VST add RTSP stream configuration dialog" />
 </div>
 
 - If it fails to start, enter the following in the terminal:
@@ -134,13 +134,13 @@ The RTSP streaming tutorial ends at this step. Copy or note down the RTSP addres
 **Step 2**: Click the **`Camera Management`** tab and Click on **`RTSP`**, paste the RTSP address copied from NVStreamer UI to **`rtsp url`** box. Fill **`location`** and **`name`** fields with the same string (it will become the camera name) and hit **`Submit`**.
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" alt="VST RTSP stream URL input field" />
 </div>
 
 **Step 3**: You can now click on **`Streams tab`** to see the file.
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" alt="VST added RTSP stream in stream list" />
 </div>
 
 ## More Details

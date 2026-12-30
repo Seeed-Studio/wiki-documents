@@ -1,5 +1,5 @@
 ---
-description: 在 A603 Jetson 载板上使用 IMX477 摄像头
+description: 通过下载驱动包并重新刷写 JetPack，即可在 A603 Jetson 载板上使用 IMX477 12.3MP 相机并启用相机输入。
 title: 在 A603 Jetson 载板上使用 IMX477 摄像头
 keywords:
   - reComputer
@@ -37,7 +37,7 @@ url: https://wiki.seeedstudio.com/cn/Use_IMX477_Camera_with_A603_Jetson_Carrier_
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="在 Jetpack 6.0 上连接到 A603 Jetson 载板的 IMX477 摄像头模组" /></div>
 
 
 ## Jetpack 6.2
