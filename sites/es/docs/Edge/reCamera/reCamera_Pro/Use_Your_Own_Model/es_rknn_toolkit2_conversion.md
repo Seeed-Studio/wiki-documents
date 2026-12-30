@@ -1,5 +1,5 @@
 ---
-description: Convierte modelos ONNX al formato RKNN para reCamera Pro y crea un modelo cuantizado en INT8 con un conjunto de datos de calibración representativo.
+description: Convierte modelos ONNX al formato RKNN para reCamera Pro y crea un modelo cuantizado a INT8 con un conjunto de datos de calibración representativo.
 title: Convertir y cuantizar modelos
 keywords:
   - reCamera
@@ -12,12 +12,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_rknn_model_conversion
 sku: 10003420
 sidebar_position: 4
+sidebar_label: 'Convertir y cuantizar con RKNN-Toolkit2'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_rknn_model_conversion/
 createdAt: '2026-08-28'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Convertir y Cuantizar Modelos para reCamera Pro con RKNN-Toolkit2

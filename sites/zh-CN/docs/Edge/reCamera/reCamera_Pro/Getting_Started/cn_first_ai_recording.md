@@ -1,6 +1,6 @@
 ---
 description: 您的第一个端到端 reCamera Pro 任务——配置 AI 触发的录像规则，让检测到的目标自动触发录像，然后查找并播放视频文件。
-title: '第一个任务：检测并录像'
+title: '第一个任务：检测与录像'
 keywords:
   - reCamera
   - reCamera Pro
@@ -10,12 +10,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_first_recording
 sku: 10003420
 sidebar_position: 2
+sidebar_label: '录制您的第一个 AI 事件'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_first_recording/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # 第一个任务：检测并录像

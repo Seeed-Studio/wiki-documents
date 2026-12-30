@@ -1,0 +1,5 @@
+position: 7
+label: '显示与音频'
+collapsible: true
+collapsed: true
+className: recamera_pro_display_audio

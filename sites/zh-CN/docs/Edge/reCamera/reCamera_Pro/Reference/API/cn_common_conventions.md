@@ -1,5 +1,5 @@
 ﻿---
-description: 本页面介绍适用于所有接口的通用规则，包括响应格式、字段命名规范和 URL 拼接方法。建议先阅读本页面，这样在之后查看具体接口时，就无需频繁返回本页面查阅。
+description: 本页面介绍适用于所有接口的通用规则，包括响应格式、字段命名约定和 URL 拼接方法。建议先阅读本页面，以便之后查看具体接口时无需频繁返回查阅。
 title: 通用约定
 keywords:
   - 边缘 AI
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_common_conventions
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -47,7 +47,7 @@ url: https://wiki.seeedstudio.com/cn/recamera_pro_api_common_conventions/
 
 ### 由 Nginx 提供服务的接口
 
-文件和存储中继接口（`/api/v1/file`、`/storage/relay/...`）由内部的 Nginx 提供服务。它们**不遵循** `code`/`message` 约定或带类型前缀的字段命名规则。对于这些接口，请检查 HTTP 状态码；错误响应的响应体为空，详细信息位于 `X-Error` 响应头中。
+文件和存储中继接口（`/api/v1/file`、`/storage/relay/...`）在内部由 Nginx 提供服务。它们**不**遵循 `code`/`message` 约定或带类型前缀的字段命名规则。对于这些接口，请检查 HTTP 状态码；错误响应的响应体为空，详细信息位于 `X-Error` 响应头中。
 
 ### 错误响应
 
@@ -95,7 +95,7 @@ http://<DEVICE_IP>/storage/relay/<relay_uuid>
 
 ## 身份验证
 
-除少数接口（`/system/key`、`/system/login`、`/system/check`）外，所有接口都要求在请求头中携带令牌：
+除少数接口（`/system/key`、`/system/login`、`/system/check`）外，所有接口都要求在请求头中提供令牌：
 
 ```text
 Cookie: token=<JWT_TOKEN>
@@ -117,11 +117,11 @@ Cookie: token=<JWT_TOKEN>
 
 常见错误码：
 
-| 代码 | 描述 |
+| 错误码 | 描述 |
 |---:|---|
 | `10001` | 密码强度过低 |
 | `10002` | 令牌已过期 |
-| `10003` | 固件下载已在进行中 |
+| `10003` | 已有固件下载任务正在进行 |
 | `10004` | 端口号超出范围 |
 | `10005` | 端口号已被占用 |
 
@@ -129,19 +129,19 @@ Cookie: token=<JWT_TOKEN>
 
 ## 常见问题
 
-### 为什么文件接口不返回代码字段？
+### 为什么文件接口不返回 code 字段？
 
 文件和存储中继接口由 Nginx 提供服务，使用 HTTP 状态码而非 `code`/`message` 约定。请检查 HTTP 状态码和 `X-Error` 响应头以获取错误详情。
 
 ### 字段名的首字母表示什么？
 
-它表示值的类型：`i` 为整数，`f` 为浮点数，`s` 为字符串，`b` 为布尔值，`l` 为列表，`d` 为对象（字典）。字段名使用小驼峰命名法，例如 `iCpuUsage`、`sSerialNumber`、`dIpv4`。
+它表示值的类型：`i` 表示整数，`f` 表示浮点数，`s` 表示字符串，`b` 表示布尔值，`l` 表示列表，`d` 表示对象（字典）。字段名使用小驼峰命名法，例如 `iCpuUsage`、`sSerialNumber`、`dIpv4`。
 
 ### 如何导出日志以获取支持
 
-如果 API 的行为不符合预期，请收集设备日志并发送给技术支持：
+如果 API 的行为异常，请收集设备日志并发送给技术支持：
 
-1. 确保设备已启用 SSH（通过网页界面连接设置，或使用 `POST /system/ssh` 并传入 `{"bRunning": true}`），然后在设备上打包日志：
+1. 确保设备已启用 SSH（通过网页界面的连接设置，或使用 `POST /system/ssh` 并传入 `{"bRunning": true}`），然后在设备上打包日志：
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -159,11 +159,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-请将日志压缩包、问题描述（您执行了什么操作 / 发生了什么 / 您期望的结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_collect_logs/)。
+将日志压缩包、问题描述（您的操作 / 实际发生的情况 / 预期结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_qa/#收集日志以获取支持)。
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供各种支持，确保您顺利使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

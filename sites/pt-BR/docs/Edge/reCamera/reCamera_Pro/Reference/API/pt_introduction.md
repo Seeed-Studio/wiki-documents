@@ -10,7 +10,7 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -57,26 +57,26 @@ http://<DEVICE_IP>/storage/relay/<relay_uuid>
 
 | Documento | Conteúdo |
 |---|---|
-| Início rápido | Faça login e realize sua primeira chamada à API do zero |
+| Início rápido | Faça login e chame sua primeira API do zero |
 | Autenticação | Fluxo de login, uso de token e alteração de senha |
 | Convenções comuns | Formato de resposta, nomenclatura de campos e códigos de erro |
 | Referência da API | Descrições detalhadas dos endpoints organizadas por função |
 | Códigos de erro | Referência de códigos de erro |
-| Perguntas frequentes | Perguntas frequentes |
+| FAQ | Perguntas frequentes |
 
 ## Perguntas e respostas
 
 ### Quais endpoints precisam do caminho base CGI?
 
-A maioria dos endpoints usa `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>`. Os endpoints de porta serial (`/api/v1/device/serial-port`), arquivo básico (`/api/v1/file`) e retransmissão de armazenamento (`/storage/relay/...`) são caminhos diretos sem o prefixo CGI. Todos eles ainda exigem o cookie de token, a menos que estejam explicitamente marcados como não autenticados.
+A maioria dos endpoints usa `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>`. Os endpoints de porta serial (`/api/v1/device/serial-port`), arquivo básico (`/api/v1/file`) e retransmissão de armazenamento (`/storage/relay/...`) são caminhos diretos sem o prefixo CGI. Todos eles ainda exigem o cookie de token, a menos que estejam explicitamente identificados como não autenticados.
 
-### Por onde começar se nunca fiz uma chamada à API?
+### Por onde começar se nunca chamei a API antes?
 
-Siga [Sua primeira chamada à API](/pt-br/recamera_pro_api_quick_start/) para fazer login e enviar sua primeira solicitação. Em seguida, leia [Autenticação](/pt-br/recamera_pro_api_authentication) e [Convenções comuns](/pt-br/recamera_pro_api_common_conventions).
+Siga [Sua primeira chamada de API](/pt-br/recamera_pro_api_quick_start/) para fazer login e sua primeira solicitação. Em seguida, leia [Autenticação](/pt-br/recamera_pro_api_authentication) e [Convenções comuns](/pt-br/recamera_pro_api_common_conventions).
 
 ### Como exportar logs para o suporte
 
-Se uma chamada à API falhar e você não conseguir determinar o motivo, colete os logs do dispositivo e envie-os ao suporte técnico:
+Se uma chamada de API falhar e você não conseguir determinar o motivo, colete os logs do dispositivo e envie-os ao suporte técnico:
 
 1. Certifique-se de que o SSH esteja habilitado no dispositivo (nas configurações de conexão da interface Web ou com `POST /system/ssh` e `{"bRunning": true}`) e, em seguida, compacte os logs no dispositivo:
 
@@ -96,7 +96,7 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que você esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar logs.
+Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_qa/#coletar-logs-para-o-suporte) para conhecer outras maneiras de coletar logs.
 
 ## Suporte técnico e discussão sobre produtos
 

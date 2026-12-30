@@ -10,7 +10,7 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -35,9 +35,9 @@ url: https://wiki.seeedstudio.com/cn/recamera_pro_api_network/
 | DELETE | `/network/wifi` | 断开或忘记 Wi-Fi |
 | POST | `/network/wifi-internet` | 检查通过 Wi-Fi 访问互联网的连通性 |
 | GET | `/web/setting` | 查询 HTTP API 设置 |
-| POST | `/web/setting` | 配置 HTTP API 设置 |
+| POST | `/web/setting` | 设置 HTTP API |
 | GET | `/ftp/setting` | 查询 FTP 服务设置 |
-| POST | `/ftp/setting` | 配置 FTP 服务设置 |
+| POST | `/ftp/setting` | 设置 FTP 服务 |
 
 ## LAN 和 WLAN 配置
 
@@ -80,7 +80,7 @@ GET /network/wlan
 | `dLink.sAddress` | MAC 地址 |
 | `dLink.sInterface` | 网络接口名称，例如 `eth0` 或 `wlan0` |
 | `dLink.iPower` | 接口电源状态 |
-| `dLink.sNicSpeed` | 链路速率，例如 `100baseT/Full` |
+| `dLink.sNicSpeed` | 链路速度，例如 `100baseT/Full` |
 | `dLink.bEnableMethod` | 是否启用手动配置 |
 
 ### 设置配置
@@ -124,7 +124,7 @@ PUT /network/wlan
 | 字段 | 说明 |
 |---|---|
 | `sExpectedIp` | 切换到 DHCP 时的预期 IP 地址；手动（静态）配置时不存在此字段 |
-| `sDnsPending` | `true` 表示 DNS 尚未分配；请等待后再次查询 |
+| `sDnsPending` | `true` 表示尚未分配 DNS；请等待后再次查询 |
 
 ## 当前 Wi-Fi 信息
 
@@ -154,7 +154,7 @@ GET /network/wifi-status
 
 | 字段 | 说明 |
 |---|---|
-| `iPower` | Wi-Fi 电源状态，`1` 表示开启，`0` 表示关闭 |
+| `iPower` | Wi-Fi 电源状态，`1` 为开启，`0` 为关闭 |
 | `iId` | 接口 ID |
 | `sType` | 接口类型 |
 
@@ -307,7 +307,7 @@ GET /web/setting
 | `sEnable` | 是否启用 HTTP API |
 | `sApiKey` | API 密钥 |
 
-### 配置设置
+### 修改设置
 
 ```text
 POST /web/setting
@@ -348,7 +348,7 @@ GET /ftp/setting
 | `sFtpUser` | FTP 用户名 |
 | `sFtpPassword` | FTP 密码 |
 
-### 配置设置
+### 修改设置
 
 ```text
 POST /ftp/setting
@@ -373,14 +373,14 @@ GET /network/muticast
 ```
 
 :::note
-此端点列在设备 API 表中。如果当前固件不支持该端点，设备可能返回 404 或 API 未找到的响应。
+此端点列在设备 API 表中。如果当前固件不支持该端点，设备可能返回 404 或未找到 API 的响应。
 :::
 
 错误代码：
 
 | 代码 | 说明 |
 |---:|---|
-| `10001` | FTP 密码过弱 |
+| `10001` | FTP 密码强度过低 |
 | `10004` | FTP 端口超出范围 |
 | `10005` | FTP 端口已被占用 |
 
@@ -388,7 +388,7 @@ GET /network/muticast
 
 ### 更改网络设置后无法访问设备，该怎么办？
 
-IP 地址可能已更改。切换到 DHCP 时，请检查响应中的 `sExpectedIp`，等待 `sDnsPending` 状态清除，然后通过新地址查询 `GET /network/lan` 或 `GET /network/wifi`。如果无法找到设备，请通过直接网络连接或默认 AP 地址 `192.168.42.1` 恢复访问。
+IP 地址可能已更改。切换到 DHCP 时，请检查响应中的 `sExpectedIp`，等待 `sDnsPending` 状态清除，然后通过新地址查询 `GET /network/lan` 或 `GET /network/wifi`。如果找不到设备，请通过直接网络连接或默认 AP 地址 `192.168.42.1` 恢复访问。
 
 ### Wi-Fi 已连接但无法访问互联网，如何检查？
 
@@ -404,7 +404,7 @@ IP 地址可能已更改。切换到 DHCP 时，请检查响应中的 `sExpected
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
 ```
 
-2. 将压缩包下载到计算机：
+2. 将压缩包拉取到计算机：
 
 ```bash
 scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
@@ -416,11 +416,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-将日志压缩包、问题描述（您执行了什么操作 / 发生了什么 / 您期望的结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关更多日志收集方法，请参阅[收集日志以获取支持](/cn/recamera_pro_collect_logs/)。
+将日志压缩包、问题描述（您的操作 / 实际发生的情况 / 预期结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_qa/#收集日志以获取支持)。
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供各种支持，确保您顺利使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

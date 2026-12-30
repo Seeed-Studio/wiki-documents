@@ -10,7 +10,7 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -23,8 +23,8 @@ url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_network/
 
 | Método | Caminho | Finalidade |
 |---|---|---|
-| GET | `/network/lan` | Obter a configuração da rede com fio |
-| PUT | `/network/lan` | Definir a configuração da rede com fio |
+| GET | `/network/lan` | Obter a configuração da rede cabeada |
+| PUT | `/network/lan` | Definir a configuração da rede cabeada |
 | GET | `/network/wlan` | Obter a configuração IPv4 da rede sem fio |
 | PUT | `/network/wlan` | Definir a configuração IPv4 da rede sem fio |
 | GET | `/network/wifi` | Obter informações da conexão Wi-Fi atual |
@@ -80,7 +80,7 @@ Resposta:
 | `dLink.sAddress` | Endereço MAC |
 | `dLink.sInterface` | Nome da interface de rede, por exemplo, `eth0` ou `wlan0` |
 | `dLink.iPower` | Estado de ativação da interface |
-| `dLink.sNicSpeed` | Velocidade da conexão, por exemplo, `100baseT/Full` |
+| `dLink.sNicSpeed` | Velocidade do enlace, por exemplo, `100baseT/Full` |
 | `dLink.bEnableMethod` | Indica se a configuração manual está habilitada |
 
 ### Definir configuração
@@ -373,7 +373,7 @@ GET /network/muticast
 ```
 
 :::note
-Este endpoint está listado na tabela de APIs do dispositivo. Se o firmware atual não oferecer suporte a ele, o dispositivo poderá retornar uma resposta 404 ou de API não encontrada.
+Este endpoint está listado na tabela de APIs do dispositivo. Se o firmware atual não oferecer suporte a ele, o dispositivo poderá retornar uma resposta 404 ou API Not Found.
 :::
 
 Códigos de erro:
@@ -388,17 +388,17 @@ Códigos de erro:
 
 ### Não consigo acessar o dispositivo após alterar as configurações de rede. O que devo fazer?
 
-O endereço IP pode ter mudado. Ao mudar para DHCP, verifique `sExpectedIp` na resposta e aguarde até que `sDnsPending` seja resolvido. Em seguida, consulte `GET /network/lan` ou `GET /network/wifi` pelo novo endereço. Se não conseguir localizar o dispositivo, recupere o acesso por uma conexão de rede direta ou pelo endereço padrão do ponto de acesso `192.168.42.1`.
+O endereço IP pode ter mudado. Ao mudar para DHCP, verifique `sExpectedIp` na resposta e aguarde até que `sDnsPending` seja limpo. Em seguida, consulte `GET /network/lan` ou `GET /network/wifi` pelo novo endereço. Se o dispositivo não for encontrado, recupere o acesso por uma conexão de rede direta ou pelo endereço padrão do AP `192.168.42.1`.
 
-### O Wi-Fi conecta, mas não há acesso à Internet. Como posso verificar?
+### O Wi-Fi conecta, mas não há acesso à Internet. Como verificar?
 
-Chame `POST /network/wifi-internet` e examine `sState`. Se não for `reachable`, verifique o roteador de acesso à Internet, as configurações de DNS (`dLink.sDNS1` / `sDNS2`) e a intensidade do sinal (`iRssi` de `/network/wifi-list`).
+Chame `POST /network/wifi-internet` e verifique `sState`. Se não for `reachable`, verifique o roteador de acesso à Internet, as configurações de DNS (`dLink.sDNS1` / `sDNS2`) e a intensidade do sinal (`iRssi` de `/network/wifi-list`).
 
 ### Como exportar registros para o suporte
 
 Se um problema de rede persistir, colete os registros do dispositivo e envie-os ao suporte técnico:
 
-1. Certifique-se de que o SSH esteja habilitado (nas configurações de conexão da interface web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e compacte os registros no dispositivo:
+1. Certifique-se de que o SSH esteja habilitado (nas configurações de conexão da interface web ou por `POST /system/ssh` com `{"bRunning": true}`) e compacte os registros no dispositivo:
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -410,17 +410,17 @@ ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
 scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 ```
 
-3. Registre a versão do firmware e o modelo do dispositivo:
+3. Anote a versão do firmware e o modelo do dispositivo:
 
 ```bash
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envie o arquivo compactado de registros, uma descrição do problema (o que você fez / o que aconteceu / o que esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar registros para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar registros.
+Envie o arquivo compactado de registros, uma descrição do problema (o que você fez / o que aconteceu / o que esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar registros para o suporte](/pt-br/recamera_pro_qa/#coletar-registros-para-o-suporte) para conhecer outras maneiras de coletar registros.
 
 ## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

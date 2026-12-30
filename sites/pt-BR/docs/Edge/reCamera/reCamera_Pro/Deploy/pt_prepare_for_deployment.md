@@ -1,5 +1,5 @@
 ---
-description: Uma lista de verificação pré-implantação para a reCamera Pro — verifique a alimentação, a rede, a hora, o armazenamento, o modelo de IA e o comportamento na reinicialização antes de instalar o dispositivo em campo.
+description: Uma lista de verificação pré-implantação para a reCamera Pro — verifique a alimentação, a rede, a hora, o armazenamento, o modelo de IA e o comportamento após a reinicialização antes de colocar o dispositivo em campo.
 title: Lista de verificação pré-implantação
 keywords:
   - reCamera
@@ -10,12 +10,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_deploy_checklist
 sku: 10003420
 sidebar_position: 1
+sidebar_label: 'Preparar um dispositivo para implantação'
 last_update:
-  date: 12/10/2026
+  date: 12/28/2026
   author: Rick
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_deploy_checklist/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-10'
 ---
 
 # Lista de verificação pré-implantação

@@ -13,8 +13,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
+sidebar_label: '选择您的开发路径'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/cn/recamera_pro_dev_path/
 createdAt: '2026-09-21'

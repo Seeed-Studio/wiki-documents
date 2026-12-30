@@ -1,6 +1,6 @@
 ---
 description: 使用 SenseCraft 平台将 ONNX 模型转换为 RKNN 格式，然后部署到 reCamera Pro，无需本地工具。
-title: SenseCraft ONNX 转 RKNN
+title: 使用 SenseCraft 将 ONNX 转换为 RKNN
 keywords:
   - reCamera
   - reCamera Pro
@@ -12,12 +12,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sensecraft
 sku: 10003420
 sidebar_position: 3
+sidebar_label: '使用 SenseCraft 转换 ONNX 模型'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_sensecraft/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # SenseCraft ONNX-to-RKNN 转换

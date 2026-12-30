@@ -1,5 +1,5 @@
 ﻿---
-description: Esta página aborda as regras comuns aplicáveis a todas as interfaces, incluindo formatos de resposta, convenções de nomenclatura de campos e métodos de concatenação de URLs. Recomendamos que você leia esta página primeiro. Assim, ao consultar interfaces específicas posteriormente, não será necessário voltar a esta página com frequência.
+description: Esta página aborda as regras comuns aplicáveis a todas as interfaces, incluindo formatos de resposta, convenções de nomenclatura de campos e métodos de concatenação de URLs. Recomendamos que você leia esta página primeiro. Assim, ao consultar interfaces específicas posteriormente, você não precisará voltar a esta página com frequência.
 title: Convenções comuns
 keywords:
   - IA na borda
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_common_conventions
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_common_conventions/
 
 ### Endpoints de leitura
 
-Os endpoints de leitura (GET) normalmente retornam o objeto de dados diretamente, sem um campo `code`. Por exemplo:
+Os endpoints de leitura (GET) normalmente retornam o objeto de dados de negócio diretamente, sem um campo `code`. Por exemplo:
 
 ```json
 {
@@ -43,11 +43,11 @@ Os endpoints de operação (POST, PUT, DELETE) retornam um objeto contendo `code
 }
 ```
 
-`code=0` significa sucesso. Um `code` diferente de zero indica um erro, e `message` fornece uma descrição.
+`code=0` indica sucesso. Um `code` diferente de zero indica um erro, e `message` fornece uma descrição.
 
 ### Endpoints atendidos pelo Nginx
 
-Os endpoints de arquivos e de retransmissão de armazenamento (`/api/v1/file`, `/storage/relay/...`) são atendidos internamente pelo Nginx. Eles **não** seguem a convenção `code`/`message` nem as regras de nomenclatura de campos por tipo. Para esses endpoints, verifique o código de status HTTP; as respostas de erro têm um corpo vazio, com detalhes no cabeçalho de resposta `X-Error`.
+Os endpoints de retransmissão de arquivos e armazenamento (`/api/v1/file`, `/storage/relay/...`) são atendidos internamente pelo Nginx. Eles **não** seguem a convenção `code`/`message` nem as regras de nomenclatura de campos por tipo. Para esses endpoints, verifique o código de status HTTP; as respostas de erro têm um corpo vazio, com detalhes no cabeçalho de resposta `X-Error`.
 
 ### Resposta de erro
 
@@ -121,7 +121,7 @@ Códigos de erro comuns:
 |---:|---|
 | `10001` | Senha muito fraca |
 | `10002` | Token expirado |
-| `10003` | Um download de firmware já está em andamento |
+| `10003` | Já existe um download de firmware em andamento |
 | `10004` | Número de porta fora do intervalo permitido |
 | `10005` | Número de porta já em uso |
 
@@ -131,7 +131,7 @@ Consulte [Códigos de erro](https://wiki.seeedstudio.com/pt-br/recamera_pro_api_
 
 ### Por que um endpoint de arquivo não retorna um campo de código?
 
-Os endpoints de arquivos e de retransmissão de armazenamento são atendidos pelo Nginx e usam códigos de status HTTP em vez da convenção `code`/`message`. Verifique o status HTTP e o cabeçalho de resposta `X-Error` para obter detalhes do erro.
+Os endpoints de retransmissão de arquivos e armazenamento são atendidos pelo Nginx e usam códigos de status HTTP em vez da convenção `code`/`message`. Verifique o status HTTP e o cabeçalho de resposta `X-Error` para obter detalhes do erro.
 
 ### O que significa a primeira letra do nome de um campo?
 
@@ -141,7 +141,7 @@ Ela indica o tipo de valor: `i` inteiro, `f` ponto flutuante, `s` cadeia de cara
 
 Se uma API apresentar um comportamento inesperado, colete os registros do dispositivo e envie-os ao suporte técnico:
 
-1. Certifique-se de que o SSH esteja ativado no dispositivo (nas configurações de conexão da interface web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e, em seguida, compacte os registros no dispositivo:
+1. Certifique-se de que o SSH esteja habilitado no dispositivo (nas configurações de conexão da interface web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e, em seguida, compacte os registros no dispositivo:
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -159,7 +159,7 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envie o arquivo compactado de registros, uma descrição do problema (o que você fez / o que aconteceu / o que você esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar registros para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar registros.
+Envie o arquivo compactado de registros, uma descrição do problema (o que você fez / o que aconteceu / o que você esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar registros para o suporte](/pt-br/recamera_pro_qa/#coletar-registros-para-o-suporte) para conhecer outras maneiras de coletar registros.
 
 ## Suporte técnico e discussão sobre produtos
 

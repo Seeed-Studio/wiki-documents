@@ -1,0 +1,5 @@
+position: 7
+label: 'Display and Audio'
+collapsible: true
+collapsed: true
+className: recamera_pro_display_audio

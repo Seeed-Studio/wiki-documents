@@ -1,5 +1,5 @@
 ---
-description: 安装 reCamera Pro 交叉编译 SDK，为 RV1126B 构建一个小型 C++ 程序，检查生成的二进制文件，并在设备上运行。
+description: 安装 reCamera Pro 交叉编译 SDK，为 RV1126B 构建一个小型 C++ 程序，检查二进制文件并在设备上运行。
 title: 设置 reCamera Pro 交叉编译 SDK
 keywords:
   - reCamera Pro
@@ -12,8 +12,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sdk_setup
 sku: 10003420
 sidebar_position: 2
+sidebar_label: '设置 SDK 并运行最小应用程序'
 last_update:
-  date: 10/12/2026
+  date: 12/28/2026
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/cn/recamera_pro_sdk_setup/
 createdAt: '2026-09-21'

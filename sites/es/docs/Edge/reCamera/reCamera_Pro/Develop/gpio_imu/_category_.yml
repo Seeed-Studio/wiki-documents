@@ -1,0 +1,5 @@
+position: 5
+label: 'Usar GPIO, UART, CAN e IMU'
+collapsible: true
+collapsed: true
+className: recamera_pro_gpio_imu

@@ -1,6 +1,6 @@
 ---
-description: reCamera Pro の4つの開発パス（Web API、ネイティブ SDK 開発、AI コーディングエージェント、実験的な Debian 13 イメージ）を比較し、プロジェクトに適したものを選びます。
-title: 開発パスを選ぶ
+description: reCamera Pro の4つの開発方法（Web API、ネイティブ SDK 開発、AI コーディングエージェント、実験的な Debian 13 イメージ）を比較し、プロジェクトに適した方法を選びます。
+title: 開発方法を選ぶ
 keywords:
   - reCamera
   - reCamera Pro
@@ -13,8 +13,9 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
+sidebar_label: '開発方法を選ぶ'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/ja/recamera_pro_dev_path/
 createdAt: '2026-09-21'

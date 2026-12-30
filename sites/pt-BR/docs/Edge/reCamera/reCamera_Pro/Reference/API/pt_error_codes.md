@@ -10,7 +10,7 @@ slug: /recamera_pro_api_error_codes
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -62,23 +62,23 @@ Quando uma solicitação não contém um token ou o token expirou, o dispositivo
 }
 ```
 
-Solução: faça login novamente para obter um novo token e inclua `Cookie: token=<JWT_TOKEN>` nas solicitações subsequentes.
+Solução: Faça login novamente para obter um novo token e inclua `Cookie: token=<JWT_TOKEN>` nas solicitações subsequentes.
 
 ## Endpoints atendidos pelo Nginx
 
-Os endpoints de retransmissão de arquivos e armazenamento (`/api/v1/file`, `/storage/relay/...`) são atendidos internamente pelo Nginx e não usam os códigos de erro de negócio acima. Para esses endpoints, verifique o código de status HTTP; as respostas de erro têm um corpo vazio, com detalhes no cabeçalho de resposta `X-Error`.
+Os endpoints de retransmissão de arquivos e armazenamento (`/api/v1/file`, `/storage/relay/...`) são atendidos internamente pelo Nginx e não usam os códigos de erro de aplicação acima. Para esses endpoints, verifique o código de status HTTP; as respostas de erro têm um corpo vazio, com detalhes no cabeçalho de resposta `X-Error`.
 
 ## Perguntas e respostas
 
 ### Um endpoint retornou um código que não está listado aqui. O que devo fazer?
 
-Os módulos de backend podem definir códigos adicionais específicos de cada módulo dentro de seu segmento (por exemplo, `200xx` para visualização ao vivo). Leia o campo `message` para obter uma descrição e verifique se o firmware está atualizado — novos endpoints e códigos são adicionados com as versões de firmware.
+Os módulos de backend podem definir códigos adicionais específicos de cada módulo dentro de seu segmento (por exemplo, `200xx` para visualização ao vivo). Leia o campo `message` para obter uma descrição e verifique se o firmware está atualizado — novos endpoints e códigos são adicionados com as versões do firmware.
 
 ### Como exportar logs para o suporte
 
 Se você continuar recebendo erros que não consegue explicar, colete os logs do dispositivo e envie-os ao suporte técnico:
 
-1. Verifique se o SSH está habilitado no dispositivo (nas configurações de conexão da interface web ou com `POST /system/ssh` e `{"bRunning": true}`) e, em seguida, compacte os logs no dispositivo:
+1. Verifique se o SSH está ativado no dispositivo (nas configurações de conexão da interface web ou com `POST /system/ssh` e `{"bRunning": true}`) e, em seguida, compacte os logs no dispositivo:
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -96,11 +96,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que esperava, incluindo a solicitação e o código ou a mensagem de erro exatos), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar logs.
+Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que esperava, incluindo a solicitação e o código ou mensagem de erro exatos), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_qa/#coletar-logs-para-o-suporte) para conhecer outras maneiras de coletar logs.
 
 ## Suporte técnico e discussão sobre produtos
 
-Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

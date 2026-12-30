@@ -1,0 +1,5 @@
+position: 3
+label: '音声認識'
+collapsible: true
+collapsed: true
+className: recamera_pro_recognize_sounds

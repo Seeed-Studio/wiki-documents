@@ -1,12 +1,12 @@
 ---
-description: 使用 AI 编码代理安装和使用 reCamera Pro Python SDK Skill，以构建 recamera_ext 和 Kit 应用、转换 RKNN 模型、打包并部署到 App Center。
-title: 使用 Skill
+description: 安装并使用 reCamera Pro Python SDK 技能，借助 AI 编程智能体构建 recamera_ext 和 Kit 应用、转换 RKNN 模型、打包并部署到应用中心。
+title: 使用技能
 keywords:
   - reCamera
   - reCamera Pro
   - Python SDK
-  - AI coding agent
-  - Agent Skills
+  - AI 编程智能体
+  - 智能体技能
   - recamera_ext
   - Kit
   - RKNN
@@ -16,9 +16,10 @@ slug: /recamera_pro_python_sdk_skill
 aliases:
   - /recamera_pro_development_cpp_skill
 sku: 10003420
-sidebar_position: 4.5
+sidebar_position: 3
+sidebar_label: '使用 AI 编程智能体开发'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Go
 url: https://wiki.seeedstudio.com/cn/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'

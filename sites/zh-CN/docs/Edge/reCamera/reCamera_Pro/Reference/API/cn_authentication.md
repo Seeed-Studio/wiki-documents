@@ -10,7 +10,7 @@ slug: /recamera_pro_api_authentication
 sku: 10003420
 sidebar_position: 2
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -24,7 +24,7 @@ reCamera 使用 JWT 令牌进行身份验证。登录成功后，设备通过 `S
 ## 端点概览
 
 | 方法 | 路径 | 用途 | 需要登录 |
-|---|---|---|---|
+|---|---|---|
 | GET | `/system/key` | 获取 RSA 公钥（用于加密登录密码和修改密码） | 否 |
 | POST | `/system/login` | 登录并获取令牌 | 否 |
 | POST | `/system/logout` | 退出登录并使当前会话失效 | 是 |
@@ -150,7 +150,7 @@ GET /cgi-bin/entry.cgi/system/check
 
 ## 修改密码
 
-修改密码时，需要先获取 RSA 公钥，然后加密旧密码和新密码，再提交。
+修改密码时，需要先获取 RSA 公钥，然后加密旧密码和新密码，再进行提交。
 
 ### 获取公钥
 
@@ -172,7 +172,7 @@ GET /cgi-bin/entry.cgi/system/key
 
 ### 密码加密
 
-计算密码的 SHA256 哈希值并表示为十六进制字符串，然后使用 RSA PKCS1v15 填充和公钥对其加密，最后对结果进行 Base64 编码。
+计算密码的 SHA256 哈希值并表示为十六进制字符串，然后使用 RSA PKCS1v15 填充方式通过公钥加密，最后对结果进行 Base64 编码。
 
 ### 提交修改
 
@@ -223,13 +223,13 @@ Content-Type: application/json
 
 ### 是否需要主动退出登录？
 
-对于共享或临时客户端，使用完毕后请调用 `POST /system/logout`，使会话令牌失效。令牌也会在其 `Max-Age` 到期后自动失效（默认为 24 小时）。
+对于共享或临时客户端，使用完毕后请调用 `POST /system/logout`，使会话令牌失效。令牌也会在 `Max-Age` 指定的时间后自动过期（默认为 24 小时）。
 
 ### 如何导出日志以获取支持
 
 如果身份验证问题持续存在，请收集设备日志并发送给技术支持：
 
-1. 确保设备已启用 SSH（通过 Web 界面连接设置，或使用 `{"bRunning": true}` 调用 `POST /system/ssh`），然后在设备上打包日志：
+1. 确保设备已启用 SSH（通过 Web 界面连接设置，或使用 `POST /system/ssh` 并传入 `{"bRunning": true}`），然后在设备上打包日志：
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -247,7 +247,7 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-请将日志压缩包、问题描述（您的操作 / 实际发生的情况 / 预期结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_collect_logs/)。
+请将日志压缩包、问题描述（您的操作 / 实际情况 / 预期结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_qa/#收集日志以获取支持)。
 
 ## 技术支持与产品讨论
 
