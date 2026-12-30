@@ -35,13 +35,13 @@ Este guia mostra como configurar o PlatformIO para o XIAO CH32X035 e, em seguida
 
 ### Preparação do hardware
 
-Use o XIAO CH32X035 para o Blink. Adicione o Round Display e um cartão microSD formatado em FAT32 para o projeto do relógio.
+Use o XIAO CH32X035 para o exemplo Blink. Adicione a tela redonda e um cartão microSD formatado em FAT32 para o projeto do relógio.
 
 <div class="table-center">
   <table align="center">
     <tr>
       <th>Seeed Studio XIAO CH32X035</th>
-      <th>Round Display para XIAO</th>
+      <th>Tela redonda para XIAO</th>
       <th>Cartão microSD de 32 GB</th>
     </tr>
     <tr>
@@ -77,13 +77,13 @@ Baixe e instale a versão do VS Code para seu sistema operacional. [Baixar o VS 
 
 ### Instalar a extensão PlatformIO
 
-Abra **Extensions** no VS Code, pesquise por **PlatformIO IDE** e clique em **Install**. Reinicie o VS Code após a instalação.
+Abra **Extensions** no VS Code, procure por **PlatformIO IDE** e clique em **Install**. Reinicie o VS Code após a instalação.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-03-platformio-extension.png" alt="PlatformIO IDE in the VS Code Extensions view" style={{width:800, height:'auto'}}/></div>
 
 ### Instalar o pacote de plataforma platform-seeedboards
 
-A série Seeed Studio XIAO usa uma plataforma PlatformIO personalizada. Instale o Git e abra **PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** para instalar o pacote da plataforma.
+A série Seeed Studio XIAO usa uma plataforma personalizada do PlatformIO. Instale o Git e abra **PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** para instalar o pacote de plataforma.
 
 - Para uma nova instalação, execute o comando a seguir.
 
@@ -128,7 +128,7 @@ board = seeed-xiao-ch32x035
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-07-xiao-ch32x035-project-wizard.png" alt="PlatformIO Project Wizard with the XIAO CH32X035 board and Arduino framework selected" style={{width:800, height:'auto'}}/></div>
 
-3. Quando o VS Code solicitar a abertura do espaço de trabalho, clique em **OK**.
+3. Quando o VS Code solicitar que você abra o espaço de trabalho, clique em **OK**.
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-08-project-creation-confirmation.png" alt="PlatformIO confirmation dialog after creating a project" style={{width:800, height:'auto'}}/></div>
 
@@ -146,7 +146,6 @@ C:\Users\your_name\Documents\PlatformIO\Projects
 ~/Documents/PlatformIO/Projects
 ```
 
-{/* Insert the CH32X035 project tree screenshot here. */}
 
 ### Adicionar o programa Blink
 
@@ -193,28 +192,26 @@ Solte **R** quando a unidade `XIAO035BOOT` aparecer e escolha um dos métodos ab
 <Tabs>
   <TabItem value="toolbar" label="Barra de ferramentas do VS Code" default>
 
-**Etapa 1.** Clique em **Build** (✓) na barra de ferramentas do PlatformIO.
+**Passo 1.** Clique em **Build** (✓) na barra de ferramentas do PlatformIO.
 
-**Etapa 2.** Quando a compilação indicar `SUCCESS`, clique em **Upload** (→).
+**Passo 2.** Quando a compilação informar `SUCCESS`, clique em **Upload** (→).
 
-{/* Insert the toolbar Build and Upload screenshot here. */}
 
   </TabItem>
   <TabItem value="cli" label="Linha de comando">
 
-**Etapa 1.** Abra **PlatformIO Core CLI** na pasta do projeto e compile o projeto.
+**Passo 1.** Abra **PlatformIO Core CLI** na pasta do projeto e compile o projeto.
 
 ```shell
 pio run
 ```
 
-**Etapa 2.** Carregue o firmware.
+**Passo 2.** Carregue o firmware.
 
 ```shell
 pio run -t upload
 ```
 
-{/* Insert the CH32X035 CLI upload screenshot here. */}
 
   </TabItem>
 </Tabs>
@@ -225,10 +222,10 @@ Ambos os métodos exibem `Upload complete! Board is restarting.` quando o firmwa
 
 **Entrada automática no modo de carregamento UF2**
 
-Ao clicar em **Upload**, o PlatformIO pode usar a porta serial USB para colocar a placa automaticamente no modo de carregamento UF2, desde que a condição abaixo seja atendida.
+Ao clicar em **Upload**, o PlatformIO pode usar a porta serial USB para colocar a placa automaticamente no modo de carregamento UF2, se a condição abaixo for atendida.
 
 - **Quando a entrada automática funciona.** Para que o PlatformIO entre automaticamente no modo UF2 durante um carregamento, o sketch em execução na placa deve chamar `Serial.begin(...)`. Feche o monitor serial antes de clicar em **Upload**.
-- **Quando entrar manualmente.** Para o primeiro carregamento ou se o sketch em execução não atender a essas condições, siga as etapas acima com o botão R para entrar manualmente no modo UF2. Quando `XIAO035BOOT` aparecer, clique em **Upload**.
+- **Quando entrar manualmente.** No primeiro carregamento ou se o sketch em execução não atender a essas condições, siga as etapas acima com o botão R para entrar manualmente no modo UF2. Quando `XIAO035BOOT` aparecer, clique em **Upload**.
 
 :::
 
@@ -238,15 +235,14 @@ Após a reinicialização da placa, o LED verde deve acender por meio segundo e 
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
-{/* Insert the GIF of the blinking XIAO CH32X035 onboard LED here. */}
 
-## Construir um relógio analógico com o Round Display para XIAO
+## Construir um relógio analógico com a tela redonda para XIAO
 
-Este exemplo usa o XIAO CH32X035 e o Round Display para XIAO para criar um relógio analógico. O relógio lê o relógio de tempo real da placa da tela e grava um arquivo no cartão microSD sempre que é iniciado. Após uma gravação bem-sucedida, o nome do arquivo aparece na parte inferior do mostrador.
+Este exemplo usa o XIAO CH32X035 e a tela redonda para XIAO para criar um relógio analógico. O relógio lê o relógio de tempo real da placa da tela e grava um arquivo no cartão microSD sempre que é iniciado. Após uma gravação bem-sucedida, o nome do arquivo aparece na parte inferior do mostrador.
 
 ### Conectar o hardware
 
-1. Desconecte o USB. Insira o XIAO CH32X035 no soquete na parte traseira do Round Display para XIAO, com a porta USB-C voltada para a abertura.
+1. Desconecte o USB. Insira o XIAO CH32X035 no soquete na parte traseira da tela redonda para XIAO, com a porta USB-C voltada para a abertura.
 2. Insira um cartão microSD formatado em FAT32 e reconecte o USB.
 
 ### Abrir e carregar o projeto do relógio
@@ -255,8 +251,8 @@ Este exemplo usa o XIAO CH32X035 e o Round Display para XIAO para criar um reló
 
    <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>Baixar o arquivo ZIP do projeto do relógio analógico</a>
 
-2. Clique em **Build** e depois em **Upload**. Se a placa não entrar automaticamente no modo UF2, siga as etapas manuais na seção Blink.
-3. Abra **PlatformIO > Project Tasks > General > Monitor**. Se solicitado, selecione a porta serial USB da XIAO CH32X035. O monitor opera a 115200 baud. Os registros mostram o arquivo de inicialização e a hora lida do RTC.
+2. Clique em **Build** e depois em **Upload**. Se a placa não conseguir entrar automaticamente no modo UF2, siga as etapas manuais na seção Blink.
+3. Abra **PlatformIO > Project Tasks > General > Monitor**. Se solicitado, selecione a porta serial USB do XIAO CH32X035. O monitor opera a 115200 baud. Os registros mostram o arquivo de inicialização e a hora lida do RTC.
 
    ```text
    +TF:BOOT=PASS,FILE=BOOT001.TXT,RTC=PCF8563
@@ -271,7 +267,7 @@ Este exemplo usa o XIAO CH32X035 e o Round Display para XIAO para criar um reló
 
 - `face_time()` lê a hora do RTC.
 - `watchface_draw()` desenha o mostrador e pode redesenhar apenas a área que mudou.
-- `update_boot_record()` grava um arquivo no cartão microSD durante a inicialização. O projeto inclui FatFs, uma biblioteca de sistema de arquivos FAT embarcada que fornece acesso aos arquivos no cartão.
+- `update_boot_record()` grava um arquivo no cartão microSD durante a inicialização. O projeto inclui o FatFs, uma biblioteca de sistema de arquivos FAT para sistemas embarcados que fornece acesso aos arquivos no cartão.
 
 <details>
 <summary>src/main.cpp</summary>
@@ -1301,7 +1297,7 @@ O sketch em execução pode estar com o USB CDC desativado. Por exemplo, o exemp
 board_build.usb_cdc = false
 ```
 
-Entre manualmente no modo de envio UF2.
+Entre no modo de envio UF2 manualmente.
 
 - Desconecte o USB-C e mantenha **R (RESET)** pressionado enquanto reconecta o USB-C para ligar a placa.
 - Se a placa estiver ligada e executando um sketch compatível com esse recurso, mantenha **R** pressionado por cerca de 2 segundos.
@@ -1318,7 +1314,7 @@ Quando `XIAO035BOOT` aparecer no gerenciador de arquivos, solte **R** e clique e
 
 ## Suporte técnico e discussão sobre produtos
 
-Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
