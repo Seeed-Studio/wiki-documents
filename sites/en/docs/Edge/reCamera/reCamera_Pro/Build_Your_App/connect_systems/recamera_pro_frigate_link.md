@@ -325,7 +325,7 @@ Send everything to **techsupport@seeed.io**.
 
 If you encounter issues during use, or have new multi-camera linkage scenarios to share, you are welcome to join the discussion on the Seeed Studio community forum or the Discord developer community.
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
 

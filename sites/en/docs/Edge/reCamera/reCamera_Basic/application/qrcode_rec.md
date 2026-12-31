@@ -254,7 +254,7 @@ The PC will display a real-time video window, which includes:
 - The raw JSON returned by HTTP
 <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/reCamera/Applications/Qrcode_rec/1.png" /></div>
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our product! We are committed to providing you with various forms of support to ensure your experience is as smooth as possible. We offer multiple communication channels to cater to different preferences and needs.
 

@@ -183,3 +183,17 @@ Status notes on a card reflect the current state of that solution — please rea
 ## Support
 
 Running into a problem with any of these examples? Collect the device logs and describe the issue (device model, firmware/app version, steps to reproduce), then email **[techsupport@seeed.io](mailto:techsupport@seeed.io)**. For log-collection steps, see [Collect logs for support](/recamera_pro_qa/#collect-logs-for-support).
+
+## Tech Support & Product Discussion
+
+Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>

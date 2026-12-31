@@ -239,7 +239,7 @@ Windows and Linux proxy modes use the same web page and Nginx reverse-proxy flow
 - [reCamera Pro SDK and Minimal Application](https://wiki.seeedstudio.com/recamera_pro_sdk_setup/)
 - [go2rtc WebRTC documentation](https://github.com/AlexxIT/go2rtc/blob/master/internal/webrtc/README.md)
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
 

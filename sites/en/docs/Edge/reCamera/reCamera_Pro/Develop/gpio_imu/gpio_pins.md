@@ -150,7 +150,7 @@ time.sleep(1)
 
 - [reCamera Pro Official Documentation](/recamera_pro_getting_started/)
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different support options to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to suit different preferences and needs.
 

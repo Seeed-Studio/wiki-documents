@@ -322,7 +322,7 @@ The Gateway intentionally allows only one VLM inference at a time. If multiple c
 - [llama.cpp Multimodal Documentation](https://github.com/ggml-org/llama.cpp/tree/master/tools/mtmd)
 - [llama.cpp Server Documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 
-## Technical Support and Product Discussion  
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We provide different levels of support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.  
 

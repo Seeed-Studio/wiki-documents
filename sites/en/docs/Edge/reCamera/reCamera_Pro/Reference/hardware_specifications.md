@@ -72,7 +72,7 @@ scp root@<device-ip>:/tmp/recamera-pro-dmesg.log .
 
 Email the log archives, a short problem description (what you did / what happened / what you expected), and your hardware model and firmware version to **techsupport@seeed.io**.
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

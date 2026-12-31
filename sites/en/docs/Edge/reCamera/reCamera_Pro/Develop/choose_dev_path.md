@@ -94,7 +94,7 @@ The Debian 13 firmware is experimental. Seeed does not maintain it at this time;
 - **"I want a fully custom on-device application"** → Native SDK, optionally driven by an AI coding agent.
 - **"I want a general-purpose Linux computer with a camera"** → Experimental Debian 13.
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

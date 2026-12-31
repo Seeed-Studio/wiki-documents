@@ -149,7 +149,7 @@ A skill for shooting videos and taking pictures (implemented based on node-red)â
 Main file describing the overall hardware resources of reCamera Gimbalâ€”place this in ***/skill/hardware*** to overwrite the original file.
 
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We provide multiple support methods to ensure your experience using our products is as smooth as possible. We offer various communication channels to meet different preferences and needs.
 
