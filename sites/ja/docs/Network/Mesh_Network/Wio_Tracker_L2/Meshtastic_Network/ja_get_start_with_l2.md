@@ -11,7 +11,7 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l2/
 ---
 
@@ -31,7 +31,7 @@ import TabItem from '@theme/TabItem';
 ## ファームウェアの書き込み
 
 
-[Meshtastic ウェブフラッシャー](https://flasher.meshtastic.org/)にアクセスします。
+[Meshtastic Web Flasher](https://flasher.meshtastic.org/)にアクセスします。
 
 Wio Tracker の `Wio Tracker L2 Pro` および `Wio Tracker L2` にファームウェアを書き込むには、対象デバイスとして `Seeed Wio Tracker L2` を選択し、最新のファームウェアを選んでから `Flash` をクリックします。
 
@@ -43,7 +43,7 @@ Wio Tracker の `Wio Tracker L2 Pro` および `Wio Tracker L2` にファーム�
 
 **Flash** をクリックして開始します。**Full Erase and Install** を選択すると、デバイスに保存された設定とチャンネルも消去されます。
 
-更新に失敗して L2 が応答しなくなった場合は、[USB 復旧手順](#ファームウェアの書き込み後も画面が黒いまま)に従ってください。
+更新に失敗して L2 が応答しなくなった場合は、[USB 復旧手順](#ファームウェアの書き込み後に画面が黒いままになる)に従ってください。
 
 ## はじめに
 
@@ -59,11 +59,11 @@ Wio Tracker の `Wio Tracker L2 Pro` および `Wio Tracker L2` にファーム�
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MUIToBaseUI.png" alt="pir" width={900} height="auto" /></p>
 
 :::tip
-Bluetooth アイコンを `long-press` すると、BaseUI への切り替えポップアップが表示されます。
+Bluetooth アイコンを`long-press`すると、BaseUI への切り替えポップアップが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/LongPress.gif" alt="pir" width={250} height="auto" /></p>
 
-Bluetooth アイコンをクリックするだけの場合は、Bluetooth モードに入ります。その場合は、画面に表示された Bluetooth アイコンを長押しすると、デバイスが自動的に再起動して MUI に戻ります。
+Bluetooth アイコンをクリックするだけでは、Bluetooth モードに入ります。その場合は、画面に表示された Bluetooth アイコンを長押しすると、デバイスが自動的に再起動して MUI に戻ります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GoBackMUI.gif" alt="pir" width={250} height="auto" /></p>
 
@@ -82,7 +82,7 @@ Bluetooth アイコンをクリックするだけの場合は、Bluetooth モー
 
 **ステップ1. ノード ID を確認する**
 
-デバイスのステッカーに記載された MAC アドレスを確認します。ノード ID は MAC アドレスの下4桁に基づきます。末尾の数字から `-2` する必要があります。例えば、デバイスが 29CA の場合、実際のノード ID は 29c8 になります。
+デバイスのステッカーに記載された MAC アドレスを確認します。ノード ID は MAC アドレスの下4桁に基づいています。末尾の桁から `-2` してください。例えば、デバイスの下4桁が 29CA の場合、実際のノード ID は 29c8 になります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MACAddress.png" alt="pir" width={300} height="auto" /></p>
 
@@ -98,10 +98,10 @@ Bluetooth アイコンをクリックするだけの場合は、Bluetooth モー
 
 :::tip
 
-MUI を使用する場合は、スマートフォンとペアリングする前に、まず Bluetooth ペアリングモードに切り替えてください。切り替えないと、スマートフォンがデバイスを認識できません。
+MUI を使用している場合は、スマートフォンとペアリングする前に、まず Bluetooth ペアリングモードに切り替えてください。切り替えないと、スマートフォンがデバイスを認識できません。
 :::
 
-その後、デバイスは Bluetooth モードで再起動します。Bluetooth ペアリングコードが画面に表示されます。
+デバイスが Bluetooth モードで再起動します。Bluetooth ペアリングコードが画面に表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothParingMode1.png" alt="pir" width={500} height="auto" /></p>
 
@@ -116,7 +116,7 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 **ステップ2. Meshtastic アプリをダウンロードする**
 
-[こちらをクリック](https://meshtastic.org/downloads/)して Meshtastic アプリをダウンロードします。
+[こちら](https://meshtastic.org/downloads/)から Meshtastic アプリをダウンロードします。
 
 **ステップ3. デバイスとペアリングする**
 
@@ -160,10 +160,10 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 |US|米国|902.0 - 928.0|100|30|
 |EU_868|欧州連合 868MHz|869.4 - 869.65|10|27|
 
-より包括的な一覧については、[国別の LoRa 地域](https://meshtastic.org/docs/configuration/region-by-country/)を参照してください。
+より詳しい一覧については、[国別の LoRa 地域](https://meshtastic.org/docs/configuration/region-by-country/)を参照してください。
 
 :::info
-**EU_868** では、直近1時間を対象に毎分計算される、1時間あたり10%のデューティサイクル制限を遵守する必要があります。制限に達すると、再び送信が許可されるまでデバイスは送信を停止します。
+**EU_868** では、直近1時間を対象に毎分計算される、1時間あたり10%のデューティサイクル制限を守る必要があります。制限に達すると、再び送信が許可されるまでデバイスは送信を停止します。
 :::
 
 <Tabs>
@@ -204,7 +204,7 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 </Tabs>
 
-デバイスの LoRa 地域を設定したら、必要に応じて[LoRa の設定](https://meshtastic.org/docs/configuration/radio/lora/)を続けることができます。
+デバイスの LoRa 地域を設定したら、必要に応じて[LoRa の各種設定](https://meshtastic.org/docs/configuration/radio/lora/)を行うことができます。
 
 ### 地図の使い方
 
@@ -214,15 +214,15 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 **ステップ1. GPS を有効にする**
 
-位置情報を取得するには GPS を有効にする必要があります。デバイス上で `long pressing the position icon` することで直接設定できます。 
+位置情報を取得するには、GPS を有効にする必要があります。デバイス上で直接、`long pressing the position icon` によって設定できます。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
-スマートフォンのアプリでも設定できます。
+スマートフォンのアプリから設定することもできます。
 
-**ステップ2. SD カードの準備**
+**ステップ2. SD カードを準備する**
 
-SD カードをフォーマットし、地図をインストールする必要があります。SD カードの詳しい使用方法については、[こちらをクリック](/ja/l2_sd_card)してご覧ください。
+SD カードをフォーマットし、地図をインストールする必要があります。SD カードの詳しい使用方法は、[こちら](/ja/l2_sd_card)をクリックしてご覧ください。
 
 **ステップ3. SD カードを取り付ける**
 
@@ -230,7 +230,7 @@ SD カードをフォーマットし、地図をインストールする必要�
 
 **ステップ4. 地図を表示する**
 
-地図が読み込まれるまで待ちます。Wi-Fi に接続し、位置情報を取得すると、デバイスにオフライン地図が表示されます。
+地図が読み込まれるまで待ちます。Wi-Fi への接続と位置情報の取得が完了すると、デバイスにオフライン地図が表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={450} height="auto" /></p>
 
@@ -240,11 +240,11 @@ SD カードをフォーマットし、地図をインストールする必要�
 
 **ステップ1. GPS を有効にする**
 
-位置情報を取得するには GPS を有効にする必要があります。デバイス上で `long pressing the position icon` することで直接設定できます。 
+位置情報を取得するには、GPS を有効にする必要があります。デバイス上で直接、`long pressing the position icon` によって設定できます。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
-スマートフォンのアプリでも設定できます。
+スマートフォンのアプリから設定することもできます。
 
 **ステップ2. Wi-Fi を設定して有効にする**
 
@@ -252,7 +252,7 @@ Wi-Fi の名前とパスワードを設定します。デバイス上で直接�
 
 :::tip
 
-接続する Wi-Fi は 2.4GHz である必要があります。デバイスでは 5GHz の Wi-Fi を使用できません。
+接続する Wi-Fi は 2.4GHz である必要があります。このデバイスでは 5GHz の Wi-Fi は使用できません。
 
 :::
 
@@ -270,7 +270,7 @@ Wi-Fi の IP アドレスが空欄で、Wi-Fi アイコンが灰色の場合、W
 
 **ステップ3. 地図を表示する**
 
-地図が読み込まれるまで待ちます。Wi-Fi に接続し、位置情報を取得すると、デバイスにオンライン地図が表示されます。
+地図が読み込まれるまで待ちます。Wi-Fi への接続と位置情報の取得が完了すると、デバイスにオンライン地図が表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={300} height="auto" /></p>
 
@@ -278,11 +278,11 @@ Wi-Fi の IP アドレスが空欄で、Wi-Fi アイコンが灰色の場合、W
 </Tabs>
 
 
-## 応用的な使い方
+## 高度な使い方
 
 ### ウェブサイト経由で接続する
 
-ウェブサイトでメッセージを送信し、他のノードと通信したい場合は、デバイスを [Meshtastic ウェブサイト](https://client.meshtastic.org/messages/broadcast/0)に接続できます。
+ウェブサイト上でメッセージを送信し、他のノードと通信したい場合は、デバイスを [Meshtastic ウェブサイト](https://client.meshtastic.org/messages/broadcast/0)に接続できます。
 
   **ステップ 1**：BaseUI に切り替えます
 
@@ -293,7 +293,7 @@ Wi-Fi の IP アドレスが空欄で、Wi-Fi アイコンが灰色の場合、W
 
   **ステップ 3**：新しいデバイスを追加します
 
-    「+ New Connection」をクリックします。
+    "+ New Connection" をクリックします。
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteAddNewConnection.png" alt="pir" width={600} height="auto" /></p>
 
@@ -306,11 +306,11 @@ Wi-Fi の IP アドレスが空欄で、Wi-Fi アイコンが灰色の場合、W
 
 ### GPS の設定
 
-更新間隔とブロードキャスト間隔を調整することで、より最新の位置情報を取得できます。
+更新間隔とブロードキャスト間隔を調整することで、より新しい位置情報を取得できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
-iOS では、`Accurate Location` をオンにしてください。そうしないと、測位にずれが生じる場合があります。
+iOS では、`Accurate Location` をオンにしてください。オフの場合、測位にずれが生じることがあります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSAccurateLocation.jpg" alt="pir" width={200} height="auto" /></p>
 
@@ -358,7 +358,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 
 <TabItem value="ios" label="iOS">
 
-- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示するには、`on screen` を有効にします。
+- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示する場合は、`on screen` を有効にします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/TelemetryIOS.png" alt="pir" width={900} height="auto" /></p>
 
@@ -366,14 +366,14 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 
 <TabItem value="android" label="Android アプリ">
 
-- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示するには、`on screen` を有効にします。
+- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示する場合は、`on screen` を有効にします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/TelemetryL2.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
-例えば、Grove BME280 環境センサー（温度、湿度、気圧）を Grove インターフェースに接続すると、測定値をデバイスのタッチスクリーンに直接表示できます。
+例えば、Grove BME280 環境センサー（温度、湿度、気圧）を Grove インターフェースに接続すると、測定値をデバイスのタッチスクリーンに直接表示できます：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BME280.png" alt="BME280 display effect" width={600} height="auto" /></p>
 
@@ -446,7 +446,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 | WiFi | WiFi の SSID とパスワードを設定します |
 | Screen Timeout| 画面のタイムアウトを設定します|
 | Screen Brightness| 画面の明るさを設定します|
-| Theme| 背景のテーマをダークとライトの間で切り替えます |
+| Theme| 暗い背景と明るい背景のテーマを切り替えます |
 | Screen Calibration | 画面を調整します|
 | Language| 表示言語を切り替えます|
 | Factory Reset | 設定を初期値に戻します |
@@ -462,7 +462,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 |---|---|
 | Mesh Detector| 検出されたアクティブなノードを表示します |
 | Signal Scanner| 選択したノードの RSSI と SNR を表示します |
-| Trace Route| 選択したノードへのルーティング経路を表示します |
+| Trace Route| 選択したノードへの経路を表示します |
 | Statistic | パケットのデコード情報を表示します |
 | Packet Log | デバイスログを表示します|
 
@@ -478,46 +478,46 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 <TabItem value="21" label="ホーム">
 | 操作方法 | 動作 |
 |---|---|
-| 「Sleep Screen」を選択 | ディスプレイを一時的にオフにします。ユーザーボタンを押すと復帰します |
-| 「Send Position」を選択 | メッシュ上のノードにデバイスの位置を手動で通知します（検出が速くなります） |
+| "Sleep Screen" を選択 | ディスプレイを一時的にオフにします。ユーザーボタンを押すと復帰します |
+| "Send Position" を選択 | メッシュ上のノードにデバイスの位置を手動で通知します（検出が速くなります） |
 
 </TabItem>
 
 <TabItem value="23" label="ノード">
 
-「Node Action」に移動します
+"Node Action" に移動します
 
 | 操作方法 | 動作 |
 |---|---|
-| 「Favorite」を選択 | 選択したノードをお気に入りに登録します|
-| 「Trace Route」を選択 | 選択したノードへの経路を追跡します |
+| "Favorite" を選択 | 選択したノードをお気に入りに登録します|
+| "Trace Route" を選択 | 選択したノードへの経路を追跡します |
 
 </TabItem>
 
 <TabItem value="24" label="位置">
 | 操作方法 | 動作 |
 |---|---|
-| 「GPS Toggle」を選択 | GPS のオン・オフを切り替えます|
-| 「GPS Format」を選択 | PS の形式を切り替えます|
-| 「Compass Headings」を選択 | 「N」の方位を Dynamic、Fixed、Freeze の間で切り替えます |
-| 「Compass Calibrate」を選択 | 30 秒間のコンパス調整を開始します |
+| "GPS Toggle" を選択 | GPS のオン・オフを切り替えます|
+| "GPS Format" を選択 | PS の形式を切り替えます|
+| "Compass Headings" を選択 | "N" の方位を動的、固定、凍結の間で切り替えます |
+| "Compass Calibrate" を選択 | 30 秒間のコンパス調整を開始します |
 </TabItem>
 
 <TabItem value="25" label="LoRa">
 | 操作方法 | 動作 |
 |---|---|
-| 「LoRa Region」を選択 | LoRa の地域を選択します |
-| 「Device Role」を選択 | デバイスの役割を切り替えます |
-| 「Radio Preset」を選択 | 利用可能なプリセットから選択します|
+| "LoRa Region" を選択 | LoRa の地域を選択します |
+| "Device Role" を選択 | デバイスの役割を切り替えます |
+| "Radio Preset" を選択 | 利用可能なプリセットから選択します|
 
 </TabItem>
 
 <TabItem value="26" label="システム">
 | 操作方法 | 動作 |
 |---|---|
-| 「Notifications」を選択 | ビープ音の有効・無効を切り替えます|
-| 「Bluetooth Toggle」を選択 | Bluetooth の有効・無効を切り替えます|
-| 「Reboot/Shutdown」を選択 | デバイスを手動で再起動またはシャットダウンします|
+| "Notifications" を選択 | ビープ音の有効・無効を切り替えます|
+| "Bluetooth Toggle" を選択 | Bluetooth の有効・無効を切り替えます|
+| "Reboot/Shutdown" を選択 | デバイスを手動で再起動するか、電源を切ります|
 
 </TabItem>
 
@@ -534,15 +534,15 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothModeMUI.png" alt="pir" width={800} height="auto" /></p>
 
-- BaseUI を使用している場合、WiFi を設定して有効にすると、デバイスとスマートフォンアプリはネットワーク経由でのみ接続できます。
+- BaseUI を使用している場合、WiFi を設定して有効にすると、スマートフォンのアプリとはネットワーク経由でのみ接続できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Network%20Connection.png" style={{width:350, height:'auto'}}/></div> 
 
 ### デバイスを WiFi に接続できない
 
-- `2.4g Wifi` に接続していることを確認してください。デバイスは 5 GHz の WiFi に接続できません。通常、スマートフォンのテザリングは設定で 2.4 GHz に変更できます。まずスマートフォンのテザリングで試してください。
+- `2.4g Wifi` に接続していることを確認してください。デバイスは 5G WiFi に接続できません。通常、スマートフォンのテザリングは設定で 2.4 GHz に変更できます。まずスマートフォンのテザリングで試すことができます。
 
-- WiFi 名とパスワードを設定した後、WiFi を有効にしてください。
+- WiFi 名と WiFi パスワードを設定してから、WiFi を有効にしてください。
 
 WiFi の IP アドレスが空欄で、WiFi アイコンが灰色の場合、WiFi は無効です。WiFi の IP アドレスが表示され、WiFi アイコンが白色の場合、WiFi は有効です。
 
@@ -550,40 +550,20 @@ WiFi の IP アドレスが空欄で、WiFi アイコンが灰色の場合、WiF
 
 ### デバイスの電源が自動的に切れる
 
-**説明**
+**症状**
 
 - デバイスの電源を入れると、しばらくして自動的に電源が切れるか、再起動します。
 - シリアルポートのログがしばらく出力された後、停止しました。
 
- これは、メッセージの送信処理が完了していないときや設定中などに、デバイスを手動で強制的に再起動またはシャットダウンしたことが原因である可能性があります。
+ これは、メッセージの送信処理が完了していないときや設定中など、デバイスが処理中の状態で手動で強制的に再起動したり、電源を切ったりしたことが原因である可能性があります。
 
 **トラブルシューティング**
 
 フラッシュを消去してから、最新のファームウェアを再書き込みする必要があります。
 
-### ファームウェアの書き込み後も画面が黒いままになる
-
-書き込みツールが完了したかエラーを報告した後も画面が黒いままの場合は、**RST**（右側の microSD スロットの下）を一度押します。Meshtastic が起動すれば、復旧は完了です。
-
-それでも L2 が起動しない場合は、USB ダウンロードモードを使用してファームウェアを再インストールします。
-
-1. 電源スイッチを**オフ**にスライドします。USB-C データケーブルで L2 をコンピューターに直接接続します。
-2. **U/B**（電源スイッチのすぐ下にあるボタン）を長押しします。押したままスイッチを**オン**にスライドします。約2秒待ってから、**U/B** を離します。
-
-   <p style={{textAlign: 'center'}}>
-     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
-       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
-     </a>
-   </p>
-
-3. ダウンロードモードでは画面は黒いままです。デスクトップ版の Chrome または Edge で [Meshtastic Web Flasher](https://flasher.meshtastic.org/) を開き、**Seeed Wio Tracker L2** を選択してファームウェアのバージョンを選び、**Flash** をクリックします。求められたら L2 の USB シリアルポートを選択します。ポートが表示されない場合は、別の USB データケーブルまたは USB ポートを試し、手順1と2を繰り返します。
-4. 書き込みツールがインストールの完了を報告するまで、USB ケーブルを接続したままにします。**U/B** を離した状態で **RST** を一度押し、Meshtastic を起動します。
-
-書き込みが成功した後も L2 の画面が黒いままの場合は、まず L2 の工場出荷時のファームウェアまたは Meshtastic `2.8.2 beta` を試してから、必要なバージョンを書き込んでください。
-
 ### 工場出荷時設定へのリセット
 
-デフォルト設定に戻したい場合は、工場出荷時設定へのリセットを実行できます。リセットには2つの方法があります。
+デフォルト設定に戻すには、工場出荷時設定へのリセットを実行します。リセットには2つの方法があります。
 
 <Tabs>
 
@@ -593,13 +573,13 @@ WiFi の IP アドレスが空欄で、WiFi アイコンが灰色の場合、WiF
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/FactoryResetMUI.png" alt="pir" width={900} height="auto" /></p>
 
-デバイスはデフォルト設定で再起動します。
+デバイスがデフォルト設定で再起動します。
 
 </TabItem>
 
 <TabItem value="9" label="スマートフォンで設定">
 
-アプリの `Factory Reset` ボタンをクリックします。デバイスは工場出荷時の設定で自動的に再起動します。 
+アプリの `Factory Reset` ボタンをクリックします。デバイスが工場出荷時の設定で自動的に再起動します。
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
 
 </TabItem>
@@ -638,13 +618,13 @@ NodeDB は、現在のメッシュネットワークで検出されたノード�
 
 #### ユーザー情報の交換
 
-各ノードは定期的に自身のノード情報を送信し、メッシュ内の他のノードがそのノードを「検出」し「認識」できるようにします。2つのノードが互いに通信するには、ノード情報を交換する必要があります。リスト内の別のノードとプライベートメッセージを送受信できない場合は、アプリで手動で情報交換を促すことができます。
+各ノードは定期的に自身のノード情報を送信し、メッシュ内の他のノードがそのノードを「検出」して「認識」できるようにします。2つのノードが互いに通信するには、ノード情報を交換する必要があります。リスト内の別のノードとプライベートメッセージを送受信できない場合は、アプリで手動で情報交換を促すことができます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
 #### 秘密鍵の再生成
 
-各ノードは公開鍵と秘密鍵のペアを持っています。暗号化されたプライベートメッセージを交換する際、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵でのみ復号できます。そのため、2つのノードは互いの公開鍵を把握すれば、プライベートに通信できます。あるノードでプライベートメッセージの送信が繰り返し失敗する場合は、そのノードの秘密鍵を再生成してみてください。再生成後、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにします。
+各ノードは公開鍵と秘密鍵のペアを持っています。暗号化されたプライベートメッセージを交換する際、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵でのみ復号できます。そのため、2つのノードは互いの公開鍵を知ることで、プライベートに通信できます。あるノードでプライベートメッセージの送信が繰り返し失敗する場合は、そのノードの秘密鍵を再生成してみてください。再生成後、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
@@ -664,11 +644,11 @@ NodeDB は、現在のメッシュネットワークで検出されたノード�
 
 ### メッセージが一方向にしか届かないのはなぜですか？
 
-別のノードからのメッセージは定期的に受信できるのに、自分の返信が相手にほとんど届かない場合、**非対称リンク**の可能性があります。たとえば、高出力ノードは、こちらの返信が弱すぎて相手が受信できない場合でも、こちらに届くことがあります。そのノード付近の干渉によって返信がマスクされることもあります。メッセージが 1 回届かなかっただけでは、ハードウェアの故障を示すものではありません。
+別のノードからのメッセージは定期的に受信できるのに、返信がほとんど届かない場合は、**非対称リンク**が発生している可能性があります。例えば、高出力のノードからの信号は届いても、返信の信号が弱すぎて相手に受信されないことがあります。そのノードの近くにある干渉源によって、返信がかき消されることもあります。メッセージが1回届かなかっただけでは、ハードウェアの故障とは判断できません。
 
-1. 両方の無線機が同じ地域、モデムプリセット、周波数スロットを使用していることを確認します。チャネルテストでは、チャネル名とキーを一致させてください。
-2. 開けた場所で近距離から、そのチャネル上で番号付きメッセージを交互に数通送信します。両端で実際に届いた番号を確認します。ブロードキャストの確認応答は、別のノードがメッセージを中継しただけである可能性があります。
-3. 元の距離で繰り返します。一方向だけが不安定になる場合は、アンテナを高くするか、受信側ノードを近くの送信機から離して再試行してください。
+1. 両方の無線機で地域、モデムプリセット、周波数スロットが同じであることを確認します。チャンネルをテストする場合は、チャンネル名と鍵も一致させます。
+2. 開けた場所で近距離に配置し、そのチャンネルで番号付きのメッセージを交互に数通送信します。各端末に実際に届いた番号を確認します。ブロードキャストの確認応答は、別のノードがメッセージを中継したことを示しているだけの場合があります。
+3. 元の距離で同じテストを繰り返します。一方向だけが不安定になる場合は、アンテナを高くするか、受信側のノードを近くの送信機から離して再試行します。
 
 ### バッテリーマッピング
 
@@ -678,21 +658,117 @@ NodeDB は、現在のメッシュネットワークで検出されたノード�
 
 ### 他のノードで自分の位置がずれて表示されるのはなぜですか？
 
-これは想定された動作であり、GPS やハードウェアの故障ではありません。各チャンネルには **Position precision** 設定があり、デフォルトは **13ビット**です。この設定では、送信するすべての位置情報が約±2.9 km のグリッドに丸められます（共有チャンネルのプライバシー保護のためのデフォルト設定）。一方、自分のデバイスには Bluetooth 経由で完全な精度の測位結果が表示されるため、自分の位置は正確に見えますが、他のノードにはずれて表示されます。
+これは想定された動作であり、GPS やハードウェアの故障ではありません。各チャンネルには **Position precision** 設定があり、デフォルトは **13 ビット**です。この設定では、ブロードキャストする位置が約 ±2.9 km のグリッドに丸められます（共有チャンネルのプライバシー保護のためのデフォルト設定）。一方、自分のデバイスには Bluetooth 経由で完全な精度の測位結果が表示されるため、自分の位置は正確に見えますが、他のノードにはずれて表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
 
 完全な精度で送信するには、**すべての**デバイスでこの設定を有効にします。
 
-1. Meshtastic アプリで **Channels** を開き、自分のチャンネルをタップします。
-2. **Precise location** をオンにします（精度が32、つまり完全な精度に設定されます）。
+1. Meshtastic アプリで **Channels** を開き、使用するチャンネルをタップします。
+2. **Precise location** をオンにします（精度が 32、つまり完全な精度に設定されます）。
 3. 各デバイスで繰り返します。この設定は送信側で有効になります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
 
 CLI を使用する場合：`meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
-**注（ファームウェア 2.8 以降）：**公開チャンネル（鍵なし、デフォルト鍵、または1バイトの鍵）は15ビット（約729 m）に制限されます。完全な精度を得るには、**ランダムな鍵を使用するプライベートチャンネル**を使用してください。
+**注（ファームウェア 2.8 以降）：** パブリックチャンネル（鍵なし、デフォルト鍵、または1バイトの鍵）は15ビット（約729 m）に制限されます。完全な精度を使用するには、**ランダムな鍵を持つプライベートチャンネル**を使用してください。
+
+### ファームウェアの書き込み後も画面が黒いままになる
+
+書き込みツールが完了したかエラーを報告した後も画面が黒いままの場合は、**RST** を1回押します（右側の microSD スロットの下にあります）。Meshtastic が起動すれば、復旧は完了です。
+
+**再書き込みの前に L2 Pro のディスプレイをテストする**
+
+画面が黒いままの場合は、**Wio Tracker L2 Pro** のカラー LCD 向けの試験的なテストを試してください。このテストはディスプレイをリセットし、バックライトを点灯します。テストは RAM 上で実行され、ファームウェアと設定は変更されません。
+
+1. [L2-Pro-Screen-Test-v1.0.zip](https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-v1.0.zip) をダウンロードして解凍します。デスクトップ版の Chrome または Edge で `L2-Screen-Test.html` を開きます。他の書き込みツールやシリアルモニターをすべて閉じ、他の ESP ボードを取り外します。
+2. L2 Pro の電源を **OFF** にし、USB データケーブルでコンピューターに接続します。**U/B** を押したまま電源を **ON** にし、2秒待ってから **U/B** を離します。ダウンロードモードでは画面が黒いのは正常です。
+3. モデルを確認し、**Run screen test** をクリックして、トラッカーの USB シリアルポートを選択し、**Connect** をクリックします。ポートが表示されない場合は、別のデータケーブルまたは USB ポートを試し、手順2を繰り返します。それでもポートが表示されない場合は、**U/B** を離して **RST** を1回押し、接続の問題を [Seeed サポート](mailto:techsupport@seeed.io)に報告してください。この場合、ディスプレイテストは実行されていません。
+4. テストが終了するまでトラッカーを確認し、**Save log** をクリックします。
+
+**LCD には何が表示されますか？**
+
+<p style={{textAlign: 'center'}}><a href="https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-Guide.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-Guide.png" alt="L2 Pro LCD test. White, red, green and blue screens lead to eight vertical bars. A dark screen, a faint glow without an image or incomplete bars are abnormal during the test." width={920} height="auto" /></a></p>
+
+- **正常。** 白、赤、緑、青がそれぞれ約2秒間、画面全体に表示されます。その後、**RST** を押すまで8本の縦棒が表示されます。右端の棒は仕様上、黒色です。
+- **異常。** テスト中に画面が完全に暗いままになる、画像が表示されずにかすかに光る、1色のまま停止する、または棒が不完全もしくは歪んで表示されます。画面が黒いままでも、ブラウザーに `Test finished` と表示されることがあります。
+
+**インストール済みのファームウェアに戻る**
+
+**U/B** を離し、**RST** を1回押します。通常の起動画面とメニューが表示されれば、ここで終了できます。画面が黒いまま、または再び黒くなる場合は、保存したログを [Seeed サポート](mailto:techsupport@seeed.io)に送信してください。カラーバーが表示されたか、かすかに光っただけか、まったく光らなかったかを伝えてください。
+
+**デバイスがまだ起動しない場合は Meshtastic を再インストールする**
+
+L2 がまだ起動しない場合は、USB ダウンロードモードを使用してファームウェアを再インストールします。
+
+1. 電源スイッチを **OFF** にスライドします。USB-C データケーブルで L2 をコンピューターに直接接続します。
+2. **U/B**（電源スイッチのすぐ下にあるボタン）を長押しします。押したままスイッチを **ON** にスライドします。約2秒待ってから **U/B** を離します。
+
+   <p style={{textAlign: 'center'}}>
+     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
+       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
+     </a>
+   </p>
+
+3. ダウンロードモードでは画面は黒いままです。デスクトップ版の Chrome または Edge で [Meshtastic Web Flasher](https://flasher.meshtastic.org/) を開き、**Seeed Wio Tracker L2** を選択してファームウェアのバージョンを選び、**Flash** をクリックします。選択を求められたら、L2 の USB シリアルポートを選択します。ポートが表示されない場合は、別の USB データケーブルまたは USB ポートを試し、手順 1 と 2 を繰り返してください。
+4. 書き込みツールにインストール完了と表示されるまで、USB ケーブルを接続したままにします。**U/B** を離した状態で **RST** を一度押し、Meshtastic を起動します。
+
+書き込みが成功した後も L2 の画面が黒いままの場合は、まず L2 の工場出荷時のファームウェアまたは Meshtastic `2.8.2 beta` を試してから、必要なバージョンを書き込んでください。
+
+### トラッカーの座標がゼロと表示される、または GPS で測位できないのはなぜですか？
+
+Meshtastic アプリで[位置設定](https://meshtastic.org/docs/configuration/radio/position/)を開きます。内蔵受信機を使用するには、**GPS Mode** を **Enabled** に設定し、**Fixed Position** をオフにします。変更を保存し、空が開けた場所でトラッカーを最大 15 分間動かさずに置いてください。座標がゼロのままの場合は、以下のテストを試してください。
+
+**屋外 GPS テストを実行する**
+
+この一時的なテストは、**カラー LCD を搭載した Wio Tracker L2 および L2 Pro** の RAM 上で実行されます。インストール済みのファームウェアと設定はそのまま維持されます。L2 Pro は事前に充電してください。L2 ボードには、充電済みの対応バッテリーを接続してください。
+
+1. [L2-GPS-Outdoor-v1.1.zip](https://files.seeedstudio.com/l2-pro-games/L2-GPS-Outdoor-v1.1.zip) をダウンロードして展開し、デスクトップ版の Chrome または Edge で `L2-GPS-Outdoor.html` を開きます。他のシリアルツールは閉じてください。
+2. トラッカーの電源を**オフ**にし、USB データケーブルを接続します。**U/B** を押したまま電源を**オン**にし、2 秒待ってから **U/B** を離します。
+3. ページ上でモデルを確認し、**Load into RAM** をクリックしてトラッカーの USB ポートを選択します。トラッカーに **READY** と表示されるまで待ちます。電源スイッチを**オン**のままにして、USB を取り外します。
+4. 屋外で **U/B** を一度押して離します。**LIVE** が表示され、タイマーが動き始めることを確認します。空がよく見える場所で、**RESULT** が表示されるまでトラッカーを最大 15 分間動かさずに置いてください。
+
+<div style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginBottom: "1rem"}}>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Ready.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Ready.png" alt="READY screen prompting you to press U/B to start the test" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>READY</strong> · U/B の操作待ち</figcaption>
+  </figure>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Live.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Live.png" alt="LIVE screen at eight seconds with valid GPS messages and no fix yet" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>LIVE</strong> · タイマーが動作中、測位を試行中</figcaption>
+  </figure>
+</div>
+
+タイマーが進んでいれば、テストは実行中です。`RX` と `NMEA` のカウントが増えていれば、トラッカーがバイトデータを受信し、有効なメッセージを読み取っていることを示します。この時点では、まだ測位を試行している場合があります。
+
+**READY のままですか？** テストはまだ実行画面に進んでいません。**U/B** を完全に離してから、約半秒間押してください。変化がない場合は、テストを再読み込みし、USB を接続した状態で **U/B** を押してみてください。USB を取り外したときにトラッカーが再起動する場合は、バッテリーを確認してテストを再読み込みしてください。
+
+**トラッカーで結果を確認する**
+
+<div style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginBottom: "1rem"}}>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Fix.jpg" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Fix.jpg" alt="Photo of the L2 showing GPS FIX at 54 seconds, with a first fix at 44 seconds" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>GPS FIX</strong> · 実際のテスト写真</figcaption>
+  </figure>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-No-Fix.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-No-Fix.png" alt="Simulated NO FIX screen after 15 minutes with four satellites in view and none used" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>NO FIX</strong> · 15 分経過後の例</figcaption>
+  </figure>
+</div>
+
+写真は、**44 秒**で初回測位（`TTFF`）し、**54 秒**で測位が確認されたことを示しています。受信機は最大 19 基の衛星を捕捉し（`MAX SV`）、最大 5 基を使用しました（`MAX U`）。これらの数値は条件によって異なります。**NO FIX** が一度表示されただけでは、ハードウェアの故障とは判断できません。
+
+| 画面表示 | 意味と対処方法 |
+| --- | --- |
+| **GPS FIX** | 受信機が約 10 秒間測位を維持しました。再起動後も Meshtastic の座標がゼロと表示される場合は、位置設定を再確認してください。 |
+| **BRIEF FIX** | 受信機は測位しましたが、10 秒間の測位を確認できませんでした。トラッカーを動かさずに置いて再試行してください。 |
+| **NO FIX** | 15 分以内に有効な位置情報を取得できませんでした。建物や木から離れた場所で再試行してください。 |
+| **NO UART DATA** | 受信機からバイトデータを受信しませんでした。`RX` のカウントを含む画面の写真を保存してください。 |
+| **NO VALID NMEA**、**NMEA ONLY** または **DATA LOST** | テストが有効な GPS メッセージを読み取れなかったか、位置ステータスが不足していたか、データストリームが途切れました。問題を報告する際は、`NMEA` と `BAD` のカウントを含めてください。 |
+| **POWER ERROR** または **UART ERROR** | テストが GPS の電源制御を確認できなかったか、シリアルポートエラーが発生しました。表示されたメッセージを正確に記録してください。 |
+
+**再起動する前に写真を撮ってください。** ブラウザーのログにはセットアップの情報のみが記録されます。**U/B** を押すとテストを繰り返せます。通常のファームウェアに戻るには、**U/B** を離して **RST** を一度押します。問題が解決しない場合は、写真と Meshtastic のファームウェアバージョンを [Seeed サポート](mailto:techsupport@seeed.io)に送ってください。画面が **READY** のままだった場合は、USB 接続時にボタンが動作したかどうかもお知らせください。
 
 ## リソース
 
