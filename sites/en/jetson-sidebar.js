@@ -446,6 +446,7 @@ const sidebars = {
             'Edge/NVIDIA_Jetson/Technical_Deep_Dives/Jetson_Device_Tree',
             'Edge/NVIDIA_Jetson/Technical_Deep_Dives/Jetson_USB_Issue',
             'Edge/NVIDIA_Jetson/Technical_Deep_Dives/Jetson_Camera_Data_Chain',
+            'Edge/NVIDIA_Jetson/Technical_Deep_Dives/Nvidia_Holoscan',
           ],
         },
       ],
