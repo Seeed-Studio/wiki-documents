@@ -1274,6 +1274,10 @@ sudo alsactl store 1
 
 我们提供了详细的 I2C 命令列表和代码示例。请参阅[使用 I2C 命令通过 XIAO ESP32S3 控制 reSpeaker XVF3800 USB 麦克风阵列](/cn/respeaker_xvf_3800_i2c_list)一节。
 
+## 应用教程
+
+- [使用 XIAO ESP32S3 + reSpeaker XVF3800 部署小智 AI 语音助手](/cn/respeaker_xvf_3800_xiaozhi)：将 `XIAO ESP32S3 + reSpeaker XVF3800` 接入小智 AI（面向智能硬件的实时语音与多模态 AI 交互系统；官方开源 ESP32 硬件端参考实现与[通信协议规范](https://github.com/78/xiaozhi-esp32/tree/main/docs)仓库：[78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)｜[官方文档站](https://docs.xiaozhi.me/zh/)）。
+
 ## 资源
 
 - [reSpeaker XVF3800 二维文件](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf)

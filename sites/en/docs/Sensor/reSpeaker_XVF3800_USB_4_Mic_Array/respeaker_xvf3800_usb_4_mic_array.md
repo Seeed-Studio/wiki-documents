@@ -1299,6 +1299,10 @@ After applying these settings, all six channels should capture non-zero audio.
 
 We provide a detailed I2C command list and code examples. Please refer to the [Using I2C Commands to Control reSpeaker XVF3800 USB Mic Array with XIAO ESP32S3](/respeaker_xvf_3800_i2c_list) section.
 
+## Application Tutorials
+
+- [Deploy XiaoZhi AI Voice Assistant with XIAO ESP32S3 + reSpeaker XVF3800](/respeaker_xvf_3800_xiaozhi): Connect `XIAO ESP32S3 + reSpeaker XVF3800` to XiaoZhi AI, a real-time voice and multimodal AI interaction system for smart hardware (official open-source ESP32 reference implementation and [communication protocol](https://github.com/78/xiaozhi-esp32/tree/main/docs) repository: [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) | [Official Documentation](https://docs.xiaozhi.me/en/)).
+
 ## Resources
 
 - [reSpeaker XVF3800 2D File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf)
