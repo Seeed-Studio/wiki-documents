@@ -18,6 +18,7 @@ updatedAt: '2026-12-15'
 
 import '/src/css/rebot-wiki-style.css';
 import {So101Demos, So101Resources} from '@site/src/components/robotics/So101MoreProjects';
+import So101CommunityInvitation from '@site/src/components/robotics/So101CommunityInvitation';
 
 <div className="rebot-page soarm-guide">
 
@@ -39,5 +40,7 @@ import {So101Demos, So101Resources} from '@site/src/components/robotics/So101Mor
 <So101Resources language="cn" />
 
 </section>
+
+<So101CommunityInvitation language="cn" />
 
 </div>

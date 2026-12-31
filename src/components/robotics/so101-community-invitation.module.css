@@ -1,0 +1,114 @@
+.banner:global(.sensecraft-banner) {
+  container-type: inline-size;
+  display: block;
+  margin-block: 1.6rem;
+  padding: clamp(1rem, 3.8vw, 1.65rem);
+}
+
+.submission,
+.community {
+  display: grid;
+  align-items: center;
+  gap: .8rem 1.3rem;
+}
+
+.submission {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .59fr);
+}
+
+.submission h2 {
+  max-inline-size: 24ch;
+  margin: 0 0 1rem;
+  color: var(--sc-text);
+  font-size: clamp(1.45rem, 3cqw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.submission p {
+  margin: 0;
+  color: var(--sc-muted);
+  line-height: 1.65;
+}
+
+.submit:global(.sensecraft-banner__cta) {
+  min-height: 44px;
+  max-inline-size: 100%;
+  margin-top: 1rem;
+  background: linear-gradient(132deg, #2354c8, #08796d);
+}
+
+.illustration {
+  display: grid;
+  min-inline-size: 0;
+  place-items: center;
+  align-self: stretch;
+  background: radial-gradient(ellipse at 58% 47%, rgba(54, 176, 161, .12), transparent 65%);
+}
+
+.illustration img {
+  display: block;
+  width: min(100%, 15.5rem);
+  height: auto;
+  filter: drop-shadow(0 12px 15px rgba(36, 83, 99, .16));
+}
+
+.community {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: 1.25rem;
+  padding-top: 1.12rem;
+  border-top: 1px solid var(--sc-border);
+}
+
+.community h3 {
+  margin: 0;
+  color: var(--sc-text);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .55rem;
+}
+
+.links a {
+  min-height: 44px;
+  gap: .38rem;
+  padding-inline: .8rem;
+}
+
+.banner a:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 3px;
+}
+
+@container (max-width: 630px) {
+  .community {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links {
+    justify-content: flex-start;
+  }
+}
+
+@container (max-width: 500px) {
+  .submission {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem;
+  }
+
+  .illustration img {
+    width: min(78%, 10rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit:global(.sensecraft-banner__cta),
+  .submit:global(.sensecraft-banner__cta):hover {
+    transform: none;
+    transition: none;
+  }
+}
