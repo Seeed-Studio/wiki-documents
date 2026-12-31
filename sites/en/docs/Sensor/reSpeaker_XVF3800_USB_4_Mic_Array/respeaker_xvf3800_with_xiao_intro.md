@@ -105,6 +105,23 @@ To work with the XIAO ESP32S3, you need to flash it to the I2S firmware. However
 - XIAO reset via IO pin
 - Interface and solder pads
 
+### USB Type-C Ports
+
+The reSpeaker XVF3800 with XIAO ESP32S3 features two USB Type-C ports, each serving a different purpose.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_usb_c_ports.png" alt="reSpeaker XVF3800 USB Type-C Ports" width={600} height="auto" /></p>
+
+| USB Type-C Port | Description |
+| --- | --- |
+| **XVF3800 USB-C Port** | Used for USB audio streaming, XVF3800 firmware updates, and audio parameter configuration. |
+| **ESP32 USB-C Port** | Used for uploading programs to the XIAO ESP32S3 and serial debugging. |
+
+:::note
+
+To use the reSpeaker XVF3800 as a USB audio device, connect to the **XVF3800 USB-C Port** and make sure the XVF3800 is running [USB firmware](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/#update-firmware).
+
+:::
+
 ### Pin Out
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/pinout.jpg" alt="pir" width={900} height="auto" /></p>

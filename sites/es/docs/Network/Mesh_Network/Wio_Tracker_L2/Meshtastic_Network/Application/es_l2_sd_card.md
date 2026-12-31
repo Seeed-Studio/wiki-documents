@@ -1,5 +1,5 @@
 ---
-description: Tutorial de tarjetas SD para Wio Tracker L2 Serie. Incluye el formateo, la generación de mapas y la instalación de mapas
+description: Tutorial de tarjetas SD para Wio Tracker L2 Serie. Incluye el formateo, la generación y la instalación de mapas
 title: Usar una tarjeta SD para mapas
 keywords:
   - Meshtastic
@@ -76,7 +76,16 @@ El formateo elimina permanentemente todos los datos de la tarjeta microSD. Haz u
 
 ### Paso 2. Descargar los mapas sin conexión
 
-Elige uno o varios estilos de mapa de los [paquetes de mapas de Meshtastic](https://github.com/meshtastic/device-ui/tree/master/maps) y descarga los archivos ZIP correspondientes.
+Comprueba la versión del firmware de Meshtastic en tu Wio Tracker L2 antes de descargar un mapa.
+
+| Firmware | Teselas PNG en carpetas | Archivo PMTiles con teselas PNG |
+| --- | --- | --- |
+| 2.8.1 | Compatible | Usa carpetas PNG. Un usuario de L2 informó de que PMTiles no se cargaba. |
+| 2.8.3 | Compatible | Compatible |
+
+Para **PMTiles** en la versión 2.8.3, usa un archivo que contenga teselas ráster PNG. MUI no puede mostrar teselas JPEG ni vectoriales. El nombre de la carpeta debe coincidir con el del archivo, por ejemplo, `maps/OSM/OSM.pmtiles`. Copia el archivo directamente en esa carpeta y pasa al paso 4.
+
+Para las **carpetas PNG**, elige uno o varios estilos de mapa de los [paquetes de mapas de Meshtastic](https://github.com/meshtastic/device-ui/tree/master/maps) y descarga los archivos ZIP correspondientes.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Downloadmap.png" alt="pir" width={400} height="auto" /></p>
 
@@ -88,7 +97,7 @@ Si la tarjeta ya tiene una carpeta `maps`, combina el contenido para que todos l
 
 ### Paso 4. Comprobar las carpetas de mapas
 
-Comprueba que cada estilo descargado aparezca directamente dentro de `maps`. Por ejemplo, `osm.zip` se extrae en `maps/openstreetmap/`. Conserva los nombres de las carpetas tal como se proporcionan.
+Comprueba que cada estilo descargado aparezca directamente dentro de `maps`. Por ejemplo, `osm.zip` se extrae en `maps/openstreetmap/`. Conserva los nombres originales de las carpetas.
 
 Con los cuatro estilos instalados, la tarjeta debería tener la siguiente estructura de carpetas.
 

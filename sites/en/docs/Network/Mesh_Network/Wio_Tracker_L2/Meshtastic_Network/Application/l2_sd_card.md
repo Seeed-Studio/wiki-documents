@@ -76,7 +76,16 @@ Formatting permanently deletes all data on the microSD card. Back up any importa
 
 ### Step 2. Download the Offline Maps
 
-Choose one or more map styles from the [Meshtastic map packages](https://github.com/meshtastic/device-ui/tree/master/maps) and download the corresponding ZIP files.
+Check the Meshtastic firmware version on your Wio Tracker L2 before downloading a map.
+
+| Firmware | PNG tiles in folders | PMTiles archive with PNG tiles |
+| --- | --- | --- |
+| 2.8.1 | Supported | Use PNG folders. An L2 user reported that PMTiles failed to load. |
+| 2.8.3 | Supported | Supported |
+
+For **PMTiles** on 2.8.3, use an archive containing PNG raster tiles. MUI cannot display JPEG or vector tiles. Match the folder name to the archive name, for example `maps/OSM/OSM.pmtiles`. Copy the archive directly to that folder and skip to Step 4.
+
+For **PNG folders**, choose one or more map styles from the [Meshtastic map packages](https://github.com/meshtastic/device-ui/tree/master/maps) and download the corresponding ZIP files.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Downloadmap.png" alt="pir" width={400} height="auto" /></p>
 
