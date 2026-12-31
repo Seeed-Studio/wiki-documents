@@ -293,6 +293,7 @@ const sidebars = {
         'Edge/NVIDIA_Jetson/FAQs/Solution_for_the_Compatibility_Issue_between_reComputer_and_VEYE_Camera',
         'Edge/NVIDIA_Jetson/FAQs/JetPack72_AX210_AX200_WiFi_Setup_Guide',
         'Edge/NVIDIA_Jetson/Application/Computer_Vision/ZED_X_GMSL_Cameras_on_reComputer_Robotics',
+        'Edge/NVIDIA_Jetson/Accessories/Orbbec_Gemini_305G_on_reComputer_Robotics_J401',
       ],
     },
     {
