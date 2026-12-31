@@ -19,8 +19,9 @@ url: https://wiki.seeedstudio.com/cn/respeaker_xvf_3800_xiaozhi/
 
 
 > 目标：让 ESP32S3 与 reSpeaker XVF3800 协同工作，运行利用云端大模型的小智助手。
-> 项目源码：https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker
-> Seeed-Projects：https://github.com/Seeed-Projects
+> - 本页教程示例源码：[https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker](https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker)
+> - 小智 AI 官方上游仓库：[https://github.com/78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)（官方文档站：[https://docs.xiaozhi.me/zh/](https://docs.xiaozhi.me/zh/)）
+> - Seeed-Projects：[https://github.com/Seeed-Projects](https://github.com/Seeed-Projects)
 
 reSpeaker XVF3800 是一款基于 XMOS XVF3800 芯片的专业 4 麦克风圆形阵列。它在嘈杂环境中提供可靠的语音拾取，具有双模式、360° 远场拾取（最远 5 米）、声学回声消除 (AEC)、自动增益控制 (AGC)、到达方向 (DoA)、去混响、波束成形和噪声抑制等功能。凭借其强大的捕获和降噪能力，小智获得了更好的"耳朵"。
 
@@ -137,6 +138,17 @@ dfu-util -R -e -a 1 -D /path/to/respeaker_xvf3800_i2s_dfu_firmware_v1.0.x.bin
 ## 第二部分：小智软件适配更改
 
 本节介绍使小智项目支持 reSpeaker XVF3800 的代码更改。
+
+:::tip 代码仓库与固件选择
+小智 AI 是面向智能硬件的实时语音与多模态 AI 交互系统。请根据硬件组合、XMOS I2S 固件主从模式与 ESP-IDF 版本选择对应的代码仓库或固件：
+
+- **Seeed 示例仓库**：
+  - 教程配套快照仓 [`Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker`](https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker)：对应下文第二、三部分基于 `XIAO ESP32S3 Sense` 的手动适配步骤与 `menuconfig` 配置（`XIAO ESP32S3 + reSpeaker XVF3800`，16 kHz I2S 模式，`partitions/v1/8m.csv`）。
+  - v2.4.x 适配分支仓 [`Seeed-Projects/reSpeaker_xiaozhi_2.4`](https://github.com/Seeed-Projects/reSpeaker_xiaozhi_2.4)：Seeed 基于小智 `v2.4.2` 的板级适配分支（`main/boards/respeaker-xvf3800`，免屏幕 `XIAO ESP32S3 + reSpeaker XVF3800`，`ESP-IDF v6.0.x` 下 16 kHz I2S 主机模式）。
+- **小智 AI 官方上游主仓 [`78/xiaozhi-esp32`](https://github.com/78/xiaozhi-esp32)**（官方开源 ESP32 硬件端参考实现与[通信协议规范](https://github.com/78/xiaozhi-esp32/tree/main/docs)仓库，板级目录：[`main/boards/seeed/xiao-esp32s3-respeaker-xvf3800`](https://github.com/78/xiaozhi-esp32/tree/main/main/boards/seeed/xiao-esp32s3-respeaker-xvf3800)）：主干内置免屏幕板级目标（适用 `v2.6.1+` 与 `ESP-IDF v6.0.1+`，已在 `ESP-IDF 6.1` 构建验证，分区表 `partitions/v2/8m.csv`），面向搭载 `XIAO ESP32-S3` 的 `reSpeaker XVF3800 USB 四麦阵列` 与 `reSpeaker Flex Circular` 提供 `16 kHz` I2S 主机（配 XMOS 16 kHz 从机固件）和 `48 kHz` 外部时钟 I2S 从机（配 XMOS 48 kHz 主机固件）两种配置。预编译固件包发布于 [GitHub Releases](https://github.com/78/xiaozhi-esp32/releases/latest)，固件烧录、配网绑定与开发指南见[官方文档站](https://docs.xiaozhi.me/zh/)。烧录前请参阅上述板级 `README` 核对 XMOS I2S 时钟主从匹配与当前验证边界（上游已实测 48 kHz Flex Circular 采集、唤醒与云端对话；16 kHz 主机配置目前仅为构建验证，实际喇叭外放与回声消除尚待实机验证）。
+
+若使用 `reSpeaker_xiaozhi_2.4` 或官方主仓 `78/xiaozhi-esp32`，请按对应板级目录 `README` 完成编译或烧录，随后跳过下文第二、三部分，直接前往**第四部分：网络设置和激活**。
+:::
 
 ### 2.1 更改概述
 

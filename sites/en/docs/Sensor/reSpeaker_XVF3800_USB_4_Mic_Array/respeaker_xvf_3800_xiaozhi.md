@@ -19,8 +19,9 @@ url: https://wiki.seeedstudio.com/respeaker_xvf_3800_xiaozhi/
 
 
 > Goal: Make ESP32S3 work with the reSpeaker XVF3800 and run the Xiaozhi assistant leveraging cloud large-models.
-> Project source: https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker
-> Seeed-Projects: https://github.com/Seeed-Projects
+> - Tutorial example source: [https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker](https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker)
+> - XiaoZhi AI official upstream repository: [https://github.com/78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) (Official docs: [https://docs.xiaozhi.me/en/](https://docs.xiaozhi.me/en/))
+> - Seeed-Projects: [https://github.com/Seeed-Projects](https://github.com/Seeed-Projects)
 
 reSpeaker XVF3800 is a professional 4-microphone circular array based on the XMOS XVF3800 chip. It provides reliable voice pickup in noisy environments with features including dual modes, 360° far-field pickup (up to 5 m), acoustic echo cancellation (AEC), automatic gain control (AGC), direction of arrival (DoA), dereverberation, beamforming and noise suppression. With its robust capture and denoising abilities, Xiaozhi gets a much better "ear".
 
@@ -137,6 +138,17 @@ After flashing, the device will auto-reboot and I2S firmware should be active. Y
 ## Part 2: Xiaozhi software adaptation changes
 
 This section addresses code changes to make the Xiaozhi project support the reSpeaker XVF3800.
+
+:::tip Choosing the Repository and Firmware
+XiaoZhi AI is a real-time voice and multimodal AI interaction system for smart hardware. Select the repository or firmware that matches your hardware setup, XMOS I2S firmware mode, and ESP-IDF version:
+
+- **Seeed Example Repositories**:
+  - Tutorial snapshot [`Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker`](https://github.com/Seeed-Projects/Xiaozhi_Esp32S3_reSpeaker): Matches the manual `XIAO ESP32S3 Sense` adaptation steps and `menuconfig` options in Parts 2 and 3 below (`XIAO ESP32S3 + reSpeaker XVF3800`, 16 kHz I2S mode, `partitions/v1/8m.csv`).
+  - v2.4.x adaptation fork [`Seeed-Projects/reSpeaker_xiaozhi_2.4`](https://github.com/Seeed-Projects/reSpeaker_xiaozhi_2.4): Seeed's XiaoZhi `v2.4.2` adaptation branch (`main/boards/respeaker-xvf3800`, headless `XIAO ESP32S3 + reSpeaker XVF3800`, 16 kHz I2S Master on `ESP-IDF v6.0.x`).
+- **Official XiaoZhi AI Upstream Repository [`78/xiaozhi-esp32`](https://github.com/78/xiaozhi-esp32)** (official open-source ESP32 hardware reference implementation and [communication protocol repository](https://github.com/78/xiaozhi-esp32/tree/main/docs); board directory: [`main/boards/seeed/xiao-esp32s3-respeaker-xvf3800`](https://github.com/78/xiaozhi-esp32/tree/main/main/boards/seeed/xiao-esp32s3-respeaker-xvf3800)): Includes a headless board target (`v2.6.1+`, `ESP-IDF v6.0.1+`, build-tested on `ESP-IDF 6.1`, `partitions/v2/8m.csv`) for `XIAO ESP32-S3` with `reSpeaker XVF3800 USB 4-Mic Array` or `reSpeaker Flex Circular`, providing `16 kHz` I2S Master (for XMOS 16 kHz slave firmware) and `48 kHz` external-clock I2S Slave (for XMOS 48 kHz master firmware) profiles. Prebuilt firmware packages are published on [GitHub Releases](https://github.com/78/xiaozhi-esp32/releases/latest), and flashing, provisioning, and development guides are available at the [Official Documentation](https://docs.xiaozhi.me/en/). Check the board `README` for XMOS I2S clock-role matching and current validation status (48 kHz Flex Circular capture/wake/cloud dialogue verified; 16 kHz host-master profile, physical speaker playback, and AEC are not yet hardware-verified upstream).
+
+If you use `reSpeaker_xiaozhi_2.4` or upstream `78/xiaozhi-esp32`, follow that board directory's `README` to build or flash, and skip Parts 2 and 3 below directly to **Part 4: Network setup and activation**.
+:::
 
 ### 2.1 Overview of changes
 
