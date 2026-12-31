@@ -1,6 +1,6 @@
 ---
-description: Wio Tracker L1 シリーズを使い始める
-title: Meshtastic を使い始める
+description: Wio Tracker L1 シリーズの入門ガイド
+title: Meshtastic の入門ガイド
 keywords:
   - Meshtastic
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/wio-tracker-l1.webp
@@ -11,14 +11,14 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-05'
 url: https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/
 ---
 
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 :::tip
-Wio Tracker L1 シリーズは同じハードウェア構成を採用しています。動画ガイドは L1 Pro 向けですが、L1 シリーズの他のすべての製品にも適用できます。
+Wio Tracker L1 シリーズは同じハードウェア構成を共有しています。動画ガイドは L1 Pro 向けですが、L1 シリーズの他のすべての製品にも適用できます。
 :::
 
 ## 動画チュートリアル
@@ -41,7 +41,7 @@ L1、L1 Lite、L1 E-Ink モデルを初めて使用する場合は、USB 電源�
 <iframe width="700" height="395" src="https://www.youtube.com/embed/hcjai4J1894?si=S_jaEfXVThWXscVJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-### パート 3 デバイスの使用方法
+### パート 3 デバイスの使い方
 
 <div class="video-container">
 <iframe width="700" height="395" src="https://www.youtube.com/embed/Q97w2ompPtI?si=yLbAgE4cBbT6NbHS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -49,17 +49,17 @@ L1、L1 Lite、L1 E-Ink モデルを初めて使用する場合は、USB 電源�
 
 #### 4 方向ジョイスティック
 
-現在、L1 E-Ink の `latest Alpha firmware` は 4 方向ジョイスティックに対応しています。ジョイスティックを使用するには、[こちらをクリック](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)してファームウェアを更新してください。 
+現在、L1 E-Ink の `latest Alpha firmware` は 4 方向ジョイスティックに対応しています。ジョイスティックを使用する場合は、[こちらをクリック](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)してファームウェアを更新してください。 
 
 #### メニューバー
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/Menu.jpeg" alt="pir" width={600} height="auto" /></p>
-メニューバーに対応しているのはファームウェア 2.7 のみです。メニューバーを使用するには、[ファームウェア書き込みチュートリアル](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)に従ってファームウェアを更新してください。
+メニューバーに対応しているのはファームウェア 2.7 のみです。メニューバーを使用する場合は、[ファームウェア書き込みチュートリアル](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)に従ってファームウェアを更新してください。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/version.png" alt="pir" width={600} height="auto" /></p>
 
 #### ブザー
 
-ブザーをオンまたはオフにするには、まず `update the firmware` を実行してバージョン `2.7` に更新してください。メニューバーがあるのはファームウェアのバージョン 2.7 のみです。
+ブザーのオン・オフを切り替えるには、まず `update the firmware` を実行してバージョン `2.7` に更新してください。メニューバーがあるのはファームウェアのバージョン 2.7 のみです。
 
 - ブザーをオンにする
 Setting（歯車の形をしたアイコン） -> Notification -> Buzzer Action -> Disable
@@ -148,11 +148,11 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="android" label="Android アプリ">
 
-- `+` をクリックして対象デバイスを選択します。
+- `+` をクリックし、対象デバイスを選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/an-choose-new.png" alt="pir" width={600} height="auto" /></p>
 
-- コード（デフォルトのコードは `123456`）を入力し、`OK` をクリックしてデバイスに接続します。
+- コード（デフォルトコードは `123456`）を入力し、`OK` をクリックしてデバイスに接続します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/an-click-ok-new.png" alt="pir" width={300} height="auto" /></p>
 
@@ -161,7 +161,7 @@ import TabItem from '@theme/TabItem';
 
 ### LoRa を設定する
 
-メッシュネットワークで通信を開始するには、地域を設定する必要があります。この設定はデバイスが使用する周波数帯を制御するため、使用する地域に合わせて設定してください。
+メッシュネットワークでの通信を開始するには、地域を設定する必要があります。この設定はデバイスが使用する周波数帯域を制御するため、使用する地域に応じて設定してください。
 
 <Tabs>
 <TabItem value="ios" label="iOS アプリ">
@@ -184,19 +184,19 @@ import TabItem from '@theme/TabItem';
 |US|米国|902.0 - 928.0|100|30|
 |EU_868|欧州連合 868MHz|869.4 - 869.65|10|27|
 
-より包括的な一覧については、[国別の LoRa 地域](https://meshtastic.org/docs/configuration/region-by-country/)を参照してください。
+より包括的な一覧については、[国別 LoRa 地域](https://meshtastic.org/docs/configuration/region-by-country/)を参照してください。
 
 :::info
 **EU_868** では、直近 1 時間を対象に毎分計算される、1 時間あたり 10% のデューティサイクル制限を遵守する必要があります。制限に達すると、再び送信が許可されるまでデバイスは送信を停止します。
 :::
 
-デバイスの LoRa 地域を設定したら、必要に応じて[LoRa 設定](https://meshtastic.org/docs/configuration/radio/lora/)を続けて行うことができます。
+デバイスの LoRa 地域を設定したら、必要に応じてその他の [LoRa 設定](https://meshtastic.org/docs/configuration/radio/lora/)を行うことができます。
 
 ## 詳細設定
 
 ### ウェブサイト経由で接続する
 
-ウェブサイトでテキストメッセージを送信し、他のノードと通信するには、デバイスを [Meshtastic ウェブサイト](https://client.meshtastic.org/messages/broadcast/0)に接続します。
+ウェブサイトでテキストメッセージを送信し、他のノードと通信する場合は、デバイスを [Meshtastic ウェブサイト](https://client.meshtastic.org/messages/broadcast/0)に接続できます。
 
   ステップ 1：ウェブサイトを開く
 
@@ -218,10 +218,10 @@ import TabItem from '@theme/TabItem';
 
  方法 2：シリアル接続
 
-    シリアル接続を選択します。デバイスマネージャーを開き、デバイスが接続されているポートを確認します。ポップアップウィンドウでそのポートを選択します。
+    シリアル方式を選択します。デバイスマネージャーを開き、デバイスが接続されているポートを確認します。ポップアップウィンドウでそのポートを選択します。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteSerialConnection.png" alt="pir" width={1000} height="auto" /></p>
 
-    デバイスが一覧に表示されます。クリックして接続します。接続に成功すると、ウェブサイト上でデバイスの状態を直接確認できます。
+    デバイスがリストに表示されます。クリックして接続します。接続に成功すると、ウェブサイト上でデバイスの状態を直接確認できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteConnectionSuccess.png" alt="pir" width={300} height="auto" /></p>
 
@@ -244,7 +244,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 <table>
   <tr>
     <th colspan="2">センサーの種類</th>
-    <th colspan="1">センサーのモデル</th>
+    <th colspan="1">センサーの型番</th>
   </tr>
   <tr>
     <td rowspan="4">環境センサー</td>
@@ -278,7 +278,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 
 <TabItem value="ios" label="IOS">
 
-- センサーデータを取得するには、Telemetry を有効にします。OLED 画面にセンサーデータを表示する場合は、`on screen` を有効にします。
+- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示するには、`on screen` を有効にします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/temp_sensor123.png" alt="pir" width={900} height="auto" /></p>
 
@@ -286,7 +286,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 
 <TabItem value="Android" label="Android">
 
-- センサーデータを取得するには、Telemetry を有効にします。OLED 画面にセンサーデータを表示する場合は、`on screen` を有効にします。
+- センサーデータを取得するには、テレメトリーを有効にします。OLED 画面にセンサーデータを表示するには、`on screen` を有効にします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/TelemetryAndroid.png" alt="pir" width={900} height="auto" /></p>
 
@@ -312,7 +312,7 @@ Grove インターフェースを介してデバイスにセンサーを追加�
 ### 仮想キーボード
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/virtual_keyboard.png" alt="pir" width={600} height="auto" /></p>
-ファームウェアのバージョン 2.7 で仮想キーボードがサポートされました！デバイス上で直接メッセージを入力し、他のデバイスと通信できます。[ファームウェア書き込みチュートリアル](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)に従ってファームウェアを更新してください。
+バージョン 2.7 のファームウェアが仮想キーボードに対応しました。デバイス上で直接メッセージを入力し、他のデバイスと通信できます。[ファームウェア書き込みチュートリアル](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート-2-ファームウェアの書き込み)に従ってファームウェアを更新してください。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/version.png" alt="pir" width={600} height="auto" /></p>
 
 ### 着信音の設定
@@ -381,15 +381,15 @@ powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 
 ### ファームウェア更新の失敗 / OTA 復旧
 
-NRF-OTA ファームウェア更新後に Wio Tracker L1 が応答しなくなった場合は、以下をお試しください。
+NRF-OTA によるファームウェア更新後に Wio Tracker L1 が応答しなくなった場合は、以下をお試しください。
 
-1. USB データケーブルでデバイスをコンピューターに接続し、Reset ボタンを 2 回押して[手動で DFU モードに入ります](#DFU-に入れない-DFU-モードに手動で入る)。
-2. UF2 ドライブが表示されたら、[ファームウェアの書き込み](#ファームウェアの書き込み)ガイドに従って、適切なアプリケーションファームウェアを再インストールします。
-3. それでもデバイスを復旧できず、DFU シリアルポートが利用可能な場合は、[デバイスの起動不能とブートローダーの復旧](#デバイスの起動不能-ブートローダーのインストール)に従い、その後アプリケーションファームウェアを再インストールします。
+1. USB データケーブルでデバイスをコンピューターに接続し、リセットボタンを 2 回押して[手動で DFU モードに入ります](#DFUに入れない-手動でDFUモードに入る)。
+2. UF2 ドライブが表示された場合は、[ファームウェアの書き込み](#ファームウェアの書き込み)ガイドに従って、適切なアプリケーションファームウェアを再インストールします。
+3. それでもデバイスを復旧できず、DFU シリアルポートが利用可能な場合は、[デバイスの動作不能とブートローダーの復旧](#デバイスの動作不能-ブートローダーのインストール)に従い、その後アプリケーションファームウェアを再インストールします。
 
 デバイスが DFU モードに入れない場合や、コンピューターに認識されない場合は、テクニカルサポートにお問い合わせください。
 
-### デバイスの起動不能とブートローダーの復旧 {#device-bricked--bootloader-installation}
+### デバイスの動作不能とブートローダーの復旧 {#device-bricked--bootloader-installation}
 
 **説明：**
 
@@ -404,7 +404,7 @@ NRF-OTA ファームウェア更新後に Wio Tracker L1 が応答しなくな�
 **ステップ 1：準備**
 
 - Wio Tracker L1 シリーズのデバイス（L1 / L1 Pro）
-- 正常に動作することが確認済みの USB データケーブル（充電専用ケーブルは不可）
+- 正常に動作する USB データケーブル（充電専用ケーブルは不可）
 - Python 3 と pip がインストールされた Windows、macOS、または Linux の PC
 - ブートローダーパッケージ：[こちらからブートローダーをダウンロード](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — ZIP は展開しないでください。`adafruit-nrfutil` がそのまま使用します
 
@@ -413,7 +413,7 @@ NRF-OTA ファームウェア更新後に Wio Tracker L1 が応答しなくな�
 <Tabs>
 <TabItem value="windows" label="Windows">
 
-Python 3 と pip が使用可能であることを確認します（pip がない場合は、まず `python -m ensurepip --upgrade` を実行します）。
+Python 3 と pip が使用可能であることを確認します（pip がない場合は、先に `python -m ensurepip --upgrade` を実行してください）。
 
 ```
 python --version
@@ -441,7 +441,7 @@ python3 -m pip install --user adafruit-nrfutil
 adafruit-nrfutil version
 ```
 
-pip がない場合は、まず `python3 -m ensurepip --upgrade` を実行します。
+pip がない場合は、先に `python3 -m ensurepip --upgrade` を実行してください。
 
 </TabItem>
 
@@ -456,7 +456,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-Fedora では、apt の代わりに `sudo dnf install pipx` を使用します。ターミナルを開き直し、次のように確認します。
+Fedora では、apt の代わりに `sudo dnf install pipx` を使用します。ターミナルを開き直してから、確認します。
 
 ```
 adafruit-nrfutil version
@@ -471,7 +471,7 @@ adafruit-nrfutil version
 
 **ステップ 3：シリアルポートの確認**
 
-デバイスのシリアルポートを確認します。以下の例は PC によって異なります。
+デバイスのシリアルポートを控えてください。以下の例は PC によって異なります。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -525,7 +525,7 @@ sudo usermod -aG dialout "$USER"
 
 ポートをステップ 3 で確認したものに置き換えます：
 
-デバイスに接続しているシリアルモニターやブラウザーの書き込みツールをすべて閉じます。`Reset` を2回押してすでに DFU モードに入っている場合は、現在の DFU ポートを使用し、以下のコマンドから `--touch 1200` を省略してください。
+デバイスに接続しているシリアルモニターやブラウザーの書き込みツールをすべて閉じます。`Reset` を 2 回押してすでに DFU モードに入っている場合は、現在の DFU ポートを使用し、以下のコマンドから `--touch 1200` を省略してください。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -565,11 +565,11 @@ Touched serial port COM43
 FileNotFoundError: could not open port 'COM43'
 ```
 
-再試行する前に、新しい DFU ポートが表示されたか確認してください。このエラーだけでは、デバイスが DFU モードに入ったことや、ブートローダーの書き込みが成功したことは確認できません。テストした Windows PC では、ポートが `COM43` から `COM45` に変わりました：
+再試行する前に、新しい DFU ポートが表示されたか確認してください。このエラーだけでは、デバイスが DFU モードに入ったことや、ブートローダーの書き込みが成功したことは確認できません。テストに使用した Windows PC では、ポートが `COM43` から `COM45` に変わりました：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/03_dfu_com_port.png" alt="DFU serial port after re-enumeration in Windows Device Manager" width={600} height="auto" /></p>
 
-**USB ケーブルは接続したままにしてください。** 新しいポートを確認し（**Device Manager → Ports (COM & LPT)** を更新するか、`ls /dev/cu.*` / `ls /dev/ttyACM*` を再実行します）、新しいポートで `--touch 1200` を付けずに再度書き込みます：
+**USB ケーブルは接続したままにしてください。** 新しいポートを確認し（**Device Manager → Ports (COM & LPT)** を更新するか、`ls /dev/cu.*` / `ls /dev/ttyACM*` を再実行します）、`--touch 1200` を付けずに新しいポートで再度書き込みます：
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -605,14 +605,14 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/04_flash_success.png" alt="adafruit-nrfutil output ending with Device programmed" width={600} height="auto" /></p>
 
-その後、PC に UF2 ドライブが表示されます（スクリーンショットはテストした Windows PC のものです）。ボリュームラベルはブートローダーのビルドによって異なり、テストしたデバイスでは `XIAO-BOOT` と表示されました。これは成功・失敗の判定基準ではないため、ドライブ名や `INFO_UF2.TXT` で結果を判断しないでください：
+その後、PC に UF2 ドライブが表示されます（スクリーンショットはテストに使用した Windows PC のものです）。ボリュームラベルはブートローダーのビルドによって異なり、テストしたデバイスでは `XIAO-BOOT` と表示されました。これは成功・失敗の判定基準ではないため、ドライブ名や `INFO_UF2.TXT` で結果を判断しないでください：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/05_uf2_drive.png" alt="UF2 drive appears after bootloader flashing" width={600} height="auto" /></p>
 
 **ステップ 7：アプリケーションファームウェアを再インストールする**
 
 :::warning
-ブートローダーを復元しても、アプリケーションファームウェアは再インストールされません。再度書き込むまで、デバイスには動作するファームウェアがありません。
+ブートローダーを復旧しても、アプリケーションファームウェアは再インストールされません。再度書き込むまで、デバイスには動作するファームウェアがありません。
 :::
 
 上記の手順を完了したら、[ファームウェアの書き込み](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#ファームウェアの書き込み)に従ってアプリケーションファームウェアを書き込んでください。
@@ -620,27 +620,27 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 **トラブルシューティング**
 
 - インストール後に `adafruit-nrfutil` が認識されない：Python のユーザースクリプトディレクトリを PATH に追加します（Windows では `Scripts`、macOS ではホームディレクトリ内の `bin`）。Linux では、`pipx ensurepath` の実行後にターミナルを開き直してください。
-- ポートが使用中 / アクセスが拒否される：シリアルモニター、ウェブ書き込みツールのタブ、Arduino IDE など、ポートを使用しているものを閉じます。Linux では、ステップ 3 の説明に従ってシリアルポートの権限とグループへの所属も確認してください。
+- ポートが使用中、またはアクセスが拒否される：シリアルモニター、ウェブ書き込みツールのタブ、Arduino IDE など、ポートを使用しているものをすべて閉じます。Linux では、ステップ 3 の説明に従ってシリアルポートの権限とグループへの所属も確認してください。
 - `Touched serial port ...` の後に `FileNotFoundError: could not open port ...` が表示される：新しい DFU ポートが表示されたか確認し、ステップ 5 に従ってください。DFU ポートが表示されない場合は、以下の手動 DFU 復旧を試してください。
-- DFU モードに入れない：[DFU モードに入れない場合と手動での DFU モードへの移行](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#DFUに入れない場合とDFUモードへの手動移行)を参照してください。
+- DFU モードに入れない：[DFU モードに入れない場合と手動での DFU モードへの移行](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#DFUに入れない場合と手動でのDFUモードへの移行)を参照してください。
 
 **手動 DFU 復旧**
 
-`--touch 1200` でデバイスを DFU モードにできない場合（ファームウェアがまったく応答しない場合など）は、手動で移行します。デバイスを接続し、`Reset` を2回押して（黄色の LED が点灯したままになります）、ステップ 3 と同様に DFU シリアルポートを確認し、そのポートでステップ 5 のコマンドを `--touch 1200` なしで実行します。成功時の表示はステップ 6 と同じです。
+`--touch 1200` でデバイスを DFU モードにできない場合（ファームウェアがまったく応答しない場合など）は、手動で移行します。デバイスを接続し、`Reset` を 2 回押して（黄色の LED が点灯したままになります）、ステップ 3 と同様に DFU シリアルポートを確認し、そのポートでステップ 5 のコマンドを `--touch 1200` なしで実行します。成功時の表示はステップ 6 と同じです。
 
 ### DFU モードに入れない場合と手動での DFU モードへの移行
 
-デバイスを PC に接続し、`Reset` ボタンを2回押します。黄色の LED が点灯したままになり、PC に DFU シリアルポートが表示されます。
+デバイスを PC に接続し、`Reset` ボタンを 2 回押します。黄色の LED が点灯したままになり、PC に DFU シリアルポートが表示されます。
 
-このモードでブートローダーを書き込むには、[デバイスの故障とブートローダーの復旧](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#デバイスの故障とブートローダーのインストール)に従ってください。ただし、デバイスはすでに DFU モードにあるため、`--touch 1200` は省略します。
+このモードでブートローダーを書き込むには、[デバイスが動作しなくなった場合とブートローダーの復旧](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#デバイスが動作しなくなった場合とブートローダーのインストール)に従ってください。ただし、デバイスはすでに DFU モードになっているため、`--touch 1200` は省略します。
 
 ### DFU モードの終了
 
-`Reset` ボタンを1回押すと、DFU モードを終了します。
+`Reset` ボタンを 1 回押すと、DFU モードを終了します。
 
 ### プライマリチャネルで通信できない
 
-デバイスが近くのノードと通信できない、またはメッセージを送信できない場合は、まず LoRa の地域設定とモデムプリセットが周囲のノードと一致しているか確認してください。また、デフォルトの **PSK** が変更されていないかも確認してください。プライマリチャネルの PSK が異なると、そのチャネル上の他のノードと通信できません。
+デバイスが近くのノードと通信できない場合やメッセージを送信できない場合は、まず LoRa の地域設定とモデムプリセットが周囲のノードと一致しているか確認してください。また、デフォルトの **PSK** が変更されていないかも確認してください。プライマリチャネルの PSK が異なると、そのチャネル上の他のノードと通信できません。
 
 この問題を確認する最も簡単な方法は、モバイルアプリを使用することです。アプリを開いて対象のデバイスに接続し、`Settings` -> `Channels` に移動します。プライマリチャネルを選択して **PSK** の値を確認します。周囲のノードと異なる場合は、同じ PSK に変更してチャネル設定を保存してください。
 
@@ -669,17 +669,17 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 - デバイスの電源を入れると、しばらくして自動的に電源が切れるか再起動します。
 - シリアルポートのログがしばらく出力された後、停止します。
 
- これは、メッセージの送信処理が完了していないときや設定中などに、デバイスを手動で強制的に再起動または電源オフにしたことが原因である可能性があります。
+ これは、メッセージの送信処理が完了していないときや設定中などに、デバイスを手動で強制的に再起動したり、電源を切ったりしたことが原因である可能性があります。
 
 #### トラブルシューティング
 
-[こちらをクリック](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート2-ファームウェアの書き込み)して動画をご覧ください。フラッシュを消去してから、最新のファームウェアを再度書き込む必要があります。
+動画は[こちら](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート2-ファームウェアの書き込み)をクリックしてご覧ください。フラッシュを消去してから、最新のファームウェアを再度書き込む必要があります。
 
 ### 工場出荷時設定へのリセット
 
-デフォルト設定に戻したい場合は、工場出荷時設定へのリセットを実行できます。リセットには2つの方法があります。
+デフォルト設定に戻したい場合は、工場出荷時設定へのリセットを実行できます。リセットには 2 つの方法があります。
 
-- [こちらをクリック](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート2-ファームウェアの書き込み)して動画をご覧ください。フラッシュを消去してから、最新のファームウェアを再度書き込む必要があります。
+- 動画は[こちら](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l1/#パート2-ファームウェアの書き込み)をクリックしてご覧ください。フラッシュを消去してから、最新のファームウェアを再度書き込む必要があります。
 
 - アプリの `Factory Reset` ボタンをクリックします。デバイスは工場出荷時の設定で自動的に再起動します。
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
@@ -702,11 +702,11 @@ NodeDB は、現在のメッシュネットワークで検出されたノード�
 
 #### 秘密鍵の再生成
 
-各ノードは公開鍵と秘密鍵のペアを持っています。暗号化されたプライベートメッセージを交換する際、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵だけが復号できます。そのため、2つのノードは互いの公開鍵を知ることで、プライベートに通信できます。あるノードでプライベートメッセージの送信が繰り返し失敗する場合は、そのノードの秘密鍵を再生成してください。再生成後は、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにしてください。
+各ノードは公開鍵と秘密鍵のペアを所有しています。暗号化されたプライベートメッセージを交換する際、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵でのみ復号できます。そのため、2つのノードは互いの公開鍵を把握すると、プライベートに通信できます。あるノードでプライベートメッセージの送信が繰り返し失敗する場合は、そのノードの秘密鍵を再生成してみてください。再生成後は、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにしてください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
-設定を有効にするため、問題のあるデバイスを再起動してください。
+設定を有効にするには、問題のあるデバイスを再起動してください。
 
 :::note
 鍵の再生成後、他のデバイスはそのノードに再接続する必要があります。そのため、他のデバイスのノードリストからそのノードを削除することをお勧めします。
@@ -714,19 +714,19 @@ NodeDB は、現在のメッシュネットワークで検出されたノード�
 
 ### 信号品質
 
-- **SNR** は通信リンクの品質を示します。正常なデバイスは通常、-7 dB を超える値で動作します。SNR が -10 dB 未満のデバイスは、性能が低いことを示します。
+- **SNR** は通信リンクの品質を示します。正常なデバイスは通常、-7 dB を上回る値で動作します。SNR が -10 dB を下回るデバイスは、性能が低いことを示します。
 
-- **RSSI** はデバイスとその周囲の環境の両方によって決まります。正常なデバイスは通常、-110 dBm を超える値で動作します。RSSI が -115 dBm 未満のデバイスは、性能が低いと見なされます。
+- **RSSI** はデバイスとその周囲の環境の両方によって決まります。正常なデバイスは通常、-110 dBm を上回る値で動作します。RSSI が -115 dBm を下回るデバイスは、性能が低いと見なされます。
 
-      最良の信号状態を得るため、干渉が少なく、障害物のない開けた場所でデバイスを使用してください。
+      最良の信号状態を得るには、干渉が少なく、障害物のない開けた場所でデバイスを使用してください。
 
 ### メッセージが一方向にしか届かないのはなぜですか？
 
-別のノードからのメッセージは定期的に受信できるのに、自分の返信が相手にほとんど届かない場合、**非対称リンク**の可能性があります。たとえば、高出力ノードは、こちらの返信が弱すぎて相手が受信できない場合でも、こちらに届くことがあります。そのノード付近の干渉によって返信がマスクされることもあります。メッセージが 1 回届かなかっただけでは、ハードウェアの故障を示すものではありません。
+別のノードからのメッセージは定期的に受信できるのに、返信がほとんど届かない場合は、**非対称リンク**が発生している可能性があります。例えば、高出力のノードからの信号は届いても、返信の信号が弱すぎて相手に受信されないことがあります。また、そのノードの近くにある干渉によって返信がかき消されることもあります。メッセージが1回届かなかっただけでは、ハードウェアの故障とは判断できません。
 
-1. 両方の無線機が同じ地域、モデムプリセット、周波数スロットを使用していることを確認します。チャネルテストでは、チャネル名とキーを一致させてください。
-2. 開けた場所で近距離から、そのチャネル上で番号付きメッセージを交互に数通送信します。両端で実際に届いた番号を確認します。ブロードキャストの確認応答は、別のノードがメッセージを中継しただけである可能性があります。
-3. 元の距離で繰り返します。一方向だけが不安定になる場合は、アンテナを高くするか、受信側ノードを近くの送信機から離して再試行してください。
+1. 両方の無線機で地域、モデムプリセット、周波数スロットが同じであることを確認します。チャンネルをテストする場合は、チャンネル名と鍵も一致させます。
+2. 開けた場所で近距離から、そのチャンネルで番号を付けたメッセージを交互に数件送信します。各端末で実際にどの番号が届いたかを確認します。ブロードキャストの確認応答は、別のノードがメッセージを中継したことを示しているだけの場合があります。
+3. 元の距離で繰り返します。一方向だけが不安定になる場合は、アンテナを高くするか、受信側のノードを近くの送信機から離して再試行します。
 
 ### 対応アンテナ
 
@@ -734,28 +734,65 @@ L1 Pro の交換用アンテナが必要な場合は、[こちらをクリック
 
 ### 他のノードで自分の位置がずれて表示されるのはなぜですか？
 
-これは想定された動作であり、GPS やハードウェアの故障ではありません。各チャンネルには **Position precision** 設定があり、初期値は **13 ビット**です。この設定では、送信するすべての位置情報が約 ±2.9 km のグリッドに丸められます（共有チャンネルのプライバシー保護のための初期設定）。一方、自分のデバイスには Bluetooth 経由で最高精度の測位結果が表示されるため、自分の位置は正確に見えますが、他のノードにはずれて表示されます。
+これは想定された動作であり、GPS やハードウェアの故障ではありません。各チャンネルには **Position precision** 設定があり、デフォルトは **13 ビット**です。この設定では、ブロードキャストするすべての位置が約 ±2.9 km のグリッドに丸められます。これは共有チャンネルのプライバシー保護のためのデフォルト設定です。一方、自分のデバイスには Bluetooth 経由で完全な精度の測位結果が表示されるため、自分の位置は正確に見えますが、他のノードにはずれて表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
 
-最高精度で送信するには、**すべての**デバイスで有効にしてください：
+完全な精度で送信するには、**すべての**デバイスでこの設定を有効にします。
 
 1. Meshtastic アプリで **Channels** を開き、使用するチャンネルをタップします。
-2. **Precise location** をオンにします（精度が 32、つまり最高精度に設定されます）。
+2. **Precise location** をオンにします（精度が 32、つまり完全な精度に設定されます）。
 3. 各デバイスで繰り返します。この設定は送信側で有効になります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
 
 CLI を使用する場合：`meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
-**注（ファームウェア 2.8 以降）：** パブリックチャンネル（鍵なし、デフォルト鍵、または 1 バイトの鍵）は 15 ビット（約 729 m）に制限されます。最高精度を使用するには、**ランダムな鍵を持つプライベートチャンネル**を使用してください。
+**注（ファームウェア 2.8 以降）：** パブリックチャンネル（鍵なし、デフォルトの鍵、または1バイトの鍵）は15ビット（約729 m）に制限されます。完全な精度を得るには、**ランダムな鍵を使用するプライベートチャンネル**を使用してください。
+
+### ファームウェアの書き込み後に画面が黒いままになる
+
+L1 または L1 Pro がビープ音を鳴らすかスマートフォンに接続されるにもかかわらず、OLED に何も表示されない場合は、まず正しいモデルのファームウェアを書き込んだか確認してください。Meshtastic の場合は `Seeed Wio Tracker L1` を選択します。それでも画面に何も表示されない場合は、画面を個別にテストできます。
+
+:::caution
+実験的な OLED テストは、**現在のアプリケーションを置き換えます**。普段使用しているファームウェアを再インストールできるように準備してください。**Reset** を押すだけでは、テストが再び実行されます。
+
+このテストは、128 × 64 OLED と S140 v7 を搭載したオリジナルの UF2 ブートローダーを備える標準の Wio Tracker L1 または L1 Pro でのみ使用してください。1W、E-Ink、または画面のないモデルでは使用しないでください。
+:::
+
+1. [L1-OLED-Recovery-v1.0.zip](https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-v1.0.zip) をダウンロードし、コンピューターで解凍します。書き込みツールとシリアルモニターをすべて閉じます。
+2. トラッカーの電源を入れ、USB データケーブルで接続して、**Reset** を素早く2回押します。UF2 ドライブが表示されない場合は、別のケーブルまたは USB ポートを試してください。それでもドライブが表示されない場合は、作業を中止し、[DFU のトラブルシューティング手順](#DFUに入れない--手動でDFUモードに入る)に従ってください。
+3. `L1-OLED-Recovery-v1.0.uf2` のみをドライブにコピーします。トラッカーの再起動中はケーブルを接続したままにしてください。
+
+**OLED には何が表示されますか？**
+
+<p style={{textAlign: 'center'}}><a href="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" alt="L1 OLED test. The screen lights up, shows two opposite checkerboards and ends with a framed L1 OLED label. A dark, frozen or cropped image is abnormal." width={920} height="auto" /></a></p>
+
+- **正常。** 画面が一瞬白くなります。市松模様が表示され、明るいマスと暗いマスが入れ替わります。最後に、完全な枠で囲まれた **L1 OLED** が表示されます。約90秒後に画面が暗くなります。
+- **異常。** 画面が暗いまま、白い画面や市松模様で停止する、または文字や枠の一部しか表示されません。
+
+**ステータス LED を確認する**
+
+15秒後、長い間隔の間にある短い点滅の回数を数えます。充電ランプは無視してください。
+
+| 1グループあたりの点滅回数 | 意味 |
+| --- | --- |
+| 1 | コントローラーがデータを受け付けました。画面が暗いままだった場合は、点滅が1回でもその旨を報告してください。 |
+| 2 | どちらの OLED アドレス（`0x3D` または `0x3C`）も応答しませんでした。 |
+| 3 | I²C ラインが低レベルのままでした。 |
+| 4 | コントローラーは最初に応答しましたが、その後、書き込みへの応答を停止しました。 |
+| 繰り返しパターンなし | テストが開始されなかった可能性があります。これだけでは画面の故障を確認できません。 |
+
+**画面に何も表示されなかった場合でも、普段使用しているファームウェアを再インストールしてください。** 再度 **Reset** を2回押します。[Meshtastic](https://flasher.meshtastic.org/) の場合は `Seeed Wio Tracker L1` を選択します。[MeshCore](https://flasher.meshcore.io/) の場合は `Seeed Studio Wio Tracker L1 Pro` と以前の役割を選択します。**Erase Flash** はスキップします。インストール後、トラッカーの電源を切ってから再び入れます。
+
+再起動後、普段の起動画面とメニューが表示されるはずです。画面が再び黒くなる場合は、完全な `L1 OLED` の画像が表示されたかどうかと、ステータス LED の点滅回数を [Seeed サポート](mailto:techsupport@seeed.io)にお知らせください。
 
 ## リソース
 
 - [ブートローダー（シリアル DFU パッケージ）](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
 - [(V1) 3D プリント用参考ファイル](https://www.printables.com/model/1355571-wio-tracker-l1-pro-for-meshtastic-enclosure-casing)
 - [(V2 新型4方向ジョイスティック) 3D プリント用参考ファイル](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
-- [L1 筐体設計チャレンジ](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
+- [L1 エンクロージャー設計チャレンジ](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
 - [外形図ファイル](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Wio%20Tracker%20L1%20outline.dxf)
 - [TELEC 認証](https://files.seeedstudio.com/Seeed_Certificate/documents_certificate/WioL1series-TELEC.pdf)
 - [FCC 認証](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20FCC%20Certification.pdf)
