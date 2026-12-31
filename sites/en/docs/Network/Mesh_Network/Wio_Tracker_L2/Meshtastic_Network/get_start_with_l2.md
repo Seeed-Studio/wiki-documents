@@ -716,6 +716,60 @@ If the L2 still does not start, use USB download mode to reinstall the firmware.
 
 If the L2 still shows a black screen after a successful flash, try the L2 factory firmware or Meshtastic `2.8.2 beta` first, then flash the version you need.
 
+### Why does my tracker show zero coordinates or no GPS fix?
+
+In the Meshtastic app, open [Position settings](https://meshtastic.org/docs/configuration/radio/position/). To use the built-in receiver, set **GPS Mode** to **Enabled** and turn **Fixed Position** off. Save any changes, then leave the tracker still under open sky for up to 15 minutes. If the coordinates stay at zero, try the test below.
+
+**Run the outdoor GPS test**
+
+This temporary test runs in RAM on the **Wio Tracker L2 and L2 Pro with a color LCD**. It leaves your installed firmware and settings in place. Charge the L2 Pro first. For the L2 board, connect a charged, compatible battery.
+
+1. Download [L2-GPS-Outdoor-v1.1.zip](https://files.seeedstudio.com/l2-pro-games/L2-GPS-Outdoor-v1.1.zip), extract it and open `L2-GPS-Outdoor.html` in desktop Chrome or Edge. Close other serial tools.
+2. Switch the tracker **OFF** and connect a USB data cable. Hold **U/B**, switch **ON**, wait two seconds, then release **U/B**.
+3. Confirm the model on the page, click **Load into RAM** and select the tracker's USB port. Wait for **READY** on the tracker. Leave the power switch **ON** and unplug USB.
+4. Outdoors, press **U/B** once and release it. Check that **LIVE** appears and the timer starts. Leave the tracker still with a clear view of the sky until **RESULT** appears, up to 15 minutes.
+
+<div style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginBottom: "1rem"}}>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Ready.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Ready.png" alt="READY screen prompting you to press U/B to start the test" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>READY</strong> · Waiting for U/B</figcaption>
+  </figure>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Live.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Live.png" alt="LIVE screen at eight seconds with valid GPS messages and no fix yet" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>LIVE</strong> · Timer running, searching for a fix</figcaption>
+  </figure>
+</div>
+
+When the timer advances, the test is running. Rising `RX` and `NMEA` counts show that the tracker is receiving bytes and reading valid messages. It can still be searching for a position.
+
+**Still on READY?** The test has not reached the live screen. Release **U/B** fully, then press it for about half a second. If nothing changes, reload the test and try pressing **U/B** with USB connected. If the tracker restarts when unplugged, check the battery and reload the test.
+
+**Read the result on the tracker**
+
+<div style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginBottom: "1rem"}}>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Fix.jpg" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-Fix.jpg" alt="Photo of the L2 showing GPS FIX at 54 seconds, with a first fix at 44 seconds" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>GPS FIX</strong> · Actual test photo</figcaption>
+  </figure>
+  <figure style={{flex: "1 1 270px", maxWidth: "340px", margin: 0, textAlign: "center"}}>
+    <a href="https://files.seeedstudio.com/l2-pro-games/L2-GPS-No-Fix.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/l2-pro-games/L2-GPS-No-Fix.png" alt="Simulated NO FIX screen after 15 minutes with four satellites in view and none used" style={{width: "100%", height: "auto", borderRadius: "6px"}} /></a>
+    <figcaption><strong>NO FIX</strong> · Example after 15 minutes</figcaption>
+  </figure>
+</div>
+
+The photo shows a first fix at **44 seconds** (`TTFF`) and a confirmed fix at **54 seconds**. The receiver saw up to 19 satellites (`MAX SV`) and used up to 5 (`MAX U`). These numbers vary with conditions. A single **NO FIX** result does not establish a hardware fault.
+
+| Screen | What it means and what to do |
+| --- | --- |
+| **GPS FIX** | The receiver maintained a fix for about 10 seconds. If Meshtastic still shows zero coordinates after restarting, recheck its Position settings. |
+| **BRIEF FIX** | The receiver got a fix but could not confirm it for 10 seconds. Keep the tracker still and retry. |
+| **NO FIX** | No valid position arrived in 15 minutes. Retry away from buildings and trees. |
+| **NO UART DATA** | No bytes arrived from the receiver. Save a photo of the screen, including the `RX` count. |
+| **NO VALID NMEA**, **NMEA ONLY** or **DATA LOST** | The test could not read valid GPS messages, lacked position status or lost the data stream. Include the `NMEA` and `BAD` counts when reporting the issue. |
+| **POWER ERROR** or **UART ERROR** | The test could not confirm GPS power control or encountered a serial port error. Record the exact message. |
+
+**Take a photo before restarting.** The browser log covers setup only. Press **U/B** to repeat the test, or release **U/B** and press **RST** once to return to your usual firmware. If the issue persists, send [Seeed Support](mailto:techsupport@seeed.io) the photo and your Meshtastic firmware version. If the screen stayed on **READY**, mention whether the button worked with USB connected.
+
 ## Resource
 
 - [Power Consumption Calcultion](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx)
