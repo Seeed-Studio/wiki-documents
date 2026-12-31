@@ -1,5 +1,5 @@
 ---
-title: "7.2 LightNav-0 を理解する"
+title: "学習型 VLN 向け Jetson LightNav-0 の意味グラウンディング"
 description: "移動ロボットのフルスタックコース：7.2 LightNav-0 を理解する"
 keywords:
   - reComputer

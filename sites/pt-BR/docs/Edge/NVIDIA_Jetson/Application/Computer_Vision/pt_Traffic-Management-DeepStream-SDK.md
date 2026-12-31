@@ -1,6 +1,6 @@
 ---
-description: Gerenciamento Inteligente de Tráfego com DeepStream SDK
-title: Gerenciamento de Tráfego com DeepStream SDK
+description: O SDK DeepStream do Jetson permite o gerenciamento inteligente de tráfego ao detectar veículos e pedestres a partir de fluxos de CFTV e controlar semáforos com base no congestionamento.
+title: SDK DeepStream do Jetson para gerenciamento inteligente de tráfego
 keywords:
   - Edge
   - reComputer Application
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/pt-br/Traffic-Management-DeepStream-SDK/
 
 # Sistema Inteligente de Gerenciamento de Tráfego usando DeepStream SDK
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Demo otimizada de gerenciamento inteligente de tráfego mostrando veículos detectados e sobreposições de rastreamento" /></div>
 
 ## Visão geral
 
@@ -29,7 +29,7 @@ Para esta aplicação de visão de IA, usaremos o DeepStream SDK da NVIDIA e rea
 
 O [DeepStream SDK](https://developer.nvidia.com/deepstream-sdk) da NVIDIA oferece um kit de ferramentas completo de análise de streaming para processamento multisensor baseado em IA, compreensão de vídeo, áudio e imagem. O DeepStream traz flexibilidade de desenvolvimento ao dar aos desenvolvedores a opção de desenvolver em C/C++, Python ou usar programação gráfica de baixo código com o Graph Composer. O DeepStream é fornecido com vários plugins e extensões acelerados por hardware.
 
-<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" /></div>
+<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" alt="Diagrama do fluxo de trabalho do DeepStream SDK mostrando as etapas de ingestão, decodificação, inferência, rastreamento e saída" /></div>
 
 O DeepStream é desenvolvido tanto para desenvolvedores quanto para empresas e oferece amplo suporte a modelos de IA para modelos populares de detecção e segmentação de objetos, como os mais avançados SSD, YOLO, FasterRCNN e MaskRCNN. Você também pode integrar funções e bibliotecas personalizadas no DeepStream.
 
@@ -177,7 +177,7 @@ sudo deepstream-app -c deepstream_app_source1_dashcamnet_vehiclemakenet_vehiclet
 
 Agora você pode visualizar a demonstração no monitor HDMI conectado da seguinte forma
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Saída da demo otimizada de gerenciamento de tráfego após alterações de configuração" /></div>
 
 Se você quiser testar outras demos disponíveis em **/opt/nvidia/deepstream/deepstream/samples/configs/tao_pretrained_models/**, você pode simplesmente executá-las da seguinte forma
 

@@ -1,5 +1,5 @@
 ---
-title: "8.1 Controle dos Motores do Gimbal e Rastreamento Ativo de Alvos"
+title: "Controle de motores do gimbal PTZ e rastreamento ativo de alvos no NVIDIA Jetson"
 description: "Curso full-stack de robótica móvel: 8.1 Controle dos Motores do Gimbal e Rastreamento Ativo de Alvos"
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
 description: 通过测量、NVIDIA Jetson 技巧、无头或无相机 BSP 调优，以及节省内存的 LLM 推理设置，在 JetPack 7.2 上优化内存。
-title: JetPack 7.2 内存优化
+title: Jetson JetPack 7.2 内存优化指南
 keywords:
   - JetPack 7.2
   - 内存优化
@@ -30,7 +30,7 @@ Jetson 使用统一内存，因此操作系统、GPU 负载、相机和显示固
 - 面向 JetPack 7.2 上 FP16、INT8 和 INT4 推理的 [TensorRT Edge-LLM 指南](/cn/deploy_tensorrt_edge_llm_on_jetpack7.2/)。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="JetPack 7.2 内存优化流程概览" />
 </div>
 
 :::warning
@@ -102,7 +102,7 @@ that consume memory before the inference application starts.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} alt="用于设备健康检查的 Jetson 诊断工具输出" />
 </div>
 
 ### 审计内存压力
@@ -116,7 +116,7 @@ desktop services, and reserved platform memory where possible.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="JetPack 7.2 优化期间的内存压力审计指标" />
 </div>
 
 审计应在给出修改建议之前产出证据。不要仅因为某个服务出现在进程列表顶部就将其禁用。
@@ -133,7 +133,7 @@ sudo reboot
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} alt="Jetson 一体机的无头模式部署步骤" />
 </div>
 
 在重启前确认 SSH 访问。此服务级别的更改与在 BSP 中回收显示固件 carveout 是分开的。

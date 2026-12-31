@@ -1,5 +1,5 @@
 ---
-title: "1.2 JetPack 烧录与基本配置"
+title: "Jetson JetPack 6.2 系统刷写与基础配置"
 description: "移动机器人全栈课程：1.2 JetPack 烧录与基本配置"
 keywords:
   - reComputer

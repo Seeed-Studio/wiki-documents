@@ -1,5 +1,5 @@
 ---
-description: Introdução ao reServer Industrial
+description: Os servidores AI NVR sem ventoinha reServer Industrial J30/J40 com Jetson Orin Nano/NX oferecem 20-100 TOPS com Jetpack 5.1.1, permitindo implantações de VMS e IA industrial
 title: Introdução ao reServer Industrial
 keywords:
   - reServer
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/pt-br/reServer_Industrial_Getting_Started/
 
 # Introdução ao reServer Industrial
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png" alt="Painel frontal do servidor de borda reServer Industrial com portas e LEDs de status"/></div>
 
 A série reServer Industrial oferece servidores NVR (Network Video Recorder) sem ventoinha, compactos e habilitados para IA, incluindo módulos NVIDIA Jetson™ Orin Nano/Orin NX, com desempenho de IA de 20 TOPS a 100 TOPS. O reServer Industrial vem pré-instalado com Jetpack 5.1.1, simplifica o desenvolvimento, é ideal para construir VMS (Video Management System) juntamente com poderosos recursos de IA, o que traz transformação digital para setores como cidades inteligentes, segurança, automação industrial e fábricas inteligentes.
 
@@ -237,11 +237,11 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
 
 ### Sistema Completo
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="Sistema completo reServer Industrial em gabinete robusto com ventilador de resfriamento e painel I/O"/></div>
 
 ### Placa Carrier
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="Layout de portas da placa carrier do reServer Industrial com HDMI, USB, GbE, M.2 e alimentação"/></div>
 
 ## Gravar o JetPack
 
@@ -314,7 +314,7 @@ Consulte a tabela abaixo para preparar a máquina host.
 
 Agora você precisa entrar no modo de recuperação na placa reServer Industrial para poder gravar o dispositivo. Conecte um cabo USB Tipo-C entre a porta **DEVICE** e o seu PC. Use um pino e insira no orifício **REC** para pressionar o botão de recuperação e, enquanto o mantém pressionado, conecte o **conector de alimentação de bloco terminal de 2 pinos** incluído ao conector de alimentação na placa (certifique-se de usar os 2 parafusos para fixar o terminal no lugar) e conecte o adaptador de energia incluído com um cabo de energia para ligar a placa
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg" alt="Botão de recuperação forçada FCU do reServer Industrial na placa carrier"/></div>
 
 :::note
 Certifique-se de ligar o dispositivo enquanto mantém o botão RECOVERY pressionado, caso contrário ele não entrará no modo de recuperação
@@ -677,17 +677,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Captura de tela do terminal mostrando cd para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Passo 2:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Saída do terminal listando os arquivos dentro de mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Janela do terminal exibindo o comando de gravação para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 Depois disso, a placa será reiniciada e estará pronta para uso!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Barra de progresso do terminal ao gravar o Jetson com mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 ---
 
@@ -741,7 +741,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Passo 2:** Mova os drivers de periféricos baixados para a mesma pasta do diretório **Linux_For_Tegra**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg" alt="Página de download de drivers e dependências do reServer Industrial Jetson"/></div>
 
 - **Passo 3:** Extraia o arquivo .zip de driver baixado. Aqui instalamos adicionalmente o pacote **unzip**, que é necessário para descompactar o arquivo .zip
 
@@ -752,7 +752,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 Aqui será perguntado se deseja substituir os arquivos. Digite A e pressione ENTER para substituir os arquivos necessários
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png" alt="Comandos de terminal baixando e extraindo pacotes de drivers para reServer Industrial"/></div>
 
 #### Gravar no Jetson
 
@@ -765,17 +765,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Captura de tela do terminal de gravação após o cd para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Passo 2:** Conecte a placa a um monitor usando o conector HDMI na placa e conclua a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Terminal listando arquivos em mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Terminal executando o comando flash.sh para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 Depois disso, a placa será reiniciada e você verá o seguinte
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Saída de progresso do flash no terminal para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Passo 3:** Abra uma janela de terminal dentro do dispositivo, execute o seguinte, o dispositivo será reiniciado e estará pronto para uso!
 
@@ -819,5 +819,5 @@ sudo apt install nvidia-jetpack -y
 Não hesite em enviar problemas para o nosso [fórum](https://forum.seeedstudio.com/).
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="Cartão de contato de suporte técnico do novo produto reServer Industrial com código QR" /></a></p>
 </div>

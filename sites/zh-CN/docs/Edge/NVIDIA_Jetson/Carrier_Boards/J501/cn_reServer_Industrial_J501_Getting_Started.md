@@ -1,6 +1,6 @@
 ---
 description: 本维基介绍 J501 载板的特性，并说明如何将 Jetpack 系统烧录到 J501 载板上。
-title: 烧录 Jetpack
+title: reServer Industrial J501（Jetson AGX Orin）入门指南
 keywords:
   - reServer
   - Jetson
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/cn/reserver_j501_getting_started/
 # reServer J501 入门指南
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png" alt="reServer J501 边缘 AI 服务器产品照片"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -133,7 +133,7 @@ J501 载板是一款功能强大的扩展板，支持 NVIDIA Jetson AGX Orin 模
 ## 硬件总览
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg" alt="带接口和连接器的 reServer J501 硬件概览图"/>
 </div>
 
 ## 将 JetPack OS 烧录到 J501 载板
@@ -322,7 +322,7 @@ jetpack5 镜像文件大小约为 **4.5GB**，下载大约需要 15 分钟。Jet
 **步骤 1.** 按住强制恢复按钮不要松开。
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" alt="进入 Force Recovery Mode 的恢复按钮位置特写" />
 </div>
 
 **步骤 2.** 连接电源线，为载板上电。
@@ -339,7 +339,7 @@ jetpack5 镜像文件大小约为 **4.5GB**，下载大约需要 15 分钟。Jet
 下图为 AGX Orin 32GB 的示例
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="强制恢复模式下 lsusb 列出 NVIDIA 恢复设备的终端输出"/>
 </div>
 
 </details>
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果刷写过程成功，您将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="步骤 4 截图，显示终端中的 cd mfi_recomputer-orin-j401 命令"/></div>
 
 :::note
 刷写命令可能会运行 2-10 分钟。
@@ -373,7 +373,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用板载的 HDMI 接口将 J501 连接到显示器，并完成初始配置设置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="输入 mfi_recomputer-orin-j401 后的 JetPack 6 配置文件"/>
 </div>
 
 :::info

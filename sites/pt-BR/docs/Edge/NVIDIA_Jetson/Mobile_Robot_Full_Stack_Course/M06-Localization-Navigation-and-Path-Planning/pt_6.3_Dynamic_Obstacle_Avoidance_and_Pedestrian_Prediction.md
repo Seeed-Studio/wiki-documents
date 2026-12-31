@@ -1,5 +1,5 @@
 ---
-title: "6.3 Desvio de Obstáculos Dinâmicos e Predição de Pedestres"
+title: "Desvio dinâmico de obstáculos e previsão de pedestres no NVIDIA Jetson"
 description: "Curso full-stack de robótica móvel: 6.3 Desvio de Obstáculos Dinâmicos e Predição de Pedestres"
 keywords:
   - reComputer

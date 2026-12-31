@@ -1,6 +1,6 @@
 ---
-description: 如何在 Jetson 上使用 Langchain 格式化 LLM 的输出
-title: 使用 Langchain 格式化输出
+description: Jetson 边缘 AI 设备使用 Langchain 将大语言模型输出格式化为结构化控制信号，用于智能家居助手和本地聊天机器人。
+title: 在 NVIDIA Jetson 上使用 Langchain 格式化 LLM 输出
 keywords:
   - reComputer
   - LLM
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/cn/How_to_Format_the_Output_of_LLM_Using_Langc
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" alt="用于 LangChain 输出格式化介绍的 AI 助手聊天界面" />
 </div>
 
 在本教程中，您将学习如何使用 Langchain 来格式化大型语言模型的输出，并将其部署在边缘计算设备上。具体来说，利用大型语言模型强大的理解能力来构建本地聊天机器人，然后利用 Langchain 工具来固定大型模型的输出格式。
@@ -161,7 +161,7 @@ if __name__ == '__main__':
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" alt="在边缘设备上部署时的 LLM 输出格式选项" />
 </div>
 
 ## 下一步计划？

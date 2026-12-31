@@ -1,6 +1,6 @@
 ---
 description: Guia reservado para migrar implantações Jetson da Seeed Studio de JetPack 6.x para JetPack 7.2.
-title: Playbook de Migração de JetPack 6.x para JetPack 7.2
+title: Guia de migração do Jetson JetPack 6.x para 7.2
 keywords:
   - JetPack 7.2
   - migração

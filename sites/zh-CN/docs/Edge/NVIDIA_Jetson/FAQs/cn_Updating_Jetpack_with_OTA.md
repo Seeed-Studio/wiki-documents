@@ -1,5 +1,5 @@
 ---
-description: ...
+description: 基于镜像的 OTA 更新可将 reComputer J3010 或 J3011 设备上的 Jetson Linux 从 JetPack 5.1.3 升级到 JetPack 6.0。
 title: 使用基于镜像的空中升级更新 Jetson Linux
 keywords:
   - reComputer
@@ -45,7 +45,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r35_release_v5.0/releas
 :::
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png" alt="为 OTA 更新准备 JetPack 5.1.3 BSP 的终端命令"/>
 </div>
 
 ### 1.2 构建 JP5.1.3 系统镜像
@@ -115,7 +115,7 @@ sudo  BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB>  BOARDREV=<BOARDREV> CHIP_
 编译成功后，将在 `Linux_for_Tegra` 目录中生成系统镜像包。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png" alt="JetPack 5.1.3 的系统镜像构建日志"/>
 </div>
 
 ### 1.3 将 JP5.1.3 刷写到设备（可选）
@@ -143,7 +143,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/releas
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png" alt="为 OTA 更新准备 JetPack 6 BSP 的终端命令"/>
 </div>
 
 ### 2.2 构建 JP6 系统镜像
@@ -159,7 +159,7 @@ sudo BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB> BOARDREV=<BOARDREV> CHIP_SK
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png" alt="JetPack 6 系统镜像构建日志"/>
 </div>
 
 ### 2.3 生成 OTA 载荷包

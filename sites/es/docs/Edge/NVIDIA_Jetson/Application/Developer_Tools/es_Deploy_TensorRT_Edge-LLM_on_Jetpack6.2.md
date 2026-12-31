@@ -1,6 +1,6 @@
 ---
 description: Este wiki explica cómo desplegar NVIDIA TensorRT Edge-LLM en JetPack 6.2, incluyendo la preparación del modelo en un host Linux x86, la exportación a ONNX, la generación del motor TensorRT en Jetson y la validación de la inferencia del LLM.
-title: Desplegar TensorRT Edge-LLM en Jetpack6.2
+title: Implementar TensorRT Edge-LLM en Jetson con JetPack 6.2
 keywords:
   - Jetson
   - TensorRT

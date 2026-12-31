@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 入门指南
+description: reComputer Mini J401 v2 是一款带共享 I/O 的紧凑型 Jetson 载板，可根据 AI 工作负载、内存和功耗预算选择 J401 或 J4012 模块。
 title: reComputer Mini J401 v2 入门指南
 keywords:
   - reComputer Mini

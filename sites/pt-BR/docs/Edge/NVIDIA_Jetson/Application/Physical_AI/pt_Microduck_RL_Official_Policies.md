@@ -1,6 +1,6 @@
 ---
 description: Treine tarefas oficiais do Microduck, visualize checkpoints PT e execute inferência ONNX multi‑política controlada por teclado no MuJoCo no Jetson.
-title: Treinar e Executar Movimentos Oficiais do Microduck
+title: Treinar e executar políticas oficiais do Microduck no Jetson
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_official_policies
 sku: 114110312, 100006184

@@ -1,6 +1,6 @@
 ---
 description: x86 GPU ホスト上でモデルをエクスポートし、Jetson Orin または Jetson Thor 上でランタイムをビルドして TensorRT エンジンを生成し、C++ 推論を検証することで、JetPack 7.2 上に NVIDIA TensorRT Edge-LLM をデプロイします。
-title: JetPack 7.2 に TensorRT Edge-LLM をデプロイする
+title: JetPack 7.2 の NVIDIA Jetson に TensorRT Edge-LLM をデプロイする
 keywords:
   - Jetson
   - TensorRT

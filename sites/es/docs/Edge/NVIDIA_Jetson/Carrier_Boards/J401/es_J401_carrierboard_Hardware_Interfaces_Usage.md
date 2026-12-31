@@ -1,6 +1,6 @@
 ---
-description: Uso del hardware y las interfaces de la placa portadora J401
-title: Uso de las interfaces
+description: El reComputer J401 expone las interfaces de Jetson Orin Nano/NX, incluidas Gigabit Ethernet, cuatro puertos USB 3.2 Type-A, USB 2.0 Type-C, CAN y ranuras M.2 para SSD y Wi-Fi.
+title: Guía de uso de las interfaces de hardware de Jetson reComputer J401
 tags:
   - Placa portadora J401
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -22,7 +22,7 @@ Además, la placa admite varios periféricos. Permite capturar y mostrar conteni
 
 La placa admite un amplio rango de entrada de **9-19 V CC**, lo que facilita su integración en diversas tareas informáticas. Funciona en un rango de temperatura de -10 °C a 60 °C.
 
-<div align="center"><img width ="1000" src="https://wdcdn.qpic.cn/MTY4ODg1NTkyNTI4NTE1NA_356376_xs4inuEPMdjVeyj__1679475367?w=1200&h=1335"/></div>
+<div align="center"><img width ="1000" src="https://wdcdn.qpic.cn/MTY4ODg1NTkyNTI4NTE1NA_356376_xs4inuEPMdjVeyj__1679475367?w=1200&h=1335" alt="Diagrama de introducción de las interfaces del Jetson reComputer J401"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-J401-Carrier-Board-for-Jetson-Orin-NX-Orin-Nano-p-5636.html" target="_blank">
@@ -37,7 +37,7 @@ La función principal del SODIMM de 260 pines es conectar la placa portadora con
 
 ### Descripción general de la conexión
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif" alt="Descripción general de conexión de Jetson para puertos y cables de reComputer J401"/></div>
 
 :::note
 Si la conexión es correcta, al conectar el adaptador de corriente verás que se enciende el indicador de alimentación.
@@ -59,7 +59,7 @@ M.2 Key M es una especificación para la disposición física y eléctrica de un
 
 Si deseas retirar la SSD incluida e instalar una nueva, puedes seguir los pasos que se indican a continuación.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif" alt="Instalación de un SSD nuevo en el reComputer J401"/></div>
 
 ### Uso
 
@@ -84,13 +84,13 @@ M.2 Key E es una especificación para la disposición física y eléctrica de un
 
 ### Descripción general de la conexión
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif" alt="Conexión de un módulo Wi-Fi a reComputer J401"/></div>
 
 ### Uso
 
 Después de instalar el módulo Wi-Fi/Bluetooth, puedes ver el icono de Wi-Fi/Bluetooth en la esquina superior derecha.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="Prueba de la funcionalidad Wi-Fi y Bluetooth en reComputer J401"/></div>
 
 #### Prueba de Wi-Fi
 
@@ -98,7 +98,7 @@ Después de instalar el módulo Wi-Fi/Bluetooth, puedes ver el icono de Wi-Fi/Bl
 ifconfig
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png" alt="Resultados de prueba o configuración Wi-Fi para reComputer J401"/></div>
 
 #### Prueba de Bluetooth
 
@@ -111,7 +111,7 @@ connect xx:xx:xx:xx #connect target bluetooth
 paired-devices #show all paired devices
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="Resultados o configuración de la prueba Bluetooth para reComputer J401"/></div>
 
 ## Cámaras CSI
 
@@ -143,7 +143,7 @@ CSI significa interfaz serie de cámara. Es una especificación que describe una
 
 Aquí los 2 conectores de cámara CSI están marcados como **CAM0 y CAM1**. Puedes conectar una cámara a cualquiera de los 2 conectores o conectar 2 cámaras a ambos conectores al mismo tiempo.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif" alt="Conexión de un módulo de cámara a reComputer J401"/></div>
 
 ### Uso
 
@@ -153,7 +153,7 @@ La imagen predeterminada `recomputer-orin.conf` ya selecciona la superposición 
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" alt="Salida de uso o prueba de cámara en reComputer J401" /></div>
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -350,7 +350,7 @@ RTC significa reloj de tiempo real. Es un reloj que mantiene la fecha y la hora 
 
 Conecta una **pila de botón CR1220 de 3 V** al zócalo RTC de la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la pila esté orientado hacia arriba.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif" alt="Conexión de una pila de botón al panel trasero de reComputer J401"/></div>
 
 </TabItem>
 
@@ -358,7 +358,7 @@ Conecta una **pila de botón CR1220 de 3 V** al zócalo RTC de la placa como se 
 
 Conecta una **pila de botón CR2302 de 3 V con conector JST** al zócalo JST de 2 pines y 1,25 mm de la placa como se muestra a continuación:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif" alt="Conexión de una pila de botón a reComputer J401"/></div>
 
 </TabItem>
 </Tabs>
@@ -371,7 +371,7 @@ Conecta una **pila de botón CR2302 de 3 V con conector JST** al zócalo JST de 
 
 - **Paso 3:** En el escritorio de Ubuntu, haz clic en el menú desplegable de la esquina superior derecha, ve a `Settings > Date & Time`, conéctate a una red mediante un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha y la hora automáticamente.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="Paso de uso 13 para la prueba de interfaz de reComputer J401"/></div>
 
 :::note
 Si no te has conectado a Internet mediante Ethernet, puedes ajustar la fecha y la hora manualmente aquí.
@@ -385,7 +385,7 @@ sudo hwclock
 
 Verás una salida similar a la siguiente, que no muestra la fecha y la hora correctas.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png" alt="Configuración o prueba del reloj en tiempo real en reComputer J401"/></div>
 
 - **Paso 5:** Ajusta el reloj de hardware a la hora actual del reloj del sistema introduciendo el siguiente comando.
 
@@ -963,13 +963,13 @@ Conecta J401 al adaptador TTL mediante UART como se muestra a continuación:
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif" alt="Configuración de conexión UART para reComputer J401"/></div>
 
 #### Uso
 
 - **Paso 1:** Instala [PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) en tu portátil con Windows y configura PuTTy como se muestra a continuación:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png" alt="Configuración del terminal UART de Windows para reComputer J401"/></div>
 
 - **Paso 2:** Instala PuTTy en Jetson, abre la terminal (ALT+Ctrl+T) y escribe el siguiente comando.
 
@@ -985,7 +985,7 @@ Asegúrate de que la velocidad en baudios esté configurada en 115200.
 
 El resultado es el siguiente:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif" alt="Resultado de comunicación UART en reComputer J401"/></div>
 
 ### I2C
 
@@ -1081,7 +1081,7 @@ Conecta J401 al [acelerómetro digital Grove de 3 ejes](https://www.seeedstudio.
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif" alt="Configuración de conexión I2C para reComputer J401"/></div>
 
 #### Prueba
 
@@ -1097,7 +1097,7 @@ Tu canal puede ser diferente del mío en el comando: ```i2cdetect -y -r x```.
 
 Verás el siguiente resultado: antes de conectar el dispositivo I2C, no se detectó ningún dispositivo I2C en el canal 7, pero después se detectó un dispositivo I2C con la dirección 0x19:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png" alt="Salida del comando de prueba I2C para reComputer J401"/></div>
 
 :::info
 Si deseas utilizar pines de E/S de propósito general para el control lógico, consulta [esta wiki](/es/reComputer_Jetson_GPIO).
@@ -1111,7 +1111,7 @@ La serie reComputer J401 proporciona una interfaz CAN cuya señal sale directame
 
 #### Descripción general de la conexión
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.jpg" alt="Descripción general de la conexión de la interfaz CAN para reComputer J401"/></div>
 
 
 #### Uso
@@ -1133,7 +1133,7 @@ candump can0
 cansend can0 123#abcdabcd
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can.png" alt="Uso o prueba de la interfaz CAN en reComputer J401"/></div>
 
 #### CAN FD
 
@@ -1146,14 +1146,14 @@ sudo apt update && sudo apt install can-utils -y
 sudo ip link set can0 up type can bitrate 500000 dbitrate 2000000 fd on
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd1.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd1.png" alt="Habilitación de CAN0 en modo FD con tasa de segmento de datos de 5Mbps"/></div>
 
 **Paso 2.** Abre otra terminal para enviar la señal.
 ```bash
 cansend can0 123#1122334455667788
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd2.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/can_fd2.png" alt="Verificación del modo FD de CAN0 con tasa de segmento de datos de 5Mbps"/></div>
 
 ## Soporte técnico y debate sobre productos
 

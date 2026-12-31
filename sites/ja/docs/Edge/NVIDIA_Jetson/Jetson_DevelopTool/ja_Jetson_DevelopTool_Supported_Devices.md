@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool がサポートする Seeed Studio Jetson デバイスと L4T ファームウェアバージョンの全一覧。
-title: 対応デバイス
+title: Seeed Jetson DevelopTool の対応デバイスと L4T バージョン
 keywords:
   - reComputer
   - Jetson

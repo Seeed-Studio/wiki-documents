@@ -1,6 +1,6 @@
 ---
 description: 为从 JetPack 6.x 迁移 Seeed Studio Jetson 部署到 JetPack 7.2 预留的指南。
-title: JetPack 6.x 到 JetPack 7.2 迁移作战手册
+title: Jetson 从 JetPack 6.x 迁移到 7.2 的操作手册
 keywords:
   - JetPack 7.2
   - 迁移

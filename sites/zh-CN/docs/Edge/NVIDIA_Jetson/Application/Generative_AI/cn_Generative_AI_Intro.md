@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/cn/Generative_AI_Intro/
 
 <div style={{textAlign:'center'}}>
     <a href="https://github.com/Seeed-Projects/jetson-examples">
-        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}}/>
+        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}} alt="在 reComputer Jetson 上部署生成式 AI 的工作流程图"/>
     </a>
 </div>
 
@@ -37,12 +37,12 @@ url: https://wiki.seeedstudio.com/cn/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="在 reComputer Jetson 上生成文本的 AI 助手聊天界面"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}} alt="从提示词到 AI 助手响应的文本生成工作流管道"/>
                 </div>
             </td>
         </tr>
@@ -72,7 +72,7 @@ url: https://wiki.seeedstudio.com/cn/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}} alt="在 Jetson 上使用 DreamShaper XL 模型生成的图像"/>
                 </div>
             </td>
         </tr>
@@ -105,12 +105,12 @@ url: https://wiki.seeedstudio.com/cn/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}} alt="为生成式 AI 工作流采集语音的录音界面"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}} alt="在 reComputer Jetson 上运行的实时 Whisper 转录演示"/>
                 </div>
             </td>
         </tr>
@@ -146,7 +146,7 @@ url: https://wiki.seeedstudio.com/cn/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}} alt="Jetson 上视觉语言多模态生成的动画演示"/>
                 </div>
             </td>
         </tr>
@@ -191,12 +191,12 @@ RAG（检索增强生成）是一种将检索机制与生成模型相结合的�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="使用检索增强生成的 AI 助手聊天界面"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}} alt="在 reComputer Jetson 上使用 MLC LLM 的 RAG 流水线"/>
                 </div>
             </td>
         </tr>
@@ -256,17 +256,17 @@ RAG（检索增强生成）是一种将检索机制与生成模型相结合的�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}} alt="在 reComputer Jetson 终端上运行生成式 AI 演示命令"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}} alt="Jetson 上的 MLC LLM 模型部署界面"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}} alt="图 1 reComputer Jetson 上生成式 AI 工具概览"/>
                 </div>
             </td>
         </tr>
@@ -328,7 +328,7 @@ RAG（检索增强生成）是一种将检索机制与生成模型相结合的�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}} alt="用于生成式 AI 部署的 LLM 格式优化工作流"/>
                 </div>
             </td>
         </tr>

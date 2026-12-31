@@ -1,6 +1,6 @@
 ---
-title: "4.2 Rastreamento de múltiplos objetos"
-description: "Curso full-stack de robótica móvel: 4.2 Rastreamento de múltiplos objetos"
+title: "Rastreamento de múltiplos objetos no NVIDIA Jetson para robôs móveis"
+description: "O módulo de rastreamento de múltiplos objetos do NVIDIA Jetson usa código de experimentos do GitHub e builds do workspace ROS para detectar, rastrear e visualizar vários objetos na visão de IA de robôs móveis."
 keywords:
   - reComputer
   - Jetson

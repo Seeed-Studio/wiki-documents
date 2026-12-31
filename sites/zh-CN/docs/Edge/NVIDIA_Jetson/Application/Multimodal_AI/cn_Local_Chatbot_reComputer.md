@@ -114,10 +114,10 @@ python3 ollama_run.py
 **示例：**
 
 终端使用  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700" alt="Jetson 容器工具设置过程中显示 Ollama 安装命令的终端窗口"/>
 
 Python 集成  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700" alt="安装 Jetson container tools 后调用 Ollama API 的 Python 代码"/>
 
 ---
 

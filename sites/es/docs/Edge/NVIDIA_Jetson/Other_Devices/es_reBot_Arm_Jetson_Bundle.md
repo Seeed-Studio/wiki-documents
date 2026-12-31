@@ -1,5 +1,5 @@
 ---
-description: ....
+description: El paquete reBot Arm B601 y NVIDIA Jetson ofrece una plataforma de desarrollo de robótica de IA encarnada de código abierto para prototipado, manipulación e investigación de Physical AI.
 title: Kit reBot Arm Jetson
 tags:
   - reBot Arm
@@ -35,12 +35,12 @@ Es una plataforma completa para construir la próxima ola de robots inteligentes
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="vista general del producto reBot Arm Jetson Bundle"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-100019336--rebot-arm-b601-rs-assembled-kit-with-gripper--rebot-arm-b601-rs.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-100019336--rebot-arm-b601-rs-assembled-kit-with-gripper--rebot-arm-b601-rs.jpg" style={{width:400, height:'auto'}} alt="kit ensamblado reBot Arm B601 RS con pinza"/>
             </div>
         </td>
     </tr>
@@ -81,12 +81,12 @@ Es una plataforma completa para construir la próxima ola de robots inteligentes
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="vista general de los componentes del kit reBot Arm Jetson Bundle"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110147.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110147.jpg" style={{width:400, height:'auto'}} alt="vista de producto de introducción de reBot Arm Jetson Bundle"/>
             </div>
         </td>
     </tr>
@@ -166,7 +166,7 @@ uv pip install motorbridge
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_bundle/install_driver.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_bundle/install_driver.png" alt="Ventana de terminal de instalación con un clic del controlador de reBot Arm" />
 </div>
 
 ### WebUI
@@ -181,7 +181,7 @@ Luego, abre `https://motorbridge.github.io/motorbridge-studio/` en tu navegador 
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_bundle/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_bundle/webui.png" alt="panel de WebUI de reBot Arm con controles y estado" />
 </div>
 
 ## Aplicación

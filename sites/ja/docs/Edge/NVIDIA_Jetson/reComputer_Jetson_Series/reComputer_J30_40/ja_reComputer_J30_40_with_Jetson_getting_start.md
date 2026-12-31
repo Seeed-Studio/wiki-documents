@@ -1,5 +1,5 @@
 ---
-description: reComputer J4012（J401 キャリアボード）に JetPack をフラッシュする
+description: Jetson Orin を搭載した reComputer J30/40 は最大 100 TOPS の AI 性能を提供し、量産モジュール、ヒートシンク、電源アダプタを含み、Jetpack 5.1.3 がプリインストールされています。
 title: reComputer J30/40 入門ガイド
 keywords:
   - reComputer

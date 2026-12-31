@@ -1,6 +1,6 @@
 ---
 description: 在 Seeed Jetson 上出现间歇性的 Weston 冷启动 EGL_NOT_INITIALIZED 问题（已在搭载 R36.4.4 的 reComputer Super J401 上确认）。描述了双 DRM 卡顺序症状、一个 GNOME 建议，以及后续跟进链接。
-title: Weston 冷启动失败并报 EGL_NOT_INITIALIZED
+title: 修复 Jetson 冷启动时 Weston 的 EGL_NOT_INITIALIZED 错误
 tags:
   - JetPack
   - 显示

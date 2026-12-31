@@ -1,5 +1,5 @@
 ---
-title: "M03 感知层：激光雷达与多传感器融合"
+title: "面向移动机器人的 Jetson LiDAR 与多传感器融合"
 description: "移动机器人全栈课程：M03 感知层：激光雷达与多传感器融合"
 keywords:
   - reComputer

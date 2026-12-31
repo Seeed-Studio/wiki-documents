@@ -1,5 +1,5 @@
 ---
-description: Jetson のよくある質問
+description: Jetson の使用 FAQ では、reComputer の eMMC 容量不足などの一般的な問題を扱い、Jetson シリーズ製品向けの実践的なトラブルシューティング手順を提供します。
 title: Jetson の使用に関するよくある質問
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson_FAQ

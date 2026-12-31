@@ -1,6 +1,6 @@
 ---
 description: run the A603 Jetson carrier board fully headless over USB, share the host's internet with it, and recover from bad boot configurations without a keyboard
-title: Headless Setup, Internet Sharing and Boot Recovery for the A603
+title: "Jetson A603 Headless Setup, Internet Sharing, Boot Recovery"
 keywords:
   - reComputer
   - A603

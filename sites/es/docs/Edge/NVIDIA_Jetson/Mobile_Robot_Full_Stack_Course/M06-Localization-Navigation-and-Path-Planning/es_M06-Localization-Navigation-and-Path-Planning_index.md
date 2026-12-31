@@ -1,5 +1,5 @@
 ---
-title: "M6 Capa de decisión: localización, navegación y planificación de rutas"
+title: "Localización, navegación y planificación de rutas M6 de robot móvil Jetson"
 description: "Curso integral de robótica móvil: M6 Capa de decisión: localización, navegación y planificación de rutas (4 horas de clase)"
 keywords:
   - reComputer

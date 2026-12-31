@@ -36,7 +36,7 @@ NVIDIA `NemoClaw` 是一个开源参考栈，可更安全地简化运行 OpenCla
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" alt="在 Jetson Thor 上使用 NemoClaw 控制机械臂的项目概览图" />
 </div>
 
 ## 2. 硬件需求
@@ -57,12 +57,12 @@ NVIDIA `NemoClaw` 是一个开源参考栈，可更安全地简化运行 OpenCla
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="Jetson Thor 机械臂控制设置的硬件要求列表"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Jetson Thor 上机械臂控制的硬件套件组件"/>
             </div>
         </td>
     </tr>
@@ -92,7 +92,7 @@ NVIDIA `NemoClaw` 是一个开源参考栈，可更安全地简化运行 OpenCla
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" alt="Jetson Thor 与机械臂的硬件连接示意图" />
 </div>
 
 :::info
@@ -110,7 +110,7 @@ ls /dev/video*
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" alt="硬件设置后检查已连接设备的终端输出" />
 </div>
 
 ## 4. 系统与依赖环境配置
@@ -126,7 +126,7 @@ ollama pull nemotron3:33b
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" alt="终端正在下载用于机器人控制的 Ollama LLM 模型" />
 </div>
 
 ### 4.2 安装 NemoClaw
@@ -447,7 +447,7 @@ nemoclaw my-assistant connect
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" alt="用于 NemoClaw 安装的 OpenClaw WebUI 界面" />
 </div>
 
 :::info
@@ -470,7 +470,7 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" alt="GPU PyTorch 运行时库配置输出" />
 </div>
 
 ## 5. 设备权限设置
@@ -508,7 +508,7 @@ uv run rebot-arm-service
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" alt="机械臂 WebUI 后端启动界面" />
 </div>
 
 ### 6.2 启动键盘监听器（可选）

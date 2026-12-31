@@ -1,6 +1,6 @@
 ---
-description: Jetson上でLlamaIndexを使用したローカルRAG
-title: LlamaIndexを使用したRAG
+description: Jetson では LlamaIndex を使ったローカル RAG により、LLM の回答をプライベート文書に基づかせ、オフライン AI ワークフローでのハルシネーションを減らせます。
+title: LLM アプリ向けに LlamaIndex を使った Jetson 上のローカル RAG
 keywords:
   - Edge
   - reComputer
@@ -36,7 +36,7 @@ url: https://wiki.seeedstudio.com/ja/Local_RAG_based_on_Jetson_with_LlamaIndex/
    <th>reComputer（RAM >= 16GBのJetsonベース）</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}} alt="ポートとコネクタを含む reComputer J4012 ハードウェア部品概要"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

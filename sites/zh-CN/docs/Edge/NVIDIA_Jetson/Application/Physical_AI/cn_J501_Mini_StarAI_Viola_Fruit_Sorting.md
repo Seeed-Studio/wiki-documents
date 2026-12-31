@@ -1,6 +1,6 @@
 ---
 description: 本 wiki 演示如何使用 J501 Mini 与 StarAI Viola 机械臂，通过 LeRobot 框架和 ACT 模型执行水果分拣任务。
-title: 使用 J501 Mini 和 StarAI Viola 机械臂进行水果分拣
+title: 使用 StarAI Viola 的 Jetson AGX Orin J501 Mini 水果分拣
 keywords:
   - J501 mini
   - Robotics
@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/cn/j501_mini_starai_viola_fruit_sorting/
 本 wiki 演示如何使用 **J501 Mini（Jetson AGX Orin）** 与 **StarAI Viola 机械臂** 通过 **LeRobot 框架** 执行水果分拣任务。该项目展示了从数据收集到部署的端到端工作流程，使机器人能够智能地抓取和整理水果。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png" alt="搭配 StarAI Viola 机械臂的 reComputer J501 Mini 正面视图"/>
 </div>
 
 <div class="table-center">
@@ -38,8 +38,8 @@ url: https://wiki.seeedstudio.com/cn/j501_mini_starai_viola_fruit_sorting/
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}}/></div></td>
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}}/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}} alt="适用于 Jetson AGX Orin 的 reComputer Mini J501 载板"/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}} alt="用于水果分拣装置的 StarAI Viola 机械臂"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -60,7 +60,7 @@ url: https://wiki.seeedstudio.com/cn/j501_mini_starai_viola_fruit_sorting/
 - 🚀 部署训练好的模型进行自主水果分拣
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png" alt="分拣演示中 StarAI Viola 机械臂正在接住水果"/>
 </div>
 
 <p></p>

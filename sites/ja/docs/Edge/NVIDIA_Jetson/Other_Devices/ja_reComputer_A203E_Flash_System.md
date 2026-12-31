@@ -1,6 +1,6 @@
 ---
-description: A203E Mini PCにJetpackをフラッシュする
-title: A203E Mini PC
+description: NVIDIA Jetson Xavier NX モジュールを搭載した A203E Mini PC は、2 つの方法で JetPack OS を書き込み、Seeed キャリアボード互換のためのカスタムドライバーをインストールできます。
+title: Jetson Xavier NX 搭載 A203E Mini PC に JetPack OS を書き込む
 tags:
   - Mini PCへのJetPackの書き込み
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -28,7 +28,7 @@ tags:
 このwikiでは、NVIDIA Jetson Xavier NXモジュールをサポートするA203E Mini PCにJetpack OSをフラッシュする方法を説明します。ここでは、システムをフラッシュする2つの方法を紹介し、A203E Mini PCは公式のNVIDIA Jetson Carrier Boardとは異なるため、対応するドライバーもインストールする必要があります。
 
 <div align="center">
-  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt /></a></p>
+  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt alt="JetPack OS フラッシュ用の NVIDIA Jetson Xavier NX 搭載 A203E Mini PC 本体" /></a></p>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ tags:
 
 A203Eを強制リカバリーモードにするには、A203Eの電源がオフになっていることを確認してください。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" alt="強制リカバリーモード準備に使用する A203E Mini PC のインターフェースポート" /></div>
 
 **ステップ 2.** A203EとホストコンピューターをMicro-USBケーブルで接続します。
 
@@ -77,23 +77,23 @@ IDはキャリアボード上のモジュールによって異なり、情報は
 
 - Jetson Xavier NXの場合：**0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="リカバリーモードの NVIDIA Jetson NX を示す lsusb のターミナル出力" /></div>
 
 ## コマンドラインを使用したJetPack OSのフラッシュ
 
 コマンドラインスクリプトを使用してJetpack OSをフラッシュするワークフローは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="A203E Mini PC での JetPack OS 書き込み中のコマンドライン出力" /></div>
 
 ### ステップ1. 適切なNVIDIA Linux Driver Packageをダウンロード
 
 **Linux ホストPC**で、ブラウザを開いて<a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>にアクセスする必要があります。まず、Jetson Linuxのバージョンがサポートされているかを確認する必要があります。この場合、NVIDIA L4T 35.1.0（JetPack 5.0.2相当）を使用しています。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="JetPack OS ダウンロード用の NVIDIA Linux driver package 選択" /></div>
 
 適切なバージョンを見つけたら、クリックしてダウンロードページに移動します。「L4T Driver Package (BSP)」と「Sample Root Filesystem」を見つけてクリックし、ドライバーファイルをダウンロードします。ファイル名は`Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2`と`Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`のようになります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="NVIDIA Linux ドライバーパッケージファイルを一覧表示するダウンロードページ" /></div>
 
 例として、NVIDIA L4T 35.1.0バージョンを選択した場合、ファイル名は以下のようになります：
 
@@ -151,7 +151,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="A203E ボードへ JetPack OS をフラッシュするターミナル出力" /></div>
 
 ## 技術サポート & 製品ディスカッション
 

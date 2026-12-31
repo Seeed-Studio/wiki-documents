@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/es/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" alt="Logotipo de Dia que presenta el despliegue en reComputer Jetson" />
 </div>
 
 <div style={{textAlign: 'justify', textJustify: 'inter-word'}}>
@@ -46,7 +46,7 @@ En esta wiki, lograremos las siguientes tareas usando el [reComputer J4012 - Com
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Hardware reComputer J4012 mostrado como requisito previo para desplegar Dia" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -70,7 +70,7 @@ Por supuesto, también puedes acceder remotamente al dispositivo Jetson vía SSH
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" alt="Salida de terminal al instalar las dependencias de Dia en reComputer Jetson" />
 </div>
 
 2. En tu dispositivo Jetson, ejecuta el siguiente comando en la terminal para instalar:
@@ -102,7 +102,7 @@ vim pyproject.toml
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" alt="Fragmento de código con una línea comentada durante la descarga e instalación de Dia" />
 </div>
 
 :::note
@@ -125,7 +125,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" alt="Comando de terminal que inicia Dia tras la instalación en reComputer Jetson" />
 </div>
 
 :::info

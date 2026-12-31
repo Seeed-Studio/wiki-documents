@@ -7,7 +7,7 @@ keywords:
   - PlatformIO
   - Arduino
   - TinyUF2
-  - Pantalla redonda
+  - Round Display
   - PCF8563
   - microSD
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -35,13 +35,13 @@ Esta guía muestra cómo configurar PlatformIO para XIAO CH32X035 y, después, c
 
 ### Preparación del hardware
 
-Usa XIAO CH32X035 para el ejemplo Blink. Añade la pantalla redonda y una tarjeta microSD con formato FAT32 para el proyecto del reloj.
+Usa XIAO CH32X035 para el ejemplo de parpadeo. Añade la Round Display y una tarjeta microSD con formato FAT32 para el proyecto del reloj.
 
 <div class="table-center">
   <table align="center">
     <tr>
       <th>Seeed Studio XIAO CH32X035</th>
-      <th>Pantalla redonda para XIAO</th>
+      <th>Round Display para XIAO</th>
       <th>Tarjeta microSD de 32 GB</th>
     </tr>
     <tr>
@@ -107,7 +107,7 @@ pio pkg uninstall -g -p "SeeedStudio" && pio pkg install -g -p "SeeedStudio=http
 
 :::tip
 
-Si utilizas un proyecto PlatformIO existente, actualiza `platformio.ini` con la configuración siguiente.
+Si utilizas un proyecto de PlatformIO existente, actualiza `platformio.ini` con la configuración siguiente.
 
 ```ini
 [env:seeed-xiao-ch32x035]
@@ -146,16 +146,15 @@ C:\Users\your_name\Documents\PlatformIO\Projects
 ~/Documents/PlatformIO/Projects
 ```
 
-{/* Insert the CH32X035 project tree screenshot here. */}
 
-### Añadir el programa Blink
+### Añadir el programa de parpadeo
 
 Este proyecto utiliza el framework Arduino. Los dos archivos con los que trabajarás son:
 
 - `platformio.ini` selecciona la plataforma de desarrollo, la placa y el framework.
 - `src/main.cpp` contiene el código para hacer parpadear el LED integrado.
 
-Abre `src/main.cpp` y añade el programa siguiente. El pin `PA4` controla el LED verde de usuario. Un nivel bajo lo enciende.
+Abre `src/main.cpp` y añade el siguiente programa. El pin `PA4` controla el LED verde de usuario. Un nivel bajo lo enciende.
 
 <details>
 <summary>main.cpp</summary>
@@ -185,10 +184,10 @@ void loop() {
 
 Para la primera carga, entra manualmente en el modo de carga UF2.
 
-- Desconecta el cable USB-C y, después, mantén pulsado **R (RESET)** mientras vuelves a conectar el cable USB-C para encender la placa.
+- Desconecta el cable USB-C y, a continuación, mantén pulsado **R (RESET)** mientras vuelves a conectar el cable USB-C para encender la placa.
 - Si la placa está encendida y ejecuta un sketch compatible con esta función, mantén pulsado **R** durante unos 2 segundos.
 
-Suelta **R** cuando aparezca la unidad `XIAO035BOOT` y, después, elige uno de los métodos siguientes.
+Suelta **R** cuando aparezca la unidad `XIAO035BOOT` y, después, elige uno de los siguientes métodos.
 
 <Tabs>
   <TabItem value="toolbar" label="Barra de herramientas de VS Code" default>
@@ -197,7 +196,6 @@ Suelta **R** cuando aparezca la unidad `XIAO035BOOT` y, después, elige uno de l
 
 **Paso 2.** Cuando la compilación indique `SUCCESS`, haz clic en **Upload** (→).
 
-{/* Insert the toolbar Build and Upload screenshot here. */}
 
   </TabItem>
   <TabItem value="cli" label="Línea de comandos">
@@ -214,7 +212,6 @@ pio run
 pio run -t upload
 ```
 
-{/* Insert the CH32X035 CLI upload screenshot here. */}
 
   </TabItem>
 </Tabs>
@@ -225,7 +222,7 @@ Ambos métodos muestran `Upload complete! Board is restarting.` cuando se ha esc
 
 **Entrada automática en el modo de carga UF2**
 
-Cuando haces clic en **Upload**, PlatformIO puede usar el puerto serie USB para poner la placa automáticamente en modo de carga UF2 si se cumple la condición siguiente.
+Cuando haces clic en **Upload**, PlatformIO puede usar el puerto serie USB para poner la placa automáticamente en modo de carga UF2 si se cumple la siguiente condición.
 
 - **Cuándo funciona la entrada automática.** Para que PlatformIO entre automáticamente en modo UF2 durante una carga, el sketch que se ejecuta actualmente en la placa debe llamar a `Serial.begin(...)`. Cierra el monitor serie antes de hacer clic en **Upload**.
 - **Cuándo entrar manualmente.** Para la primera carga, o si el sketch en ejecución no cumple estas condiciones, sigue los pasos anteriores con el botón R para entrar manualmente en modo UF2. Cuando aparezca `XIAO035BOOT`, haz clic en **Upload**.
@@ -234,19 +231,18 @@ Cuando haces clic en **Upload**, PlatformIO puede usar el puerto serie USB para 
 
 ### Observar el resultado
 
-Después de que la placa se reinicie, el LED verde debería encenderse durante medio segundo y apagarse durante medio segundo repetidamente. La captura de la terminal siguiente muestra una carga completada mediante USB CDC y TinyUF2.
+Después de que la placa se reinicie, el LED verde debería encenderse durante medio segundo y apagarse durante medio segundo repetidamente. La siguiente captura de la terminal muestra una carga completada mediante USB CDC y TinyUF2.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
-{/* Insert the GIF of the blinking XIAO CH32X035 onboard LED here. */}
 
-## Crear un reloj analógico con la pantalla redonda para XIAO
+## Construir un reloj analógico con Round Display para XIAO
 
-Este ejemplo utiliza XIAO CH32X035 y la pantalla redonda para XIAO para crear un reloj analógico. El reloj lee el reloj de tiempo real de la placa de la pantalla y escribe un archivo en la tarjeta microSD cada vez que se inicia. Tras una escritura correcta, el nombre del archivo aparece en la parte inferior de la esfera.
+Este ejemplo utiliza XIAO CH32X035 y Round Display para XIAO para crear un reloj analógico. El reloj lee el reloj de tiempo real de la placa de la pantalla y escribe un archivo en la tarjeta microSD cada vez que se inicia. Tras una escritura correcta, el nombre del archivo aparece en la parte inferior de la esfera.
 
 ### Conectar el hardware
 
-1. Desconecta el cable USB. Inserta XIAO CH32X035 en el zócalo de la parte posterior de la pantalla redonda para XIAO, con el puerto USB-C orientado hacia la abertura.
+1. Desconecta el cable USB. Inserta XIAO CH32X035 en el zócalo de la parte posterior de la Round Display para XIAO, con el puerto USB-C orientado hacia la abertura.
 2. Inserta una tarjeta microSD formateada en FAT32 y vuelve a conectar el cable USB.
 
 ### Abrir y cargar el proyecto del reloj
@@ -255,15 +251,15 @@ Este ejemplo utiliza XIAO CH32X035 y la pantalla redonda para XIAO para crear un
 
    <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>Descargar el archivo ZIP del proyecto del reloj analógico</a>
 
-2. Haz clic en **Build** y luego en **Upload**. Si la placa no puede entrar automáticamente en modo UF2, sigue los pasos manuales de la sección de parpadeo.
-3. Abre **PlatformIO > Project Tasks > General > Monitor**. Si se te solicita, selecciona el puerto serie USB de la XIAO CH32X035. El monitor funciona a 115200 baudios. Los registros muestran el archivo de inicio y la hora leída del RTC.
+2. Haz clic en **Build** y, después, en **Upload**. Si la placa no puede entrar automáticamente en modo UF2, sigue los pasos manuales de la sección de parpadeo.
+3. Abre **PlatformIO > Project Tasks > General > Monitor**. Si se te solicita, selecciona el puerto serie USB de XIAO CH32X035. El monitor funciona a 115200 baudios. Los registros muestran el archivo de inicio y la hora leída del RTC.
 
    ```text
    +TF:BOOT=PASS,FILE=BOOT001.TXT,RTC=PCF8563
    +FACE:17:15:39,RTC=PCF8563,UPDATE=DOT,MS=2,SEQ=2
    ```
 
-4. Observa el resultado. La aguja de las horas, la aguja de los minutos y el punto exterior de los segundos muestran la hora del RTC. **TF SAVED** significa que el archivo de inicio se escribió correctamente y `BOOT001.TXT` es el nombre del archivo. En el siguiente inicio, el programa utiliza el siguiente número disponible.
+4. Observa el resultado. La aguja de las horas, la aguja de los minutos y el punto exterior de los segundos muestran la hora del RTC. **TF GUARDADA** significa que el archivo de inicio se escribió correctamente y `BOOT001.TXT` es el nombre del archivo. En el siguiente inicio, el programa utiliza el siguiente número disponible.
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-10-round-display-watch.gif" alt="XIAO CH32X035 driving an analog watch on the Round Display" style={{width:640, height:'auto'}}/></div>
 
@@ -271,7 +267,7 @@ Este ejemplo utiliza XIAO CH32X035 y la pantalla redonda para XIAO para crear un
 
 - `face_time()` lee la hora del RTC.
 - `watchface_draw()` dibuja la esfera y puede volver a dibujar solo el área que ha cambiado.
-- `update_boot_record()` escribe un archivo en la tarjeta microSD al iniciar. El proyecto incluye FatFs, una biblioteca de sistema de archivos FAT para sistemas embebidos que permite acceder a los archivos de la tarjeta.
+- `update_boot_record()` escribe un archivo en la tarjeta microSD al iniciar. El proyecto incluye FatFs, una biblioteca de sistema de archivos FAT para sistemas embebidos que proporciona acceso a los archivos de la tarjeta.
 
 <details>
 <summary>src/main.cpp</summary>
@@ -1314,7 +1310,7 @@ Cuando aparezca `XIAO035BOOT` en el administrador de archivos, suelta **R** y vu
 
 ## Recursos
 
-- **[GitHub]** [Plataforma de desarrollo Seeed PlatformIO](https://github.com/Seeed-Studio/platform-seeedboards.git)
+- **[GitHub]** [Plataforma de desarrollo Seeed para PlatformIO](https://github.com/Seeed-Studio/platform-seeedboards.git)
 
 ## Soporte técnico y debate sobre productos
 

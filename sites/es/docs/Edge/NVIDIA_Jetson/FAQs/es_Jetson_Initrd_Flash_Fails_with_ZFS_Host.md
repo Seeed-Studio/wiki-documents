@@ -1,6 +1,6 @@
 ---
 description: Explica por qué falla el flasheo con initrd con mount.nfs access denied cuando el host Ubuntu usa un sistema de archivos raíz ZFS, y cómo solucionarlo en dispositivos Jetson de Seeed.
-title: Fallo de flasheo con initrd en host ZFS (mount.nfs access denied)
+title: Falla el flasheo Initrd de Jetson en un host ZFS (acceso denegado de mount.nfs)
 tags:
   - JetPack
   - Flasheo

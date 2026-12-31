@@ -1,6 +1,6 @@
 ---
 description: このWikiでは、J501キャリアボードの機能を紹介し、JetpackシステムをJ501キャリアボードにフラッシュする方法を説明します。
-title: Jetpack をフラッシュする
+title: reServer Industrial J501（Jetson AGX Orin）入門
 keywords:
   - reServer
   - Jetson
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/reserver_j501_getting_started/
 # reServer J501 入門ガイド
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png" alt="reServer J501 エッジ AI サーバーの製品写真"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -133,7 +133,7 @@ J501キャリアボードは、NVIDIA Jetson AGX Orinモジュールをサポー
 ## ハードウェア概要
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg" alt="ポートとコネクタを示す reServer J501 ハードウェア概要図"/>
 </div>
 
 ## JetPack OS を J501 キャリアボードにフラッシュする
@@ -322,7 +322,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 **ステップ 1.** 強制リカバリーボタンを押し続け、離さないでください。
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" alt="Force Recovery Mode に入るためのリカバリボタン位置のクローズアップ" />
 </div>
 
 **ステップ 2.** 電源ケーブルを接続してキャリアボードの電源を入れます。
@@ -339,7 +339,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 以下の画像は AGX Orin 32GB の例です
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="強制リカバリーモード中に NVIDIA リカバリーデバイスを一覧表示する lsusb のターミナル出力"/>
 </div>
 
 </details>
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ステップ 4 ターミナルで cd mfi_recomputer-orin-j401 コマンドを示すスクリーンショット"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -373,7 +373,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **ステップ 3:** ボード上の HDMI コネクタを使用して J501 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="mfi_recomputer-orin-j401 を入力した後の JetPack 6 設定ファイル"/>
 </div>
 
 :::info

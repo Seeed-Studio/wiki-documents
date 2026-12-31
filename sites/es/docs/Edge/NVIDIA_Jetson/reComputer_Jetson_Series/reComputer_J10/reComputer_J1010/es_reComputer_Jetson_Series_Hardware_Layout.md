@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: El diseño de hardware de la serie reComputer J1010 Jetson muestra las interfaces de la placa portadora, la extracción de la placa principal y las opciones de instalación de cámaras, módulos Wi-Fi M.2 y almacenamiento.
 title: Diseño de Hardware para la Serie reComputer
 keywords:
   - Edge
@@ -108,15 +108,15 @@ Ambas placas portadoras del reComputer tienen dos interfaces CSI. Las interfaces
 
 Selecciona el conector CSI que quieres usar, luego levanta suavemente las ranuras de retención negras en ambos lados.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" alt="Desbloqueo del conector CSI de reComputer antes de insertar el cable plano de la cámara" /></div>
 
 Asegúrate de poner la ranura negra a un lado antes de insertar el cable en la ranura.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" alt="Inserción del cable plano del módulo de cámara en el conector CSI de reComputer" /></div>
 
 Ten cuidado con la dirección del cable. Puedes ver que el lado del pin del cable está mirando hacia la placa portadora, y el lado azul está mirando hacia afuera.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" alt="Bloqueo del conector CSI de reComputer tras insertar el cable plano de la cámara" /></div>
 
 - **Paso 2**. Enciende e inicia el reComputer.
 
@@ -132,7 +132,7 @@ ls /dev/video0
 
 Si la salida se muestra como se indica a continuación, significa que la cámara ha sido detectada exitosamente.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" alt="Módulo de cámara conectado a reComputer mediante cable plano CSI" /></div>
 
 Si no ves el archivo del dispositivo, verifica si tu cinta está orientada correctamente y asegúrate de que tu cámara Raspberry Pi sea versión V2, ya que la versión V1 no es reconocida.
 
@@ -151,7 +151,7 @@ Puedes usar los siguientes comandos en la ventana de línea de comandos para pro
 
 Después de ejecutar este comando, reComputer mostrará la pantalla capturada por la cámara en pantalla completa hasta que presiones `Ctrl+C`.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" alt="Comandos de terminal que seleccionan el sensor_id de cámara 0 o 1 en Jetson Nano B01" /></div>
 
 Si tienes más necesidades de uso de la cámara, puedes consultar el [proyecto CSI-Camera](https://github.com/JetsonHacksNano/CSI-Camera) para explorar y aprender por ti mismo.
 

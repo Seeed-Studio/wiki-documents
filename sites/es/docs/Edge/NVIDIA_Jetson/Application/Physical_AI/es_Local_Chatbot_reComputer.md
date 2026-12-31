@@ -114,10 +114,10 @@ python3 ollama_run.py
 **Ejemplos:**
 
 Uso en terminal  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/terminal_ollama.gif" width="700" alt="Salida de terminal al instalar Ollama durante la configuración de las herramientas de contenedor de Jetson"/>
 
 Integración con Python  
-<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700"/>
+<img src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/local_voice_chatbot/ollama_python.gif" width="700" alt="Fragmento de Python que usa el paquete Ollama para configurar Jetson container tools"/>
 
 ---
 

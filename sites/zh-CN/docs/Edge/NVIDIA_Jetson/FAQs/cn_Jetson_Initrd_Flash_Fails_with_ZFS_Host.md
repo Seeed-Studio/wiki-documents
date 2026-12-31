@@ -1,6 +1,6 @@
 ---
 description: 解释当 Ubuntu 主机使用 ZFS 根文件系统时，为何使用 initrd 刷机会因 mount.nfs access denied 失败，以及如何在 Seeed Jetson 设备上规避该问题。
-title: 在 ZFS 主机上 Initrd 刷机失败（mount.nfs access denied）
+title: ZFS 主机上 Jetson Initrd 刷写失败（mount.nfs 访问被拒绝）
 tags:
   - JetPack
   - 刷机

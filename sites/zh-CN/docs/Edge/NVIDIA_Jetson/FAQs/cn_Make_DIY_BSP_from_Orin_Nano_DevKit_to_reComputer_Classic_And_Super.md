@@ -222,7 +222,7 @@ test -f kernel/dtb/tegra234-p3767-camera-p3768-imx219-quad-seeed.dtbo
   </TabItem>
 </Tabs>
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png" alt="调整后终端检查已下载 BSP 压缩包文件名"/></div>
 
 ## 2. 从 DevKit 备份完整环境
 
@@ -259,7 +259,7 @@ head -5 tools/backup_restore/images/nvpartitionmap.txt
 - `nvme0n1p1.tar.zst`（或后续转换的大 APP）体积为 **GB 级**
 - 存在 `QSPI0.img`（这是 **DevKit** 的 QSPI，后面 Hybrid 不能直接当目标板用）
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png" alt="确认 reComputer BSP 验证通过的终端输出"/></div>
 
 建议立刻打快照：
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 - `mfi_jetson-orin-nano-devkit-nvme/`
 - `mfi_jetson-orin-nano-devkit-nvme.tar.gz`
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png" alt="为 Orin Nano DevKit 相同载板构建生成的 DIY BSP 镜像文件"/></div>
 
 :::danger
 **仅用于再刷 DevKit。禁止刷目标板。**
@@ -499,7 +499,7 @@ cd Linux_for_Tegra
 sudo tar czf mfi_recomputer-orin-j401.tar.gz mfi_recomputer-orin-j401
 ```
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png" alt="用于 reComputer BSP 的已组装 mfi 镜像包文件"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">
@@ -718,11 +718,11 @@ Classic 应重点验证 dual camera 配置（`imx219-dual-seeed`）。
 
 **实机：model / DTB**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png" alt="SKU 0005 BSP 验证输出中的 model.dtb 文件列表"/></div>
 
 **实机：原 DevKit 安装的 CUDA 仍可用**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png" alt="SKU 0005 CUDA 验证结果中的 nvcc --version 输出"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">

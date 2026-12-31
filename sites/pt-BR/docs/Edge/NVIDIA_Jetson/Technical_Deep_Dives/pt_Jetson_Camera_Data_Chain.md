@@ -65,7 +65,7 @@ O dispositivo de teste usado neste artigo é o reComputer Classic J3010 da Seeed
 
 Observe que as especificações do sensor IMX219 podem não corresponder exatamente aos modos realmente expostos pelo driver atual. Os experimentos posteriores são baseados nos resultados de enumeração do dispositivo.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/test_platform.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/test_platform.jpg" alt="Plataforma de teste em dispositivo real da câmera Jetson com módulo IMX219 e conexões ao host"/></div>
 
 Os arquivos experimentais no restante deste artigo são salvos de forma uniforme no diretório `~/jetson-camera-test` no Jetson.
 
@@ -77,7 +77,7 @@ Primeiro, precisamos construir um entendimento básico: **depois que os dados de
 
 Para uma câmera típica MIPI CSI Bayer, os dados precisam passar por vários módulos de hardware.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/camera_data_path.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/camera_data_path.png" alt="Caminho de dados da câmera Jetson do sensor passando por CSI, ISP e aplicativos do host"/></div>
 
 Observe que o diagrama acima mostra a relação lógica; isso não significa que o ISP esteja necessariamente conectado fisicamente após a saída de DMA do VI. A transferência real de dados e o acesso à memória são gerenciados pelo hardware interno do SoC e pelo NVIDIA Camera Framework.
 
@@ -111,7 +111,7 @@ Observe que, no Jetson, imagens RAW Bayer **podem contornar o ISP**: os dados de
 
 ## 3. Sensor: De Onde Vêm os Dados de Imagem?
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/image_sensor.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/image_sensor.png" alt="Sensor de imagem Sony IMX219 convertendo luz em dados de pixel RAW Bayer"/></div>
 
 O ponto de partida da cadeia de dados da Camera é o Image Sensor, cujo papel principal é converter a imagem óptica capturada pela lente em dados de imagem digitais. Tomando o Sony IMX219 como exemplo, o sensor contém internamente principalmente uma matriz de pixels fotossensíveis, circuitos de processamento de sinal analógico, um conversor analógico-digital (ADC) e uma interface de saída de dados MIPI CSI-2.
 
@@ -126,7 +126,7 @@ Quando a luz é projetada na superfície do sensor através da lente, todo o pro
 
 As imagens coloridas que vemos todos os dias geralmente contêm três canais de cor: Vermelho, Verde e Azul. Mas, para um sensor Bayer típico, um único pixel geralmente registra apenas o valor amostrado de uma cor. Por exemplo, o arranjo RGGB é mostrado na figura abaixo.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_rggb.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_rggb.png" alt="Grade do padrão Bayer RGGB mostrando o layout do filtro de cor bruto dos dados do sensor de imagem"/></div>
 
 Portanto, os dados RAW Bayer emitidos pelo sensor não são equivalentes a uma imagem colorida RGB completa. Para obter uma imagem colorida completa, as informações de cor precisam ser reconstruídas por meio de algoritmos como Demosaicing.
 
@@ -169,7 +169,7 @@ sudo apt install v4l-utils -y
 v4l2-ctl --version
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/install_v4l2.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/install_v4l2.png" alt="Comandos de terminal instalando o v4l2-utils e verificando dispositivos de câmera no Jetson"/></div>
 
 Em seguida, execute:
 
@@ -180,7 +180,7 @@ v4l2-ctl --list-devices
 
 Uma CSI Camera registrada corretamente geralmente mostra o dispositivo de vídeo correspondente.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/video_devices.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/video_devices.png" alt="Saída do terminal listando os dispositivos /dev/video da câmera Sony IMX219"/></div>
 
 Aqui você pode ver que o Jetson reconheceu uma câmera IMX219 e criou dois nós de dispositivo de vídeo. Em seguida, vamos ver as informações detalhadas do dispositivo:
 
@@ -332,7 +332,7 @@ Depois que o Sensor gera a imagem, ele precisa enviar os dados para o Jetson por
 
 CSI-2 define o protocolo de transmissão dos dados da câmera, enquanto D-PHY é a implementação comum da camada física. Para uma conexão D-PHY típica, a Câmera transmite informações por meio de trilhas diferenciais de dados e uma trilha de clock. O que o CSI-2 envia não é apenas dado de pixel; ele também inclui informações de pacotes usadas para distinguir quadros, tipos de dados e canais, tais como: Início de Quadro (Frame Start), Fim de Quadro (Frame End), Tipo de Dado (Data Type), Canal Virtual (Virtual Channel), Carga de Pixels (Pixel Payload), etc. O receptor precisa identificar corretamente essas informações para restaurar o fluxo contínuo de dados nos quadros de imagem correspondentes.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/mipi_csi2_dphy.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/mipi_csi2_dphy.png" alt="Diagrama das lanes MIPI CSI-2 e da sinalização D-PHY entre o sensor e o Jetson"/></div>
 
 *Fonte da imagem:* *https://blog.zhaw.ch/high-performance/2017/02/28/mipi-csidsi-interface-for-general-purpose-data-acquisition/*
 
@@ -350,7 +350,7 @@ O reComputer Classic J3010 usa duas Trilhas de Dados, então a taxa de dados de 
 
 Isso significa que, nas condições de captura acima, cada Trilha de Dados precisa carregar em média cerca de **311 Mbps de dados de pixels válidos** por segundo. Mas essa não é a exigência real de taxa da trilha. O cálculo real também precisa considerar a sobrecarga de pacotes CSI-2, o timing do sensor e a margem de largura de banda correspondente.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/csi2_circuit.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/csi2_circuit.png" alt="Diagrama de circuito CSI-2 mostrando a quantidade de lanes, o clock e os caminhos de largura de banda de dados"/></div>
 
 *Fonte da imagem:* *https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf*
 
@@ -364,7 +364,7 @@ Quando o IMX219 envia dados para o Jetson por meio de MIPI CSI-2, os dados entra
 
 Para uma única câmera, o fluxo de dados geralmente é relativamente simples. Mas em cenários onde várias câmeras compartilham um link de dados CSI, o Canal Virtual pode ser usado. O Canal Virtual permite que diferentes fluxos lógicos de dados sejam transmitidos no mesmo link CSI-2. Por exemplo:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/virtual_channel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/virtual_channel.png" alt="Diagrama de canais virtuais NVCSI mapeando fluxos de sensores para canais CSI do Jetson"/></div>
 
 Em um sistema de câmera GMSL2, vários Sensores podem passar por Serializer e Deserializer para enviar dados ao Jetson, e então diferentes fluxos de vídeo são distinguidos por meio de Canal Virtual. Portanto, em depuração com múltiplas câmeras, o mapeamento de Porta CSI, Canal Virtual e Canal VI é muito importante.
 
@@ -438,7 +438,7 @@ seeed@ubuntu:~$
 
 Combinado com o log real, a topologia atual do Media Controller do IMX219 pode ser simplificada no diagrama a seguir.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/media_topology.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/media_topology.png" alt="Saída do terminal do media-ctl -p mostrando a topologia do controlador de mídia da câmera Jetson"/></div>
 
 **Observe que o Media Graph descreve a topologia registrada no kernel; por si só ele não pode provar que dados CSI de alta velocidade estão sendo transmitidos normalmente.**
 
@@ -484,7 +484,7 @@ Para captura de vídeo, as aplicações geralmente não leem diretamente o sinal
 
 O processo de captura simplificado é o seguinte:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_frame_capture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_frame_capture.png" alt="Diagrama do fluxo de captura de quadros V4L2 com buffers enfileirados e desenfileirados"/></div>
 
 Este também é o motivo pelo qual o V4L2 usa mecanismos de Buffer como MMAP.
 
@@ -496,7 +496,7 @@ Primeiro, verifique o formato de imagem atual do IMX219:
 v4l2-ctl -d /dev/video0 --get-fmt-video
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/get_fmt_video.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/get_fmt_video.png" alt="Saída do terminal do v4l2-ctl --get-fmt-video mostrando o formato RAW Bayer"/></div>
 
 Execute um teste de captura RAW de 100 quadros:
 
@@ -524,7 +524,7 @@ Verifique o tamanho do arquivo:
 ls -lh imx219.raw
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/raw_file.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/raw_file.png" alt="Saída de arquivo de imagem Bayer bruta capturada do sensor de câmera Jetson"/></div>
 
 ### 6.3 Por que o RAW10 não ocupa necessariamente apenas 10 bits?
 
@@ -548,7 +548,7 @@ A imagem RAW de quadro único salva posteriormente tinha cerca de 16 MB, consist
 
 Após capturar com sucesso a imagem RAW por meio do V4L2, obtivemos o arquivo `imx219.raw`. Mas os dados RAW Bayer não são uma imagem de cor RGB comum e não podem ser exibidos corretamente por um visualizador de imagens comum. Para convertê-la em uma imagem colorida, primeiro é necessário ler os dados de pixel de acordo com o layout real de memória e, em seguida, recuperar a imagem RGB por meio do algoritmo de **Demosaicing**.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_demosaic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_demosaic.png" alt="Processo de demosaic Bayer que converte pixels raw RGGB em uma imagem colorida"/></div>
 
 *Fonte da imagem:* *https://jetsonhacks.com/2022/01/13/in-depth-cameras/*
 
@@ -616,7 +616,7 @@ print("Output: imx219-gray.png")
 print("Output: imx219-demosaic.png")
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_demosaic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_demosaic.png" alt="Imagem colorida com demosaico da IMX219 salva a partir de dados RAW Bayer capturados"/></div>
 
 :::info
 **A imagem convertida pelo OpenCV não é equivalente à imagem processada pelo NVIDIA ISP.** Devido à falta de processamento completo de balanço de branco, correção de cor, redução de ruído e outros, a imagem final pode ficar mais escura em brilho e com cores imprecisas.
@@ -664,7 +664,7 @@ Este experimento usa o reComputer Classic J3010 + IMX219, conectando-se ao Jetso
 gst-inspect-1.0 nvarguscamerasrc
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/gst_inspect.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/gst_inspect.png" alt="Saída do terminal do gst-inspect-1.0 listando os plugins de câmera Argus"/></div>
 
 Se as informações do plugin forem exibidas normalmente, significa que o GStreamer pode encontrar o plugin.
 
@@ -721,9 +721,9 @@ Após salvar, verifique:
 ls -lh imx219-isp.jpg
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/isp_ls.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/isp_ls.png" alt="Saída do terminal listando os arquivos de dispositivo ISP para captura da câmera Argus"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_isp.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_isp.jpg" alt="Imagem ISP da IMX219 capturada por meio do Argus no Jetson"/></div>
 
 Comparada com a imagem de Demosaic do OpenCV acima, a imagem processada pelo ISP possui otimização mais completa de cor, brilho e ruído. A conclusão aqui é: **V4L2 é usado principalmente para obter a imagem RAW do Sensor, enquanto o Argus pode acionar o NVIDIA ISP para gerar imagens coloridas com processamento de imagem mais completo.**
 
@@ -735,7 +735,7 @@ Comparada com a imagem de Demosaic do OpenCV acima, a imagem processada pelo ISP
 
 Por meio dos experimentos anteriores, usamos duas maneiras diferentes de capturar imagens. Uma é o V4L2 e a outra é o Argus. Ambos podem usar o hardware subjacente de Câmera do Jetson, mas os caminhos de uso e os cenários aplicáveis são diferentes.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_vs_argus.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_vs_argus.png" alt="Diagrama comparativo dos caminhos de dados da câmera V4L2 e Argus no Jetson"/></div>
 
 ### 8.1 Captura RAW com V4L2
 
@@ -830,7 +830,7 @@ Aqui pesquisamos diretamente por propriedades que contenham `imx219` no Device T
 sudo grep -rla 'imx219' /proc/device-tree 2>/dev/null
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/grep_imx219.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/grep_imx219.png" alt="Saída do terminal ao filtrar com grep as entradas imx219 na árvore de dispositivos ativa"/></div>
 
 Leia os parâmetros reais do Sensor Mode:
 
@@ -855,7 +855,7 @@ do
 done
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/sensor_mode.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/sensor_mode.png" alt="Propriedades do modo de sensor da device tree para tamanho e formato de quadro do IMX219"/></div>
 
 ---
 

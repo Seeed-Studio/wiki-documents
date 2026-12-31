@@ -1,5 +1,5 @@
 ---
-description: Jetson Resource
+description: NVIDIA Jetson モジュールと開発者キットは同一のソフトウェアスタックを共有し、エッジ AI 開発向けに JetPack SDK、CUDA-X ライブラリ、Jetson Linux ドライバーを備えています。
 title: Jetson Resource
 keywords:
   - Edge

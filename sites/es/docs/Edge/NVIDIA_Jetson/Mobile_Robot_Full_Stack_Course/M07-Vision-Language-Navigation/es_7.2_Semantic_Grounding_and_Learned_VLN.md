@@ -1,5 +1,5 @@
 ---
-title: "7.2 Comprender LightNav-0"
+title: "Anclaje semántico LightNav-0 en Jetson para VLN aprendida"
 description: "Curso integral de robótica móvil: 7.2 Comprender LightNav-0"
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
-description: A603 Carrier Board
-title: A603 Carrier Board
+description: "A603 Jetson Orin carrier board supports Orin Nano and NX modules, with 1GbE, M.2 SSD, HDMI, USB, and lets you install JetPack OS on NVMe or USB storage."
+title: "Flash JetPack OS to A603 Jetson Orin Carrier Board"
 keywords:
   - Edge
   - Jetson Orin
@@ -20,7 +20,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Flash JetPack OS to A603 Carrier Board
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" alt="A603 Carrier Board product view for JetPack OS flashing" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A603-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5635.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
@@ -48,7 +48,7 @@ A603 Carrier Board is a powerful extension board that supports Jetson Orin™ NX
 Before we can move on to the installation steps, we need to make sure that the board is in force recovery mode.
 :::
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" alt="Force recovery mode button or jumper location on A603 Carrier Board" /></div>
 
 <details>
 
@@ -56,15 +56,15 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 **Step 1.** Connect a USB cable between the micro-USB connector on the board and the Linux host PC
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" alt="A603 force recovery mode step 2: USB connection to host" /></div>
 
 **Step 2.** Connect a jumper wire between pin3 and pin4 of the 14-pin header
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" alt="A603 force recovery mode step 3: recovery button pressed" /></div>
 
 **Step 3.** Connect power adapter to the DC JACK on the board to power on the board
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" alt="A603 force recovery mode step 4: device detected in host terminal" /></div>
 
 **Step 4.** On the Linux host PC, open a Terminal window and enter the command `lsusb`. If the returned content has one of the following outputs according to the Jetson SoM you use, then the board is in force recovery mode.
 
@@ -75,7 +75,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 The below image is for Orin NX 16GB.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A603 force recovery mode step 4: recovery mode status output" /></div>
 
 **Step 5.** Remove the jumper wire.
 
@@ -190,11 +190,11 @@ Here we will install **Jetpack 5.1.1** on the A603 Carrier Board with Jetson Ori
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson flash step 2: terminal command execution" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" alt="A603 Jetson flash step 6: flashing progress output" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R35.3.1_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -216,7 +216,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" alt="A603 Jetson flash step 7: flash completion output" /></div>
 
 **Step 5:** Configure your username, password & hostname so that you do not need to enter the Ubuntu installation wizard after the device finishes booting.
 
@@ -242,7 +242,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson flash step 10: terminal command output" /></div>
 
 </TabItem>
 <TabItem value="JP5.1.1 for Jetson Orin Nano" label="JP5.1.1 for Jetson Orin Nano">
@@ -251,11 +251,11 @@ Here we will use NVIDIA L4T **35.3.1** to install **Jetpack 5.1.1** on the A603 
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson flash step 2: recovery mode verification" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" alt="A603 Jetson flash step 8: flash log output" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R35.3.1_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -277,7 +277,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" alt="A603 Jetson flash step 9: flash progress bar" /></div>
 
 **Step 5:** Configure your username, password & hostname so that you do not need to enter the Ubuntu installation wizard after the device finishes booting
 
@@ -302,7 +302,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="A603 Jetson flash step 10: final flash status" /></div>
 
 </TabItem>
 
@@ -312,11 +312,11 @@ Here we will install **Jetpack 5.1.2** on the A603 Carrier Board with Jetson Ori
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson flash step 2: command line instructions" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" alt="JetPack 5.1.2 flashing files directory listing" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R35.4.1_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites.
 
@@ -357,7 +357,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Jetson flash successful terminal output" /></div>
 
 </TabItem>
 
@@ -427,11 +427,11 @@ Here we will install **Jetpack 6.0** on the A603 Carrier Board with Jetson Orin 
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="A603 Jetson flash step 2: flash script execution" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" alt="JetPack 6.0 flashing files directory listing" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R36.3.0_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** by navigating to the folder containing these files.
 
@@ -479,7 +479,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Jetson flash successful output for JetPack 6.0" /></div>
 
 </TabItem>
 
@@ -561,7 +561,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v4.3/releas
 
 Please note that we need to put the Nvidia driver and the peripheral drivers in the same directory, and then open the terminal in that directory and execute the following code:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" alt="A603 driver files directory layout" /></div>
 
 ```bash
 tar xf Jetson_Linux_r36.4.3_aarch64.tbz2
@@ -813,8 +813,8 @@ sudo devmem2 0x0c303018 w 0xc458
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png"/>
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png" alt="CAN interface send1 command output" />
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png" alt="CAN interface send2 command output" />
 </div>
 
 **Step3.** Load Kernel modules:
@@ -827,7 +827,7 @@ sudo modprobe mttcan
 
 After loading these modules, you should be able to see these logs in `sudo dmesg`:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png" alt="CAN interface status check output" />
 </div>
 
 **Step4.** Bring up can0 interface:
@@ -845,26 +845,26 @@ sudo ip link set can0 up
 Check the interface with `ifconfig`:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png" alt="ifconfig output showing CAN interfaces" />
 </div>
 
 **Step5.** Sending data (require can-utils installed). On the other side, we used a MCU with CAN Expansion board to receive data.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png" alt="CAN hardware interface configuration output" />
 </div>
 
 Run `cansend can0 123#11.22.33.50` on jetson terminal:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png" alt="cansend command sending CAN frame" />
 </div>
 
 **Step6.** Receiving data. On the other side, we used a MCU with CAN Expansion board to send data.
 
 Run `candump can0` on jetson terminal:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png" alt="candump command receiving CAN frames" />
 </div>
 
 

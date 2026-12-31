@@ -1,6 +1,6 @@
 ---
-description: "Placa WCH CH32X035G8U6 QingKe V4C RISC-V (48 MHz, 62 KB de Flash, 20 KB de SRAM) com 18 GPIOs, 10 entradas ADC, 17 canais PWM, USB Type-C nativo, TinyUF2 e LED RGB."
-title: Primeiros passos com o Seeed Studio XIAO CH32X035
+description: "Placa com WCH CH32X035G8U6 QingKe V4C RISC-V (48 MHz, 62 KB de Flash, 20 KB de SRAM), 18 GPIOs, 10 entradas ADC, 17 canais PWM, USB Type-C nativo, TinyUF2 e LED RGB."
+title: Primeiros passos com Seeed Studio XIAO CH32X035
 keywords:
   - XIAO CH32X035
   - CH32X035G8U6
@@ -20,7 +20,7 @@ updatedAt: '2026-12-16'
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Primeiros passos com o Seeed Studio XIAO CH32X035
+# Primeiros passos com Seeed Studio XIAO CH32X035
 
 <div style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
@@ -34,12 +34,12 @@ import TabItem from '@theme/TabItem';
 
 ## Introdução
 
-O Seeed Studio XIAO CH32X035 é uma placa de desenvolvimento RISC-V compacta que traz o microcontrolador WCH CH32X035G8U6 para o clássico formato XIAO. O microcontrolador possui um núcleo QingKe V4C de 32 bits que opera a até 48 MHz, USB nativo de velocidade máxima, um ADC de 12 bits e temporizadores de hardware com saída PWM. A placa também inclui um LED RGB endereçável e um circuito de medição da tensão da bateria para aplicações com sensores, periféricos USB e dispositivos alimentados por bateria com espaço limitado.
+Seeed Studio XIAO CH32X035 é uma placa de desenvolvimento RISC-V compacta que traz o microcontrolador WCH CH32X035G8U6 para o formato clássico XIAO. O microcontrolador possui um núcleo QingKe V4C de 32 bits que opera a até 48 MHz, USB nativo de velocidade máxima, um ADC de 12 bits e temporizadores de hardware com saída PWM. A placa também inclui um LED RGB endereçável e um circuito de medição da tensão da bateria para aplicações com sensores, periféricos USB e alimentação por bateria em espaços reduzidos.
 
-### Recursos
+### Características
 
-- **Formato XIAO compacto.** O layout clássico do XIAO disponibiliza interfaces comuns nas bordas da placa para sensores e placas de expansão.
-- **RISC-V com USB nativo.** O CH32X035G8U6 combina um núcleo RISC-V QingKe V4C com suporte nativo a dispositivos USB de velocidade máxima.
+- **Formato XIAO compacto.** O layout clássico XIAO disponibiliza interfaces comuns nas bordas da placa para sensores e placas de expansão.
+- **RISC-V com USB nativo.** O CH32X035G8U6 combina um núcleo QingKe V4C RISC-V com suporte nativo a dispositivos USB de velocidade máxima.
 - **Periféricos integrados.** Um LED RGB endereçável e um circuito de medição da tensão da bateria permitem a indicação de status e o monitoramento da bateria.
 
 ### Especificações
@@ -48,12 +48,12 @@ O Seeed Studio XIAO CH32X035 é uma placa de desenvolvimento RISC-V compacta que
 
 | Produto | XIAO CH32X035 |
 |---------|-----------|
-| **Processador** | WCH CH32X035G8U6<br/>Núcleo RISC-V QingKe V4C, até 48 MHz |
+| **Processador** | WCH CH32X035G8U6<br/>Núcleo QingKe V4C RISC-V, até 48 MHz |
 | **RAM** | 20 KB de SRAM |
-| **Flash** | 62 KB de memória Flash no chip (46 KB disponíveis para aplicações com o layout padrão do TinyUF2) |
-| **LEDs** | LED verde de usuário x 1<br/>LED RGB endereçável x 1 |
-| **Interfaces** | GPIO x 18<br/>Entradas ADC x 10<br/>PWM x 17<br/>UART x 1 (padrão)<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
-| **Botões** | Botão RESET x 1<br/>Botão BOOT x 1 |
+| **Flash** | 62 KB de Flash no chip (46 KB disponíveis para aplicações com o layout padrão do TinyUF2) |
+| **LEDs** | 1 LED verde de usuário<br/>1 LED RGB endereçável |
+| **Interfaces** | 18 GPIOs<br/>10 entradas ADC<br/>17 PWM<br/>1 UART (padrão)<br/>1 I²C<br/>1 SPI<br/>1 USB Type-C |
+| **Botões** | 1 botão RESET<br/>1 botão BOOT |
 | **Compatibilidade de software** | Arduino IDE, PlatformIO (framework Arduino) |
 
 </div>
@@ -74,7 +74,7 @@ O Seeed Studio XIAO CH32X035 é uma placa de desenvolvimento RISC-V compacta que
 <div class="xiao-pin-map">
   <table>
     <tr><th align="center">Pino XIAO</th><th align="center">Função</th><th align="center">Pino do chip</th><th align="center">Funções alternativas</th><th align="center">Descrição</th><th align="center">Nome no Arduino</th></tr>
-    <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">Alimentação VBUS USB</td><td align="center"></td></tr>
+    <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">Alimentação USB VBUS</td><td align="center"></td></tr>
     <tr><td align="center">GND</td><td align="center">GND</td><td align="center"></td><td align="center"></td><td align="center">Terra da alimentação</td><td align="center"></td></tr>
     <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">Saída de 3,3 V do regulador integrado</td><td align="center"></td></tr>
     <tr><td align="center">D0</td><td align="center">A0</td><td align="center">PA0</td><td align="center">TIM2_CH1</td><td align="center">GPIO, ADC AIN0, PWM</td><td align="center">0</td></tr>
@@ -116,7 +116,7 @@ Você precisará de:
 <br></br>
 
 :::tip
-Use um cabo USB Type-C que suporte transferência de dados.
+Use um cabo USB Type-C compatível com transferência de dados.
 :::
 
 ### Preparação do software
@@ -124,18 +124,18 @@ Use um cabo USB Type-C que suporte transferência de dados.
 A ferramenta de programação recomendada para o XIAO CH32X035 é o Arduino IDE. Portanto, como parte da preparação do software, você precisará concluir a instalação do Arduino.
 
 :::tip
-Se esta for a primeira vez que você usa o Arduino, recomendamos consultar [Primeiros passos com o Arduino](https://wiki.seeedstudio.com/pt-br/Getting_Started_with_Arduino/).
+Se esta for a primeira vez que você usa o Arduino, recomendamos consultar [Primeiros passos com Arduino](https://wiki.seeedstudio.com/pt-br/Getting_Started_with_Arduino/).
 :::
 
-- **Etapa 1.** Baixe e instale a versão estável do Arduino IDE de acordo com seu sistema operacional.
+- **Passo 1.** Baixe e instale a versão estável do Arduino IDE de acordo com seu sistema operacional.
 
 <div class="download_arduino_container" style={{textAlign: 'center'}}>
-    <a class="download_arduino_item" href="https://www.arduino.cc/en/software"><strong><span><font color={'FFFFFF'} size={"4"}>Baixar o Arduino IDE</font></span></strong></a>
+    <a class="download_arduino_item" href="https://www.arduino.cc/en/software"><strong><span><font color={'FFFFFF'} size={"4"}>Baixar Arduino IDE</font></span></strong></a>
 </div>
 
-- **Etapa 2.** Abra o aplicativo Arduino.
+- **Passo 2.** Abra o aplicativo Arduino.
 
-- **Etapa 3.** Adicione o índice do pacote de placas de desenvolvimento WCH.
+- **Passo 3.** Adicione o índice do pacote de placas de desenvolvimento WCH.
 
     Em **File > Preferences > Additional boards manager URLs**, adicione esta URL e clique em **OK**:
 
@@ -145,21 +145,21 @@ Se esta for a primeira vez que você usa o Arduino, recomendamos consultar [Prim
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-01-arduino-board-index.png" alt="WCH development index in Additional Boards Manager URLs" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
-- **Etapa 4.** Instale o núcleo WCH e adicione suporte à placa XIAO.
+- **Passo 4.** Instale o núcleo da WCH e adicione suporte à placa XIAO.
 
     Abra **Tools > Board > Boards Manager...**, pesquise por **CH32** e instale **CH32 MCU EVT Boards** da WCH.
 
 
 :::note
 
-Enquanto a inclusão do suporte à XIAO CH32X035 no núcleo Arduino da WCH está em análise, você pode usar este pacote para adicionar suporte à placa.
+Enquanto o suporte à XIAO CH32X035 está em análise para inclusão no núcleo Arduino da WCH, você pode usar este pacote para adicionar suporte à placa.
 
 Antes de executar o script, instale a versão `1.0.8-dev.4` do pacote **CH32 MCU EVT Boards** da WCH pelo **Boards Manager** no Arduino IDE. Após instalar o núcleo, siga as etapas abaixo para seu sistema operacional.
 
 <Tabs>
 <TabItem value="windows" label="Windows" default>
 
-1. Feche o Arduino IDE. Baixe e extraia o [pacote de suporte Arduino para XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip).
+1. Feche o Arduino IDE. Baixe e extraia o [Pacote de suporte Arduino para XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip).
 2. Abra o PowerShell na pasta que contém `install.ps1` e execute:
 
    ```powershell
@@ -169,7 +169,7 @@ Antes de executar o script, instale a versão `1.0.8-dev.4` do pacote **CH32 MCU
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-Estas etapas exigem um Mac com Apple silicon. Macs com processador Intel não são compatíveis com esta versão do conjunto de ferramentas da WCH.
+Estas etapas exigem um Mac com Apple silicon. Macs com processador Intel não são compatíveis com esta versão da cadeia de ferramentas da WCH.
 
 1. Feche o Arduino IDE.
 2. Abra o Terminal e execute todo o bloco abaixo. Ele baixa o pacote de suporte para `~/Downloads/XIAO-CH32X035`, extrai o pacote e executa o instalador.
@@ -194,13 +194,13 @@ Quando o script terminar, reabra o Arduino IDE e selecione **Seeed Studio XIAO C
 
 Este exemplo faz o LED verde integrado piscar.
 
-### Etapa 1. Abra a demonstração Blink
+### Passo 1. Abra a demonstração Blink
 
-Após adicionar suporte à placa XIAO CH32X035, abra o Arduino IDE e selecione **File > Examples > 01.Basics > Blink** para abrir o exemplo Blink integrado.
+Após adicionar suporte à placa XIAO CH32X035, abra o Arduino IDE e escolha **File > Examples > 01.Basics > Blink** para abrir o exemplo Blink integrado.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
-Selecione **Seeed Studio XIAO CH32X035** e verifique estas configurações no menu **Tools**:
+Selecione **Seeed Studio XIAO CH32X035** e confira estas configurações no menu **Tools**:
 
 - **Flash layout:** `16K Bootloader (app at 0x4000)`
 - **Upload method:** `UF2`
@@ -208,7 +208,7 @@ Selecione **Seeed Studio XIAO CH32X035** e verifique estas configurações no me
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
-### Etapa 2. Entre no modo de envio com R {#upload-with-r-button}
+### Passo 2. Entre no modo de envio com R {#upload-with-r-button}
 
 1. Desconecte o cabo USB-C da placa.
 2. Mantenha **R (RESET)** pressionado enquanto reconecta o cabo de dados USB-C. Solte **R** quando o computador exibir a unidade `XIAO035BOOT`.
@@ -229,14 +229,14 @@ O botão **R** tem duas funções: entrar no modo de envio e reiniciar o sketch 
 
      <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   Não encontrou a unidade? Consulte [O que fazer se eu não encontrar XIAO035BOOT?](#xiao035boot-não-encontrado).
+   Não encontrou a unidade? Consulte [E se eu não conseguir encontrar XIAO035BOOT?](#XIAO035BOOT-não-encontrado).
 
 2. **Reiniciar o sketch atual**
    - Pressione e solte **R** rapidamente para reiniciar o sketch.
 
 :::
 
-### Etapa 3. Verifique se o Blink está em execução
+### Passo 3. Verifique se o Blink está em execução
 
 Após o envio, o LED verde do usuário deve acender por um segundo e apagar por um segundo, repetidamente. O LED está conectado a `PA4` e é ativo em nível baixo.
 
@@ -246,7 +246,7 @@ Após o envio, o LED verde do usuário deve acender por um segundo e apagar por 
 
 Você também pode enviar um sketch manualmente com o TinyUF2 em vez de clicar em Upload no Arduino IDE. Use um arquivo `.uf2` compilado para a XIAO CH32X035 com o layout de memória flash **16K Bootloader (app at 0x4000)**.
 
-1. Siga as instruções em [Entre no modo de envio com R](#envio-com-botão-r) para abrir a unidade `XIAO035BOOT`.
+1. Siga as instruções em [Entre no modo de envio com R](#envio-com-botão-R) para abrir a unidade `XIAO035BOOT`.
 2. Arraste o arquivo `.uf2` para a unidade `XIAO035BOOT`.
 
 Após um envio bem-sucedido, a placa sai do modo de envio e executa o novo sketch. Por exemplo, após enviar o Blink, o LED verde do usuário acende por um segundo e apaga por um segundo, repetidamente.
@@ -377,15 +377,15 @@ void loop()
 
 </details>
 
-**Passo 1.** Extraia o arquivo ZIP e abra `OnboardRGB/OnboardRGB.ino` no Arduino IDE. Mantenha os arquivos incluídos `WS2812_CH32.cpp` e `WS2812_CH32.h` na mesma pasta do sketch.
+**Passo 1.** Extraia o arquivo ZIP e abra `OnboardRGB/OnboardRGB.ino` no Arduino IDE. Mantenha os arquivos `WS2812_CH32.cpp` e `WS2812_CH32.h` incluídos na mesma pasta do sketch.
 
 **Passo 2.** Siga as etapas em <a href="#upload-with-r-button">Entrar no modo de envio com R</a> para enviar o sketch.
 
-O LED verde de usuário integrado e o LED RGB se acendem alternadamente, por um segundo cada. Cada vez que o LED RGB acende, ele passa para a próxima cor: vermelho, verde e depois azul.
+O LED verde de usuário integrado e o LED RGB se acendem alternadamente, por um segundo cada. Cada vez que o LED RGB se acende, ele passa para a próxima cor: vermelho, verde e depois azul.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-08-onboard-rgb-demo.gif" alt="The onboard green user LED and RGB LED taking turns lighting up" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
-## Gerenciamento de bateria e alimentação
+## Bateria e gerenciamento de energia
 
 Este exemplo do Arduino mede a tensão da bateria com o ADC integrado e exibe uma leitura por segundo no Monitor Serial do Arduino IDE.
 
@@ -585,7 +585,7 @@ void loop()
 
 </details>
 
-- **Passo 3.** Desconecte o cabo de dados USB-C. Conecte o terminal positivo da bateria ao VBAT e o terminal negativo ao GND.
+- **Passo 3.** Desconecte o cabo de dados USB-C. Conecte o fio positivo da bateria ao VBAT e o fio negativo ao GND.
 
 - **Passo 4.** Reconecte o cabo de dados USB-C. No Arduino IDE, selecione a porta serial da placa em **Tools > Port**, abra **Tools > Serial Monitor** e selecione **115200 baud**. O sketch imprime uma linha por segundo neste formato.
 
@@ -609,7 +609,7 @@ A porta serial USB CDC selecionada aqui serve apenas para visualizar a saída se
 {/*
 ## Reinicialização por software com o botão R {#arduino-software-reset}
 
-Depois de adicionar o código abaixo, pressione brevemente **R** enquanto a placa estiver ligada para reiniciar o sketch em execução.
+Após adicionar o código abaixo, pressione brevemente **R** enquanto a placa estiver ligada para reiniciar o sketch em execução.
 
 ### Adicione a reinicialização por software ao seu sketch
 
@@ -654,7 +654,7 @@ pinMode(resetButton, INPUT_PULLUP);
 checkResetButton();
 ```
 
-**Se o seu sketch tiver atrasos longos:** Adicione a função auxiliar abaixo antes de `setup()` e substitua chamadas como `delay(500);` por `waitWithReset(500);` para que pressionamentos breves não passem despercebidos.
+**Se o seu sketch tiver atrasos longos:** Adicione a função auxiliar abaixo antes de `setup()` e substitua chamadas como `delay(500);` por `waitWithReset(500);` para que pressionamentos breves não sejam ignorados.
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -736,7 +736,6 @@ void loop() {
 Siga as etapas em [Entrar no modo de envio com R](#envio-com-botão-r). Quando o LED verde estiver piscando lentamente, mantenha o USB conectado e pressione **R** brevemente. Se o LED piscar três vezes rapidamente e depois voltar a piscar lentamente, o sketch foi reiniciado.
 */}
 
-{/* Imagem ou GIF: LED verde piscando lentamente → pressionamento breve de R → três flashes rápidos → LED volta a piscar lentamente. */}
 
 ## Restaurar o bootloader TinyUF2 integrado {#restore-tinyuf2}
 
@@ -748,7 +747,7 @@ Se ocorrer alguma das situações a seguir, tente restaurar o bootloader TinyUF2
 - O bootloader TinyUF2 foi sobrescrito.
 
 :::caution
-A recuperação pode sobrescrever o aplicativo atual. Faça uma cópia de segurança e desconecte a bateria, a alimentação externa e outras placas WCH.
+A recuperação pode sobrescrever o aplicativo atual. Faça um backup e desconecte a bateria, a alimentação externa e outras placas WCH.
 :::
 
 ### Etapa 1. Grave o bootloader
@@ -771,12 +770,12 @@ A recuperação pode sobrescrever o aplicativo atual. Faça uma cópia de segura
 
    <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="Confirm the current driver is WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
-Se USB Module desaparecer, entre novamente no modo USB ISP usando B.
+Se USB Module desaparecer, entre novamente no modo USB ISP com B.
 
 </details>
 
 3. Clique duas vezes em `flash.bat` e aprove a solicitação de administrador.
-4. Quando solicitado, mantenha **B (BOOT)** pressionado enquanto reconecta o USB-C. Solte B após um ou dois segundos. Se o USB ISP já tiver sido detectado, a gravação começará automaticamente.
+4. Quando solicitado, mantenha **B (BOOT)** pressionado enquanto reconecta o USB-C. Solte B após um a dois segundos. Se o USB ISP já for detectado, a gravação começará automaticamente.
 
 </TabItem>
 <TabItem value="macos" label="macOS">
@@ -792,12 +791,14 @@ mkdir -p "$dir" &&
   bash "$dir/xiao-ch32x035-bootloader-kit-1.0.2/flash.sh"
 ```
 
-Quando solicitado, mantenha **B (BOOT)** pressionado enquanto reconecta o USB-C. Solte B após um ou dois segundos.
+Quando solicitado, mantenha **B (BOOT)** pressionado enquanto reconecta o USB-C. Solte B após um a dois segundos.
 
 </TabItem>
 </Tabs>
 
-Quando `Bootloader flashed successfully.` aparecer, prossiga para a etapa 2.
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-flashed-successfully.png" alt="Terminal log showing the bootloader flash verification and success message" style={{width:1000, maxWidth:'100%', aspectRatio:'1680 / 480', objectFit:'cover', objectPosition:'bottom'}}/></div>
+
+Quando `Bootloader flashed successfully.` aparecer, prossiga para a Etapa 2.
 
 ### Etapa 2. Envie o UF2 do Blink
 
@@ -821,13 +822,17 @@ Se `XIAO035BOOT` não aparecer no gerenciador de arquivos, verifique se o cabo U
 - **📄[Esquemático]** [Esquemático do XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH_261202.pdf)
 - **🗃️[Arquivos de projeto da PCB]**
   - [Projeto KiCad do XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
+- **🗃️[Bibliotecas de projeto da PCB]**
+  - [Footprints KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [Símbolos esquemáticos KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **🗃️[Modelo 3D]** [Modelo 3D do XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_3D.zip)
 
-<!-- - **[GitHub]** [SDK e exemplos de referência do WCH CH32X035](https://github.com/openwch/ch32x035)
+<!-- - **[GitHub]** [SDK WCH CH32X035 e exemplos de referência](https://github.com/openwch/ch32x035)
 - **[GitHub]** [Núcleo Arduino da WCH](https://github.com/openwch/arduino_core_ch32) -->
 
 ## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/develop_recomputer_jetson_using_clawdbot/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" alt="Clawdbot ChatOps interface for reComputer Jetson development" />
 </div>
 
 ## Prerequisites
@@ -49,12 +49,12 @@ url: https://wiki.seeedstudio.com/develop_recomputer_jetson_using_clawdbot/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="reComputer Super J3010 Jetson device shown for prerequisites" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="USB camera module used as input device for reComputer Jetson" />
             </div>
         </td>
     </tr>
@@ -101,7 +101,7 @@ If everything is configured correctly, the agent starts automatically. Then open
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" alt="Clawdbot Web UI for getting started with reComputer Jetson" />
 </div>
 
 Now you can open WhatsApp on your phone and control the reComputer Jetson by sending messages to yourself.

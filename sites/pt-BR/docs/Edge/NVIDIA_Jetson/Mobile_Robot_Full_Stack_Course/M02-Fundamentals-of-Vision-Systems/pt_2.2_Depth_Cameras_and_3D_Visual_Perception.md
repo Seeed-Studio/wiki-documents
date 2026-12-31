@@ -1,5 +1,5 @@
 ---
-title: "2.2 Câmeras de profundidade e percepção visual 3D"
+title: "Fundamentos de câmeras de profundidade e percepção visual 3D no Jetson"
 description: "Curso completo de robótica móvel: 2.2 Câmeras de profundidade e percepção visual 3D"
 keywords:
   - reComputer

@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/cn/ai_roboticsyolov26_dual_camera_system/
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" />
+     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" alt="Jetson 上双 GMSL 摄像头的 YOLOv26 检测输出" />
 </div>
 
 在本 wiki 中，我们将在 **reComputer Robotics J5011** 上部署使用 **TensorRT** 优化的 **YOLOv26** 模型，实现实时多任务视觉分析。系统采用 GMSL（Gigabit Multimedia Serial Link）摄像头进行高带宽、低延迟的视频传输，非常适合在复杂环境下的工业应用。我们将同时运行三个 YOLOv26 模型变体：目标检测、姿态估计和实例分割，全部通过 TensorRT 加速，以充分发挥 Jetson Orin 强大 GPU 的吞吐能力。
@@ -55,7 +55,7 @@ url: https://wiki.seeedstudio.com/cn/ai_roboticsyolov26_dual_camera_system/
 
 <div align="center">
     <img width={600}
-    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Jetson 双 GMSL 摄像头图像处理系统的硬件概览" />
 </div>
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Robotics-J5011-with-GMSL-extension-board-p-6681.html" target="_blank">
@@ -79,7 +79,7 @@ url: https://wiki.seeedstudio.com/cn/ai_roboticsyolov26_dual_camera_system/
 
 我们将同时运行三个模型变体：
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png" alt="用于双 GMSL 摄像头处理的 YOLOv26 模型架构概览"/></div>
 
 1.  **目标检测（`yolov26n`）**：
     -   **任务**：边界框检测与分类。
@@ -126,7 +126,7 @@ v4l2-ctl -d /dev/video1 --list-formats-ext
 
 该命令会显示摄像头在不同分辨率下的最大帧率。以 SG3S-ISX031C-GMSL2F 摄像头为例，输出如下所示：
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png" alt="YOLOv26 双 GMSL 系统的 Jetson 部署设置步骤"/></div>
 
 :::note
 <mark>在 1920x1536 分辨率下的 30fps 限制是摄像头硬件本身的限制，而不是 AGX Orin 的性能上限。</mark> AGX Orin 在更低分辨率或更轻量模型下可以处理更高的帧率。如果你使用的是其他型号摄像头，请参考其数据手册中在目标分辨率下的最大帧率。
@@ -139,7 +139,7 @@ cd /home/seeed
 git clone https://github.com/bleaaach/yolov26_jetson.git
 cd yolov26_jetson
 ```
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png" alt="Jetson 上 YOLOv26 双路 GMSL 系统的安装与设置工作流"/></div>
 
 **详细安装步骤**
 

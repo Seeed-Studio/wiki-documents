@@ -1,6 +1,6 @@
 ---
 description: Falha intermitente de cold boot do Weston com EGL_NOT_INITIALIZED em Seeed Jetson (confirmado em reComputer Super J401 com R36.4.4). Descreve os sintomas de dupla placa DRM com ordem variável, uma recomendação de uso do GNOME e links para acompanhamento.
-title: Cold Boot do Weston Falha com EGL_NOT_INITIALIZED
+title: Corrigir EGL_NOT_INITIALIZED do Weston na inicialização a frio do Jetson
 tags:
   - JetPack
   - Tela

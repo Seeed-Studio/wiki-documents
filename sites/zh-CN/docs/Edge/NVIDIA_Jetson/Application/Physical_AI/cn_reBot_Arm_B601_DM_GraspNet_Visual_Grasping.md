@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_graspnet_visual_grasping/
 本指南 1.0 版本聚焦于可靠的单 Jetson 部署和日常操作流程。默认配置使用 **Orbbec Gemini 2** 作为 RGB-D 相机，使用 **YOLO11n-seg TensorRT** 进行目标筛选，并使用 **GraspNet** 生成通用的六自由度抓取姿态。
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" alt="reBot Arm B601-DM GraspNet 视觉抓取装置正面视图" />
 </div>
 
 <div class="table-center">
@@ -40,7 +40,7 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_graspnet_visual_grasping/
   <tr>
     <td>
       <div style={{ textAlign: 'center' }}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} />
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} alt="用于 GraspNet 视觉抓取的 reBot Arm B601-DM 与 Jetson Thor 套装" />
       </div>
     </td>
   </tr>
@@ -391,7 +391,7 @@ http://<jetson_ip>:8090
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" alt="面向 reBot Arm B601-DM 的基于浏览器的 GraspNet Web 演示界面" />
 </div>
 
 使用预览模式确认相机视频流、YOLO 检测、目标过滤和抓取点生成。在 Web UI 中点击推理或刷新控件以更新 GraspNet 预览。

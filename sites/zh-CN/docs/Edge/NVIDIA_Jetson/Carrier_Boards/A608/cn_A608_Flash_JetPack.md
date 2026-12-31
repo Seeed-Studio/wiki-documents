@@ -1,6 +1,6 @@
 ---
 description: 本文提供了一个详细指南，介绍如何将 JetPack 操作系统烧录到支持 NVIDIA Jetson Orin NX/Nano 模组的 A608 载板上。内容涵盖从前置准备和进入强制恢复模式，到下载系统镜像和驱动程序，最后将操作系统烧录到 NVMe SSD、USB 闪存盘或 SD 卡的完整流程，确保用户能够顺利完成系统安装与启动。
-title: A608 载板
+title: 为 A608 Jetson 载板刷写 JetPack 系统
 keywords:
   - Edge
   - reComputer
@@ -19,7 +19,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # 将 JetPack OS 烧录到 A608 载板（支持 NVIDIA Jetson Orin NX/Nano）
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" alt="用于在 Jetson Orin NX/Nano 上刷写 JetPack OS 的 A608 载板概览" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-A608-Carrier-Board-for-Orin-NX-Orin-Nano-Series-p-5853.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
@@ -75,7 +75,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 **步骤 3.** 使用 GH1.25MM 锁扣端子线短接 Recovery 处的 pin1 和 pin2，使其进入恢复模式。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" alt="将 A608 载板置于强制恢复模式的硬件连接示意图" /></div>
 
 **步骤 4.** 给设备上电。
 
@@ -88,7 +88,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 下图为 Orin NX 8GB 的示例
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" alt="终端 lsusb 输出，确认 A608 载板处于 Force Recovery Mode" /></div>
 
 **步骤 6.** 移除短接线
 
@@ -102,13 +102,13 @@ import TabItem from '@theme/TabItem';
 
 **步骤 1.** 在主机电脑上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需驱动如下所示：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" alt="A608 Force Recovery Mode 工作流的 NVIDIA 驱动安装界面" /></div>
 
 **步骤 2.** [下载](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZ5nv2iWBQlIvPq7_aTQiucBp_HUwDmFNgkBMR04SI_teg?e=wseTuy)外设驱动，并将所有驱动放在同一文件夹中。
 
 现在你会在同一文件夹中看到三个压缩文件：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" alt="A608 载板强制恢复模式的驱动选择列表" /></div>
 
 **步骤 3.** 准备系统镜像。
 
@@ -153,7 +153,7 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 如果烧录过程成功，你会看到如下输出。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" alt="A608 载板强制恢复模式的刷写命令终端输出" /></div>
 
 烧录完成后，再次给 Jetson 设备上电并登录系统。
 </TabItem>
@@ -162,13 +162,13 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 这里我们将使用 NVIDIA L4T 35.4.1 在搭载 Jetson Orin NX 模组的 A608 载板上安装 Jetpack 5.1.2。
 
 **步骤 1.** 在主机电脑上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3541) NVIDIA 驱动程序。所需驱动如下所示：
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="步骤 5.1.2 P1 A608 强制恢复模式的硬件连接" /></div>
 
 **步骤 2.** [下载](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZcvwwGTgLBBq_M_pAa2tmEB-pZmFQraF9v9JcdiqcRbLA?e=Px98MO)外设驱动，并将所有驱动放在同一文件夹中。
 
 现在你会在同一文件夹中看到三个压缩文件：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" alt="步骤 5.1.2 P2 A608 强制恢复模式的硬件连接" /></div>
 
 **步骤 3.** 准备系统镜像。
 
@@ -212,7 +212,7 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 如果烧录过程成功，你会看到如下输出。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="步骤 5.1.2 P3 A608 强制恢复模式的硬件连接" /></div>
 
 烧录完成后，再次给 Jetson 设备上电并登录系统。
 
@@ -223,13 +223,13 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 这里我们将使用 NVIDIA L4T 36.3 在搭载 Jetson Orin NX 模组的 A608 载板上安装 Jetpack 6.0。
 
 **步骤 1.** 在主机电脑上[下载](https://developer.nvidia.com/embedded/jetson-linux-r363) NVIDIA 驱动程序。所需驱动如下所示：
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="步骤 5.1.2 P1 A608 载板恢复模式设置界面" /></div>
 
 **步骤 2.** [下载](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZdUUKln2yBKhPS8yegaLzMBWZm2MtIaFnHbFYkwazArzA?e=blzKtI)外设驱动，并将所有驱动放在同一文件夹中。
 
 现在你会在同一文件夹中看到三个压缩文件：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" alt="A608 载板的 JetPack 6.0 恢复模式配置界面" /></div>
 
 **步骤 3.** 准备系统镜像。
 
@@ -257,7 +257,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果烧录过程成功，你会看到如下输出。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="步骤 5.1.2 P3 A608 载板恢复模式设置界面" /></div>
 
 烧录完成后，再次给 Jetson 设备上电并登录系统。
 
@@ -268,13 +268,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 在这里，我们将使用 NVIDIA L4T 36.4 在搭载 Jetson Orin NX 模组的 A608 载板上安装 Jetpack 6.1。
 
 **步骤 1.** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3640) NVIDIA 驱动程序。所需驱动程序如下所示：
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="步骤 5.1.2 P1 A608 载板恢复模式设置界面" /></div>
 
 **步骤 2.** [下载](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EVrGntfS1wxHhrgnwGeHQmQBtQ0gvHj4udkREIDIACvFDw?e=5B07Za)外设驱动，并将所有驱动放在同一个文件夹中。
 
 现在你会在同一个文件夹中看到三个压缩文件：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" alt="A608 JetPack 6.1 强制恢复模式刷写界面" /></div>
 
 **步骤 3.** 准备系统镜像。
 
@@ -301,7 +301,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果烧录过程成功，你将看到如下输出。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="步骤 5.1.2 P3 A608 载板恢复模式设置界面" /></div>
 
 烧录完成后，再次给 Jetson 设备上电并登录系统。
 
@@ -312,13 +312,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 在这里，我们将使用 NVIDIA L4T 36.4.3 在搭载 Jetson Orin NX 模组的 A608 载板上安装 Jetpack 6.2。
 
 **步骤 1.** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3643) NVIDIA 驱动程序。所需驱动程序如下所示：
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" alt="A608 的 JetPack 6.2 强制恢复模式配置界面" /></div>
 
 **步骤 2.** [下载](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EYGdRLSx_oxDjagkG2J6GTYBB9TDLvTKagnRfQcbz6gplA?e=sswKna)外设驱动，并将所有驱动放在同一个文件夹中。
 
 现在你会在同一个文件夹中看到三个压缩文件：
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" alt="A608 载板强制恢复模式的 JP6.2 文件列表" /></div>
 
 **步骤 3.** 准备系统镜像。
 
@@ -343,7 +343,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果烧录过程成功，你将看到如下输出。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="步骤 5.1.2 P3 A608 载板恢复模式设置界面" /></div>
 
 烧录完成后，再次给 Jetson 设备上电并登录系统。
 

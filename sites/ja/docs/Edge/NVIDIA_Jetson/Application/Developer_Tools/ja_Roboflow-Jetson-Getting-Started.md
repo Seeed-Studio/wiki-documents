@@ -1,6 +1,6 @@
 ---
-description: NVIDIA Jetson デバイスでの Roboflow の使用開始
-title: Roboflow の使用開始
+description: NVIDIA Jetson 上の Roboflow Inference は学習済み AI モデルをデプロイし、Jetson エッジ AI デバイスでライブウェブカメラ推論を実行します。
+title: NVIDIA Jetson での Roboflow Inference 入門
 tags:
   - データラベリング
   - AIモデルのトレーニング
@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/ja/Roboflow-Jetson-Getting-Started/
 そして CLIP や SAM などの基盤モデル。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/9.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Roboflow Inference 用の NVIDIA Jetson ハードウェアセットアップ"/></div>
 
 ## 前提条件
 
@@ -72,7 +72,7 @@ Roboflow は、誰もが最速でコンピュータビジョンの展開を開�
 - **ステップ 2:** ここでモデル名は「model_name/version」の形式に従います。この場合は **people-detection-general/7** です。推論を開始する際に、このウィキの後半でこのモデル名を使用します。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/1.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="利用可能なコンピュータビジョンモデルを表示する Roboflow Universe ページ"/></div>
 
 ## Roboflow API キーの取得
 
@@ -83,7 +83,7 @@ Roboflow 推論サーバーが動作するために、Roboflow API キーを取�
 - **ステップ 2:** アカウントにサインインし、`Projects > Workspaces > <your_workspace_name> > Roboflow API` に移動し、「Private API Key」セクションの横にある **Copy** をクリックします
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/2.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="API キー生成設定を表示する Roboflow ダッシュボード"/></div>
 
 このプライベートキーは後で必要になるため、保管しておいてください。
 
@@ -168,7 +168,7 @@ inference.Stream(
 最終的に、以下のような結果が表示されます
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/11.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="pip コマンドで Roboflow パッケージをインストールするターミナル"/></div>
 
 ---
 
@@ -190,7 +190,7 @@ sudo docker run --network=host --runtime=nvidia roboflow/roboflow-inference-serv
 以下の出力が表示されれば、推論サーバーが正常に開始されています
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/3.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Roboflow Inference 用の Jetson サーバー構成"/></div>
 
 #### クライアントセットアップ - Jetson/ PC
 
@@ -247,7 +247,7 @@ sudo docker ps
 ```
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/5.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Jetson で Roboflow サーバーをセットアップするターミナルコマンド"/></div>
 
 - **ステップ 4:** 先ほど構築した Docker イメージを基に Docker コンテナを開始する
 
@@ -258,7 +258,7 @@ docker run --privileged --net=host --runtime=nvidia roboflow/roboflow-inference-
 以下の出力が表示されれば、推論サーバーが正常に開始されています
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/6.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="推論エンドポイント付きで Jetson 上で動作する Roboflow サーバー"/></div>
 
 #### クライアント設定 - Jetson/ PC
 

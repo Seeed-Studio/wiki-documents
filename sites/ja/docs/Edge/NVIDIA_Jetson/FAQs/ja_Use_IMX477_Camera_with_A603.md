@@ -1,5 +1,5 @@
 ---
-description: A603 Jetson キャリアボードで IMX477 カメラを使用する
+description: ドライバーパッケージをダウンロードして JetPack を再書き込みすることで、A603 Jetson キャリアボードで IMX477 12.3MP カメラを使用し、カメラ入力を有効にできます。
 title: A603 Jetson キャリアボードで IMX477 カメラを使用する
 keywords:
   - reComputer
@@ -37,7 +37,7 @@ IMX477 カメラを使用する必要がある場合は、[このドライバー
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="Jetpack 6.0 上で A603 Jetson キャリアボードに接続された IMX477 カメラモジュール" /></div>
 
 
 ## Jetpack 6.2

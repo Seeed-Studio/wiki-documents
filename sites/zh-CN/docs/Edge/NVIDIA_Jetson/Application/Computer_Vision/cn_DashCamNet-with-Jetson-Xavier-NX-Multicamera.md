@@ -1,5 +1,5 @@
 ---
-description: 使用 Jetson Xavier NX 多摄像头的 DashCamNet
+description: Jetson Xavier NX 多相机上的 DashCamNet 和 PeopleNet 使用 NVIDIA NGC 预训练模型，从多路相机画面中检测车辆、车牌和行人。
 title: 使用 Jetson Xavier NX 多摄像头的 DashCamNet
 keywords:
   - Edge

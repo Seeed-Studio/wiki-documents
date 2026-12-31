@@ -1,6 +1,6 @@
 ---
 description: Deploy Whisper on NVIDIA Jetson Orin for Real time Speech to Text
-title: Speech2Text with Whisper
+title: "Deploy Whisper on NVIDIA Jetson Orin for Real-Time Speech-to-Text"
 keywords:
   - Edge
   - reComputer
@@ -25,7 +25,7 @@ Real-time speech-to-text (STT) systems play a vital role in modern applications,
 
 [Whisper](https://github.com/openai/whisper), an advanced STT system leveraging deep learning, excels in accuracy and efficiency. [Riva](https://github.com/nvidia-riva) is a comprehensive, multimodal conversational AI framework developed by NVIDIA.By deploying Whisper or Riva on the Jetson Orin, developers can harness its powerful GPU and CPU cores, along with hardware acceleration technologies like Tensor Cores, to achieve real-time STT with low latency.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" alt="Real-time Whisper transcription interface with live speech-to-text output" /></div>
 
 In this wiki we introduce you [Real Time Whisper on Jetson](https://github.com/LJ-Hao/Deploy-Whisper-on-NVIDIA-Jetson-Orin-for-Real-time-Speech-to-Text.git), this integration enables speech processing directly on the device, eliminating the need for constant network connectivity and enhancing privacy and security. Additionally, we will compare the inference speed of Whisper and Riva when deployed on the same Jetson Orin device. Ultimately, deploying Whisper on the Jetson Orin empowers developers to build robust, efficient STT applications that deliver high accuracy and low latency in various domains, from smart homes to industrial automation.
 
@@ -40,8 +40,8 @@ In this wiki we introduce you [Real Time Whisper on Jetson](https://github.com/L
       <th>reSpeaker (Or other USB interface microphones)</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}} alt="reComputer Industrial J3011 Orin Nano 8GB module with ports and connector layout" /></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}} alt="ReSpeaker Mic Array v2.0 circular microphone array board with USB connector" /></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

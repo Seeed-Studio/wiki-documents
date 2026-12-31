@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 reServer Industrial is designed as an edge AI NVR with **4 PoE PSE Ethernet ports (LAN1–LAN4)** and **1 uplink port (LAN0)**. You can power and connect **network IP cameras** (RTSP/ONVIF) and **industrial PoE cameras** directly over a single Ethernet cable — no separate power adapter required.
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="reServer Industrial with a PoE camera connected for video surveillance" /></div>
 
 :::info
 For a full overview of all Ethernet ports and PoE specifications, see [reServer Industrial Hardware Interface Usage — Gigabit Ethernet Connectors](https://wiki.seeedstudio.com/reserver_industrial_hardware_interface_usage/#gigabit-ethernet-connectors).

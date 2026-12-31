@@ -39,7 +39,7 @@ En este wiki, lograremos las siguientes tareas usando el [reComputer J4012 - Edg
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Hardware reComputer J4012 necesario para el despliegue de DeepSeek MLC" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -119,7 +119,7 @@ Antes de copiar los comandos de instalación, podemos modificar los parámetros 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" alt="Comando de despliegue de DeepSeek en reComputer Jetson usando MLC" />
 </div>
 
 Abre la ventana de terminal en el dispositivo Jetson, pega el comando de instalación que acabamos de copiar en el terminal, y presiona la tecla `Enter` en el teclado para ejecutar el comando.
@@ -127,7 +127,7 @@ Cuando veamos el siguiente contenido en la ventana del terminal, significa que e
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" alt="Salida del terminal que confirma la instalación correcta de DeepSeek" />
 </div>
 
 En este punto, podemos abrir una nueva ventana de terminal e ingresar el siguiente comando para probar si el modelo puede realizar inferencia correctamente.
@@ -152,7 +152,7 @@ curl http://0.0.0.0:9000/v1/chat/completions \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" alt="Respuesta de chat de DeepSeek generada en reComputer Jetson" />
 </div>
 
 ### Instalar Open WebUI
@@ -170,7 +170,7 @@ Después de que el instalador termine de ejecutarse, puedes ingresar `http://<ip
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" alt="Comando de instalación de Open WebUI para el despliegue de DeepSeek" />
 </div>
 
 Luego, necesitamos configurar el motor de inferencia del modelo grande para OpenWebUI.
@@ -183,14 +183,14 @@ Por ejemplo, si la dirección IP de mi dispositivo Jetson es `192.168.49.241`, m
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" alt="Ajustes de configuración del modelo de Open WebUI para DeepSeek" />
 </div>
 
 Después de guardar la configuración, podemos crear una nueva ventana de chat para experimentar la velocidad de inferencia extremadamente rápida del modelo local DeepSeek!
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" alt="Interfaz de chat de Open WebUI con la respuesta de DeepSeek" />
 </div>
 
 ### Probar Velocidad de Inferencia
@@ -247,7 +247,7 @@ print(f"Tokens per second: {tokens_per_second:.2f} tokens/second")
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" alt="Salida de la prueba de rendimiento de velocidad de inferencia de DeepSeek en Jetson" />
 </div>
 
 Los resultados del cálculo muestran que la velocidad de inferencia del modelo deepseek1.5B compilado con MLC desplegado en el dispositivo Jetson Orin NX es de aproximadamente **60 tokens/s**.

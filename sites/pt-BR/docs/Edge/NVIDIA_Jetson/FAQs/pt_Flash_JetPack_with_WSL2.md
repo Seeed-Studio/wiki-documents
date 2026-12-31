@@ -1,6 +1,6 @@
 ---
 description: Este tutorial mostra como gravar o JetPack no Windows usando o WSL2.
-title: Gravar JetPack com WSL2
+title: Gravar o JetPack no Jetson usando WSL2 no Windows
 tags:
   - JetPack
   - WSL2
@@ -66,7 +66,7 @@ Para requisitos de versão específicos, consulte a [documentação do NVIDIA SD
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" alt="Lista de distribuições WSL com a opção de host JetPack" />
 </div>
 
 Instale distribuições pela Microsoft Store ou use a linha de comando:
@@ -136,7 +136,7 @@ zcat /proc/config.gz | grep RNDIS
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" alt="Saída do terminal verificando o suporte a RNDIS do kernel personalizado" />
 </div>
 
 ## Gravar o JetPack
@@ -188,7 +188,7 @@ Seu dispositivo entrará no modo de recuperação forçada.
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="Saída do terminal da etapa 3 de verificação da soma de verificação SHA256" />
 </div>
 
 :::note
@@ -213,7 +213,7 @@ Você deverá ver seu dispositivo listado como **APX**, indicando que está em m
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" alt="Saída de usbipd list mostrando os dispositivos USB conectados" />
 </div>
 
 **Vincule o dispositivo** (no PowerShell):
@@ -230,7 +230,7 @@ Use `usbipd list` novamente para verificar se o STATE mudou para **Shared(forced
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" alt="Saída de usbipd list com dispositivos USB do Windows compartilhados" />
 </div>
 
 **Anexar ao WSL** (no PowerShell):
@@ -250,7 +250,7 @@ WSL Attached
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" alt="Comando usbipd attach direcionado ao dispositivo APX" />
 </div>
 
 :::tip
@@ -275,7 +275,7 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" alt="Saída de usbipd mostrando o dispositivo de rede RNDIS anexado" />
 </div>
 
 O dispositivo foi conectado ao WSL com sucesso.
@@ -355,7 +355,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" alt="Saída de terminal da gravação enviando o blob ao dispositivo" />
 </div>
 
 :::tip
@@ -366,7 +366,7 @@ Quando o processo de gravação for concluído com sucesso, você verá uma saí
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" alt="Saída do terminal mostrando a gravação bem-sucedida do JetPack" />
 </div>
 
 Após a conclusão da gravação, você pode desconectar o dispositivo USB do WSL:
@@ -377,7 +377,7 @@ usbipd detach -b 1-1
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" alt="Saída do comando usbipd detach após a gravação" />
 </div>
 
 ## Solução de Problemas

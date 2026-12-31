@@ -1,5 +1,5 @@
 ---
-title: "6.4 Colaboración multirrobot y navegación en formación"
+title: "Colaboración multirrobot y navegación en formación en Jetson"
 description: "Curso integral de robótica móvil: 6.4 Colaboración multirrobot y navegación en formación"
 keywords:
   - reComputer

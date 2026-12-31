@@ -1,5 +1,5 @@
 ---
-description: Actualizar Jetson Linux Over-the-Air usando Allxon
+description: Las actualizaciones inalámbricas de Jetson Linux con Allxon permiten implementar paquetes de carga OTA en dispositivos NVIDIA Jetson sin alojar su propio servidor de actualizaciones.
 title: Actualización OTA de NVIDIA Jetson usando Allxon
 keywords:
   - Sorftware Allxon

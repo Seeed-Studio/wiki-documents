@@ -1,6 +1,6 @@
 ---
 description: このwikiでは、reComputer Industrial J4012でLlavaを使用して倉庫を監視し、RS485経由で警告灯の色を制御して倉庫の安全を確保する方法のチュートリアルを提供します。
-title: Llavaを使用して倉庫を守る
+title: 倉庫の安全監視のために reComputer J4012 で LLaVa を使用する
 keywords:
   - Multimodal
   - LLava
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/vlm/
 
 <div align="center">
     <img width={800}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" alt="Llava 倉庫ガードをデプロイするための前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

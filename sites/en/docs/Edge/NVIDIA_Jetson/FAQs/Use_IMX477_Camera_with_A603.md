@@ -1,5 +1,5 @@
 ---
-description: use IMX477 camera with A603 Jetson carrier board
+description: "Use the IMX477 12.3MP camera with the A603 Jetson carrier board by downloading the driver package and reflashing JetPack to enable camera input."
 title: Use IMX477 Camera with A603 Jetson Carrier Board
 keywords:
   - reComputer
@@ -37,7 +37,7 @@ After the system flashing is completed, connect the CSI camera and use the follo
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="IMX477 camera module connected to A603 Jetson carrier board on Jetpack 6.0" /></div>
 
 
 ## Jetpack 6.2

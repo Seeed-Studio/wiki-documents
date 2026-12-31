@@ -1,6 +1,6 @@
 ---
-title: "M9 ロボットアーム"
-description: "移動ロボットのフルスタックコース：M9 ロボットアーム"
+title: "M09 ロボットアーム：Jetson モバイルマニピュレーション向けフルスタックコース"
+description: "Jetson ロボットアームモジュールは、M09 におけるサーボ駆動の把持、バナナのピックアップ、モバイルマニピュレーション作業向けの GitHub コードと設定を提供します。"
 keywords:
   - reComputer
   - Jetson

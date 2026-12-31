@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/rtl8822ce_wireless_module_for_jetson/
 ---
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png" alt="RTL8822CE wireless NIC module for Jetson carrier boards" />
 </div>
 
 
@@ -108,7 +108,7 @@ Step1. Prepare all materials that will be used.
 Step 2. Insert the wireless module into the M.2 Key E port.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg" alt="RTL8822CE wireless module connected to Jetson hardware" />
 </div>
 
 ## Configure the Wireless Module
@@ -116,7 +116,7 @@ Step 2. Insert the wireless module into the M.2 Key E port.
 We can directly access the Jetson desktop and connect to wifi network through `Settings` --> `WiFi`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png" alt="Jetson desktop WiFi connection screen selecting RTL8822CE network" />
 </div>
 
 We can also configure Bluetooth through `Settings` --> `Bluetooth`.
@@ -125,7 +125,7 @@ We can also configure Bluetooth through `Settings` --> `Bluetooth`.
 Additionally, we can configure the wireless module via the command line, such as using the `bluetoothctl` command to configure Bluetooth devices.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="Bluetooth test interface on reComputer J401 with RTL8822CE" />
 </div>
 
 :::

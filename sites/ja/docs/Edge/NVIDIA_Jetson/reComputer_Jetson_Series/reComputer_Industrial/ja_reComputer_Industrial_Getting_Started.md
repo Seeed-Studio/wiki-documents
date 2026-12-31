@@ -1,5 +1,5 @@
 ---
-description: reComputer Industrial 入門ガイド
+description: reComputer Industrial Jetson システムは Jetpack 5.1.3 により 20 から 100 TOPS の AI 性能を提供し、映像分析、物体検出、NLP、医用画像、ロボティクスに対応します。
 title: reComputer Industrial を使い始める
 keywords:
   - reComputer
@@ -18,7 +18,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # reComputer Industrial を使い始める
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png" alt="reComputer Industrial 入門概要"/></div>
 
 reComputer industrial シリーズは、NVIDIA Jetson™ Xavier NX / Orin Nano / Orin NX モジュールを搭載したフルシステムを提供し、20 TOPS から 100 TOPS までの AI 性能を実現します。Jetpack 5.1.3 をプリインストールしており、開発を簡素化することで、映像解析、物体検出、自然言語処理、医用画像処理、ロボットなどのアプリケーション構築に最適です。これにより、スマートシティ、セキュリティ、産業オートメーション、スマートファクトリーなど、さまざまな産業分野におけるデジタルトランスフォーメーションを推進します。
 
@@ -243,11 +243,11 @@ reComputer industrial には 2 つの RJ45 GbE ポートがあり、そのうち
 
 ### フルシステム
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg" alt="reComputer Industrial フルシステムの筐体ビュー"/></div>
 
 ### キャリアボード
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg" alt="reComputer Industrial キャリアボードの部品ビュー"/></div>
 
 ## JetPack をフラッシュする
 
@@ -321,7 +321,7 @@ reComputer Industrial を使い始める前に、以下のハードウェアを�
 3. 付属の **2-Pin Terminal block power connector** をボード上の電源コネクタに接続し、付属の電源アダプタと電源コードを接続してボードの電源を入れます。
 4. リカバリボタンを離します。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png" alt="reComputer Industrial 強制リカバリモードの手順"/></div>
 
 :::note
 RECOVERY ボタンを押したままの状態で電源を入れていることを確認してください。そうしないとリカバリモードに入ることができません
@@ -436,17 +436,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードへのシステムイメージのフラッシュが開始されます。フラッシュが成功すると、以下のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Jetson へのフラッシュコマンドのターミナル出力"/></div>
 
 - **Step 4:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Jetson へのフラッシュ進捗のターミナル出力"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Jetson へのフラッシュのデバイス選択画面"/></div>
 
 その後、ボードは再起動し、使用可能な状態になります！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Jetson へのフラッシュのフラッシュ状態画面"/></div>
   </TabItem>
 <TabItem value="Method 2" label="Method 2">
 
@@ -497,7 +497,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Step 2:** ダウンロードした周辺機器ドライバを **Linux_For_Tegra** ディレクトリと同じフォルダに移動します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png" alt="Jetson へのフラッシュ完了ログ画面"/></div>
 
 - **Step 3:** ダウンロードしたドライバの .zip ファイルを解凍します。ここでは、.zip ファイルを解凍するために必要な **unzip** パッケージを追加でインストールします
 
@@ -508,7 +508,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために A と入力して ENTER を押します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png" alt="Jetson へのフラッシュ後の検証画面"/></div>
 
 - **Step 4:** **Linux_for_Tegra** ディレクトリに移動し、次のようにフラッシュコマンドを実行します
 
@@ -524,17 +524,17 @@ sudo ADDITIONAL_DTB_OVERLAY_OPT="BootOrderNvme.dtbo" ./tools/kernel_flash/l4t_in
 
 これでボードにシステムイメージのフラッシュが開始されます。フラッシュが成功すると、以下の出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **Step 5:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX フラッシュ進捗のターミナル出力"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX フラッシュのデバイス選択画面"/></div>
 
 その後、ボードは再起動し、次の画面が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX フラッシュ状態画面"/></div>
 
 - **Step 6:** デバイス上でターミナルウィンドウを開き、以下を実行します。デバイスが再起動し、使用可能な状態になります！
 
@@ -631,11 +631,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードにシステムイメージのフラッシュが開始されます。フラッシュが成功すると、以下の出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **Step 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 用の JetPack 6 設定画面"/></div>
 
 :::info
 ニーズに応じて **System Configuration** を完了してください。
@@ -706,17 +706,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードへのシステムイメージのフラッシュが開始されます。フラッシュが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **ステップ 4:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX フラッシュ進捗のターミナル出力"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX フラッシュのデバイス選択画面"/></div>
 
 その後、ボードは再起動し、使用可能な状態になります！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX フラッシュ状態画面"/></div>
 </TabItem>
 
 <TabItem value="Jetpack 6.1" label="Jetpack6.1">
@@ -782,11 +782,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードへのシステムイメージのフラッシュが開始されます。フラッシュが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 用の JetPack 6 設定画面"/></div>
 
 :::info
 ニーズに応じて**システム設定**を完了してください。
@@ -866,11 +866,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードへのシステムイメージのフラッシュが開始されます。フラッシュが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **ステップ 4:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 用の JetPack 6 設定画面"/></div>
 
 :::info
 ニーズに応じて**システム設定**を完了してください。
@@ -878,7 +878,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 - **ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 用の JetPack 6 設定画面"/></div>
 
 :::info
 ニーズに応じて**システム設定**を完了してください。
@@ -949,11 +949,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードにシステムイメージの書き込みが開始されます。フラッシュが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX フラッシュコマンドのターミナル出力"/></div>
 
 - **Step 4:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Xavier NX 用の JetPack 6 設定画面"/></div>
 
 :::info
 ニーズに応じて**システム構成**を完了してください。

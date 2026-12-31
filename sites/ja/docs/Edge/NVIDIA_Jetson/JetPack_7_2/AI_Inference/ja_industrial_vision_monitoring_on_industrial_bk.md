@@ -41,12 +41,12 @@ import Head from '@docusaurus/Head';
   <tr>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}} alt="産業用ビジョン監視の概要図"/>
       </div>
     </td>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}} alt="reComputer J4011 の予約と初期セットアップ概要"/>
       </div>
     </td>
   </tr>
@@ -106,7 +106,7 @@ cd industrial-inspection
 
 `./run.sh` は `.env` がなければコピーし、モデルをダウンロードし、Docker イメージをビルドします（初回は **15～30 分**）。その後コンテナを起動します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}} alt="reComputer 上での産業用ビジョン監視サービス起動"/></div>
 
 その後、次を開きます：
 
@@ -146,17 +146,17 @@ CAMERA_PIPELINE=sw    # sw (default) or hw
 
 ## デモ結果
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}} alt="中国語インターフェースの産業用ビジョン監視ダッシュボード"/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}} alt="英語インターフェースの産業用ビジョン監視ダッシュボード"/></div>
 
 カメラストリーム開始前のアイドル状態の UI。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}} alt="産業用ビジョン監視ダッシュボードのスマートフォン表示"/></div>
 
 VLM による行動アラート — 作業エリアでの携帯電話の使用。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}} alt="ヘルメット未着用作業者に対する視覚監視アラート"/></div>
 
 YOLO による PPE アラート — 安全ヘルメット未着用。
 

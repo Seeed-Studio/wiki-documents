@@ -1,6 +1,6 @@
 ---
 description: Utiliza un mapa de la pila de software para aclarar la relación en capas entre JetPack, Jetson Linux / L4T, Ubuntu, el Kernel de Linux y UEFI en el ecosistema de software de Jetson.
-title: ¿Cuál es la relación entre JetPack, L4T, Ubuntu, Kernel y UEFI?
+title: Relación entre JetPack, L4T, Ubuntu, el kernel y UEFI en Jetson
 keywords:
   - jetson
   - jetpack
@@ -52,7 +52,7 @@ JetPack
 └── ...
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png" alt="Pila de arquitectura de software de JetPack que muestra capas y componentes"/></div>
 
 Este diagrama no es exhaustivo, pero es suficiente para mostrar las relaciones entre los términos tratados en este artículo. Al final de este artículo se proporciona un diagrama de arquitectura más completo.
 
@@ -190,7 +190,7 @@ Explicaremos más detalles en artículos posteriores. Por ahora, hay dos puntos 
 
 En Jetson, simplemente puedes ejecutar `cat /etc/os-release` para comprobar la versión de Ubuntu.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png" alt="Salida de os-release de Ubuntu que muestra detalles de versión del espacio de usuario de Jetson"/></div>
 
 ---
 
@@ -253,7 +253,7 @@ Puntos a tener en cuenta aquí:
 
 Ejecuta `cat /sys/class/dmi/id/bios_version` en la terminal de Jetson para comprobar la versión de UEFI:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png" alt="Salida de la versión de firmware UEFI que muestra la versión UEFI actual de Jetson"/></div>
 
 ---
 
@@ -261,7 +261,7 @@ Hoy hemos reunido varios conceptos comunes relacionados con el arranque de la pi
 
 Por supuesto, lo que hemos cubierto hoy es solo una pequeña parte de los temas relacionados con el arranque de Jetson. Puedes encontrar más en el sitio web de NVIDIA.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png" alt="Diagrama del ecosistema NVIDIA Jetson que vincula UEFI, L4T, JetPack y Ubuntu"/></div>
 
 Fuente de la imagen: https://developer.nvidia.com/embedded/jetpack
 

@@ -1,6 +1,6 @@
 ---
-description: NVIDIA Jetson デバイスで Deci を使用した AI モデルの最適化
-title: Deci を始める
+description: NVIDIA Jetson 上の DeciAI では、Web または Python クライアントを通じて TensorFlow、PyTorch、Keras、ONNX を使い、深層学習モデルの管理、最適化、デプロイ、提供ができます。
+title: NVIDIA Jetson での DeciAI 入門
 tags:
   - AIモデルの最適化
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

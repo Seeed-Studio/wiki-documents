@@ -1,5 +1,5 @@
 ---
-description: Flashear JetPack en reComputer J4012 (placa portadora J401)
+description: reComputer J30/40 con Jetson Orin ofrece hasta 100 TOPS de rendimiento de IA, incluye un módulo de producción, disipador, adaptador de corriente y Jetpack 5.1.3 preinstalado.
 title: Primeros pasos con reComputer J30/40
 keywords:
   - reComputer

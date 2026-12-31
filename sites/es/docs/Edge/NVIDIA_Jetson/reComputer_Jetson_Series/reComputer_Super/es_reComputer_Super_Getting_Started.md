@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con reComputer Super
+description: Los ordenadores de IA en el borde reComputer Super Jetson usan módulos Jetson Orin Nano o NX, ofrecen hasta 157 TOPS y admiten LLM, robótica y Jetpack 6.2.
 title: Primeros pasos con reComputer Super
 keywords:
   - reComputer Super
@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 # Primeros pasos con reComputer Super
 
 <div align="center">
-  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
+  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="Descripción general del producto reComputer Super"/>
 </div>
 
 La reComputer Super Serie potencia la reComputer Classic y ofrece un aumento de hasta 1,7 veces en el rendimiento de IA, con 157 TOPS. Incluye modelos con Jetson Orin Nano (11410311, 11410312) y Jetson Orin NX (11410313, 11410314).
@@ -450,7 +450,7 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 **Paso 1.** Coloca el interruptor en la posición RESET.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg" alt="Procedimiento de flasheo en modo de recuperación forzada"/>
 </div>
 
 **Paso 2.** Enciende el reComputer Super conectando el cable de alimentación.
@@ -467,7 +467,7 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 La siguiente imagen corresponde a Orin Nano 8GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="salida de terminal de lsusb que muestra el dispositivo de recuperación NVIDIA"/>
 </div>
 
 </details>
@@ -493,7 +493,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se completa correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Comando de terminal cd mfi_recomputer-orin-super-j401"/></div>
 
 :::note
 El comando de flasheo puede tardar entre 2 y 10 minutos.
@@ -502,7 +502,7 @@ El comando de flasheo puede tardar entre 2 y 10 minutos.
 **Paso 3:** Conecta el monitor mediante un cable HDMI y completa la configuración inicial del sistema reComputer Super:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Configuración de JetPack 6 para reComputer Orin Super J401"/>
 </div>
 
 :::info

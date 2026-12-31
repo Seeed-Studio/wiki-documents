@@ -1,6 +1,6 @@
 ---
-description: 在 NVIDIA Jetson 设备上使用 Cochl.Sense 部署 AI 模型
-title: Cochl.Sense 入门指南
+description: Cochl.Sense 是面向 NVIDIA Jetson 设备的机器听觉平台，可在边缘硬件上构建和部署声音识别与深度学习应用。
+title: NVIDIA Jetson 上的 Cochl.Sense 入门指南
 tags:
   - AI 模型部署
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/cn/Cochl.Sense-Jetson-Getting-Started/
 
 # 在 NVIDIA® Jetson 设备上使用 Cochl.Sense 入门
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}} alt="面向 NVIDIA Jetson 设备的 Cochl.Sense 入门指南封面"/></div>
 
 在本教程中，您将使用 Cochl.Sense 构建一个在 NVIDIA Jetson 开发板上运行的声音识别系统。[Cochl.Sense](https://www.cochl.ai) 是一个机器听觉开发平台，用于在 NVIDIA® Jetson 设备等边缘设备上部署深度学习应用程序。
 
@@ -82,57 +82,57 @@ url: https://wiki.seeedstudio.com/cn/Cochl.Sense-Jetson-Getting-Started/
 
 **步骤 1：** 从您的 Jetson 打开网络浏览器。为了创建新项目，请[注册](https://dashboard.cochl.ai)免费的 Cochl 账户并登录您的仪表板账户。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" alt="Cochl Dashboard 项目创建表单，包含名称和设备字段" /></div>
 
 **步骤 2：** 登录后，点击 **+ New project** 按钮。为您的项目命名，从产品类型中选择 **Edge SDK**，并**选择标签**来添加您想要检测的目标声音。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" alt="Cochl Dashboard 显示新建项目详情和 API 密钥" /></div>
 
 ### 2. 下载 SDK 和示例应用程序的源代码
 
 **步骤 1：** 点击您刚创建的项目，然后点击 **Cochl.Sense SDK** 访问外部链接，在 [Cochl Docs](https://docs.cochl.ai) 下载 SDK 文件。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" alt="含 Cochl.Sense SDK 和示例应用链接的 SDK 下载页面" /></div>
 
 **步骤 2：** 在 **Cochl Docs** 页面上，点击左侧选项卡中的 **Resources**。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" alt="为 Jetson 下载 Cochl.Sense SDK 的终端命令" /></div>
 
 **步骤 3：** 向下滚动找到 C++ SDK 和 Python SDK 的**下载链接**。在本教程中，我们下载 `AArch64` SDK，因为我们使用的是 Jetson 平台。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" alt="解压后的 SDK 文件夹内容，包含库和示例源代码" /></div>
 
 **步骤 4：** 打开新标签页，转到 [此仓库](https://github.com/cochlearai/sense-sdk-cpp-tutorials) 获取 Sense-sdk C++ 教程，并下载源代码。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" alt="含主文件和配置文件的示例应用源码树" /></div>
 
 **步骤 5：** 解压您刚下载的文件。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" alt="在 Jetson 上构建示例应用的 README 说明" /></div>
 
 **步骤 6：** 将 sense 文件夹移动到 `sense-sdk-cpp-tutorials-main` 文件夹中。以下是 `sense-sdk-cpp-tutorials-main` 文件夹的外观。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" alt="代码编辑器显示示例应用初始化和 SDK 导入" /></div>
 
 ### 3. 验证您的示例应用程序
 
 **步骤 1：** 转到 `example` 文件夹，找到 `sense-stream.cc` 文件，并用任何文本编辑器打开它。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" alt="为身份验证设置 Cochl.Sense API 密钥和项目 ID 的终端" /></div>
 
 **步骤 2：** 回到浏览器，打开项目页面，导航到 **Settings** 页面，并复制 `Project key`。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" alt="使用 Cochl.Sense SDK 凭据的身份验证请求示例" /></div>
 
 **步骤 3：** 转到您用文本编辑器打开的 `sense-stream.cc` 文件。粘贴您刚复制的 `Project Key` 来替换 `"Your project key"` 行并**保存**文件。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" alt="示例应用成功认证的日志输出" /></div>
 
 ### 4. 运行您的声音检测应用程序
 
 **步骤 1：** 从您的 Jetson 打开终端。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" alt="在 NVIDIA Jetson 上运行声音检测应用的终端" /></div>
 
 **步骤 2：** 运行以下命令安装依赖项
 
@@ -154,7 +154,7 @@ g++ -fopenmp examples/sense-stream.cc -I./sense/include/ -lsense-core -L./sense/
 ./sense-stream 
 ```
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" alt="麦克风输入选择和声音检测配置界面" /></div>
 
 :::note
 请注意，当您通过扬声器播放时，枪声检测可能无法很好地检测到，因为该模型经过训练，最适合处理真实的枪声。
@@ -164,7 +164,7 @@ g++ -fopenmp examples/sense-stream.cc -I./sense/include/ -lsense-core -L./sense/
 
 **步骤 6：** 如果您想从网页查看检测结果，请转到您的 **Dashboard**，点击 Analytics 选项卡，并在 **Filter** 按钮旁边设置时间范围。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" alt="显示已检测音频事件的实时声音检测结果仪表板" /></div>
 
 恭喜！您已成功部署了一个实时机器听觉应用程序。您可以进一步构建自定义的智慧城市或智能家居应用程序，或与其他应用程序集成。如果您对其他机器听觉技术感兴趣，可以访问[此页面](https://labs.cochl.ai)并尝试其他 Cochl 解决方案，如音乐识别、音乐内容分析或说话人验证。
 

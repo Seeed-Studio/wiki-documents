@@ -1,6 +1,6 @@
 ---
 description: 本wiki提供了如何在reComputer AGX Orin 64G上运行带语音交互的视觉语言模型的教程。
-title: 运行带语音交互的VLM
+title: 在 reComputer Jetson 上运行支持语音交互的 VLM
 keywords:
   - Multimodal
   - NanoVLM
@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/cn/speech_vlm/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" alt="Jetson 上 VLM 语音交互的动画演示" />
 </div>
 
 ### [SenseVoice介绍](https://github.com/FunAudioLLM/SenseVoice/tree/main)
@@ -37,7 +37,7 @@ SenseVoice是一个专注于高精度多语言语音识别、语音情感识别�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" alt="SenseVoice 语音识别模型介绍截图" />
 </div>
 
 ### [TTS（文本转语音）介绍](https://github.com/coqui-ai/TTS)
@@ -46,7 +46,7 @@ TTS模型是用于文本转语音任务的高性能深度学习模型。它包�
 
 <div align="center">
     <img width={800}
-     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" />
+     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" alt="带绿色文本输出的 Coqui TTS 终端日志" />
 </div>
 
 ## 先决条件
@@ -61,7 +61,7 @@ TTS模型是用于文本转语音任务的高性能深度学习模型。它包�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="用于前提条件的 Jetson AGX Orin 开发套件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -149,7 +149,7 @@ speech_vlm/
 
     <div align="center">
         <img width={800}
-        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" />
+        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" alt="终端 docker ps 输出，列出正在运行的容器" />
     </div>
 
 2. 将 RTSP 流添加到 VLM
@@ -189,7 +189,7 @@ sudo chmod +x ./set_streamer_id.sh
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" alt="在使用配置中设置扬声器或设备 ID" />
 </div>
 
 3. 运行 vlm_voice.py
@@ -446,7 +446,7 @@ sudo python3 vlm_voice.py
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" alt="模型初始化期间的麦克风选择提示" />
 </div>
 
 4. 查看结果
@@ -496,7 +496,7 @@ sudo python3 view_rtsp.py
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" alt="模型初始化后显示 VLM 响应的界面" />
 </div>
 
 ### 演示

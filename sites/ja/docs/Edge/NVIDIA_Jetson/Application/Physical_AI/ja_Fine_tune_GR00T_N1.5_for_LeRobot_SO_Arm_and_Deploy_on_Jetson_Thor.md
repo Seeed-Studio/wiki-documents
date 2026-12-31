@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/ja/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 - トラブルシューティングのヒントと一般的な落とし穴
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png" alt="SO-101 アームを用いた Jetson Thor 上での Isaac GR00T N1.5 ファインチューニングの表紙"/>
 </div>
 
 <p></p>
@@ -44,12 +44,12 @@ url: https://wiki.seeedstudio.com/ja/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 
 Jetson AGX Thor Developer KitはSeeed Studioから入手できます：[Seeed – NVIDIA Jetson AGX Thor™ Developer Kit](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html)
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png" alt="作業台に置かれた Jetson Thor 開発キット"/>
 </div>
 
 ボックスに含まれるハードウェアアイテムは、Thorユニット1台と電源アダプターです：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg" alt="Jetson Thor モジュールとキャリアボードの実物部品"/>
 </div>
 
 ### Thorシステムイメージの書き込み
@@ -66,12 +66,12 @@ Jetson AGX Thor Developer KitはSeeed Studioから入手できます：[Seeed �
 まず、NVIDIA公式ウェブサイトからThor用のISO形式システムイメージをダウンロードします。ダウンロードページにアクセスするには[こちら](https://developer.nvidia.com/embedded/jetpack/downloads)をクリックしてください：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png" alt="Jetson Thor 38.2 システムイメージのダウンロードページ"/>
 </div>
 
 ホストマシンにBalena Etcherをインストールします。インストーラーをダウンロードするには[こちら](https://etcher.balena.io/#:~:text=DOWNLOAD-,Download%20Etcher,-ASSET)をクリックし、ホストオペレーティングシステムに基づいて適切なバージョンを選択してください：
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg" alt="Jetson Thor システムイメージのフラッシュに使用する Balena Etcher"/>
 </div>
 
 ISOイメージファイルをダウンロードし、**Balena Etcher**を正常にインストールした後、USBドライブをホストマシンに挿入します。次に、**Balena Etcher**を起動してThor書き込み用のブータブルUSBドライブを作成します：
@@ -82,25 +82,25 @@ ISOイメージファイルをダウンロードし、**Balena Etcher**を正常
 ローカルストレージからダウンロードしたISOイメージファイルを選択し、次にターゲットデバイス（つまり、USBドライブ）を選択します。
 <mark>ターゲットデバイス名とマウントディレクトリを慎重に確認してください！</mark> `Flash!`をクリックし、プロセスが完了するまで待ちます。完了すると、ThorにシステムをフラッシュするためのUSBドライブが準備完了です：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300" alt="Balena Etcher 手順 1：Thor システムイメージファイルの選択"/>
+  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300" alt="Thor モジュール向けの Balena Etcher ターゲットドライブ選択"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300" alt="システム書き込みのために USB リカバリーモードになっている Thor ボード"/>
 </div>
 
 <p></p>
 
 次に、準備したUSBドライブ、キーボード、ディスプレイケーブル（DP/HDMI）、電源（Type-C）をThorボードに挿入して書き込みプロセスを開始します。
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg" alt="書き込みのため Jetson Thor に USB ドライブを挿入"/>
 </div>
 
 <p></p>
 
 Thorの電源を入れ、ブートインターフェースに入ります。`Boot Manager`を選択し、次にThorに挿入されたUSBドライブ（USBドライブ名に基づく）を選択します。Escを押して前のメニューに戻り、`Continue`を選択します：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300" alt="書き込みモード用の Jetson Thor 起動メニュー"/>
+  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300" alt="Thor のブートメニューで USB 起動デバイスを選択"/>
+  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300" alt="Thor システムイメージのインストーラー続行プロンプト"/>
 </div>
 
 <p></p>
@@ -108,19 +108,19 @@ Thorの電源を入れ、ブートインターフェースに入ります。`Boo
 短い黒い画面の後、以下のインターフェースが表示されます。`Jetson Thor options`を選択してEnterを押します。次に、
 `Flash Jetson AGX Thor Developer Kit on NVMe 0.2.0-r38.2`オプションを選択してシステムイメージをThorのNVMeソリッドステートドライブに書き込みます：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor のインストールオプション画面"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="Jetson Thor システムイメージを M.2 SSD にフラッシュ"/>
 </div>
 
 大量のログ情報が画面に表示されます。約**15分**待ちます。この段階が完了すると、デバイスは自動的に再起動し、次のインターフェースに進みます。**Update Progress**バーが100%に達するまで待ちます。これは書き込みプロセスが正常に完了したことを示します：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor のインストールオプションメニュー"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="Thor システムフラッシュ用の M.2 SSD 選択"/>
 </div>
 
 書き込み後、初期システム設定を進めることができます：
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png" alt="Jetson Thor をフラッシュした後の Ubuntu 24 デスクトップ"/>
 </div>
 
 :::warning
@@ -559,13 +559,13 @@ lerobotロボットアームのデータ収集は、PCまたはJetsonデバイ�
 ThorでUSBカメラを2台同時にストリーミングするには、1台のカメラをUSB-Aポートに接続した後、**USB Type-Cポート経由で接続された外部USBハブ**も使用する必要があります。これにより、2台目のUSBカメラがThor内の異なるUSBハブコントローラーにマウントされることが保証されます。
  互換性のあるUSB Type-Cハブの例を以下に示します：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400" alt="データ収集用に接続された SO-101 ロボットアームの hub"/>
 </div>
 
 
 USB Type-Cドックは、周辺機器が適切に機能するように、Thorの特定のポートに接続する必要があります。以下に示すとおりです：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400" alt="SO-101 アームに接続された Jetson Thor の USB Type-C ポート"/>
 </div>
 
 ### Lerobot環境セットアップ（オプション）
@@ -660,27 +660,27 @@ NVIDIA Brevは、人気のクラウドプラットフォーム上のNVIDIA GPU�
 - クラウドサーバーインスタンスの作成 - ステップ1
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600" alt="クラウド学習プラットフォームのログイン画面"/>
 </div>
 
 - クラウドサーバーインスタンスの作成 - ステップ2
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600" alt="クラウド学習プラットフォームのダッシュボード"/>
 </div>
 
 - クラウドサーバーインスタンスの作成 - ステップ3
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600" alt="クラウド学習プラットフォームのデータセットアップロードページ"/>
 </div>
 
 **WebベースのJupyter Notebookの起動**：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600" alt="クラウドトレーニングセットアップ用の Jupyter notebook"/>
 </div>
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600" alt="トレーニング設定用の Jupyter notebook セル"/>
 </div>
 
 ### モデルのトレーニングとサーバーからのエクスポート
@@ -738,7 +738,7 @@ python scripts/gr00t_finetune.py \
 :::
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600" alt="クラウドプラットフォームでの学習ジョブの進捗"/>
 </div>
 
 :::note
@@ -749,7 +749,7 @@ python scripts/gr00t_finetune.py \
 
 解決策は次のとおりです：まず対象フォルダーを`.zip`または`.tar.gz`アーカイブに圧縮し、次にノートブックインターフェースを通じてアーカイブファイルをダウンロードします。例については以下の図を参照してください。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600" alt="GR00T N1.5 チェックポイントのモデルエクスポート画面"/>
 </div>
 
 ## ThorでのIsaac GR00T N1.5推論
@@ -765,7 +765,7 @@ GR00T N1.5の事前訓練済みモデルは**Hugging Faces**経由で利用可�
 [https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main](https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main)
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600" alt="ターミナルでの GR00T データセットディレクトリ構造"/>
 </div>
 
 GR00T推論に必要なすべての依存関係は、専用のDockerイメージに事前設定されています。
@@ -841,7 +841,7 @@ python scripts/gr00t_finetune.py \
 
 最適なパフォーマンスを実現するために、ファインチューニングされたGR00Tモデルをデプロイする際は、データ収集時に使用された実世界のセットアップを可能な限り忠実に再現することが推奨されます。これは、モデルの汎化能力が限定的であるためです。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400" alt="SO-101 を用いた Jetson Thor への GR00T N1.5 デプロイ"/>
 </div>
 
 Dockerコンテナ内でターミナルを開き、GR00T推論サービスを起動します：
@@ -856,7 +856,7 @@ python scripts/inference_service.py --server \
 
 起動が成功すると、ターミナルに以下のようなログが表示されます：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600" alt="GR00T N1.5 推論を開始するターミナルコマンド"/>
 </div>
 
 別のターミナルを開き、以下のコマンドを使用して異なるシェルから同じコンテナに入ります：
@@ -881,7 +881,7 @@ sudo docker exec -it <container id> /bin/bahs
 
 クライアントプロセスが正常に開始されると、以下の出力が表示されます：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600" alt="GR00T N1.5 の推論タスクを実行する SO-101 アーム"/>
 </div>
 
 :::tip
@@ -892,7 +892,7 @@ sudo docker exec -it <container id> /bin/bahs
 
 すべてが設定されると、GR00T N1.5をJetson AGX Thor上に正常にデプロイできます。システムとハードウェア環境は、完全な推論をサポートすることが確認されました：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600" alt="SO-101 アームデプロイ向け GR00T N1.5 推論出力のスクリーンショット"/>
 </div>
 
 ## FAQ
@@ -927,7 +927,7 @@ https://github.com/juliagoda/CH341SER
 
 **Q9: ThorのType-Cポートが外部ハブを認識しない**  
 ThorのType-C経由で外部ハブを使用するには、QSFP28コネクタに最も近いType-Cポートに接続してください。（両方のType-Cポートが電力を供給しますが、指定されたポートのみがハブを確実にサポートします。）
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200" alt="FAQ で参照される Jetson Thor USB Type-C ポート図"/> </div>
 
 **Q10: キャプチャカードでフラッシュする際、後でシステムがユーザーパスワードが間違っていると表示する**  
 フラッシュ中にキャプチャカードデスクトップを使用する場合、キーボード入力のバグが発生する可能性があります（入力が入力内容と一致しない）。設定時にユーザーパスワードを再確認してください。

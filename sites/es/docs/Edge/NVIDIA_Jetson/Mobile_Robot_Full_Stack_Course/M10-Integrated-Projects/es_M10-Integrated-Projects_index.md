@@ -1,6 +1,6 @@
 ---
-title: "M10 Proyectos finales"
-description: "Curso integral de robótica móvil: M10 Proyectos finales"
+title: "Proyectos finales integrados M10 de robot móvil Jetson"
+description: "Los proyectos finales M10 del robot móvil Jetson proporcionan código y ajustes de GitHub para la detección de plátanos basada en cámara, la navegación que tiene en cuenta vallas y las tareas de pick-and-place limitadas por la pinza."
 keywords:
   - reComputer
   - Jetson

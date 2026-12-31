@@ -1,5 +1,5 @@
 ---
-description: NVIDIA® Jetson AGX Orin 32GB H01 Kit に JetPack をフラッシュする
+description: Jetson AGX Orin 32GB H01 Kit は JetPack の書き込みに対応し、5V 電源、最適化されたファンスロット、BL-M8822CP1 Wi-Fi モジュールを備えてアクセサリを安定して使用できます。
 title: NVIDIA® Jetson AGX Orin 32GB H01 Kit
 tags:
   - NVIDIA Jetson H01
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/ja/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 <!-- # Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit  -->
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png" alt="キャリアボードとモジュールを含む Jetson AGX Orin 32GB H01 キットの概要"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a>
@@ -43,14 +43,14 @@ url: https://wiki.seeedstudio.com/ja/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 - **ステップ 1:** ボード上にはリカバリボタンがあり、下図のように 3 つのボタンの中央にあります。リカバリボタンを押し続けたままボードを電源に接続すると、強制リカバリモードに入ります。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg" alt="Jetson AGX Orin H01 上の強制リカバリーモードボタンとジャンパー設定"/></div>
 
 - **ステップ 2:** Jetson AGX Orin 32GB H01 Kit を USB Type-C データ転送ケーブルで Ubuntu ホスト PC に接続します。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg" alt="Jetson AGX Orin H01 キャリアボード上のリカバリモードヘッダーピン位置"/></div>
 
 - **ステップ 3:** Ubuntu ホストマシン上で `lsusb` コマンドを使用し、デバイスがリカバリモードに入っていることを確認します。
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png" alt="lsusb により Jetson がリカバリーモードであることを確認するターミナル出力"/></div>
 
 :::info
 ログ内に `0955:7223 NVIDIA Corp.` が表示されていれば、デバイスがリカバリモードに入っていることを示します。
@@ -142,11 +142,11 @@ import TabItem from '@theme/TabItem';
 
 - **ステップ 1:** ホスト PC に適切な NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Jetson AGX Orin H01 のフラッシュを開始するフラッシュコマンドのターミナル出力"/></div>
 
 - **ステップ 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png" alt="Jetson AGX Orin H01 の bootloader および rootfs のフラッシュ進捗ログ"/></div>
 
 - **ステップ 3:** これらのファイルが含まれるフォルダに移動し、**Jetson_Linux_R35.1.0_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R35.1.0_aarch64.tbz2** を展開して変更を適用します
 
@@ -169,7 +169,7 @@ unzip AGX-Orin-32GB-H01-JP5.0.2.zip
 
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために **A** と入力し、**ENTER** を押します。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg" alt="Jetson AGX Orin 向けにホスト PC で書き込みスクリプトを実行している様子を示すターミナル"/></div>
 
 - **ステップ 5:** システムを eMMC にフラッシュします
 
@@ -180,7 +180,7 @@ sudo ./flash.sh jetson‐agx‐orin‐devkit mmcblk0p1
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg" alt="Jetson AGX Orin 32GB H01 のフラッシュ完了メッセージ"/></div>
 
 ### 発生したエラー
 
@@ -227,7 +227,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 jetson-agx-orin-devkit external
 ```
 
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png" alt="リカバリーモードエラー解消後にフラッシュ成功を示すターミナルログ"/></div>
 
 フラッシュが完了すると、デバイスは自動的に再起動します。
 
@@ -241,13 +241,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 - **Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Jetson フラッシュ中に USB デバイスが検出されないことを示すエラーログ"/>
 </div>
 
 - **Step 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png" alt="Jetson AGX Orin H01 フラッシュパッケージ用にダウンロードした BSP ファイルフォルダー"/>
 </div>
 
 - **Step 3:** これらのファイルが含まれるフォルダに移動し、**Jetson_Linux_R36.3.0_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** を展開して、変更を適用します：
@@ -272,7 +272,7 @@ sudo unzip AGX-Orin-H01-JP6.0.zip
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために **A** と入力して **ENTER** を押します。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png" alt="NVIDIA Jetson ドライバーパッケージを展開するターミナルコマンド"/>
 </div>
 
 - **Step 5:** システムを eMMC にフラッシュします
@@ -285,7 +285,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 フラッシュ処理が正常に完了すると、次のような出力が表示されます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="ドライバ展開の修正後にフラッシュが成功したターミナル出力"/>
 </div>
 
 </TabItem>
@@ -297,20 +297,20 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 - **Step 1:** Ubuntu ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3640) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="rootfs またはパーティション設定が欠落しているフラッシュエラーログ"/>
 </div>
 
 - **Step 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="JetPack 6.1 フラッシュ時の Jetson AGX Orin H01 のエラーログ"/>
 </div>
 
 :::note
 次のコマンドを使用して、ダウンロードしたファイルが完全であるかどうかを確認できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="ダウンロードした Jetson BSP アーカイブのチェックサム検証"/>
 </div>
 :::
 
@@ -343,7 +343,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 フラッシュ処理が正常に完了すると、次のような出力が表示されます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="ダウンロードした BSP ファイルを確認した後のフラッシュ成功出力"/>
 </div>
 
 :::info
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 - **Step 1:** Ubuntu ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3643) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="リカバリーモード接続エラーを示す 2 回目のフラッシュ試行ログ"/>
 </div>
 
 - **Step 2:** 先ほどダウンロードした周辺機器ドライバを NVIDIA ドライバと同じフォルダに移動します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
@@ -374,14 +374,14 @@ Jetpack 6.1 のフラッシュ手順と同様です！
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Jetson AGX Orin H01 ボードの JetPack 6.1 書き込みエラー"/>
 </div>
 
 :::note
 次のコマンドを使用して、ダウンロードしたファイルが完全であるかどうかを確認できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="ダウンロードしたフラッシュパッケージの完全性を確認するターミナルコマンド"/>
 </div>
 :::
 
@@ -414,7 +414,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 フラッシュ処理が正常に完了すると、次のような出力が表示されます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="リカバリーモード修正後にフラッシュが正常完了したログ"/>
 </div>
 
 :::info
@@ -435,7 +435,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 - **Step 1:** Ubuntu ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2#:~:text=Jetson%20Linux%2039.2%20%286%2F02%2F2026%29) から NVIDIA BSP と RootFS パッケージをダウンロードします。必要な Jetson Linux 39.2.0 のファイルは以下のとおりです：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png" alt="JetPack 7.2 フラッシュ時の Jetson AGX Orin H01 のエラーログ"/>
 </div>
 
 次のコマンドを使用してファイルをダウンロードすることもできます：
@@ -448,7 +448,7 @@ wget https://developer.nvidia.com/downloads/embedded/L4T/r39_Release_v2.0/releas
 - **Step 2:** Jetson AGX Orin 32GB H01 Kit 用 JetPack 7.2 周辺機器ドライバパッケージ [605_jp72.tbz2](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAOW5tcK2vPTagiGOFw9oMcAYITLgRqj_dXQJMchlUeGOk?e=8ar0lu) をダウンロードし、NVIDIA BSP と RootFS パッケージと同じフォルダに配置します。これで同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png" alt="Seeed AGX Orin Dev Kit JP7.2 のダウンロード済み BSP ファイルフォルダー"/>
 </div>
 
 - **Step 3:** **Jetson_Linux_R39.2.0_aarch64.tbz2** と **Tegra_Linux_Sample-Root-Filesystem_R39.2.0_aarch64.tbz2** を展開し、その後 NVIDIA バイナリを適用します：
@@ -481,7 +481,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 フラッシュ処理が正常に完了すると、次のような出力が表示されます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Jetson AGX Orin H01 の最終的なフラッシュ成功ターミナル出力"/>
 </div>
 
 :::info

@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/pt-br/deploy_nvblox_jetson_agx_orin/
 
 <div align="center">
     <img width={700}
-     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif"/>
+     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif" alt="Cena do Isaac Sim NVBlox com avatares humanos"/>
 </div>
 
 ## Introdução
@@ -42,7 +42,7 @@ Isso o torna particularmente valioso para aplicações de Edge AI, onde restriç
 </div>
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Visão geral do hardware do Jetson AGX Orin e da câmera Orbbec"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -61,7 +61,7 @@ Isso o torna particularmente valioso para aplicações de Edge AI, onde restriç
 - Instalação do Isaac ROS necessária
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg" alt="Página de documentação do NVBlox listando os pré-requisitos"/>
 </div>
 
 ## Destaques Técnicos
@@ -267,7 +267,7 @@ sudo nvidia-ctk cdi generate --mode=csv --output=/etc/cdi/nvidia.yaml
 
 Após iniciar o contêiner com sucesso, você deverá ver algo como isto:
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg" alt="Fluxo de trabalho de compilação do Isaac ROS NVBlox"/>
 </div>
 
 Instale dependências adicionais:
@@ -307,7 +307,7 @@ source install/setup.bash
 
 Após a conclusão da compilação, você deverá ver resultados como estes:
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg" alt="Saída do terminal após a compilação do NVBlox ser concluída com sucesso"/>
 </div>
 
 ### Iniciar NVBlox
@@ -369,12 +369,12 @@ ros2 launch nvblox_examples_bringup orbbec_example.launch.py
 
 Você pode ver a saída do NVBlox de grades de ocupação 3D e malhas no RViz:
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg" alt="RViz exibindo a nuvem de pontos de profundidade da Orbbec Gemini2"/>
 </div>
 
 O RViz pode ser configurado como mostrado abaixo. Ative os resultados de visualização desejados e selecione os nomes de tópicos disponíveis:
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg" alt="RViz visualizando a Orbbec Gemini2 via LAN"/>
 </div>
 
 Por fim, montando o AGX Orin e a câmera Orbbec em um AGV móvel, você pode obter o efeito mostrado no vídeo: 🎥

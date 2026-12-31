@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/update_orin_nano_developer_kit_to_super_kit
 ## Jetson Orin Nano Super Developer Kitとは
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.png" alt="ポートとコネクタを備えた Jetson Orin Nano 開発キットボード"/>
 </div>
 
 NVIDIA Jetson Orin Nano™ Super Developer Kitは、小型エッジデバイス向けの生成AIを再定義するコンパクトでありながら強力なコンピューターです。最大67 TOPSのAI性能を提供し、前世代と比較して1.7倍の改善を実現し、ビジョントランスフォーマー、大規模言語モデル、ビジョン言語モデルなど、最も人気のある生成AIモデルをシームレスに実行できます。わずか249ドルで、開発者、学生、メーカーにNVIDIA AIソフトウェアと幅広いAIソフトウェアエコシステムのサポートを備えた最も手頃で利用しやすいプラットフォームを提供します。既存のJetson Orin Nano Developer Kitユーザーは、ソフトウェアアップグレードだけでこの性能向上を体験できるため、誰もが生成AIで新たな可能性を解き放つことができます。

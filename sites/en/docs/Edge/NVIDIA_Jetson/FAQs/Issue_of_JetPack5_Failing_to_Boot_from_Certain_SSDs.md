@@ -1,6 +1,6 @@
 ---
 description: Resolve the issue of JetPack5 failing to boot from certain SSDs
-title: Resolve the issue of JetPack5 failing to boot from certain SSDs
+title: "Fix Jetson JetPack 5 Boot Failures from Certain SSDs"
 keywords:
   - jetson
   - jetpack
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/issue_of_jetpack5_failing_to_boot_from_certain
 ## 1. Issue
 
 If JetPack 5 is flashed to the SSD of Jetson, there is still a certain probability that the system may fail to boot even if the flashing process completes successfully. The following error may occur during startup:
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg" alt="JetPack5 SSD boot failure error log during startup" /></div>
 
 
 This issue has also been documented on NVIDIA’s official forums. It may be caused by filesystem incompatibility or incomplete wiping during the flashing process, which leads to boot failure.
@@ -33,7 +33,7 @@ So far, **no similar issues have been observed when flashing and using JetPack 6
 ###  Option A
 
 First, remove the SSD that fails to boot properly from the Jetson device, and connect it to your PC using an SSD enclosure (any compatible enclosure similar to the one shown in the image below). Proceed with formatting the drive.
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg" alt="NVMe flashing terminal output for JetPack boot recovery" /></div>
 
 
 Then, enter the following command in the terminal to locate the SSD mounted to the PC, which may be named `sda`, `sdb` etc.:
@@ -43,7 +43,7 @@ lsblk
 
 If you're unsure which name corresponds to the SSD you inserted, you can check the contents of the mounted directory:
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/ssd-mount.jpg
-"/></div>
+" alt="Mounted SSD filesystem listing in terminal after JetPack boot fix" /></div>
 
 Taking the mounted directory in the image as an example, check whether there is a **Jetson-specific device tree**:
 ```bash
@@ -53,7 +53,7 @@ ls /your_path/boot
 
 If it's the SSD from the Jetson, you will see results similar to the following image:
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device-tree-example.png
-"/></div>
+" alt="Terminal ls output showing device tree files on mounted SSD boot partition" /></div>
 
 **You can continue checking the contents of other files in the SSD's mounted directory to further confirm that it belongs to the Jetson.**
 

@@ -1,6 +1,6 @@
 ---
 description: "JetPack 7.2 上的大模型内存预算：更低的启动占用、TensorRT Edge-LLM 运行时边界、KV 缓存复用以及实测 Orin 余量。"
-title: 'JetPack 7.2 内存优化：软件演进与大模型部署预算'
+title: "Jetson JetPack 7.2 内存优化与 LLM 部署预算"
 keywords:
   - JetPack 7.2
   - 内存优化

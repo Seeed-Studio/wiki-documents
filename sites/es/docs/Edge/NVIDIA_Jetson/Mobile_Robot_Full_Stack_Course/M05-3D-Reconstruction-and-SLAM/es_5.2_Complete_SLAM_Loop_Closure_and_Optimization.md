@@ -1,5 +1,5 @@
 ---
-title: "5.2 SLAM completo: cierre de bucle y optimización global del mapa"
+title: "Cierre de bucle SLAM y optimización global del mapa en Jetson"
 description: "Curso integral de robótica móvil: 5.2 SLAM completo: cierre de bucle y optimización global del mapa"
 keywords:
   - reComputer

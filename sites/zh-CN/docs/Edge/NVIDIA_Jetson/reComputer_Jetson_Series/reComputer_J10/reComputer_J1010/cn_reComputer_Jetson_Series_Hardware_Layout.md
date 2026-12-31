@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: reComputer J1010 Jetson 系列硬件布局展示了载板接口、核心板拆卸，以及相机、M.2 Wi-Fi 模块和存储的安装选项。
 title: reComputer 系列硬件布局
 keywords:
   - Edge
@@ -108,15 +108,15 @@ reComputer 机箱底部为悬挂结构，机箱可以用绑带固定在一些不
 
 选择您要使用的 CSI 连接器，然后轻轻向上翻起两侧的黑色固定卡槽。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" alt="插入摄像头排线前解锁 reComputer CSI 连接器" /></div>
 
 在将线缆插入插槽之前，确保将黑色卡槽拨到一边。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" alt="将摄像头模组排线插入 reComputer CSI 连接器" /></div>
 
 注意线缆的方向。您可以看到线缆引脚的一面朝向载板，蓝色的一面朝外。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" alt="插入摄像头排线后锁定 reComputer CSI 连接器" /></div>
 
 - **步骤 2**. 开机启动 reComputer。
 
@@ -132,7 +132,7 @@ ls /dev/video0
 
 如果输出如下所示，则表示摄像头已成功检测到。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" alt="使用 CSI 排线连接到 reComputer 的摄像头模块" /></div>
 
 如果您没有看到设备文件，请检查您的排线方向是否正确，并确保您的树莓派摄像头是V2版本，因为V1版本无法被识别。
 
@@ -151,7 +151,7 @@ $ gst-launch-1.0 nvarguscamerasrc sensor_id=0 ! nvoverlaysink
 
 运行此命令后，reComputer 将全屏显示摄像头捕获的画面，直到您按下 `Ctrl+C`。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" alt="在 Jetson Nano B01 上选择摄像头 sensor_id 0 或 1 的终端命令" /></div>
 
 如果您有更多摄像头使用需求，可以参考 [CSI-Camera 项目](https://github.com/JetsonHacksNano/CSI-Camera) 自行探索和学习。
 

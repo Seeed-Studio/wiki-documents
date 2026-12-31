@@ -1,6 +1,6 @@
 ---
 description: 为 JetPack 7.2 统一 Orin 与 Thor 平台、ISO 安装流程以及 SBSA 架构注意事项预留的指南。
-title: JetPack 7.2 统一平台、ISO 与 SBSA
+title: Jetson JetPack 7.2 统一 ISO 与 SBSA 设置
 keywords:
   - JetPack 7.2
   - 统一 ISO

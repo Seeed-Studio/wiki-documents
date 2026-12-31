@@ -1,6 +1,6 @@
 ---
 description: Lista las posibles causas de problemas de timeout durante el proceso de flasheo de Jetson.
-title: Resolver el Problema de Error UUID
+title: Corregir el error de UUID de Jetson durante el arranque y la terminal de recuperación
 keywords:
   - reComputer
   - jetpack
@@ -25,13 +25,13 @@ Incluso sin modificar ningún contenido relacionado con el kernel de Jetson, el 
 
 Inicialmente, el sistema misteriosamente falla al montar la partición de usuario, resultando en fallos continuos de arranque como se muestra en la imagen a continuación:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg" alt="Salida de terminal que muestra un mensaje de error UUID durante los síntomas"/></div>
 
 **El Sistema Entra en Modo de Recuperación**
 
 El sistema entonces entra anormalmente en modo de Recuperación (terminal de rescate):
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png" alt="Ventana de terminal de reComputer que muestra la salida de error relacionada con UUID"/></div>
 
 Este problema típicamente ocurre cuando el proceso de arranque encuentra archivos del sistema corruptos o banderas de partición incorrectas, causando que el sistema falle el inicio normal y caiga en un entorno de shell de recuperación. El error UUID indica que el sistema no puede identificar o montar apropiadamente el sistema de archivos raíz, que es esencial para la operación normal.
 

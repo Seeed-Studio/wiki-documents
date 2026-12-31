@@ -1,6 +1,6 @@
 ---
-description: JetPack を reComputer J4012（J401 キャリアボード）にフラッシュする
-title: Jetpack をフラッシュ
+description: reComputer J4012 キャリアボードは Jetson Orin NX/Nano モジュール向けに JetPack OS を書き込め、1GbE、USB 3.2 x4、M.2 Key M/E、CSI x2、HDMI、CAN、ファン、RTC、9-19V 電源を備えています。
+title: reComputer J4012 Jetson Orin キャリアボードに JetPack OS を書き込む
 keywords:
   - reComputer
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -18,7 +18,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # JetPack OS を J401 キャリアボードにフラッシュする
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/recomputer-j401.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/recomputer-j401.png" alt="JetPack OS 書き込み用の J401 キャリアボード図"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-J401-Carrier-Board-for-Jetson-Orin-NX-Orin-Nano-without-Power-Adapter-p-5637.html" target="_blank">
@@ -183,7 +183,7 @@ J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサ
 
 ## ハードウェア概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-J4012/6.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-J4012/6.png" alt="ハードウェア概要図 6：J401 キャリアボードと Jetson Orin モジュール"/></div>
 
 ## JetPack をフラッシュ
 
@@ -267,7 +267,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 :::
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" alt="J401 強制リカバリモード図：リカバリジャンパまたはボタンの位置" /></div>
 
 <details>
 
@@ -287,7 +287,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 </thead>
 <tbody>
   <tr>
-    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png"/></div></td>
+    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png" alt="強制リカバリーモード ステップ 1：リカバリーのため J401 をホストに接続"/></div></td>
     <td>1</td>
     <td>PWR BTN</td>
     <td>7</td>
@@ -328,7 +328,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 **Step 2.** 電源アダプタに付属のケーブルを接続して reComputer の電源を入れ、USB Type-C データ転送ケーブルでボードを Ubuntu ホスト PC に接続します
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png" alt="強制リカバリーモード ステップ 2：J401 にリカバリージャンパーを設定"/></div>
 
 **Step 3.** Linux ホスト PC でターミナルウィンドウを開き、`lsusb` コマンドを入力します。使用している Jetson SoM に応じて、返された内容に以下のいずれかの出力が含まれていれば、ボードは強制リカバリモードになっています。
 
@@ -339,7 +339,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 以下の画像は Orin NX 16GB の例です
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="強制リカバリーモード ステップ 3：J401 に電源を入れてリカバリーモードにする"/></div>
 
 **Step 4.** ジャンパワイヤを取り外します
 
@@ -398,7 +398,7 @@ If the DRAM on your module is from `Hynix` (this can be identified from the mark
 
 **Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="J401 フラッシュ ステップ 2：ターミナルコマンド出力"/></div>
 
 **Step 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.3.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** を展開して変更を適用し、必要な前提パッケージをインストールします
 
@@ -432,7 +432,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 フラッシュ処理が成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="J401 フラッシュ ステップ 4：ターミナルコマンド出力"/></div>
 
 これで、マウス、キーボード、モニタを Jetson デバイスに接続できます。すぐに使用可能です！
 
@@ -457,7 +457,7 @@ sudo apt install nvidia-jetpack
 
 **Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="J401 フラッシュ ステップ 2：フラッシュ進捗出力"/></div>
 
 **Step 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.4.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** を展開して変更を適用し、必要な前提パッケージをインストールします
 
@@ -511,7 +511,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 フラッシュ処理が成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="J401 フラッシュ ステップ 4：フラッシュ進捗出力"/></div>
 
 これで、マウス、キーボード、モニタを Jetson デバイスに接続できます。すぐに使用可能です！
 
@@ -601,7 +601,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルのスクリーンショット: cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -699,7 +699,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="cd mfi_recomputer-orin-j401 実行後のディレクトリ一覧"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -707,7 +707,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **Step 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="mfi_recomputer-orin-j401 用の JetPack 6 設定ファイル"/></div>
 
 :::info
 ニーズに応じて **System Configuration** を完了してください。
@@ -794,7 +794,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルのスクリーンショット: cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -802,7 +802,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="mfi_recomputer-orin-j401 用の JetPack 6 設定ファイル"/></div>
 
 :::info
 ご自身のニーズに応じて **System Configuration** を完了してください。
@@ -891,7 +891,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルのスクリーンショット: cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -899,7 +899,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="mfi_recomputer-orin-j401 用の JetPack 6 設定ファイル"/></div>
 
 :::info
 ご自身のニーズに応じて **System Configuration** を完了してください。
@@ -983,7 +983,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルのスクリーンショット: cd mfi_recomputer-orin"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -991,7 +991,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="mfi_recomputer-orin 用の JetPack 6 設定ファイル"/></div>
 
 :::info
 ご自身のニーズに応じて **System Configuration** を完了してください。

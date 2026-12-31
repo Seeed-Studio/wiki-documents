@@ -1,6 +1,6 @@
 ---
 description: この Wiki では、x86 Linux ホストでのモデル準備、ONNX エクスポート、Jetson 上での TensorRT エンジン生成、および LLM 推論の検証を含め、JetPack 6.2 上で NVIDIA TensorRT Edge-LLM をデプロイする方法を説明します。
-title: Jetpack6.2 に TensorRT Edge-LLM をデプロイする
+title: JetPack 6.2 の Jetson に TensorRT Edge-LLM をデプロイする
 keywords:
   - Jetson
   - TensorRT

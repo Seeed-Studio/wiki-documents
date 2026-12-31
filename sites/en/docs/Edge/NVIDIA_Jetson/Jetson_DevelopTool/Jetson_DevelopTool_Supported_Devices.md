@@ -1,6 +1,6 @@
 ---
 description: Full list of Seeed Studio Jetson devices and L4T firmware versions supported by Seeed Jetson DevelopTool.
-title: Supported Devices
+title: "Seeed Jetson DevelopTool Supported Devices and L4T Versions"
 keywords:
   - reComputer
   - Jetson

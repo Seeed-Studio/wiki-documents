@@ -1,6 +1,6 @@
 ---
 description: Explains why initrd flashing fails with mount.nfs access denied when the Ubuntu host uses a ZFS root filesystem, and how to work around it on Seeed Jetson devices.
-title: Initrd Flash Fails on ZFS Host (mount.nfs access denied)
+title: "Jetson Initrd Flash Fails on ZFS Host (mount.nfs Access Denied)"
 tags:
   - JetPack
   - Flashing

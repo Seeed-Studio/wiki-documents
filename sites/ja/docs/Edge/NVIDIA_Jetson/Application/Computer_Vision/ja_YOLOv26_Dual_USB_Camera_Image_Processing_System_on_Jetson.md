@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/ja/ai_roboticsyolov26_dual_camera_system/
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" />
+     src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/detect.png" alt="Jetson 上のデュアル GMSL カメラからの YOLOv26 検出出力" />
 </div>
 
 この wiki では、**reComputer Robotics J5011** 上で **TensorRT** によって最適化された **YOLOv26** モデルをデプロイし、リアルタイムのマルチタスクビジョン解析を実現します。このシステムは、高帯域幅かつ低レイテンシのビデオ伝送を可能にする GMSL (Gigabit Multimedia Serial Link) カメラを利用しており、過酷な環境下での産業用途に最適です。物体検出、ポーズ推定、インスタンスセグメンテーションという 3 種類の YOLOv26 モデルを同時に実行し、すべて TensorRT によってアクセラレーションすることで、Jetson Orin の強力な GPU 上で最大限のスループットを引き出します。
@@ -55,7 +55,7 @@ url: https://wiki.seeedstudio.com/ja/ai_roboticsyolov26_dual_camera_system/
 
 <div align="center">
     <img width={600}
-    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Jetson デュアル GMSL カメラ画像処理システムのハードウェア概要" />
 </div>
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Robotics-J5011-with-GMSL-extension-board-p-6681.html" target="_blank">
@@ -79,7 +79,7 @@ url: https://wiki.seeedstudio.com/ja/ai_roboticsyolov26_dual_camera_system/
 
 3 種類のモデルバリアントを同時に実行します：
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file2.png" alt="デュアル GMSL カメラ処理向け YOLOv26 モデルアーキテクチャ概要"/></div>
 
 1.  **物体検出 (`yolov26n`)**：
     -   **タスク**：バウンディングボックスによる検出と分類。
@@ -126,7 +126,7 @@ v4l2-ctl -d /dev/video1 --list-formats-ext
 
 このコマンドにより、解像度ごとのカメラの最大フレームレートが表示されます。SG3S-ISX031C-GMSL2F カメラを例にすると、出力は次のようになります：
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/dp.png" alt="YOLOv26 デュアル GMSL システムの Jetson デプロイセットアップ手順"/></div>
 
 :::note
 <mark>1920x1536 解像度での 30fps 制限は、AGX Orin の性能上限ではなく、カメラハードウェアの制約です。</mark> AGX Orin は、より低い解像度や軽量なモデルであれば、はるかに高いフレームレートを処理することが可能です。別のカメラモデルを使用している場合は、対象解像度での最大フレームレートについて、そのカメラのデータシートを参照してください。
@@ -139,7 +139,7 @@ cd /home/seeed
 git clone https://github.com/bleaaach/yolov26_jetson.git
 cd yolov26_jetson
 ```
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/yolov26_on_jetson/file.png" alt="Jetson 上の YOLOv26 デュアル GMSL システムのインストールとセットアップワークフロー"/></div>
 
 **詳細なインストール手順**
 

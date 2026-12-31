@@ -1,6 +1,6 @@
 ---
-description: MaskCam
-title: MaskCam
+description: MaskCam は Jetson Nano とエッジ AI を使い、群衆のマスク着用状況を監視し、画像を取得してマスクを検出することで公衆衛生アプリケーションに活用します。
+title: Jetson Nano MaskCam による群衆のマスク着用モニタリング
 keywords:
   - Edge
   - reComputer Application
@@ -66,7 +66,7 @@ MaskCamは、Berkeley Design Technology, Inc. (BDTI)とTryolabs S.A.によって
 sudo docker pull maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
+![Jetson Nano セットアップ手順 tu12：Nano に MaskCam の依存関係をインストールするターミナルコマンド。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
 
 - #### **ステップ 2.** ```ifconfig``` コマンドでJetson NanoのIPアドレスを確認する
 
@@ -74,7 +74,7 @@ sudo docker pull maskcam/maskcam-beta
 sudo ifconfig
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
+![Jetson Nano セットアップ手順 tu5：カメラとネットワークを Jetson Nano ボードに接続。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
 
 - #### **ステップ 3.** dockerでMaskCamを開始する
 
@@ -84,7 +84,7 @@ Jetson NanoにUSBカメラを接続することを忘れずに、その後、以
 sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
+![Jetson Nano セットアップ手順 tu1：電源、HDMI、USB ポートを含む初期ハードウェア配置。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
 
 **注意:** このコマンドでは、```<your-jetson-ip>``` をあなた自身のJetson NanoのIPアドレスに置き換えてください。
 
@@ -110,7 +110,7 @@ sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_INPUT=v4l2:
 Streaming at rtsp://aaa.bbb.ccc.ddd:8554/maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
+![Jetson Nano セットアップ手順 tu3：MaskCam セットアップのための Jetson Nano の起動または書き込み。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
 
 **注意：** ```aaa.bbb.ccc.ddd``` は、以前に ```MASKCAM_DEVICE_ADDRESS``` で提供したアドレスです。
 
@@ -151,7 +151,7 @@ Invoke-WebRequest https://github.com/bdtinc/maskcam/archive/refs/heads/main.zip 
 Expand-Archive e:\maskcam.zip -DestinationPath e:\maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
+![MQTT サーバーセットアップ手順 tu14：MaskCam MQTT メッセージ用のブローカー構成ファイル。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
 
 maskcamサーバーフォルダに移動します。このフォルダには4つのコンテナがあります：Mosquittoブローカー、バックエンドAPI、データベース、およびStreamlitフロントエンドです。
 
@@ -175,7 +175,7 @@ notepad database.env
 
 ```<DATABASE_USER>```、```<DATABASE_PASSWORD>```、```<DATABASE_NAME>``` フィールドを独自の値に置き換えてください
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
+![MQTT サーバーセットアップ手順 tu15：MaskCam 用の MQTT パブリッシュおよびサブスクライブトピックをテストする。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
 
 - #### **ステップ3.** ローカルサーバーのビルドと実行
 
@@ -185,19 +185,19 @@ notepad database.env
 sudo docker-compose up -d
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
+![MQTT サーバーセットアップ手順 tu6：サーバーに MQTT ブローカーソフトウェアをインストールする。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
 
 次に、Webブラウザを開いてサーバーIPを入力し、フロントエンドのWebページにアクセスします：
 
 ```http://<server IP>:8501/```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
+![MQTT サーバーセットアップ手順 tu8：MQTT 認証またはアクセス設定を構成する。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
 
 **注意:** ```<server IP>``` を自分のIPアドレスに置き換えてください。
 
 フロントエンドで```ConnectionError```が表示された場合は、数秒待ってからページをリロードしてください。バックエンドコンテナがデータベースのセットアップを完了するまでに時間がかかることがあります。
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
+![MQTT サーバーセットアップ手順 tu7：MQTT サーバーポートまたはファイアウォールルールを開放する。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
 
 もう数秒待ってページをリロードしても、フロントエンドで```ConnectionError```が発生している場合は、ポート`5432`と`80`が占有されていないか、リッスンされていないかを確認してください。
 
@@ -211,17 +211,17 @@ Jetson Nanoのターミナルに戻り、以下のコマンドでmaskcamコン�
 sudo docker run --runtime nvidia --privileged --rm -it --env MQTT_BROKER_IP=<server IP> --env MQTT_DEVICE_NAME=my-jetson-1 --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
+![MQTT サーバーセットアップ手順 tu9：MQTT ブローカーサービスを実行し、状態を確認する。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
 
 **注意:** ```<server IP>``` と ```<your-jetson-ip>``` を、あなた自身のサーバーとJetson NanoのIPアドレスに置き換えてください。
 
 その後、以下に示すようにWebページでデバイスを選択できます：
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
+![MQTT サーバーセットアップ手順 tu10：MaskCam クライアントを MQTT サーバーに接続する。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
 
 最後に、Jetson Nanoによって収集されたデータがサーバーに送信されているのを確認できます。
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
+![MQTT サーバーセットアップ手順 tu11：MaskCam 用の MQTT ログまたはダッシュボードを監視する。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
 
 ## 技術サポートと製品ディスカッション
 

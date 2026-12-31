@@ -1,6 +1,6 @@
 ---
 description: 公式 Microduck タスクの学習、PT チェックポイントの可視化、Jetson 上の MuJoCo でキーボード操作によるマルチポリシー ONNX 推論を実行します。
-title: 公式 Microduck モーションの学習と実行
+title: Jetson 上で公式 Microduck ポリシーを学習して実行する
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_official_policies
 sku: 114110312, 100006184

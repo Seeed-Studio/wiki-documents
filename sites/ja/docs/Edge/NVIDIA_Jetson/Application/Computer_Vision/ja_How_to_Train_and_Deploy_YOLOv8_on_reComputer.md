@@ -1,5 +1,5 @@
 ---
-description: reComputerでのYOLOv8モデル完全トレーニング
+description: NVIDIA Jetson reComputer は、データセット、エクスポートしたモデル、リアルタイム推論を使い、コンパクトなデバイス上でエッジコンピュータビジョン向けに YOLOv8 を学習してデプロイできます。
 title: reComputerでYOLOv8をトレーニングしてデプロイする方法
 keywords:
   - reComputer
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/ja/How_to_Train_and_Deploy_YOLOv8_on_reCompute
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="YOLOv8 ワークフロー紹介で示される reComputer J4012 エッジ AI コンピューター" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -114,7 +114,7 @@ names: ['bicycle', 'bus', 'car', 'motorbike', 'person']
 **ステップ1.** 生データを収集する：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" alt="reComputer での YOLOv8 物体検出トレーニング用の生データセット画像" />
 </div>
 
 **ステップ2.** アノテーションツールをインストールして実行する：
@@ -134,7 +134,7 @@ docker run -it -p 8080:8080 -v $(pwd)/label_studio_data:/label-studio/data heart
 [Label Studio リファレンスドキュメント](https://labelstud.io/blog/quickly-create-datasets-for-training-yolo-object-detection-with-label-studio/#output-the-dataset-in-yolo-format)
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" alt="YOLOv8 データセットの注釈付きバウンディングボックスを表示するラベリングインターフェース" />
 </div>
 
 アノテーションが完了したら、データセットをYOLO形式でエクスポートし、アノテーション済みデータをダウンロードしたデータと一緒に整理できます。最も簡単なアプローチは、すべての画像をパブリックデータセットのtrain/imagesフォルダにコピーし、生成されたアノテーションテキストファイルをパブリックデータセットのtrain/labelsフォルダにコピーすることです。
@@ -237,13 +237,13 @@ python3 train.py
 ターミナルマルチプレクサを使用します。そのため、プロセス中に私が見るインターフェースは次のようになります：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" alt="損失と精度メトリクスを含む reComputer 上の YOLOv8 学習進捗" />
 </div>
 
 Tmuxはオプションです；モデルが正常にトレーニングされている限り問題ありません。トレーニングプログラムが終了した後、指定されたフォルダでトレーニングプロセス中に保存されたモデル重みファイルを見つけることができます：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" alt="モデル学習後に保存された YOLOv8 のモデル重みと学習成果物" />
 </div>
 
 ## 検証
@@ -260,7 +260,7 @@ yolo detect predict \
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" alt="検証データセットで YOLOv8 推論を実行するターミナルコマンド" />
 </div>
 
 **ステップ 2.** 推論結果を確認します。
@@ -268,7 +268,7 @@ yolo detect predict \
 検出結果から、訓練されたモデルが期待される検出性能を達成していることが観察できます。
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" alt="検証画像上で物体が検出された YOLOv8 推論結果" />
 </div>
 
 ## デプロイメント
@@ -326,7 +326,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" alt="デプロイ前に .pt モデルファイルを使用して YOLOv8 推論を実行" />
 </div>
 
 結果は、量子化前のモデルの推論速度が21.9 FPSであることを示しています
@@ -341,7 +341,7 @@ yolo export model=/home/nvidia/Everything_Happens_Locally/runs/detect/train2/wei
 プログラムが完了すると（約10-20分）、入力モデルと同じディレクトリに`.engine`ファイルが生成されます。このファイルが量子化されたモデルです。
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" alt="reComputer デプロイ用に TensorRT エンジンファイルへエクスポートされた YOLOv8 モデル" />
 </div>
 
 **ステップ4.** 量子化されたモデルを使用して推論速度をテストします。
@@ -359,7 +359,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" alt="reComputer J4012 上で TensorRT エンジンファイルを使用した YOLOv8 推論" />
 </div>
 
 推論効率の観点から、量子化されたモデルは推論速度において大幅な改善を示しています。

@@ -1,6 +1,6 @@
 ---
 description: Implementa NVIDIA TensorRT Edge-LLM en JetPack 7.2 exportando un modelo en un host x86 con GPU, compilando el runtime en Jetson Orin o Jetson Thor, generando un motor TensorRT y validando la inferencia en C++.
-title: Implementar TensorRT Edge-LLM en JetPack 7.2
+title: Implementar TensorRT Edge-LLM en NVIDIA Jetson con JetPack 7.2
 keywords:
   - Jetson
   - TensorRT

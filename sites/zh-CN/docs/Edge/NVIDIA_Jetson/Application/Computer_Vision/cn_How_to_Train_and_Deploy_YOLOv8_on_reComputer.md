@@ -1,5 +1,5 @@
 ---
-description: 在 reComputer 上完成 YOLOv8 模型训练
+description: NVIDIA Jetson reComputer 支持使用数据集、导出模型和实时推理，在紧凑设备上训练并部署用于边缘计算机视觉的 YOLOv8。
 title: 如何在 reComputer 上训练和部署 YOLOv8
 keywords:
   - reComputer
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/cn/How_to_Train_and_Deploy_YOLOv8_on_reCompute
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="YOLOv8 工作流介绍中展示的 reComputer J4012 边缘 AI 计算机" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -113,7 +113,7 @@ names: ['bicycle', 'bus', 'car', 'motorbike', 'person']
 **步骤 1.** 收集原始数据：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" alt="用于在 reComputer 上进行 YOLOv8 目标检测训练的原始数据集图像" />
 </div>
 
 **步骤 2.** 安装并运行标注工具：
@@ -133,7 +133,7 @@ docker run -it -p 8080:8080 -v $(pwd)/label_studio_data:/label-studio/data heart
 [Label Studio 参考文档](https://labelstud.io/blog/quickly-create-datasets-for-training-yolo-object-detection-with-label-studio/#output-the-dataset-in-yolo-format)
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" alt="显示 YOLOv8 数据集已标注边界框的标注界面" />
 </div>
 
 完成标注后，您可以导出 YOLO 格式的数据集，并将标注数据与下载的数据一起整理。最简单的方法是将所有图像复制到公共数据集的 train/images 文件夹中，将生成的标注文本文件复制到公共数据集的 train/labels 文件夹中。
@@ -235,13 +235,13 @@ python3 train.py
 终端复用器。因此，我在过程中看到的界面如下所示：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" alt="reComputer 上带损失和准确率指标的 YOLOv8 训练进度" />
 </div>
 
 Tmux 是可选的；只要模型正常训练即可。训练程序完成后，您可以在指定文件夹中找到训练过程中保存的模型权重文件：
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" alt="模型训练后保存的 YOLOv8 模型权重和训练产物" />
 </div>
 
 ## 验证
@@ -258,7 +258,7 @@ yolo detect predict \
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" alt="在验证数据集上运行 YOLOv8 推理的终端命令" />
 </div>
 
 **步骤 2.** 检查推理结果。
@@ -266,7 +266,7 @@ yolo detect predict \
 从检测结果可以观察到，训练的模型达到了预期的检测性能。
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" alt="验证图像上带检测物体的 YOLOv8 推理结果" />
 </div>
 
 ## 部署
@@ -324,7 +324,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" alt="部署前使用 .pt 模型文件运行 YOLOv8 推理" />
 </div>
 
 结果表明，量化前模型的推理速度为 21.9 FPS
@@ -339,7 +339,7 @@ yolo export model=/home/nvidia/Everything_Happens_Locally/runs/detect/train2/wei
 程序完成后（大约10-20分钟），将在输入模型的同一目录中生成一个`.engine`文件。该文件就是量化后的模型。
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" alt="为 reComputer 部署导出为 TensorRT 引擎文件的 YOLOv8 模型" />
 </div>
 
 **步骤 4.** 使用量化模型测试推理速度。
@@ -356,7 +356,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" alt="在 reComputer J4012 上使用 TensorRT 引擎文件进行 YOLOv8 推理" />
 </div>
 
 从推理效率的角度来看，量化模型在推理速度方面显示出显著的改进。

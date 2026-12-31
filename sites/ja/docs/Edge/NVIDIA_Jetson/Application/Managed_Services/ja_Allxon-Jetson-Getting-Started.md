@@ -1,6 +1,6 @@
 ---
-description: NVIDIA Jetson デバイスでの Allxon によるリモート管理
-title: Allxon の使用開始
+description: Allxon のエッジデバイス管理により、NVIDIA Jetson の AI および IoT デプロイ向けにリモート監視、OTA 更新、セキュアな接続が可能になります。
+title: NVIDIA Jetson デバイスでの Allxon 入門
 tags:
   - リモート管理
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

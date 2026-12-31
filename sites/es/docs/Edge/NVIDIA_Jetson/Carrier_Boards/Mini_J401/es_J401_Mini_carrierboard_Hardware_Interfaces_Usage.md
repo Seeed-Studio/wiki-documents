@@ -1,6 +1,6 @@
 ---
 description: Esta wiki introduce el hardware y las interfaces de la placa portadora reComputer J401-Mini, que comparte el mismo uso de interfaces que el reComputer J30/40 Mini.
-title: Uso de Interfaces
+title: Interfaces de hardware de la placa portadora Jetson reComputer J401-Mini
 tags:
   - Placa portadora J401 Mini
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/j401_mini_carrierboard_hardware_interfaces_
 # Hardware y Uso de Interfaces del reComputer Mini
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="Descripción general del hardware de reComputer Mini con el uso de puertos e interfaces"/>
 </div>
 
 Esta wiki introduce las diversas interfaces y hardware diferentes en la placa portadora reComputer J401-Mini y cómo usarlas para expandir las ideas de tu proyecto.

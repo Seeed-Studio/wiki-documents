@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_nvblox_jetson_agx_orin/
 
 <div align="center">
     <img width={700}
-     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif"/>
+     src="https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_sim_nvblox_humans.gif" alt="人型アバターを含む Isaac Sim NVBlox シーン"/>
 </div>
 
 ## はじめに
@@ -42,7 +42,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_nvblox_jetson_agx_orin/
 </div>
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="Jetson AGX Orin と Orbbec カメラのハードウェア概要"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -61,7 +61,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_nvblox_jetson_agx_orin/
 - Isaac ROS のインストールが必要
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/page-nvblox.jpg" alt="前提条件を一覧表示する NVBlox ドキュメントページ"/>
 </div>
 
 ## 技術ハイライト
@@ -267,7 +267,7 @@ sudo nvidia-ctk cdi generate --mode=csv --output=/etc/cdi/nvidia.yaml
 
 コンテナの起動に成功すると、次のような表示が見えるはずです：
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/isaac-ros.jpg" alt="Isaac ROS NVBlox のビルドワークフロー"/>
 </div>
 
 追加の依存関係をインストールします：
@@ -307,7 +307,7 @@ source install/setup.bash
 
 コンパイルが完了すると、次のような結果が表示されるはずです：
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/NVblox-complied.jpg" alt="NVBlox のコンパイル成功後のターミナル出力"/>
 </div>
 
 ### NVBlox の起動
@@ -369,12 +369,12 @@ ros2 launch nvblox_examples_bringup orbbec_example.launch.py
 
 RViz で、NVBlox による 3D オキュパンシーグリッドとメッシュの出力を確認できます：
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/other/rviz.jpg" alt="Orbbec Gemini2 の深度点群を表示している RViz"/>
 </div>
 
 RViz は以下のように設定できます。表示したい可視化結果を有効にし、利用可能なトピック名を選択してください：
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/other/rviz-lan.jpg" alt="LAN 経由で Orbbec Gemini2 を可視化している RViz"/>
 </div>
 
 最後に、AGX Orin と Orbbec カメラを移動型 AGV に搭載することで、ビデオに示すような効果を実現できます：🎥

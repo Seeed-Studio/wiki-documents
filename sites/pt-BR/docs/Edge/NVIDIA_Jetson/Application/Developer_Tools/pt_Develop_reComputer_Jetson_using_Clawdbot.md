@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/pt-br/develop_recomputer_jetson_using_clawdbot
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" alt="Interface ChatOps do Clawdbot para desenvolvimento com reComputer Jetson" />
 </div>
 
 ## Pré-requisitos
@@ -49,12 +49,12 @@ url: https://wiki.seeedstudio.com/pt-br/develop_recomputer_jetson_using_clawdbot
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="Dispositivo reComputer Super J3010 Jetson mostrado para os pré-requisitos"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="Módulo de câmera USB usado como dispositivo de entrada para reComputer Jetson"/>
             </div>
         </td>
     </tr>
@@ -101,7 +101,7 @@ Se tudo estiver configurado corretamente, o agente será iniciado automaticament
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" alt="Interface web do Clawdbot para começar a usar o reComputer Jetson" />
 </div>
 
 Agora você pode abrir o WhatsApp no seu telefone e controlar o reComputer Jetson enviando mensagens para você mesmo.

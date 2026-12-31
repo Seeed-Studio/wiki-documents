@@ -1,6 +1,6 @@
 ---
-description: Gravador de legendas em tempo real no Nvidia Jetson
-title: Gravador de legendas em tempo real
+description: O NVIDIA Jetson gera localmente legendas de fala em tempo real para reuniões, melhorando a privacidade e evitando a dependência de gravação na nuvem ou de internet estável.
+title: Geração de legendas de fala em tempo real no NVIDIA Jetson
 keywords:
   - Edge
   - reComputer
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/pt-br/Real_Time_Subtitle_Recoder_on_Nvidia_Jet
 
 Hoje em dia, temos muitas reuniões todos os dias, mas parte do conteúdo das reuniões não é destinado à publicação. Enviar o conteúdo da reunião para a nuvem para gravação e retorno de legendas pode representar uma ameaça significativa à privacidade da reunião. E o mais importante é que você perderá o conteúdo da reunião se a internet estiver lenta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" alt="UI de introdução do gravador de legendas em tempo real com painel de transcrição ao vivo e configurações de legendas" /></div>
 
 E aqui apresentamos o [Speech Subtitle Generation on Jetson](https://github.com/yuyoujiang/Real-time-Subtitle-Recorder-on-Jetson), que pode oferecer serviços de conversão de voz em legendas em tempo real, evitando vazamento de informações na internet. O conteúdo da reunião pode ser transcrito e exibido em telas usando um modelo de IA em forma de legenda, o que pode proteger a privacidade da reunião e reduzir a carga de trabalho do responsável pela ata.
 

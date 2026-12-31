@@ -1,5 +1,5 @@
 ---
-title: "5.2 完整 SLAM：回环检测与全局地图优化"
+title: "Jetson SLAM 回环检测与全局地图优化"
 description: "移动机器人全栈课程：5.2 完整 SLAM：回环检测与全局地图优化"
 keywords:
   - reComputer

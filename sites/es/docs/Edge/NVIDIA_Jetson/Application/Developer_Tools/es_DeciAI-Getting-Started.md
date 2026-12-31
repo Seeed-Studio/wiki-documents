@@ -1,6 +1,6 @@
 ---
-description: Optimizar modelo de IA con Deci en dispositivos NVIDIA Jetson
-title: Primeros pasos con Deci
+description: DeciAI en NVIDIA Jetson permite gestionar, optimizar, implementar y servir modelos de aprendizaje profundo con TensorFlow, PyTorch, Keras y ONNX mediante la web o un cliente de Python.
+title: Primeros pasos con DeciAI en NVIDIA Jetson
 tags:
   - Optimización de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

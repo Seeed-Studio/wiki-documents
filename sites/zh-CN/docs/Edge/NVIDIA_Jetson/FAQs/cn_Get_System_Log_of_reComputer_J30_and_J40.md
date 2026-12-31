@@ -33,10 +33,10 @@ url: https://wiki.seeedstudio.com/cn/get_the_system_log_of_recomputer_j30_and_j4
 2. 将USB2TTL模块连接到安装了串口调试工具的计算机。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png" alt="reComputer J30/J40 用于获取系统日志的硬件连接图"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png" alt="reComputer J30/J40 用于串口系统日志连接的调试 UART 引脚定义"/>
 </div>
 
 ## 获取系统日志
@@ -48,13 +48,13 @@ url: https://wiki.seeedstudio.com/cn/get_the_system_log_of_recomputer_j30_and_j4
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png" alt="Windows 设备管理器显示用于系统日志的 reComputer 串口 COM 端口"/>
 </div>
 
 **步骤2.** 打开串口调试工具，配置串口号，并将波特率设置为`115200`。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png" alt="用于捕获系统日志的 reComputer COM 端口 PuTTY 串口配置"/>
 </div>
 
 **步骤3.** 给Jetson上电。如果一切正常工作，您应该能在串口调试工具窗口中看到系统启动日志。

@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/cn/how_to_build_and_flash_bsp_source_for_jetso
 # 如何为 Jetson Thor 构建和刷写 BSP 源码
 
 <div align="center">
-  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png"/>
+  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" alt="Jetson Thor BSP 构建和烧录套件组件"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -90,13 +90,13 @@ cd thor-dev/linux_for_tegra
 首先将主机 PC 连接到 **靠近 HDMI 连接器的 USB Type-C 刷写端口**：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png" alt="USB 恢复模式下用于 BSP 烧录的 Thor 开发板设置"/>
 </div>
 
 侧边按钮如下图所示：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png" alt="Thor 开发板上用于恢复模式的白色 JAT 侧边按钮"/>
 </div>
 
 图中按钮定义：
@@ -129,7 +129,7 @@ lsusb
 参考图片：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png" alt="Thor 开发板进入 USB 恢复模式的指示"/>
 </div>
 
 ## 3. 构建与刷写
@@ -279,7 +279,7 @@ sudo apt install nvidia-jetpack
 如果 Thor 无法正常启动，并且屏幕显示如下图的 `mmap` 错误，请重新进入 USB 恢复模式并重新刷写板子：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png" alt="启动期间显示 mmap 错误的 Jetson Thor 启动日志"/>
 </div>
 
 从刷写工作空间运行以下命令：

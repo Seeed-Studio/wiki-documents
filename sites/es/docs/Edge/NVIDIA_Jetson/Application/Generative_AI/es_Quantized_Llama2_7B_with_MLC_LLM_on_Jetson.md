@@ -1,6 +1,6 @@
 ---
-description: Llama2-7B Cuantizado con MLC LLM en Jetson
-title: Inferencia Más Rápida con MLC
+description: La inferencia cuantizada de Llama2-7B en Jetson con MLC LLM ofrece IA generativa en el borde más rápida, menor uso de memoria e implementación práctica.
+title: Inferencia cuantizada de Llama2-7B con MLC LLM en Jetson
 keywords:
   - Edge
   - reComputer
@@ -26,7 +26,7 @@ En los últimos años, los modelos de lenguaje grandes como GPT-3 han revolucion
 
 En este proyecto, introducimos una versión cuantizada de [Llama2-7B](https://huggingface.co/meta-llama/Llama-2-7b-hf), un modelo de lenguaje grande entrenado en 1.5TB de datos, y lo desplegamos en el Jetson Orin. También aprovechamos el [Machine Learning Compiler Large Language Modle](https://llm.mlc.ai)(MLC LLM) para acelerar la velocidad de inferencia del modelo. Al desplegar el Llama2-7B cuantizado con MLC LLM en el [Jetson Orin NX](https://www.seeedstudio.com/reComputer-J4012-p-5586.html), los desarrolladores pueden construir aplicaciones potentes de procesamiento de lenguaje natural que ofrecen alta precisión y baja latencia en dispositivos edge.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" alt="Logotipo o marca del proyecto MLC LLM que presenta el flujo de trabajo de inferencia MLC" /></div>
 
 ## Componentes de hardware
 
@@ -36,7 +36,7 @@ En este proyecto, introducimos una versión cuantizada de [Llama2-7B](https://hu
    <th>reComputer(O otros dispositivos basados en Jetson)</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}} alt="Diagrama de componentes de hardware de reComputer J4012 que muestra puertos y conectores"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

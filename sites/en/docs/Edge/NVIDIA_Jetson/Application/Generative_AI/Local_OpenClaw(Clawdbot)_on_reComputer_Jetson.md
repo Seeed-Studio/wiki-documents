@@ -48,7 +48,7 @@ Ensure the Jetson device has at least 16GB of memory.
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="reComputer Jetson hardware overview showing ports and main components" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -86,7 +86,7 @@ If the output shows no errors, it means that Ollama has been installed correctly
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" alt="Terminal output installing Ollama on reComputer Jetson" />
 </div>
 
 ## Step 2: Pull a Local Model
@@ -105,7 +105,7 @@ ollama list
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" alt="Ollama list output showing locally pulled model" />
 </div>
 
 ## Step 3: Install OpenClaw (Clawdbot)
@@ -126,7 +126,7 @@ The setup wizard page may not include an option to configure a local model. Donâ
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" alt="OpenClaw configuration file edited for local Ollama model" />
 </div>
 
 If you see the page above, it means that OpenClaw has been successfully installed and configured. Next, we will proceed to set up the local model.
@@ -343,7 +343,7 @@ http://127.0.0.1:18789/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" alt="OpenClaw WebUI chat interface verifying local model response" />
 </div>
 
 If the page does not load, check that the Gateway is running.

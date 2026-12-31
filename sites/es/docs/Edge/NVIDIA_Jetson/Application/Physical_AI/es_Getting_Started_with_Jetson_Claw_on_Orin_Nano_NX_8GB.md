@@ -15,7 +15,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" />
+     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" alt="Vista frontal de la placa portadora Jetson-Claw para Orin Nano o NX 8GB" />
 </div>
 
 Esta wiki explica paso a paso una configuración práctica inicial de Jetson-Claw para **Jetson Orin Nano 8GB** y **Jetson Orin NX 8GB**. Toda la pila se ejecuta localmente en Jetson: instalamos `nanobot`, ampliamos el espacio de swap para una carga de modelos más segura, compilamos `llama.cpp` con CUDA, descargamos un modelo GGUF `Qwen3.5 4B`, cambiamos `nanobot` a un backend local `llama.cpp` y, por último, conectamos el bot a **Feishu** para que puedas controlarlo desde el chat.
@@ -29,7 +29,7 @@ Aquí se muestra el rendimiento de los LLM locales para diferentes módulos Jets
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" />
+     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" alt="Gráfico de resultados de benchmark del rendimiento de Jetson Orin Nano y NX 8GB" />
 </div>
 
 ## Lo que vas a construir
@@ -49,7 +49,7 @@ Aquí se muestra el rendimiento de los LLM locales para diferentes módulos Jets
 Esta guía usa **reComputer Super J3011** como la plataforma Jetson de referencia:
 
 <div align="center">
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}} alt="Caja de IA en el borde Seeed reComputer Super J3010 Nano 8GB para Jetson Orin Nano"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -166,7 +166,7 @@ Elige el archivo **`Qwen3.5-4B.Q4_K_M.gguf`** en la página de Hugging Face:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" alt="Listado de archivos del modelo Qwen3.5 4B GGUF para descargar pesos cuantizados" />
 </div>
 
 Si el repositorio utiliza el mismo nombre de archivo que el ejemplo de esta guía, también puedes descargarlo con:
@@ -392,28 +392,28 @@ Después de que la habilidad esté instalada, puedes enviar una solicitud desde 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" alt="Mensaje de chat de Feishu que hace una pregunta al bot de monitoreo Jetson-Claw" />
 </div>
 
 Si no se detecta a ninguna persona, el resultado de la monitorización puede verse así:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" alt="Resultado de monitoreo de Feishu que muestra que no se detectó ninguna persona en la vista de la cámara" />
 </div>
 
 Si se detecta a una persona, Jetson-Claw puede devolver una alerta a través de Feishu:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" alt="Resultado de monitoreo de Feishu que muestra a una persona detectada en la vista de la cámara" />
 </div>
 
 La habilidad de monitorización también puede enviar de vuelta la imagen del resultado capturado:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" alt="Tarjeta de Feishu que muestra los resultados de monitoreo de detección de personas de Jetson-Claw" />
 </div>
 
 ## Solución de problemas

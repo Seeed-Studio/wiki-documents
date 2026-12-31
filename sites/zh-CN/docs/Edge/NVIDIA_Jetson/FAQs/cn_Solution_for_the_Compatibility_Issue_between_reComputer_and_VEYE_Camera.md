@@ -42,5 +42,5 @@ $ ./run_2822_ver.sh
 请随时将问题提交到我们的[论坛](https://forum.seeedstudio.com/)。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="Tech Support 中关于 reComputer 与 VEYE 摄像头兼容性的新产品说明" /></a></p>
 </div>

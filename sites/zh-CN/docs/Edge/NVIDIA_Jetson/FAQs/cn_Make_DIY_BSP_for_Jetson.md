@@ -131,7 +131,7 @@ sudo ./tools/backup_restore/l4t_backup_restore.sh -e nvme0n1 -b -c recomputer-or
 
 将 `<board-name>` 替换为您设备的名称。您需要提供一个有效的 `device name` 作为参数，可以通过检查 `Linux_for_Tegra` 根目录中的 .conf 文件名来找到。这些文件名的前缀对应有效的 `device name` 参数。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png" alt="BSP 创建时终端输出中显示的示例设备名称"/></div>
 
 **L4T 36.4.3** 的可用设备名称参数如下。请注意，**j40** 和 **j30** 系列使用相同的配置文件：
 
@@ -157,7 +157,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --use-backup-image --no-flash --ne
 
 此过程需要相当长的时间。完成后，将在 `Linux_for_Tegra/` 目录中生成带有 `mfi_` 前缀的文件和一个 `tar.gz` 压缩包。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png" alt="生成自定义 BSP 软件包的示例终端命令"/></div>
 
 `mfi_xxxxx.tar.gz` 文件是可刷写的 BSP。解压后，它会创建 `mfi_xxxxx` 目录。
 

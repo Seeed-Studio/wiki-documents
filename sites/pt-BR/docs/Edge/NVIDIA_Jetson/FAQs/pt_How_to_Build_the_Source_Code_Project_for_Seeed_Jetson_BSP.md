@@ -1,5 +1,5 @@
 ---
-description: Como compilar o projeto de código-fonte para o BSP Jetson da Seeed
+description: O fluxo de código-fonte do BSP Seeed Jetson permite obter, organizar, compilar e gravar o L4T 36.4.3 ou outras versões do Jetson em dispositivos compatíveis.
 title: Como compilar o projeto de código-fonte para o BSP Jetson da Seeed
 keywords:
   - jetson
@@ -26,13 +26,13 @@ Antes de começar, você precisa preparar um **PC host com Ubuntu 20.04/22.04**.
 Se você não tem certeza sobre a relação entre versões L4T e versões JetPack, pode consultar este link:
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Página NVIDIA JetPack mostrando a seleção da versão L4T para configurar o espaço de trabalho BSP do Jetson"/></div>
 
 Pesquise pela versão específica do **L4T (Linux for Tegra)** que você deseja compilar, por exemplo:
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="Resultados da pesquisa do Google para links L4T da documentação BSP do NVIDIA Jetson Linux"/></div>
 
 <!-- After clicking on the web, download and prepare the sample root file system, NVIDIA's official BSP and the toolchain used for cross-compilation, as shown below.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Sequência de comandos baixando os pacotes BSP, rootfs e toolchain para o workspace"/></div> -->
 
 Extraia o BSP oficial da NVIDIA e você obterá um diretório chamado `Linux_for_Tegra`. Em seguida, extraia o arquivo do sistema de arquivos raiz dentro do diretório oficial `Linux_for_Tegra`:
 
@@ -61,7 +61,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git -b r36.4.3 --depth
 
 O código-fonte do BSP para Jetson da Seeed está disponível neste **[repositório GitHub](https://github.com/Seeed-Studio/Linux_for_Tegra/tree/main).**
 Você pode verificar os diferentes branches para encontrar a versão de L4T desejada, pois cada branch corresponde a uma versão diferente de L4T.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg" alt="Página do repositório do GitHub do código-fonte L4T usado na configuração do projeto BSP do Jetson"/></div>
 
 Em seguida, sobrescreva o código-fonte original:
 
@@ -128,7 +128,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 
 Substitua `recomputer-orin-j401` pelo nome do dispositivo que você está usando. Você precisa fornecer um `device name` válido como parâmetro, que pode ser encontrado verificando os nomes de arquivos .conf no diretório raiz de `Linux_for_Tegra`. O prefixo desses nomes de arquivos corresponde aos parâmetros válidos de `device name`.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png
-"/></div>
+" alt="Comando de terminal definindo o nome do dispositivo para o projeto-fonte BSP Seeed Jetson"/></div>
 
 Portanto, os parâmetros de `device name` disponíveis para **L4T 36.4.3** são os seguintes. As séries **j40** e **j30** usam o mesmo arquivo de configuração:
 

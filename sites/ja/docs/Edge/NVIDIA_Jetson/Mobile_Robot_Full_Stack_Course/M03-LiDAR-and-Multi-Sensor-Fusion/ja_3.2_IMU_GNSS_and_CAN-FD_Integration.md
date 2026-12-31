@@ -1,5 +1,5 @@
 ---
-title: "3.2 IMU、GPS、CAN-FD センサーの統合"
+title: "Jetson の IMU、GPS、CAN-FD センサー統合"
 description: "移動ロボットのフルスタックコース：3.2 IMU、GPS、CAN-FD センサーの統合"
 keywords:
   - reComputer

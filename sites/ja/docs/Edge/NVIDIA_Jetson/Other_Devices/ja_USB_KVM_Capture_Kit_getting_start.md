@@ -1,6 +1,6 @@
 ---
 description: "USB KVM Capture Kit を reComputer Jetson と一緒に使用して、キーボードとマウスの共有接続を行い、HDMI または DisplayPort 映像をキャプチャし、OSRBOT Link を使い始めましょう。"
-title: USB KVM Capture Kit 入門ガイド
+title: Jetson 向け USB KVM Capture Kit 入門
 keywords:
   - Edge
   - NVIDIA Jetson

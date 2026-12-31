@@ -1,6 +1,6 @@
 ---
-title: "M9 Brazos robóticos"
-description: "Curso integral de robótica móvil: M9 Brazos robóticos"
+title: "M09 Brazos robóticos: curso full-stack de manipulación móvil en Jetson"
+description: "El módulo de brazo robótico Jetson proporciona código y configuraciones de GitHub para el agarre accionado por servos, la recogida de plátanos y las tareas de manipulación móvil en M09."
 keywords:
   - reComputer
   - Jetson

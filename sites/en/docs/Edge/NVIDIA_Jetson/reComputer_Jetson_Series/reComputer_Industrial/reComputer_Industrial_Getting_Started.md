@@ -1,5 +1,5 @@
 ---
-description: reComputer Industrial Getting Started
+description: "reComputer Industrial Jetson systems deliver 20 to 100 TOPS AI performance with Jetpack 5.1.3 for video analytics, object detection, NLP, medical imaging, and robotics."
 title: Getting Started with reComputer Industrial
 keywords:
   - reComputer
@@ -18,7 +18,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Getting Started with reComputer Industrial
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png" alt="reComputer Industrial getting started overview" /></div>
 
 reComputer industrial series offers full systems including NVIDIA Jetson™ Xavier NX/ Orin Nano/Orin NX/ modules, ranging from 20 TOPS to 100 TOPS AI performance. Preinstalled with Jetpack 5.1.3, reComputer industrial simplifies development, ideal for bulding applications of video analytics, object detection, natural language processing, medical imaging, and robots, which brings digital transformantion across industries of smart cities, security, industrial automation, smart factories.
 
@@ -243,11 +243,11 @@ Available customization options: logo branding, packaging, and firmware flashing
 
 ### Full System
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg" alt="reComputer Industrial full system enclosure view" /></div>
 
 ### Carrier Board
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg" alt="reComputer Industrial carrier board component view" /></div>
 
 ## Flash JetPack
 
@@ -321,7 +321,7 @@ Now you need to enter recovery mode on the reComputer Industrial board in order 
 3. Connect the included **2-Pin Terminal block power connector** to the power connector on the board and connect the included power adapter with a power cord to turn on the board.
 4. Release the recovery button.
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png" alt="reComputer Industrial force recovery mode steps" /></div>
 
 :::note
 Make sure you power on the device while holding the RECOVERY button or otherwise it will not enter recovery mode
@@ -436,17 +436,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Flash to Jetson command terminal output" /></div>
 
 - **Step 4:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Flash to Jetson progress terminal output" /></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Flash to Jetson device selection screen" /></div>
 
 After that, the board will reboot and will be ready to use!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Flash to Jetson flashing status screen" /></div>
   </TabItem>
 <TabItem value="Method 2" label="Method 2">
 
@@ -497,7 +497,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Step 2:** Move the downloaded peripheral drivers into the same folder with **Linux_For_Tegra** directory
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png" alt="Flash to Jetson completion log screen" /></div>
 
 - **Step 3:** Extract the downloaded driver .zip file. Here we additionally install the **unzip** package which is needed to decompress the .zip file
 
@@ -508,7 +508,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 Here it will ask whether to replace the files. Type A and press ENTER to replace the necessary files
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png" alt="Flash to Jetson post-flash verification screen" /></div>
 
 - **Step 4:** Navigate to the **Linux_for_Tegra** directory and execute the flash command as follows
 
@@ -524,17 +524,17 @@ sudo ADDITIONAL_DTB_OVERLAY_OPT="BootOrderNvme.dtbo" ./tools/kernel_flash/l4t_in
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 5:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX flashing progress terminal output" /></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX flashing device selection screen" /></div>
 
 After that, the board will reboot and you will see the following
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX flashing status screen" /></div>
 
 - **Step 6:** Open a terminal window inside the device, execute the following, the device will reboot and ready to use!
 
@@ -631,11 +631,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for Xavier NX" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -706,17 +706,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 4:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Xavier NX flashing progress terminal output" /></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Xavier NX flashing device selection screen" /></div>
 
 After that, the board will reboot and will be ready to use!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Xavier NX flashing status screen" /></div>
 </TabItem>
 
 <TabItem value="Jetpack 6.1" label="Jetpack6.1">
@@ -782,11 +782,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for Xavier NX" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -866,11 +866,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 4:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for Xavier NX" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -878,7 +878,7 @@ Please complete the **System Configuration** according to your needs.
 
 - **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for Xavier NX" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -949,11 +949,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Xavier NX flashing command terminal output" /></div>
 
 - **Step 4:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for Xavier NX" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.

@@ -1,5 +1,5 @@
 ---
-title: 'M6 Decision Layer: Localization, Navigation, and Path Planning'
+title: "Jetson Mobile Robot M6 Localization Navigation Path Planning"
 description: 'Mobile robot full-stack course: M6 Decision Layer: Localization, Navigation, and Path Planning (4 Class Hours)'
 keywords:
   - reComputer

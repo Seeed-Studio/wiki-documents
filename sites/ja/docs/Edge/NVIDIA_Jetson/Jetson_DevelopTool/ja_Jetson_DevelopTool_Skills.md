@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool の Skills モジュールを使用して、Jetson デバイス上でドライバ、AI フレームワーク、システムチューニング向けの 50 以上の組み込み自動化スクリプトを実行します。
-title: Skills
+title: Jetson Skills：50 以上のワンクリックセットアップおよび設定スクリプト
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_skills/
 
 **Skills** モジュールは、ドライバのインストールから AI フレームワークのデプロイまで、一般的な Jetson のセットアップおよび構成タスクをワンクリックで処理する、50 以上の組み込み自動化スクリプトを提供します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}} alt="Skills のユーザーインターフェース画面"/></div>
 
 ## Skill カテゴリ
 
@@ -73,11 +73,11 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_skills/
 2. **Skills** タブを開きます。
 3. カテゴリ別に閲覧するか、キーワードで検索します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}} alt="Skill の実行セクション見出し"/></div>
 
 4. 目的の Skill で **Run** をクリックします。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}} alt="Running a Skill の下にあるスキルカード"/></div>
 
 5. ログウィンドウに、実行結果がリアルタイムで表示されます。
 

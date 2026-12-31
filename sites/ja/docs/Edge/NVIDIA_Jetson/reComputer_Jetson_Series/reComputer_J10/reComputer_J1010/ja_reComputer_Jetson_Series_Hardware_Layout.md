@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: reComputer J1010 Jetson シリーズのハードウェアレイアウトは、キャリアボードのインターフェース、コアボードの取り外し、カメラ、M.2 Wi-Fi モジュール、ストレージの取り付けオプションを示します。
 title: reComputerシリーズのハードウェアレイアウト
 keywords:
   - Edge
@@ -108,15 +108,15 @@ M.2モジュールやCSIカメラなどを取り付ける際は、より簡単�
 
 使用したいCSIコネクタを選択し、両側の黒い保持スロットを優しく上に持ち上げます。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/chai.jpg" alt="カメラのリボンケーブルを挿入する前に reComputer の CSI コネクターをロック解除" /></div>
 
 ケーブルをスロットに挿入する前に、黒いスロットを脇に設定してください。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/cha.jpg" alt="reComputer の CSI コネクタにカメラモジュールのリボンケーブルを挿入" /></div>
 
 ケーブルの方向に注意してください。ケーブルピンの側がキャリアボードに向いており、青い側が外側に向いていることがわかります。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/que.JPG" alt="カメラリボンケーブル挿入後に reComputer CSI コネクタをロックする様子" /></div>
 
 - **ステップ2**. 電源を入れてreComputerを起動する。
 
@@ -132,7 +132,7 @@ ls /dev/video0
 
 出力が以下のように表示されれば、カメラが正常に検出されたことを意味します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/50.jpg" alt="CSI リボンケーブルで reComputer に接続されたカメラモジュール" /></div>
 
 デバイスファイルが表示されない場合は、リボンケーブルの向きが正しいかどうかを確認し、Raspberry Pi カメラが V2 バージョンであることを確認してください。V1 バージョンは認識されません。
 
@@ -151,7 +151,7 @@ $ gst-launch-1.0 nvarguscamerasrc sensor_id=0 ! nvoverlaysink
 
 このコマンドを実行すると、reComputerは`Ctrl+C`を押すまで、カメラで撮影した画面をフルスクリーンで表示します。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/51.jpg" alt="Jetson Nano B01 でカメラの sensor_id 0 または 1 を選択するターミナルコマンド" /></div>
 
 より多くのカメラ使用ニーズがある場合は、[CSI-Cameraプロジェクト](https://github.com/JetsonHacksNano/CSI-Camera)を参照して、自分で探索し学習することができます。
 

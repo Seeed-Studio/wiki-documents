@@ -1,6 +1,6 @@
 ---
 description: このWikiでは、LeRobotフレームワークとACTモデルを用いて、J501 MiniとStarAI Violaロボットアームで果物の仕分けタスクを行う方法を説明します。
-title: J501 Mini と StarAI Viola アームによる果物仕分け
+title: StarAI Viola を用いた Jetson AGX Orin J501 Mini の果実選別
 keywords:
   - J501 mini
   - Robotics
@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/ja/j501_mini_starai_viola_fruit_sorting/
 このWikiでは、**J501 Mini (Jetson AGX Orin)** と **StarAI Viola ロボットアーム** を使用し、**LeRobot フレームワーク** を用いて果物の仕分けタスクを実行する方法を説明します。本プロジェクトでは、データ収集からデプロイまでのエンドツーエンドのワークフローを紹介し、ロボットが果物をインテリジェントに把持して整理できるようにします。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png" alt="StarAI Viola アームを搭載した reComputer J501 Mini の正面図"/>
 </div>
 
 <div class="table-center">
@@ -38,8 +38,8 @@ url: https://wiki.seeedstudio.com/ja/j501_mini_starai_viola_fruit_sorting/
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}}/></div></td>
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}}/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}} alt="Jetson AGX Orin 向け reComputer Mini J501 キャリアボード"/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}} alt="果物仕分けセットアップで使用する StarAI Viola ロボットアーム"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -60,7 +60,7 @@ url: https://wiki.seeedstudio.com/ja/j501_mini_starai_viola_fruit_sorting/
 - 🚀 学習済みモデルを用いた自律的な果物仕分けのデプロイ
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png" alt="仕分けデモ中に StarAI Viola アームが果物を受け止めている様子"/>
 </div>
 
 <p></p>

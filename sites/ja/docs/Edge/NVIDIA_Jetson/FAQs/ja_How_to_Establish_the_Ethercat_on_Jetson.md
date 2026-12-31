@@ -20,8 +20,8 @@ url: https://wiki.seeedstudio.com/ja/how_to_establish_the_ethercat_on_jetson/
 この文書では、[**recomputer robotics J401**](https://www.seeedstudio.com/reComputer-Robotics-Carrier-board-p-6442.html)を**EtherCATマスター**として、[**MyActuator X4**](https://www.seeedstudio.com/Myactuator-X4-P12-5-10-Planetarty-Actuator-p-6470.html)を**スレーブ**として使用し、JetsonとEtherCATデバイス間の通信を確立する方法を実演します。
 
 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px' }}>
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/6/-/6-114110327-recomputer-robotics-carrier-board.jpg"  style={{ height: 'auto', maxWidth: '50%' }}/>
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/4/-/4-114090069--myactuator-x4-p12.5-10-planetarty-actuator.jpg"  style={{ height: 'auto', maxWidth: '50%' }}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/6/-/6-114110327-recomputer-robotics-carrier-board.jpg"  style={{ height: 'auto', maxWidth: '50%' }} alt="Jetson および EtherCAT 用コネクタを備えた reComputer ロボティクスキャリアボード"/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/4/-/4-114090069--myactuator-x4-p12.5-10-planetarty-actuator.jpg"  style={{ height: 'auto', maxWidth: '50%' }} alt="EtherCAT モーター制御用 MyActuator X4 P12.5-10 遊星アクチュエータ"/>
 </div>
 
 
@@ -30,13 +30,13 @@ url: https://wiki.seeedstudio.com/ja/how_to_establish_the_ethercat_on_jetson/
 EtherCATマスターとして、Jetsonは通常その**Ethernetインターフェース**を使用してEtherCATスレーブデバイスに接続します。
 
 <div align="center"><img width ="700" 
-    src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/eth.jpg"/>
+    src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/eth.jpg" alt="Jetson の EtherCAT ネットワークポートに接続された Ethernet ケーブル"/>
 </div>
 
 
 多くのスレーブデバイスは標準的なEthernetポートを提供していないため、Ethernet接続を**4ピンインターフェース（Tx+、Tx–、Rx+、Rx–）**に変換するアダプターが必要になることがよくあります。
 <div align="center"><img width ="600" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/EtherCAT-tran.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/EtherCAT-tran.png" alt="Jetson のネットワークポートに接続された EtherCAT トランシーバーモジュール"/>
 </div>
 
 :::note
@@ -77,7 +77,7 @@ sudo lsmod | grep "ec_"
 ```
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-ko.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-ko.png" alt="ドライバインストール中に使用される EtherCAT カーネルモジュールファイル"/>
 </div>
 
 
@@ -107,7 +107,7 @@ ls /de/EtherCAT*
 ```
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat0.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat0.png" alt="マスター設定用の EtherCAT 設定ファイル ethercat0"/>
 </div>
 
 （**オプション**）`/dev/EtherCAT`が見つからない場合は、カーネルモジュールを手動でロードしてみてください：
@@ -139,7 +139,7 @@ sudo ethercat rescan
 sudo ethercat master
 ```
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-frame.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-frame.png" alt="Jetson スレーブテスト中にキャプチャされた EtherCAT 通信フレーム"/>
 </div>
 
 
@@ -152,7 +152,7 @@ sudo ethercat slaves -v
 
 
 <div align="center"><img width ="700" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-slave.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-slave.png" alt="通信テストのために Jetson に接続された EtherCAT スレーブデバイス"/>
 </div>
 
 インデックス`0`のEtherCATデバイスの問題を表示します：
@@ -164,7 +164,7 @@ sudo ethercat pdos -p 0 #0 to n
 `-p`の後のパラメータは`0`から`n`までの任意の値にできます。
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/slave0.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/slave0.png" alt="通信テスト中の slave0 EtherCAT デバイスステータス出力"/>
 </div>
 
 
@@ -297,7 +297,7 @@ sudo ./ethercat_master
 
 プログラムを実行した後、約2秒待つとモーターがループ動作を開始します。
 <div align="center"><img width ="500" 
-    src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/ethercat-loop2.gif"/>
+    src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/ethercat-loop2.gif" alt="Jetson 上の MyActuator X4 向け EtherCAT モーター制御ループの例"/>
 </div>
 
 

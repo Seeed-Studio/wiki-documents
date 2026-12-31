@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson 初始化
+description: reComputer J1010 Jetson 初始化说明如何为搭载 Ubuntu 18.04 LTS 和 JetPack 4.6 的 16 GB eMMC 开发板上电，然后连接键盘、鼠标以及 HDMI 或 DP 显示器。
 title: reComputer for Jetson 初始化
 keywords:
   - Edge
@@ -101,12 +101,12 @@ url: https://wiki.seeedstudio.com/cn/reComputer_Jetson_Series_Initiation/
 
 :::note
 下表显示了 NVIDIA 预定义的电源模式和相关的模块资源使用上限。
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" alt="reComputer Jetson 的供电电压选择设置" /></div>
 :::
 
 完成上述说明后，我们需要等待 1~2 分钟让 reComputer 进行最终配置。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" alt="reComputer 的电源电压配置选项" /></div>
 
 ## 4. 开始使用
 
@@ -150,7 +150,7 @@ seeed@seeed-desktop:~$
 
 如果您使用的是 **reComputer J2011** 或 **reComputer J2012**，在[使用 SDK Manager 刷写到 eMMC](/cn/reComputer_J2021_J202_Flash_Jetpack#flashing-to-emmc-with-command-line) 的**步骤 12** 中，您可以通过更改系统烧录位置来扩展容量。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" alt="显示剩余容量的 eMMC 存储使用情况截图" /></div>
 
 :::tip
 此方法不适用于 Jetson Nano 模块。
@@ -249,7 +249,7 @@ JetPack SDK 包含大量内容，但并非所有开发者都需要使用。因�
 sudo apt-cache show nvidia-jetpack
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" alt="显示 eMMC 可用空间的 df -h 命令输出" /></div>
 
 通过这个命令，您可以快速了解 JetPack 中已安装组件的内容，例如 CUDA、openCV 等。
 
@@ -275,7 +275,7 @@ sudo apt autoremove cuda*
 
 释放CUDA组件的内容后，您可以看到eMMC的剩余容量也会变得更大。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" alt="显示 eMMC 分区和可用空间的磁盘使用分析器" /></div>
 
 其他JetPack组件也是如此。
 

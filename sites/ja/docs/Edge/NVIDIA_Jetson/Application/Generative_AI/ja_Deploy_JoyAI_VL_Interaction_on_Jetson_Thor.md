@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/ja/deploy_joyai_vl_interaction_on_jetson_thor/
 
 <div align="center">
     <img width={900}
-     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" />
+     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" alt="Jetson Thor デプロイ用の JoyAI-VL システムアーキテクチャ図" />
 </div>
 
 ## 前提条件
@@ -51,12 +51,12 @@ url: https://wiki.seeedstudio.com/ja/deploy_joyai_vl_interaction_on_jetson_thor/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Jetson Thor 上の JoyAI-VL 前提条件用 Kit 3 ハードウェアバンドル"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="Jetson Thor 上の JoyAI-VL 前提条件向け x10 USB カメラ"/>
             </div>
         </td>
     </tr>
@@ -139,7 +139,7 @@ cd JoyAI-VL-Interaction
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" alt="Jetson Thor に JoyAI-VL ランタイム環境をインストールしているターミナルのスクリーンショット" />
 </div>
 
 :::note
@@ -196,7 +196,7 @@ Jetson Thor は **シングルGPU** プラットフォームであるため、�
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" alt="Jetson Thor で最小構成の JoyAI スタックを起動しているターミナル出力" />
 </div>
 
 - ターミナル3：
@@ -233,7 +233,7 @@ https://<jetson-thor-ip>:8099
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" alt="Jetson Thor のブラウザで開かれた JoyAI-VL WebUI インターフェース" />
 </div>
 
 WebUI はデフォルトで自己署名証明書を使用しているため、初回アクセス時にブラウザが証明書警告を表示する場合があります。警告を受け入れて続行してください。

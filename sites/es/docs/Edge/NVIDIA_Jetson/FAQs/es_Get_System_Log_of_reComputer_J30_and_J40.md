@@ -34,10 +34,10 @@ Este tutorial utiliza MobaXterm.
 2. Conecta el módulo USB2TTL a la computadora con la herramienta de depuración de puerto serie instalada.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png" alt="Diagrama de conexión de hardware de reComputer J30/J40 para recuperar el registro del sistema"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png" alt="Asignación de pines UART de depuración de reComputer J30/J40 para la conexión del registro serie del sistema"/>
 </div>
 
 ## Obtener Registro del Sistema
@@ -49,13 +49,13 @@ Si tu computadora ejecuta Windows, puedes encontrar el número de identificació
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png" alt="Administrador de dispositivos de Windows que muestra el puerto COM serie de reComputer para el registro del sistema"/>
 </div>
 
 **Paso2.** Abre la herramienta de depuración de puerto serie, configura el número de puerto serie y establece la velocidad de baudios a `115200`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png" alt="Configuración serie de PuTTY del puerto COM de reComputer para capturar el registro del sistema"/>
 </div>
 
 **Paso3.** Enciende el Jetson. Si todo funciona correctamente, deberías ver los registros de arranque del sistema en la ventana de la herramienta de depuración de puerto serie.

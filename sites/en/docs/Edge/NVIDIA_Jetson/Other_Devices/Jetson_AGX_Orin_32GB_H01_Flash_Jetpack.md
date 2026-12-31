@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit
+description: "Jetson AGX Orin 32GB H01 Kit supports JetPack flashing with a 5V power supply, optimized fan slot, and BL-M8822CP1 Wi-Fi module for stable accessory use."
 title: NVIDIA® Jetson AGX Orin 32GB H01 Kit
 tags:
   - NVIDIA Jetson H01
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 <!-- # Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit  -->
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png" alt="Jetson AGX Orin 32GB H01 Kit overview with carrier board and module" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
@@ -43,14 +43,14 @@ This wiki will guide you how to install JetPack to Jetson AGX Orin 32GB H01 Kit.
 
 - **Step 1:** There is a recovery button on the board, which is in the middle of the three buttons as shown in the below picture. Hold the recovery button and then connect the board to the power supply to enter force recovery mode.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg" alt="Force Recovery Mode button and jumper settings on Jetson AGX Orin H01" /></div>
 
 - **Step 2:** Connect Jetson AGX Orin 32GB H01 Kit with the Ubuntu host PC with a USB Type-C data transmission cable.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg" alt="Recovery Mode header pin locations on Jetson AGX Orin H01 carrier board" /></div>
 
 - **Step 3:** Use the `lsusb` command on the Ubuntu host machine to verify that the device has entered recovery mode.
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png" alt="Terminal output confirming Jetson is in recovery mode via lsusb" /></div>
 
 :::info
 If `0955:7223 NVIDIA Corp.` appears in the logs, it indicates that the device has entered recovery mode.
@@ -142,11 +142,11 @@ Here we will use: **NVIDIA L4T 35.1** to install **Jetpack 5.0.2** or **NVIDIA L
 
 - **Step 1:** Download appropriate NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Flash command terminal output starting Jetson AGX Orin H01 flashing" /></div>
 
 - **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png" alt="Flashing progress log for Jetson AGX Orin H01 bootloader and rootfs" /></div>
 
 - **Step 3:** Extract **Jetson_Linux_R35.1.0_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.1.0_aarch64.tbz2** by navigating to the folder containing these files and apply the changes
 
@@ -169,7 +169,7 @@ unzip AGX-Orin-32GB-H01-JP5.0.2.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg" alt="Terminal showing flash script execution on host PC for Jetson AGX Orin" /></div>
 
 - **Step 5:** Flash the system to the eMMC
 
@@ -180,7 +180,7 @@ sudo ./flash.sh jetson‐agx‐orin‐devkit mmcblk0p1
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg" alt="Flash completion message for Jetson AGX Orin 32GB H01" /></div>
 
 ### Encountered Errors
 
@@ -227,7 +227,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 jetson-agx-orin-devkit external
 ```
 
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png" alt="Terminal log indicating successful flash after resolving recovery mode error" /></div>
 
 After the flashing is complete, the device will automatically reboot.
 
@@ -241,13 +241,13 @@ Here we will use **NVIDIA L4T 36.3** to install **Jetpack 6.0** on the Jetson AG
 - **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Error log showing USB device not detected during Jetson flashing" />
 </div>
 
 - **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png" alt="Downloaded BSP files folder for Jetson AGX Orin H01 flashing package" />
 </div>
 
 - **Step 3:** Extract **Jetson_Linux_R36.3.0_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** by navigating to the folder containing these files and apply the changes:
@@ -272,7 +272,7 @@ sudo unzip AGX-Orin-H01-JP6.0.zip
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png" alt="Terminal command extracting NVIDIA Jetson drivers package" />
 </div>
 
 - **Step 5:** Flash the system to the eMMC
@@ -285,7 +285,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 You will see the following output if the flashing process is successful:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Flash successful terminal output after driver extraction fix" />
 </div>
 
 </TabItem>
@@ -297,20 +297,20 @@ Here we will use **NVIDIA L4T 36.4** to install **Jetpack 6.1** on the Jetson AG
 - **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3640) the NVIDIA drivers on the Ubuntu host PC. The required drivers are shown below:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Flashing error log with missing rootfs or partition setup" />
 </div>
 
 - **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Error log for Jetson AGX Orin H01 on JetPack 6.1 flashing" />
 </div>
 
 :::note
 You can use the following command to verify that the downloaded file is complete.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="Checksum verification of downloaded Jetson BSP archive" />
 </div>
 :::
 
@@ -343,7 +343,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 You will see the following output if the flashing process is successful:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Successful flash output after verifying downloaded BSP files" />
 </div>
 
 :::info
@@ -364,7 +364,7 @@ Here we will use **NVIDIA L4T 36.4** to install **Jetpack 6.2** on the Jetson AG
 - **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3643) the NVIDIA drivers on the Ubuntu host PC. The required drivers are shown below:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Second flash attempt log showing recovery mode connection error" />
 </div>
 
 - **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
@@ -374,14 +374,14 @@ Similar to the flashing process of Jetpack 6.1！
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="JetPack 6.1 flash error for Jetson AGX Orin H01 board" />
 </div>
 
 :::note
 You can use the following command to verify that the downloaded file is complete.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="Terminal command verifying downloaded flash package integrity" />
 </div>
 :::
 
@@ -414,7 +414,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 You will see the following output if the flashing process is successful:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Flash completed successfully log after fixing recovery mode" />
 </div>
 
 :::info
@@ -435,7 +435,7 @@ Here we will use **NVIDIA L4T 39.2.0** to install **JetPack 7.2** on the Jetson 
 - **Step 1:** [Download](https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2#:~:text=Jetson%20Linux%2039.2%20%286%2F02%2F2026%29) the NVIDIA BSP and RootFS packages on the Ubuntu host PC. The required Jetson Linux 39.2.0 files are shown below:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png" alt="Error log for Jetson AGX Orin H01 with JetPack 7.2 flashing" />
 </div>
 
 You can also download the files with the following commands:
@@ -448,7 +448,7 @@ wget https://developer.nvidia.com/downloads/embedded/L4T/r39_Release_v2.0/releas
 - **Step 2:** Download the Jetson AGX Orin 32GB H01 Kit JetPack 7.2 peripheral driver package [605_jp72.tbz2](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAOW5tcK2vPTagiGOFw9oMcAYITLgRqj_dXQJMchlUeGOk?e=8ar0lu), then put it in the same folder as the NVIDIA BSP and RootFS packages. Now you will see three compressed files in the same folder.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png" alt="Seeed AGX Orin Dev Kit JP7.2 downloaded BSP files folder" />
 </div>
 
 - **Step 3:** Extract **Jetson_Linux_R39.2.0_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R39.2.0_aarch64.tbz2**, then apply the NVIDIA binaries:
@@ -481,7 +481,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 You will see the following output if the flashing process is successful:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Final successful flash terminal output for Jetson AGX Orin H01" />
 </div>
 
 :::info

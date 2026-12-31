@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 ## Introducción
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg" alt="Vista de producto del ordenador de IA en el borde reComputer J401B"/>
 </div>
 
 La serie reComputer J401B es una iteración sobre la serie reComputer Classic. El reComputer J4011B con módulos NVIDIA Jetson Orin NX 8GB es un potente y compacto dispositivo de IA perimetral con interfaces abundantes: 2x USB 3.2, HDMI, Ethernet, M.2 Key E para módulo Wi‑Fi, M.2 Key M para SSD, mini‑PCIe para módulo LTE, CAN, conector de 40 pines y más.
@@ -262,7 +262,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 
 Consulta los siguientes pasos para poner el dispositivo Jetson en modo de recuperación forzada.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" alt="Ajuste o botón del modo de recuperación forzada de J401" /></div>
 
 :::note
 La placa portadora del GIF animado es la J401, pero no te preocupes: los pasos para entrar en modo de recuperación forzada son los mismos tanto para las placas portadoras J401 como J401B.
@@ -286,7 +286,7 @@ La placa portadora del GIF animado es la J401, pero no te preocupes: los pasos p
 </thead>
 <tbody>
   <tr>
-    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png"/></div></td>
+    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png" alt="Paso 1 del modo de recuperación forzada de reComputer J401B"/></div></td>
     <td>1</td>
     <td>PWR BTN</td>
     <td>7</td>
@@ -327,7 +327,7 @@ La placa portadora del GIF animado es la J401, pero no te preocupes: los pasos p
 
 **Paso 2.** Enciende la reComputer conectando el cable incluido desde el adaptador de corriente y conecta la placa al PC host con Ubuntu con un cable USB Type-C de transmisión de datos
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png" alt="Paso 2 del modo de recuperación forzada de reComputer J401B"/></div>
 
 **Paso 3.** En el PC host con Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto tiene una de las siguientes salidas según el Jetson SoM que utilices, entonces la placa está en modo de recuperación forzada.
 
@@ -338,7 +338,7 @@ La placa portadora del GIF animado es la J401, pero no te preocupes: los pasos p
 
 La siguiente imagen es para Orin NX 16GB
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="Paso 3 del modo de recuperación forzada de reComputer J401B"/></div>
 
 **Paso 4.** Retira el cable de puente
 
@@ -368,7 +368,7 @@ Aquí usaremos NVIDIA L4T 35.3.1 para instalar Jetpack 5.1.1 en la reComputer
 
 **Paso 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Comando de terminal del paso 2 de flasheo de JetPack OS"/></div>
 
 **Paso 2:** Extrae **Jetson_Linux_R35.3.1_aarch64** y **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** navegando a la carpeta que contiene estos archivos, aplica los cambios e instala los prerrequisitos necesarios
 
@@ -402,7 +402,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Progreso de flasheo del paso 4 de flasheo de JetPack OS"/></div>
 
 Ahora puedes conectar el ratón, el teclado y el monitor al dispositivo Jetson. ¡Estará listo para usar!
 
@@ -426,7 +426,7 @@ Aquí usaremos NVIDIA L4T 35.4.1 para instalar Jetpack 5.1.2 en la reComputer
 
 **Paso 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Comando de configuración del paso 2 de flasheo de JetPack OS"/></div>
 
 **Paso 2:** Extrae **Jetson_Linux_R35.4.1_aarch64** y **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** navegando a la carpeta que contiene estos archivos, aplica los cambios e instala los prerrequisitos necesarios
 
@@ -480,7 +480,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Estado de flasheo del dispositivo en el paso 4 de flasheo de JetPack OS"/></div>
 
 Ahora puedes conectar el ratón, el teclado y el monitor al dispositivo Jetson. ¡Estará listo para usar!
 
@@ -570,7 +570,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Comando cd mfi_recomputer-orin-j401 en terminal"/></div>
 
 :::note
 El comando de flasheo puede ejecutarse durante 2-10 minutos.
@@ -668,7 +668,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Salida del terminal después de cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 El comando de flasheo puede ejecutarse durante 2-10 minutos.
@@ -676,7 +676,7 @@ El comando de flasheo puede ejecutarse durante 2-10 minutos.
 
 **Paso 4:** Conecta el J401 a una pantalla usando el conector HDMI de la placa y completa la configuración inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Opciones de configuración de JetPack 6 para reComputer J401B"/></div>
 
 :::info
 Completa la **Configuración del sistema** según tus necesidades.
@@ -763,7 +763,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Listado del terminal en el directorio mfi_recomputer-orin-j401"/></div>
 
 :::note
 El comando de flasheo puede ejecutarse durante 2-10 minutos.
@@ -771,7 +771,7 @@ El comando de flasheo puede ejecutarse durante 2-10 minutos.
 
 **Paso 4:** Conecta el J401 a una pantalla usando el conector HDMI de la placa y completa la configuración inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Menú de configuración de JetPack 6 para reComputer J401B"/></div>
 
 :::info
 Completa la **Configuración del sistema** según tus necesidades.
@@ -855,7 +855,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de grabación se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Salida del comando de terminal para el flasheo de reComputer J401B"/></div>
 
 :::note
 El comando de grabación puede ejecutarse durante 2-10 minutos.
@@ -863,7 +863,7 @@ El comando de grabación puede ejecutarse durante 2-10 minutos.
 
 **Paso 4:** Conecta el J401 a una pantalla usando el conector HDMI de la placa y completa la configuración inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Pantalla de configuración de JetPack 6 para reComputer J401B"/></div>
 
 :::info
 Completa la **Configuración del sistema** según tus necesidades.

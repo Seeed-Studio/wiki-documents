@@ -23,7 +23,7 @@ With the advancement of artificial intelligence technology, traditional video su
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" alt="VST service introduction for AI NVR on Jetson Orin" />
 </div>
 
 In this wiki, we will use [Nvidia VST](https://docs.nvidia.com/mms/text/media-service/VST_Overview.html) and other microservices from the [Jetson Platform Service](https://developer.nvidia.com/embedded/jetpack/jetson-platform-services-get-started) to quickly deploy a local AI NVR on a Jetson device.
@@ -55,7 +55,7 @@ We can follow the instructions in [this wiki](https://wiki.seeedstudio.com/reSer
 
 <div align="center">
     <img width={1000} 
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" alt="Prerequisites for AI NVR deployment on Jetson Orin" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -84,7 +84,7 @@ Then we can find that there are many microservices in `/opt/nvidia/jetson/servic
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" alt="nvidia-jetson-services installation step on Jetson Orin" />
 </div>
 
 ### Step2. Modify the ingress configuration
@@ -139,7 +139,7 @@ After the microservices start, the corresponding Docker containers will be creat
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" alt="Docker containers running the VST service" />
 </div>
 
 :::info
@@ -150,7 +150,7 @@ In the local network, open the browser and enter: `http://<ip-of-jetson>:81/`
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" alt="VST web UI dashboard after starting the service" />
 </div>
 
 ### Step5. Download the AI NVR configuration file
@@ -161,7 +161,7 @@ Open the browser and go to the [download page](https://catalog.ngc.nvidia.com/or
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" alt="AI NVR configuration file download screen" />
 </div>
 
 ```bash
@@ -341,7 +341,7 @@ During the startup process, the application will create additional Docker contai
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" alt="Docker Compose output showing all AI NVR containers" />
 </div>
 
 ### Setp8. Configure the local AI NVR through the web UI
@@ -357,7 +357,7 @@ Manually configure the IP camera and Deepstream output video stream.
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" alt="Camera configuration page in local AI NVR web UI" />
 </div>
 
 :::info
@@ -381,7 +381,7 @@ Once the configuration is successful, you can view all the feeds on the video wa
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" alt="AI NVR web UI result after camera configuration" />
 </div>
 
 ### Close the ai-nvr application

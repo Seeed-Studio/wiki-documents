@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con reComputer Robotics J50 Mini
+description: reComputer Robotics J50 Mini usa NVIDIA Jetson AGX Orin 32GB o 64GB, un SSD NVMe de 128GB y una placa GMSL de ocho canales para el desarrollo compacto de robótica con IA en el borde.
 title: Primeros pasos con reComputer Robotics J50 Mini
 keywords:
   - reComputer Robotics
@@ -241,7 +241,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 **Paso 1.** Mantén presionado el botón **REC**.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" alt="Interfaz de flasheo 2 de reComputer Mini J501 para entrar en modo de recuperación forzada" />
 </div>
 
 **Paso 2.** Enciende la carrier board conectando el cable de alimentación y luego suelta el botón **REC**.
@@ -249,7 +249,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 **Paso 3.** Conecta la placa al PC host con Ubuntu con un cable de transmisión de datos USB Type-C.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" alt="Interfaz de flasheo 1 de reComputer Mini J501 para entrar en modo de recuperación forzada" />
 </div>
 
 **Paso 4.** En el PC host con Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto tiene una de las siguientes salidas según el Jetson SoM que utilices, entonces la placa está en modo force recovery.
@@ -260,7 +260,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 La siguiente imagen es para AGX Orin 32GB:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="salida de lsusb que confirma que reComputer J501 está en Force Recovery Mode"/>
 </div>
 
 </details>
@@ -286,7 +286,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Comando cd en terminal para el directorio de compilación mfi_recomputer-mini-agx-orin-32g-j501"/></div>
 
 :::note
 El comando de flasheo puede ejecutarse durante 2-10 minutos.
@@ -295,7 +295,7 @@ El comando de flasheo puede ejecutarse durante 2-10 minutos.
 **Paso 3:** Conecta reComputer Robotics J50 Mini a una pantalla mediante HDMI y luego completa la configuración inicial del sistema:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Archivo de configuración de JetPack 6 para reComputer Mini J501 AGX Orin 32G"/>
 </div>
 
 :::info

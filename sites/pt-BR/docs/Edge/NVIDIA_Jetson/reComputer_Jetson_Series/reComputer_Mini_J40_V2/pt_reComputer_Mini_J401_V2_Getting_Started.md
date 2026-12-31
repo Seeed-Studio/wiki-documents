@@ -1,6 +1,6 @@
 ---
 draft: true
-description: Primeiros passos com o reComputer Mini J401 v2
+description: O reComputer Mini J401 v2 é uma placa carrier Jetson compacta com E/S compartilhada, permitindo escolher módulos J401 ou J4012 conforme as cargas de trabalho de IA, a memória e o orçamento de energia.
 title: Primeiros passos com o reComputer Mini J401 v2
 keywords:
   - reComputer Mini

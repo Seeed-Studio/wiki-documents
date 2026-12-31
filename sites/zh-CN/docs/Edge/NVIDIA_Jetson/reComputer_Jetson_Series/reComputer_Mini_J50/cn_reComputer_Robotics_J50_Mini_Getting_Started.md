@@ -1,5 +1,5 @@
 ---
-description: reComputer Robotics J50 Mini 入门指南
+description: reComputer Robotics J50 Mini 采用 NVIDIA Jetson AGX Orin 32GB 或 64GB、128GB NVMe SSD 和八通道 GMSL 板，适用于紧凑型边缘 AI 机器人开发。
 title: reComputer Robotics J50 Mini 入门指南
 keywords:
   - reComputer Robotics
@@ -241,7 +241,7 @@ JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐�
 **步骤 1.** 按住 **REC** 按钮不放。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" alt="用于进入强制恢复模式的 reComputer Mini J501 烧录接口 2" />
 </div>
 
 **步骤 2.** 连接电源线为载板上电，然后松开 **REC** 按钮。
@@ -249,7 +249,7 @@ JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐�
 **步骤 3.** 使用 USB Type-C 数据线将开发板连接到 Ubuntu 主机电脑。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" alt="用于进入强制恢复模式的 reComputer Mini J501 烧录接口 1" />
 </div>
 
 **步骤 4.** 在 Linux 主机电脑上打开终端窗口并输入命令 `lsusb`。如果返回的内容中根据你使用的 Jetson SoM 出现以下任一输出，则说明开发板已进入强制恢复模式。
@@ -260,7 +260,7 @@ JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐�
 下图为 AGX Orin 32GB 的示例：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="确认 reComputer J501 处于 Force Recovery Mode 的 lsusb 输出"/>
 </div>
 
 </details>
@@ -286,7 +286,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果刷写过程成功，你将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="进入 mfi_recomputer-mini-agx-orin-32g-j501 构建目录的终端 cd 命令"/></div>
 
 :::note
 刷写命令可能会运行 2-10 分钟。
@@ -295,7 +295,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 通过 HDMI 将 reComputer Robotics J50 Mini 连接到显示器，然后完成初始系统配置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Mini J501 AGX Orin 32G 的 JetPack 6 配置文件"/>
 </div>
 
 :::info

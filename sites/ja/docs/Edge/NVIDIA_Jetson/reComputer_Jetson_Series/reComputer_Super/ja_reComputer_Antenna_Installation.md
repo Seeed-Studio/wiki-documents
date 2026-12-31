@@ -25,7 +25,7 @@ reComputer Super の Wi-Fi カードには 2 つのアンテナポートがあ�
 
 **必要なもの：**
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image1.jpg" style={{width:800, height:'auto'}} alt="SMA アンテナコネクタが強調表示された reComputer Super シャーシ"/></div>
 
 - reComputer Super 本体
 - M.2 Wi-Fi カード（未搭載の場合）
@@ -37,7 +37,7 @@ reComputer Super の Wi-Fi カードには 2 つのアンテナポートがあ�
 
 底面カバーのネジを外します。Wi-Fi カードがまだ取り付けられていない場合は、キャリアボード上の M.2 スロットに差し込んで固定します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image2.jpg" style={{width:400, height:'auto'}} alt="reComputer Super のコネクタに SMA アンテナをねじ込む手"/></div>
 
 ---
 
@@ -45,7 +45,7 @@ reComputer Super の Wi-Fi カードには 2 つのアンテナポートがあ�
 
 上部のヒートシンク／ファンアセンブリのネジを外し、持ち上げて取り外します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image3.jpg" style={{width:400, height:'auto'}} alt="reComputer Super の取り付けブラケットに沿って配線されたアンテナケーブル"/></div>
 
 ---
 
@@ -53,7 +53,7 @@ reComputer Super の Wi-Fi カードには 2 つのアンテナポートがあ�
 
 ヒートシンクを取り外した状態で、シャーシ背面パネルのゴム栓を探します。これを取り外し、アンテナケーブルを外側から内側へ向けて開口部に通します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image4.jpg" style={{width:800, height:'auto'}} alt="ねじで reComputer Super のアンテナベースを固定"/></div>
 
 ---
 
@@ -61,7 +61,7 @@ reComputer Super の Wi-Fi カードには 2 つのアンテナポートがあ�
 
 アンテナケーブルのコネクタを Wi-Fi カードのアンテナポートに押し込んで接続します。2 本目のアンテナが必要な場合は同様に接続します。その後、ヒートシンクモジュールと底面カバーを元通りに取り付けます。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image5.jpg" style={{width:400, height:'auto'}} alt="筐体への reComputer Super アンテナ取り付け完了"/></div>
 
 :::tip
 Wi-Fi カード上の 2 つのアンテナポートはどちらも同等であり、どちらのケーブルもメインポートまたは補助ポートとして使用できます。
@@ -83,7 +83,7 @@ reComputer Classic は、裏面に 4G モジュールが実装されたキャリ
 
 キャリアボードをシャーシから持ち上げて取り外します。アンテナケーブルのもう一端を、キャリアボードの**裏面**にある 4G モジュールに接続します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image7.jpg" style={{width:800, height:'auto'}} alt="SMA アンテナコネクターが強調表示された reComputer Classic シャーシ"/></div>
 
 ---
 
@@ -91,7 +91,7 @@ reComputer Classic は、裏面に 4G モジュールが実装されたキャリ
 
 キャリアボードをシャーシ内に慎重に戻します。アンテナケーブルが**ボードの縁に沿って**配線されていることを確認し、ボードの下に挟み込まれないようにしてください。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Antenna-Installation-Guide/image6.jpg" style={{width:600, height:'auto'}} alt="reComputer Classic のコネクタに SMA アンテナを取り付ける手"/></div>
 
 :::caution
 シャーシを閉じる前に、アンテナケーブルをキャリアボードの側面の縁に沿って配線してください。ケーブルが挟まれたり強く折れ曲がったりすると、信号品質に影響を及ぼす可能性があります。

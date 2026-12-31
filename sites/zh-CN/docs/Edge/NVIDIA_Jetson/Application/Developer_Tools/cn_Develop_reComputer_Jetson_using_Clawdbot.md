@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/cn/develop_recomputer_jetson_using_clawdbot/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" alt="用于 reComputer Jetson 开发的 Clawdbot ChatOps 界面" />
 </div>
 
 ## 前提条件
@@ -49,12 +49,12 @@ url: https://wiki.seeedstudio.com/cn/develop_recomputer_jetson_using_clawdbot/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="作为前提条件展示的 reComputer Super J3010 Jetson 设备"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="用作 reComputer Jetson 输入设备的 USB 相机模块"/>
             </div>
         </td>
     </tr>
@@ -101,7 +101,7 @@ curl -fsSL https://molt.bot/install.sh | bash
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" alt="用于 reComputer Jetson 入门的 Clawdbot Web UI" />
 </div>
 
 现在您可以在手机上打开 WhatsApp，通过向自己发送消息来控制 reComputer Jetson。

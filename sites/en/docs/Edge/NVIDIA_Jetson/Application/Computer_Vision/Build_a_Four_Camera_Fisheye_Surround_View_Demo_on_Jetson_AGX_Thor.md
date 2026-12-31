@@ -31,7 +31,7 @@ This demo runs a **four-camera fisheye surround-view** pipeline on **NVIDIA Jets
 
 {/* <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" alt="Four-camera fisheye surround view demo overview on Jetson AGX Thor" />
 </div> */}
 
 <div class="video-container">
@@ -59,12 +59,12 @@ This demo is verified on **reComputer Robotics J601**.
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}} alt="Robotics J601 carrier board getting started overview" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}} alt="3MP GMSL2 190-degree fisheye camera module" />
             </div>
         </td>
     </tr>
@@ -131,7 +131,7 @@ For GMSL bring-up on J601, see [Robotics J601 Hardware Interfaces Usage](https:/
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" alt="Hardware connection diagram for four fisheye cameras on Jetson AGX Thor" />
 </div>
 
 :::tip
@@ -220,7 +220,7 @@ http://<board-ip>:8787/
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" alt="Calibration web UI for Jetson fisheye surround view demo" />
 </div>
 
 The calibration UI is used for:

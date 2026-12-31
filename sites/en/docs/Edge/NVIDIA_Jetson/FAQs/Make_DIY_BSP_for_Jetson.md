@@ -131,7 +131,7 @@ sudo ./tools/backup_restore/l4t_backup_restore.sh -e nvme0n1 -b -c recomputer-or
 
 Replace `<board-name>` with the name of your device. You need to provide a valid `device name` as a parameter, which can be found by checking the .conf filenames in the root directory of `Linux_for_Tegra`. The prefix of these filenames corresponds to the valid `device name` parameters.
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png" alt="Example device name shown in terminal output for BSP creation" /></div>
 
 The available device name parameters for **L4T 36.4.3** are as follows. Note that the **j40** and **j30** series use the same configuration file:
 
@@ -157,7 +157,7 @@ Replace `<board-name>` with your device name, similar to the previous step.
 
 This process takes considerable time. After completion, files with the `mfi_` prefix and a `tar.gz` compressed package will be generated in the `Linux_for_Tegra/` directory.
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png" alt="Example terminal command generating a custom BSP package" /></div>
 
 The `mfi_xxxxx.tar.gz` file is the flashable BSP. When extracted, it creates the `mfi_xxxxx` directory.
 

@@ -1,6 +1,6 @@
 ---
 description: Few-shot Object Detection - YOLOv5とroboflowを使用したNVIDIA Jetson上でのデータラベル、AIモデル訓練、AIモデルデプロイ
-title: YOLOv5とroboflowを始める
+title: YOLOv5 と Roboflow を用いた Jetson の少数ショット物体検出
 tags:
   - データラベリング
   - AIモデルのトレーニング
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/YOLOv5-Object-Detection-Jetson/
 
 YOLOは「You Only Look Once」の略語です。これは、リアルタイムで画像内の様々な物体を検出し認識するアルゴリズムです。Ultralytics [YOLOv5](https://ultralytics.com/yolov5)はYOLOの最新バージョンで、現在はPyTorchフレームワークに基づいています。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/YOLOv5_banner.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/YOLOv5_banner.jpg" alt="プロジェクトロゴとタイトル付きの YOLOv5 バナー" /></div>
 
 ## Few-shot物体検出とは？
 
@@ -97,7 +97,7 @@ Jetsonプラットフォームなどのエッジデバイスで最初の物体�
 まず、認識したい物体のビデオ映像を録画することをお勧めします。物体のすべての角度（360度）をカバーし、異なる環境、異なる照明、異なる天候条件で物体を配置することを確認する必要があります。
 録画した総ビデオは9分間で、4.5分が花、残りの4.5分が葉です。録画は以下のように分類できます：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/pink-flowers-2.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/pink-flowers-2.gif" alt="手動データセット収集用のピンクの花のサンプル画像" /></div>
 
 1. 朝の通常天候
 2. 朝の風の強い天候
@@ -125,43 +125,43 @@ Jetsonプラットフォームなどのエッジデバイスで最初の物体�
 
 - **ステップ2.** **Create New Project**をクリックしてプロジェクトを開始します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/2.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/2.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 2" /></div>
 
 - **ステップ3.** **Project Name**を入力し、**License (CC BY 4.0)**と**Project type (Object Detection (Bounding Box))**をデフォルトのままにします。**What will your model predict?**列の下で、アノテーショングループ名を入力します。例えば、私たちの場合は**plants**を選択します。この名前は、データセットのすべてのクラスを強調する必要があります。最後に、**Create Public Project**をクリックします。
 
-<div align="center"><img width={360} src="https://files.seeedstudio.com/wiki/YOLOV5/20.jpg" /></div>
+<div align="center"><img width={360} src="https://files.seeedstudio.com/wiki/YOLOV5/20.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 20" /></div>
 
 - **ステップ4.** 以前に録画したビデオ映像をドラッグアンドドロップします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/4.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/4.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 4" /></div>
 
 - **ステップ5.** ビデオが一連の画像に分割されるようにフレームレートを選択します。ここでは、デフォルトのフレームレート**1 frame/second**を使用し、これにより合計542枚の画像が生成されます。スライダーをスクラブしてフレームレートを選択したら、**Choose Frame Rate**をクリックします。このプロセスが完了するまで数秒から数分（ビデオの長さによって異なります）かかります。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/5.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/5.png" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 5" /></div>
 
 - **ステップ6.** 画像が処理された後、**Finish Uploading**をクリックします。画像がアップロードされるまで辛抱強く待ちます。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/6.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/6.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 6" /></div>
 
 - **ステップ7.** 画像がアップロードされた後、**Assign Images**をクリックします
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/YOLOV5/7.jpg" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/YOLOV5/7.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 7" /></div>
 
 - **ステップ8.** 画像を選択し、花の周りに長方形のボックスを描き、ラベルを**pink flower**として選択し、**ENTER**を押します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/21.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/21.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 21" /></div>
 
 - **ステップ9.** 残りの花についても同じことを繰り返します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/22.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/22.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 22" /></div>
 
 - **ステップ10.** 葉の周りに長方形のボックスを描き、ラベルを**leaf**として選択し、**ENTER**を押します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/23.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/23.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 23" /></div>
 
 - **ステップ11.** 残りの葉についても同じことを繰り返します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/24.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/24.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 24" /></div>
 
 **注意：** 画像内に見えるすべての物体にラベルを付けるようにしてください。物体の一部だけが見える場合も、それにラベルを付けるようにしてください。
 
@@ -169,41 +169,41 @@ Jetsonプラットフォームなどのエッジデバイスで最初の物体�
 
 Roboflowには**Label Assist**という機能があり、事前にラベルを予測できるため、ラベル付けがはるかに高速になります。ただし、すべての物体タイプで機能するわけではなく、選択された物体タイプでのみ機能します。この機能をオンにするには、**Label Assist**ボタンを押し、**モデルを選択**し、**クラスを選択**して、画像をナビゲートして境界ボックス付きの予測ラベルを確認するだけです
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/YOLOV5/41.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/YOLOV5/41.png" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 41" /></div>
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/39.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/39.png" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 39" /></div>
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/40.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/40.png" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 40" /></div>
 
 上記のように、これは上記で言及された80クラスの予測アノテーションを支援することしかできません。画像に上記のオブジェクトクラスが含まれていない場合、ラベルアシスト機能を使用することはできません。
 
 - **ステップ 13.** ラベリングが完了したら、**Add images to Dataset** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/25.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/25.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 25" /></div>
 
 - **ステップ 14.** 次に、画像を「Train、Valid、Test」に分割します。分布のデフォルトパーセンテージを保持し、**Add Images** をクリックします
 
-<div align="center"><img width={330} src="https://files.seeedstudio.com/wiki/YOLOV5/26.png" /></div>
+<div align="center"><img width={330} src="https://files.seeedstudio.com/wiki/YOLOV5/26.png" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 26" /></div>
 
 - **ステップ 15.** **Generate New Version** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/27.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/27.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 27" /></div>
 
 - **ステップ 16.** 必要に応じて **Preprocessing** と **Augmentation** を追加できます。ここでは **Resize** オプションを**削除**し、元の画像サイズを保持します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/28.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/28.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 28" /></div>
 
 - **ステップ 17.** 次に、残りのデフォルト設定で進み、**Generate** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/29.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/29.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 29" /></div>
 
 - **ステップ 18.** **Export** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/17.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/17.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 17" /></div>
 
 - **ステップ 19.** **download zip to computer** を選択し、「Select a Format」で **YOLO v5 PyTorch** を選択して **Continue** をクリックします
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/18.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/18.jpg" alt="Roboflow データセットアノテーションのスクリーンショット、ステップ 18" /></div>
 
 - **ステップ 20.** その後、**.zip ファイル**がコンピューターにダウンロードされます。この.zipファイルは後でトレーニングに必要になります。
 
@@ -221,11 +221,11 @@ Google Colabトレーニングでは、2つの方法を使用します。最初�
 
 - **ステップ 2.** 認証情報を入力し、**メールでサインアップ**するか、**Google、GitHub、またはAppleアカウント**で直接サインアップします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/1.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/1.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 1" /></div>
 
 Ultralytics HUBにログインすると、以下のようなダッシュボードが表示されます
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/2.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/2.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 2" /></div>
 
 - **ステップ 3.** 以前にRoboflowからダウンロードしたzipファイルを解凍し、含まれているすべてのファイルを新しいフォルダに入れます
 
@@ -244,73 +244,73 @@ val: valid/images
 
 - **ステップ 7.** **Datasets** タブをクリックし、**Upload Dataset** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/6.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/6.jpg" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 6" /></div>
 
 - **ステップ 8.** データセットの **Name** を入力し、必要に応じて **Description** を入力し、**Dataset** フィールドの下に先ほど作成した .zip ファイルをドラッグ&ドロップして、**Upload Dataset** をクリックします
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOv5-2/24.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOv5-2/24.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 24" /></div>
 
 - **ステップ 9.** データセットがアップロードされた後、データセットをクリックしてデータセットの詳細な情報を表示します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/25.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/25.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 25" /></div>
 
 - **ステップ 10.** **Projects** タブをクリックし、**Create Project** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/5.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/5.jpg" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 5" /></div>
 
 - **ステップ 11.** プロジェクトの **Name** を入力し、必要に応じて **Description** を入力し、必要に応じて **cover image** を追加して、**Create Project** をクリックします
 
-<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/YOLOv5-2/26.png" /></div>
+<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/YOLOv5-2/26.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 26" /></div>
 
 - **ステップ 12.** 新しく作成されたプロジェクトに入り、**Create Model** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/27.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/27.png" alt="Google Colab Ultralytics HUB のスクリーンショット、ステップ 27" /></div>
 
 - **ステップ 13.** **Model name** を入力し、事前学習済みモデルとして **YOLOv5n** を選択し、**Next** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/28.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/28.png" alt="YOLOv5 セットアップのために Google Colab で開いた Ultralytics HUB プロジェクトページ" /></div>
 
 **注意:** 通常、**YOLOv5n6** は Jetson プラットフォームなどのエッジデバイスでの使用に適しているため、事前学習済みモデルとして推奨されます。しかし、Ultralytics HUB はまだそれをサポートしていません。そのため、少し似たモデルである **YOLOv5n** を使用します。
 
 - **ステップ 14.** 先ほどアップロードしたデータセットを選択し、**Next** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/29.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/29.png" alt="Ultralytics HUB の依存関係をインストールする Google Colab ノートブックセル" /></div>
 
 - **ステップ 15.** 学習プラットフォームとして **Google Colab** を選択し、**Advanced Options** ドロップダウンメニューをクリックします。ここで学習の設定を変更できます。例えば、エポック数を 300 から 100 に変更し、他の設定はそのままにします。**Save** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/30.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/30.png" alt="Google Colab での Ultralytics HUB ログインと API キー入力" /></div>
 
 **注意:** ローカル学習を行う予定の場合は、**Bring your own agent** を選択することもできます
 
 - **ステップ 16.** **API key** をコピーし、**Open Colab** をクリックします
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/31.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/31.png" alt="Ultralytics HUB での YOLOv5 モデル選択画面" /></div>
 
 - **ステップ 17.** **MODEL_KEY** を先ほどコピーした **API key** に置き換えます
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/YOLOv5-2/16.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/YOLOv5-2/16.jpg" alt="Ultralytics HUB モデルをインポートするための Google Colab ノートブックコード" /></div>
 
 - **ステップ 18.** `Runtime > Rull All` をクリックして、すべてのコードセルを実行し、学習プロセスを開始します
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOv5-2/17.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOv5-2/17.jpg" alt="Google Colab で設定された Ultralytics HUB データセットリンク" /></div>
 
 - **ステップ 19.** Ultralytics HUB に戻り、青色になったら **Done** をクリックします。Colab が **Connected** と表示されることも確認できます。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/32.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/32.png" alt="Ultralytics HUB 経由で YOLOv5 学習を開始する Google Colab セル" /></div>
 
 これで HUB で学習の進行状況を確認できます
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/33.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/33.png" alt="Google Colab に表示された Ultralytics HUB の学習ステータス" /></div>
 
 - **ステップ 20.** 学習が完了したら、PyTorch をクリックして学習済みモデルを PyTorch 形式でダウンロードします。PyTorch は Jetson デバイスで推論を実行するために必要な形式です
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/37.png" alt="Ultralytics HUB YOLOv5 学習の Google Colab 出力ログ" /></div>
 
 **注意:** **Formats** の下に表示されている他の形式にもエクスポートできます
 
 Google Colab に戻ると、以下のような詳細を確認できます：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/36.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/36.png" alt="Google Colab での Ultralytics HUB 学習済みモデルの概要" /></div>
 
 ここで精度 `mAP@.5` は葉で約 90%、花で 99.4% であり、全体の精度 `mAP@.5` は約 94.7% です。
 
@@ -320,17 +320,17 @@ Google Colab に戻ると、以下のような詳細を確認できます：
 
 - **ステップ 1.** [こちら](https://colab.research.google.com/gist/lakshanthad/645de50b7cc5870f4070b720be770f8b/yolov5-training-for-jetson.ipynb) をクリックして、すでに準備された Google Colab ワークスペースを開き、ワークスペースに記載されている手順を実行します
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/82.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/82.png" alt="Google Colab ノートブック内の Roboflow API キー入力セル" /></div>
 
 学習が完了すると、以下のような出力が表示されます：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" alt="API で Roboflow データセットを読み込む Google Colab ノートブック" /></div>
 
 ここで精度 `mAP@.5` は葉で約 91.6%、花で 99.4% であり、全体の精度 `mAP@.5` は約 95.5% です。
 
 - **ステップ 2.** **Files** タブの下で、`runs/train/exp/weights` に移動すると、**best.pt** というファイルが表示されます。これが学習から生成されたモデルです。このファイルをダウンロードして Jetson デバイスにコピーしてください。これは後で Jetson デバイスでの推論に使用するモデルです。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/52.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/52.png" alt="Google Colab での Roboflow データセットのダウンロード進行状況" /></div>
 
 ### ローカル PC の使用
 
@@ -369,13 +369,13 @@ python3 train.py --data data.yaml --img-size 640 --batch-size -1 --epoch 100 --w
 
 学習が完了すると、以下のような出力が表示されます：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" alt="Roboflow データセットからの YOLOv5 推論出力の例" /></div>
 
 ここで精度`mAP@.5`は葉と花でそれぞれ約90.6%と99.4%であり、全体の精度`mAP@.5`は約95%です。
 
 - **ステップ 5.** `runs/train/exp/weights`に移動すると、**best.pt**というファイルが表示されます。これは学習から生成されたモデルです。このファイルをJetsonデバイスにコピー・ペーストしてください。これは後でJetsonデバイスでの推論に使用するモデルだからです。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOV5/33.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOV5/33.jpg" alt="YOLOv5 と Roboflow ワークフローの学習指標の例" /></div>
 
 ## Jetsonデバイスでの推論
 
@@ -530,7 +530,7 @@ sudo ./yolov5 -d best.engine images
 
 ここでは量子化を FP16 に設定しています
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/58.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/58.png" alt="YOLOv5 推論用の Jetson Nano ボードセットアップ" /></div>
 
 上記の結果から、平均を約 **47ms** とすることができます。この値をフレーム毎秒に変換すると：1000/47 = 21.2766 = **21fps** となります。
 
@@ -538,15 +538,15 @@ sudo ./yolov5 -d best.engine images
 
 ここでは量子化を FP16 に設定しています
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/59.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/59.jpg" alt="YOLOv5 デプロイ用に接続された Jetson Xavier NX デバイス" /></div>
 
 上記の結果から、平均を約 **20ms** とすることができます。この値をフレーム毎秒に変換すると：1000/20 = **50fps** となります。
 
 また、オブジェクトが検出された出力画像は以下のようになります：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/55.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/55.jpg" alt="YOLOv5 セットアップコマンドを表示する Jetson Xavier NX ターミナル" /></div>
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/56.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/56.jpg" alt="Jetson Xavier NX YOLOv5 推論結果画面" /></div>
 
 ### TensorRT と DeepStream SDK の使用
 
@@ -700,7 +700,7 @@ config-file=config_infer_primary_yoloV5.txt
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/FP32-yolov5s.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/FP32-yolov5s.gif" alt="DeepStream 6.0 向け FP32 YOLOv5s ベンチマーク結果" /></div>
 
 上記の結果は **Jetson Xavier NX** で **FP32** と **YOLOv5s 640x640** を使用して実行されています。**FPS** は約 **30** であることがわかります。
 
@@ -785,7 +785,7 @@ network-mode=1
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/INT8-yolov5s.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/INT8-yolov5s.gif" alt="DeepStream 6.0 向け INT8 YOLOv5s ベンチマーク結果" /></div>
 
 上記の結果は**Jetson Xavier NX**で**INT8**と**YOLOv5s 640x640**を使用して実行されています。**FPS**が約**60**であることがわかります。
 
@@ -843,7 +843,7 @@ deepstream-app -c deepstream_app_config.txt
 
 このwikiでは、植物データセットを最初にビデオとして収集し、その後Roboflowを使用してビデオを一連の画像に変換しました。ここでは542枚の画像を取得しましたが、これはパブリックデータセットと比較すると非常に小さなデータセットです。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/62.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/62.jpg" alt="YOLOv5 用の Roboflow カスタムデータセットインポート画面" /></div>
 
 #### パブリックデータセット
 
@@ -851,11 +851,11 @@ deepstream-app -c deepstream_app_config.txt
 
 ##### Pascal VOC 2012データセット
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/63.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/63.png" alt="YOLOv5 用の Roboflow 公開データセット検索結果" /></div>
 
 ##### Microsoft COCO 2017データセット
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/64.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/64.png" alt="YOLOv5 用の Roboflow 公開データセットエクスポート設定" /></div>
 
 ### トレーニング時間
 
@@ -869,7 +869,7 @@ deepstream-app -c deepstream_app_config.txt
 
 以前に植物に対して実行したローカルトレーニングによると、以下の結果を得ました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" alt="ローカル YOLOv5 トレーニングのターミナル出力例" /></div>
 
 ここでは100エポック実行するのに**2.2時間**しかかかりませんでした。これはパブリックデータセットを使用したトレーニングと比較して高速です。
 
@@ -877,7 +877,7 @@ deepstream-app -c deepstream_app_config.txt
 
 データセットを240枚に削減して再度トレーニングを実行し、以下の結果を得ました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/83.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/83.png" alt="YOLOv5 notebook でのローカルトレーニングデータセット構成" /></div>
 
 ここでは100エポック実行するのに約**1時間**しかかかりませんでした。これはパブリックデータセットを使用したトレーニングと比較して高速です。
 
@@ -885,7 +885,7 @@ deepstream-app -c deepstream_app_config.txt
 
 このシナリオでは、同じトレーニングパラメータを維持しながらPascal VOC 2012データセットをトレーニングに使用しました。1エポック実行するのに約**50分（0.846時間 * 60）**かかることがわかったため、1エポックでトレーニングを停止しました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/66.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/66.png" alt="ターミナルでの YOLOv5 ローカル学習進捗バー" /></div>
 
 100エポックのトレーニング時間を計算すると、約**50 * 100分 = 5000分 = 83時間**かかることになり、これはカスタムデータセットのトレーニング時間よりもはるかに長くなります。
 
@@ -893,7 +893,7 @@ deepstream-app -c deepstream_app_config.txt
 
 このシナリオでは、同じトレーニングパラメータを維持しながらMicrosoft COCO 2017データセットをトレーニングに使用しました。1エポック実行するのに約**7.5時間**かかると推定されたため、1エポックが完了する前にトレーニングを停止しました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/68.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/68.png" alt="ローカル YOLOv5 トレーニング結果とメトリクス出力" /></div>
 
 100エポックのトレーニング時間を計算すると、約**7.5時間 * 100 = 750時間**かかることになり、これはカスタムデータセットのトレーニング時間よりもはるかに長くなります。
 
@@ -907,7 +907,7 @@ deepstream-app -c deepstream_app_config.txt
 
 540枚の画像を使用して以前に植物に対して実行したGoogle Colabトレーニングによると、以下の結果を得ました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" alt="YOLOv5 の Google Colab 学習進捗" /></div>
 
 ここでは100エポック実行するのに約**1.3時間**しかかかりませんでした。これもパブリックデータセットを使用したトレーニングと比較して高速です。
 
@@ -915,7 +915,7 @@ deepstream-app -c deepstream_app_config.txt
 
 データセットを240枚に削減して再度トレーニングを実行し、以下の結果を得ました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/79.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/79.png" alt="Google Colab YOLOv5 学習メトリクスの概要" /></div>
 
 ここでは100エポック実行するのに約**42分（0.697時間 * 60）**しかかかりませんでした。これはパブリックデータセットを使用したトレーニングと比較して高速です。
 
@@ -923,7 +923,7 @@ deepstream-app -c deepstream_app_config.txt
 
 このシナリオでは、同じトレーニングパラメータを維持しながらPascal VOC 2012データセットをトレーニングに使用しました。1エポック実行するのに約**9分（0.148時間 * 60）**かかることがわかったため、1エポックでトレーニングを停止しました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/67.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/67.png" alt="YOLOv5 学習コマンドを実行している Colab ノートブックのセル" /></div>
 
 100エポックのトレーニング時間を計算すると、約**9 * 100分 = 900分 = 15時間**かかることになり、これはカスタムデータセットのトレーニング時間よりもはるかに長くなります。
 
@@ -931,7 +931,7 @@ deepstream-app -c deepstream_app_config.txt
 
 このシナリオでは、同じトレーニングパラメータを維持しながらMicrosoft COCO 2017データセットをトレーニングに使用しました。1エポック実行するのに約**1.25時間**かかると推定されたため、1エポックが完了する前にトレーニングを停止しました。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/69.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/69.png" alt="Colab に表示された YOLOv5 の学習損失とメトリクス" /></div>
 
 100エポックのトレーニング時間を計算すると、約**1.25時間 * 100 = 125時間**かかることになり、これはカスタムデータセットのトレーニング時間よりもはるかに長くなります。
 
@@ -971,13 +971,13 @@ deepstream-app -c deepstream_app_config.txt
 
 ここでは、RoboflowからRoboflowの[道路標識データセット](https://universe.roboflow.com/usmanchaudhry622-gmail-com/traffic-and-road-signs/1)を使用し、NVIDIA Jetsonで推論を実行しました！
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/thumb-2.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/thumb-2.png" alt="交通標識にバウンディングボックスが付いた道路標識検出のサムネイル" /></div>
 
 ### 山火事煙検出
 
 ここでは、Roboflowの[山火事煙データセット](https://public.roboflow.com/object-detection/wildfire-smoke)を使用し、NVIDIA Jetsonで推論を実行しました！
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Roboflow/20.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Roboflow/20.jpg" alt="煙の周囲にバウンディングボックスがある山火事煙検出結果" /></div>
 
 ## リソース
 

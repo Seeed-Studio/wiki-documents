@@ -1,6 +1,6 @@
 ---
 description: 通过在 x86 GPU 主机上导出模型、在 Jetson Orin 或 Jetson Thor 上构建运行时、生成 TensorRT 引擎并验证 C++ 推理，在 JetPack 7.2 上部署 NVIDIA TensorRT Edge-LLM。
-title: 在 JetPack 7.2 上部署 TensorRT Edge-LLM
+title: 在搭载 JetPack 7.2 的 NVIDIA Jetson 上部署 TensorRT Edge-LLM
 keywords:
   - Jetson
   - TensorRT

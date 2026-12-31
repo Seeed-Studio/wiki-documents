@@ -1,5 +1,5 @@
 ---
-description: Enable SPI interface on Jetson-Nano
+description: "Jetson Nano features two SPI interfaces multiplexed with GPIOs, but SPI is disabled by default, so enable SPI1 before flashing the image for SPI peripherals."
 title: Enable SPI interface on Jetson-Nano
 keywords:
   - SPI
@@ -33,7 +33,7 @@ You can refer to the [**flashing JetPack tutorial for the J101**](https://wiki.s
   Download the version of your choice from the [NIVIDIA DEVELOPER](https://developer.nvidia.com/embedded/jetson-linux-archive#:~:text=Previous%20Jetson%20Linux%20Versions), including the **BSP** and the **Simple Root Filesystem**.
 In this guide, we use **L4T 32.7.2** as an example.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/source_nvidia_jetson-nao.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/source_nvidia_jetson-nao.png" alt="Jetson Nano source file for SPI modification and flashing" /></div>
 
 Place the **BSP** and the **Simple Root Filesystem** in the same directory, then follow the instructions below to extract them and run the `apply_binaries.sh`:
 
@@ -144,7 +144,7 @@ After modifying the device tree, flash the image to the Jetson-Nano:
 sudo ./flash.sh jetson-nano-emmc mmcblk0p1
 ```
 
-<div align="center"><img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flashing_over_jetson-nano.png" /></div>
+<div align="center"><img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flashing_over_jetson-nano.png" alt="Terminal output flashing Jetson Nano after SPI modification" /></div>
 
 After rebooting, the `SPI0_MOSI`, `SPI0_MISO`, `SPI0_CS0`, and `SPI0_CS1` pins on the **40-pin** header will be available for use.
 
@@ -153,11 +153,11 @@ After rebooting, the `SPI0_MOSI`, `SPI0_MISO`, `SPI0_CS0`, and `SPI0_CS1` pins o
 Short pin 19 and pin 21, which correspond to `SPI0_MOSI` and `SPI0_MISO` respectively, to perform a loopback test using the **SPI1** controller.
 The Jetson-Nano datasheet can be downloaded and viewed  [here](https://developer.download.nvidia.com/assets/embedded/secure/jetson/Nano/docs/DA-09753-001_v1.0.pdf?__token__=exp=1751957680~hmac=6683559201b449f5191cbe0069e9299b1c3b373e82307d09a6a92d596bee4745&t=eyJscyI6ImdzZW8iLCJsc2QiOiJodHRwczovL3d3dy5nb29nbGUuY29tLyJ9
 ), particularly **page 6**.
-<div align="center"><img width="{200}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/40-pin_jetson-nano.jpg" /></div>
+<div align="center"><img width="{200}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/40-pin_jetson-nano.jpg" alt="Jetson Nano 40-pin header with SPI1 pins" /></div>
 
 The physical connection diagram is shown below:
 <div align="center"><img width="{400}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/real-connecr-spi.png
-" /></div>
+" alt="Physical SPI1 wiring on Jetson Nano 40-pin header" /></div>
 
 Load the SPI driver module, then download and compile the test program:
 
@@ -176,7 +176,7 @@ Run the test program and specify `spidev0.0` (corresponding to **SPI1**):
 
 The test result is shown below, indicating that **SPI1** has successfully completed the loopback transmission. You can also run `ls /dev/spidev*` to check the available SPI controllers.
 <div align="center"><img width="{400}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/spi_res_jetson-nano.png
-" /></div>
+" alt="Jetson Nano SPI1 test result output" /></div>
 
 ## Tech Support & Product Discussion
 

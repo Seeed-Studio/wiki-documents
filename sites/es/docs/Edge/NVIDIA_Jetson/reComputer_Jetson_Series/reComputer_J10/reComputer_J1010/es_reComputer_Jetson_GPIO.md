@@ -1,5 +1,5 @@
 ---
-description: Cómo usar el GPIO de 40 pines en las placas reComputer Jetson
+description: Las placas reComputer Jetson exponen un cabezal GPIO de 40 pines para control de E/S digital, PWM, I2C, SPI y UART, lo que permite integrar sensores, LED, botones y hardware personalizado.
 title: Cómo usar el GPIO de 40 pines en las placas reComputer Jetson
 keywords:
   - Edge
@@ -54,13 +54,13 @@ Aquí hemos elegido la hoja de datos del [reComputer J4012](https://files.seeeds
 
 **Paso 2:** Navega a la sección **Cabecera de expansión de 40 pines - J10**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" alt="Diagrama de asignación de pines del conector GPIO de 40 pines de reComputer Jetson" /></div>
 
 **Paso 3:** Encuentra el nombre del **Pin de cabecera #** asegurándote de que su uso predeterminado sea **GPIO** bajo la columna **Uso predeterminado / Descripción**
 
 Por ejemplo, verifica el **Pin de cabecera 15**. Su **Uso predeterminado** es **GPIO**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" alt="Tabla de asignación de nombres GPIO para el conector de 40 pines de reComputer Jetson" /></div>
 
 **Paso 4:** Para el mismo pin, encuentra el nombre bajo la columna **Nombre del pin del módulo**. En nuestro ejemplo, es **GPIO12**
 
@@ -81,7 +81,7 @@ cat /sys/kernel/debug/gpio
 
 **Paso 2:** Encuentra el **número GPIO** correspondiente al **Nombre del Pin del Módulo** que obtuvimos antes
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" alt="Comandos de terminal para encontrar los nombres GPIO usando el método 1" /></div>
 
 En este caso, es **gpio-268** correspondiente a **GPIO12**
 
@@ -127,7 +127,7 @@ En este método, el archivo dts para GPIO no está incluido dentro de la versió
 
 **Paso 2:** Encuentra la etiqueta GPIO (bajo la columna Customer Usage) correspondiente al Module Pin Name que obtuvimos antes. Por ejemplo, para **GPIO12**, es **GPIO3_PN.01** y aquí nos referimos a **PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="Salida del nombre del chip GPIO para reComputer Jetson método 2" /></div>
 
 **Paso 3:** Ingresa al terminal del dispositivo Jetson y ejecuta este comando
 
@@ -138,7 +138,7 @@ cat /sys/kernel/debug/gpio
 
 **Paso 4:** Encuentra el **número de GPIO** correspondiente a la **etiqueta de GPIO** que obtuvimos antes
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" alt="Salida de la lista de líneas GPIO para reComputer Jetson método 2" /></div>
 
 En este caso, es **gpio-433** correspondiente a **PN.01** que también es igual a **GPIO12**
 
@@ -183,7 +183,7 @@ Similar al método 2, necesitamos referirnos a otro documento (pinmux) y obtener
 
 **Paso 2:** Encuentra la etiqueta GPIO (bajo la columna Customer Usage) correspondiente al Module Pin Name que obtuvimos antes. Por ejemplo, para **GPIO12**, es **GPIO3_PN.01** y aquí nos referimos a **PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="Salida del nombre del chip GPIO de Jetpack 6 para reComputer Jetson" /></div>
 
 **Paso 3:** Ingresa al terminal del dispositivo Jetson y ejecuta este comando
 
@@ -197,8 +197,8 @@ gpioinfo
 **Paso 4:** Encuentra el **número de GPIO** correspondiente a la **etiqueta de GPIO** que obtuvimos antes
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" />
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" alt="salida de gpioinfo que enumera los chips GPIO en Jetpack 6" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" alt="salida de gpioinfo que muestra los detalles de las líneas GPIO en Jetpack 6" />
 </div>
 
 En este caso, es **gpiochip0 line85** correspondiente a **PN.01** que también es igual a **GPIO12**

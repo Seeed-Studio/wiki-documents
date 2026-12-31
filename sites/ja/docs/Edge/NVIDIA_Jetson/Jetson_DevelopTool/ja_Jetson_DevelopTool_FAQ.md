@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool のよくある質問とトラブルシューティングのヒントです。フラッシュ、SSH、VNC、ネットワーク共有などをカバーします。
-title: FAQ
+title: Jetson 開発ツール FAQ：デバイス検出とリカバリ
 keywords:
   - reComputer
   - Jetson

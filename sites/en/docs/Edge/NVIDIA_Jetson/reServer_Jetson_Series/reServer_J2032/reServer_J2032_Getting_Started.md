@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: "reServer J2032 is a compact Jetson Xavier NX edge AI server with up to 21 TOPS, optional 8GB or 16GB GPU RAM, dual Ethernet ports, and support for multi-model AI workloads."
 title: Getting Started with reServer J2032
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Getting_Started

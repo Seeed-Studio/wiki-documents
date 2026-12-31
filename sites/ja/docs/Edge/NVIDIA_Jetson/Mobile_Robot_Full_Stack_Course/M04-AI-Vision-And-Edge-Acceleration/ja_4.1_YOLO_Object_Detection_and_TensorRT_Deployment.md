@@ -1,5 +1,5 @@
 ---
-title: "4.1 YOLO による物体検出：学習済みモデルから TensorRT まで"
+title: "モバイルロボット向け TensorRT を用いた Jetson YOLO 物体検出"
 description: "移動ロボットのフルスタックコース：4.1 YOLO による物体検出：学習済みモデルから TensorRT まで"
 keywords:
   - reComputer

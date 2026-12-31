@@ -1,6 +1,6 @@
 ---
 description: Este wiki apresenta os recursos da placa carrier J501 e explica como gravar o sistema Jetpack na placa carrier J501.
-title: Gravar Jetpack
+title: Primeiros passos com o reServer Industrial J501 (Jetson AGX Orin)
 keywords:
   - reServer
   - Jetson
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/pt-br/reserver_j501_getting_started/
 # Introdução ao reServer J501
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png" alt="Foto do produto do servidor de IA de borda reServer J501"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -133,7 +133,7 @@ A placa carrier J501 é uma poderosa placa de expansão que suporta módulos NVI
 ## Visão geral do hardware
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg" alt="Diagrama de visão geral do hardware do reServer J501 com portas e conectores"/>
 </div>
 
 ## Gravar o JetPack OS na placa carrier J501
@@ -322,7 +322,7 @@ Antes de podermos prosseguir para as etapas de instalação, precisamos garantir
 **Passo 1.** Pressione e segure o botão de force recovery sem soltá-lo.
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" alt="Close-up da localização do botão de recuperação para entrar no Force Recovery Mode" />
 </div>
 
 **Passo 2.** Ligue a placa carrier conectando o cabo de alimentação.
@@ -339,7 +339,7 @@ Antes de podermos prosseguir para as etapas de instalação, precisamos garantir
 A imagem abaixo é para AGX Orin 32GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="Saída do terminal do lsusb listando o dispositivo de recuperação NVIDIA durante o modo de recuperação forçada"/>
 </div>
 
 </details>
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Captura de tela da etapa 4 mostrando o comando cd mfi_recomputer-orin-j401 no terminal"/></div>
 
 :::note
 O comando de gravação pode ser executado por 2 a 10 minutos.
@@ -373,7 +373,7 @@ O comando de gravação pode ser executado por 2 a 10 minutos.
 **Passo 3:** Conecte o J501 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Arquivo de configuração do JetPack 6 após inserir mfi_recomputer-orin-j401"/>
 </div>
 
 :::info

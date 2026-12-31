@@ -1,5 +1,5 @@
 ---
-description: Primeiros passos com o NEQTO Engine para Linux no reComputer J30
+description: O NEQTO Engine é um pacote Linux leve e seguro para instalação remota, configuração e gerenciamento do ciclo de vida de software em dispositivos de borda reComputer J30 baseados em Jetson.
 title: Primeiros passos com o NEQTO Engine para Linux no reComputer J30
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /neqto_engine_for_linux_recomputer
@@ -32,8 +32,8 @@ Você pode escolher qualquer um:
         <th>reComputer J4011 - NVIDIA Jetson Orin™ NX 8GB</th>
     </tr>
     <tr>
-        <td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image1_1_1.png" style={{width:250, height:'auto'}}/></div></td>
-        <td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image2.png" style={{width:250, height:'auto'}}/></div></td>
+        <td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image1_1_1.png" style={{width:250, height:'auto'}} alt="Visão geral do hardware compatível do reComputer J30 para NEQTO Engine Linux"/></div></td>
+        <td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image2.png" style={{width:250, height:'auto'}} alt="Componentes de hardware compatíveis para reComputer J30 com NEQTO Engine Linux"/></div></td>
     </tr>
       <tr>
         <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

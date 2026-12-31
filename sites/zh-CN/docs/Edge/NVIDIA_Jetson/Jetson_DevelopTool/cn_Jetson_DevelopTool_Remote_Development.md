@@ -1,6 +1,6 @@
 ---
 description: 使用 Seeed Jetson DevelopTool 在 Jetson 设备上访问 VS Code Server、Jupyter Lab、VNC 远程桌面、SSH 终端和 AI agent 工具，并支持 PC 网络共享和首次启动 Jetson Init。
-title: 远程开发
+title: 使用基于浏览器的 code-server 进行 Jetson 远程开发
 keywords:
   - reComputer
   - Jetson
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_remote_development/
 
 **Remote Dev** 模块为你提供基于浏览器的完整开发环境，直接运行在 Jetson 上——无需为设备连接显示器或键盘。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}} alt="带设备连接选项的远程开发 UI"/></div>
 
 ## 可用工具
 
@@ -77,7 +77,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_remote_development/
 
 **PC Network Sharing** 模块允许你通过一根直连以太网线，将主机 PC 的互联网连接共享给 Jetson 设备——当 Jetson 未安装 Wi-Fi 网卡，或在没有本地路由器的实验室环境中工作时非常有用。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}} alt="显示共享文件夹设置的 PC 网络共享界面"/></div>
 
 ### 工作原理
 
@@ -115,7 +115,7 @@ PC 充当路由器：它将自身的活动互联网接口（Wi-Fi 或另一网�
 
 **Jetson Init** 模块提供一个引导式串口终端向导，在无需为 Jetson 连接显示器或键盘的情况下，引导你完成 NVIDIA 首次启动设置（OEM 配置）。这是初始化新刷写 Jetson 设备的推荐方式。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}} alt="带设置状态控件的 Jetson 初始化界面"/></div>
 
 ### 何时使用 Jetson Init
 
@@ -138,7 +138,7 @@ PC 充当路由器：它将自身的活动互联网接口（Wi-Fi 或另一网�
 4. 选择正确的 **serial port**（例如 Windows 上的 `COM3`，Linux 上的 `/dev/ttyUSB0`），并将波特率设置为 **115200**。
 5. 点击 **Connect**。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}} alt="Jetson 已连接到主机进行初始化设置"/></div>
 
 6. 向导会检测首次启动提示，并引导你完成以下步骤：
    - 接受 NVIDIA 许可协议

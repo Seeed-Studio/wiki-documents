@@ -1,5 +1,5 @@
 ---
-title: "6.1 ROS 2 Nav2 のセットアップと設定"
+title: "モバイルロボット向け Jetson ROS 2 Nav2 のセットアップと設定"
 description: "移動ロボットのフルスタックコース：6.1 ROS 2 Nav2 のセットアップと設定"
 keywords:
   - reComputer

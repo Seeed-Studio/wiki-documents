@@ -1,5 +1,5 @@
 ---
-title: "4.5 FoundationPose nativo da NVlabs: de RGB-D à pose 6D"
+title: "Estimativa de pose 6D nativa NVlabs FoundationPose no Jetson a partir de RGB-D"
 description: "Curso full-stack de robótica móvel: 4.5 FoundationPose nativo da NVlabs: de RGB-D à pose 6D"
 keywords:
   - reComputer

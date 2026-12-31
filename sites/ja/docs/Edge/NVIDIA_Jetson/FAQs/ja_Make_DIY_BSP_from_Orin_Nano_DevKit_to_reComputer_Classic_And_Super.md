@@ -222,7 +222,7 @@ test -f kernel/dtb/tegra234-p3767-camera-p3768-imx219-quad-seeed.dtbo
   </TabItem>
 </Tabs>
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png" alt="調整後にダウンロード済み BSP アーカイブのファイル名を確認するターミナル"/></div>
 
 ## 2. DevKit の完全な環境をバックアップする
 
@@ -259,7 +259,7 @@ head -5 tools/backup_restore/images/nvpartitionmap.txt
 - `nvme0n1p1.tar.zst`（または後で変換された大きな APP）が **GB 単位のサイズ** である
 - `QSPI0.img` が存在する（これは **DevKit** の QSPI であり、ハイブリッドではターゲットボードの QSPI として再利用してはいけません）
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png" alt="reComputer BSP の検証成功を確認するターミナル出力"/></div>
 
 推奨：すぐにスナップショットを作成します：
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 - `mfi_jetson-orin-nano-devkit-nvme/`
 - `mfi_jetson-orin-nano-devkit-nvme.tar.gz`
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png" alt="Orin Nano DevKit の同一キャリアビルド向けに生成された DIY BSP イメージファイル"/></div>
 
 :::danger
 これは DevKit の再フラッシュ専用です。このパッケージでターゲットボードをフラッシュしないでください。
@@ -499,7 +499,7 @@ cd Linux_for_Tegra
 sudo tar czf mfi_recomputer-orin-j401.tar.gz mfi_recomputer-orin-j401
 ```
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png" alt="reComputer BSP 用に組み立てられた mfi イメージパッケージファイル"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">
@@ -718,11 +718,11 @@ Classic では、デュアルカメラ構成（`imx219-dual-seeed`）の検証�
 
 **デバイス上：model / DTB**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png" alt="SKU 0005 BSP 検証出力における model.dtb ファイルの一覧"/></div>
 
 **デバイス上：元の DevKit にインストールされていた CUDA が引き続き動作する**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png" alt="SKU 0005 CUDA 検証結果における nvcc --version の出力"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">

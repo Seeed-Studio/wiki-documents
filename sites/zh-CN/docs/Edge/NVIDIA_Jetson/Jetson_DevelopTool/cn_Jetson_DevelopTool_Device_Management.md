@@ -1,6 +1,6 @@
 ---
 description: 在 Seeed Jetson DevelopTool 中使用 Device Management 模块运行诊断、检测外设并监控设备实时状态。
-title: 设备管理
+title: 用于硬件诊断的 Jetson 设备管理仪表板
 keywords:
   - reComputer
   - Jetson
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_device_management/
 
 **Device Management** 模块提供了一个快速仪表盘，用于了解已连接 Jetson 设备的当前状态——硬件诊断、外设检测以及实时系统指标——且无需打开终端。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}} alt="列出已连接设备的设备管理界面"/></div>
 
 ## 连接设备
 
@@ -31,7 +31,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_device_management/
 
 连接成功后，仪表盘会显示：
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}} alt="显示硬件和操作系统详情的设备系统信息卡片"/></div>
 
 | 信息 | 描述 |
 |------|-------------|
@@ -56,19 +56,19 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_device_management/
 
 点击 **Run All Checks** 运行一键健康检查。该工具会自动检查 Network、GPU / Torch、Docker、jtop、USB Camera、Boot Disk 以及其他关键组件，并以内联方式显示每项结果的通过 / 失败状态以及快速修复入口。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}} alt="显示完整快速诊断结果的设备诊断面板"/></div>
 
 ### 外设检测
 
 点击 **Peripherals Only** 扫描已连接的硬件——USB-WiFi、5G 模组、蓝牙、NVMe SSD、摄像头以及 HDMI 显示器——而无需运行完整诊断套件。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}} alt="列出已连接设备的外设检测视图"/></div>
 
 ### 安装 PyTorch
 
 如果 **GPU / Torch** 检查显示 "Not installed"，点击 **Install PyTorch** 按钮打开安装向导。该工具会自动检测你的 JetPack 版本并选择匹配的 NVIDIA PyTorch wheel。你也可以选择 Python 目标环境（系统 Python 或新的 Miniforge conda 环境）。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}} alt="带有安装选项的设备 PyTorch 安装界面"/></div>
 
 点击 **Start Install** 开始安装。安装过程在后台运行——点击 **Run in Background** 可在安装完成前继续使用该工具。
 

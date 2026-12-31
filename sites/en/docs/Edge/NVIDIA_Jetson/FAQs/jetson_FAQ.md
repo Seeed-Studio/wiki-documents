@@ -1,5 +1,5 @@
 ---
-description: Jetson-FAQ
+description: "Jetson usage FAQs cover common issues like insufficient reComputer eMMC space and provide practical troubleshooting steps for Jetson series products."
 title: FAQs for Jetson Usage
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson_FAQ

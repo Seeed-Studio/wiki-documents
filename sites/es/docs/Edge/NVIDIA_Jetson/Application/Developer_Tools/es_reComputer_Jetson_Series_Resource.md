@@ -1,5 +1,5 @@
 ---
-description: Recurso Jetson
+description: Los módulos y kits de desarrollo NVIDIA Jetson comparten una misma pila de software, con el SDK de JetPack, las bibliotecas CUDA-X y los controladores de Jetson Linux para el desarrollo de IA en el borde.
 title: Recurso Jetson
 keywords:
   - Edge

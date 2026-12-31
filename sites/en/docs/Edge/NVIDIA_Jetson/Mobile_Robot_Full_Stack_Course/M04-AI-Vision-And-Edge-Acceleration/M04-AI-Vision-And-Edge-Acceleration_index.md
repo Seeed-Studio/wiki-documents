@@ -1,5 +1,5 @@
 ---
-title: M04 AI Vision and Edge Acceleration
+title: "Jetson AI Vision and Edge Acceleration Mobile Robot Module"
 description: 'Mobile robot full-stack course: M04 AI Vision and Edge Acceleration'
 keywords:
   - reComputer

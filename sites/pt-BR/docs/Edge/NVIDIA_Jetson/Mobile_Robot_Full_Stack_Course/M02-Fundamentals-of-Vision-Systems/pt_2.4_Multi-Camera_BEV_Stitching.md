@@ -1,5 +1,5 @@
 ---
-title: "2.4 Composição BEV multicâmera e fundamentos da percepção de visão panorâmica"
+title: "Fundamentos de costura BEV multicâmera e visão surround no Jetson"
 description: "Curso full-stack de robótica móvel: 2.4 Composição BEV multicâmera e fundamentos da percepção de visão panorâmica"
 keywords:
   - reComputer

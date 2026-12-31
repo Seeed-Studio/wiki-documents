@@ -1,5 +1,5 @@
 ---
-title: "M03 Camada de Percepção: LiDAR e Fusão Multissensorial"
+title: "LiDAR e fusão multissensor no Jetson para robôs móveis"
 description: "Curso full-stack de robótica móvel: M03 Camada de Percepção: LiDAR e Fusão Multissensorial"
 keywords:
   - reComputer

@@ -15,6 +15,21 @@ const DISPLAY_PREFIXES = [
   '@site/docs/Sensor/ePaper_Displays/',
   '@site/docs/Sensor/LCD_Displays/',
 ];
+const JETSON_PREFIXES = ['@site/docs/Edge/NVIDIA_Jetson/', '@site/docs/FAQ/Jetson/'];
+// Directory name under Edge/NVIDIA_Jetson/ -> section heading, in page order.
+const JETSON_SECTIONS = [
+  ['reComputer_Jetson_Series', 'reComputer J Series'],
+  ['reServer_Jetson_Series', 'reServer J Series'],
+  ['Carrier_Boards', 'Carrier Boards'],
+  ['Other_Devices', 'Other Jetson Devices'],
+  ['JetPack_7_2', 'JetPack 7.2'],
+  ['Jetson_DevelopTool', 'Jetson DevelopTool'],
+  ['Technical_Deep_Dives', 'Technical Deep Dives'],
+  ['Application', 'Applications & Tutorials'],
+  ['Mobile_Robot_Full_Stack_Course', 'Mobile Robot Full-Stack Course'],
+  ['FAQs', 'Troubleshooting & FAQ'],
+  ['FAQ', 'Troubleshooting & FAQ'],
+];
 const MCU_SENSOR_PREFIXES = [
   '@site/docs/Sensor/Wio_Terminal/',
   '@site/docs/FAQ/wio_terminal/',
@@ -922,6 +937,84 @@ function generateMcuSensorsIndex({ siteUrl, baseUrl, outDir, docsById, emittedBy
   };
 }
 
+function generateJetsonIndex({ siteUrl, baseUrl, outDir, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
+  const usedPermalinks = new Set();
+  const pageGuardrails = [];
+  const claimById = createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardrails);
+
+  const docs = getEmittedDocsForPrefixes(
+    loadedVersion,
+    emittedByPermalink,
+    JETSON_PREFIXES,
+    sidebarOrderMap,
+  );
+
+  const buckets = new Map(JETSON_SECTIONS.map(([, heading]) => [heading, []]));
+  const ungrouped = [];
+
+  for (const doc of docs) {
+    const entry = claimById(doc.id, 'Jetson', {
+      preferSpec: true,
+      brandPattern: /jetson|recomputer|reserver|orin|agx|thor|jetpack/i,
+    });
+    if (!entry) continue;
+    const rel = String(doc.id || '')
+      .replace(/^Edge\/NVIDIA_Jetson\//, '')
+      .replace(/^FAQ\/Jetson\//, 'FAQ/');
+    const top = rel.includes('/') ? rel.split('/')[0] : '';
+    const match = JETSON_SECTIONS.find(([dir]) => dir === top);
+    if (match) {
+      buckets.get(match[1]).push(entry);
+    } else {
+      ungrouped.push(entry);
+    }
+  }
+
+  if (usedPermalinks.size === 0) return null;
+
+  const lines = [
+    '# Seeed Studio NVIDIA Jetson Documentation Index',
+    '',
+    '> Structured index of Seeed Studio English documentation for the NVIDIA Jetson platform: reComputer and reServer J series, carrier boards, other Jetson devices, the JetPack 7.2 stack, and full-stack robotics courses. Every link points to a clean static Markdown (.md) mirror.',
+    '',
+    '## Hardware Guardrails',
+    '',
+    '- Jetson Orin Nano / Orin NX ship as either a Developer Kit (module + carrier board + NVMe support) or a module-only part that needs a third-party carrier; confirm which one the page describes before following a flashing guide.',
+    '- JetPack pins the L4T kernel, CUDA, TensorRT and DeepStream versions together. Match the JetPack/L4T pair stated on the product page before installing any SDK; mixing a 5.x package into a 6.x image breaks the driver stack.',
+    '- reComputer J4012 (Orin NX 16GB) and J4011 (Orin NX 8GB) share a carrier but not a power budget; check the DC jack rating and barrel-plug polarity on the getting-started page before powering an NVMe plus GMSL camera build.',
+    '- GMSL cameras need a matching deserializer board and the `argus` / `nvarguscamerasrc` pipeline; USB or MIPI CSI examples do not transfer directly.',
+  ];
+  appendGuardrailLines(lines, pageGuardrails);
+
+  const writtenHeadings = new Set();
+  for (const [, heading] of JETSON_SECTIONS) {
+    if (writtenHeadings.has(heading)) continue;
+    writtenHeadings.add(heading);
+    appendSection(lines, heading, buckets.get(heading));
+  }
+  appendSection(lines, 'More Jetson Docs', ungrouped);
+
+  const content = `${lines.join('\n')}\n`;
+  const filename = 'llms-jetson.txt';
+  fs.writeFileSync(path.join(outDir, filename), content, 'utf8');
+
+  const quickStart = [];
+  for (const heading of writtenHeadings) {
+    const entries = buckets.get(heading) || [];
+    if (entries.length > 0) quickStart.push(entries[0]);
+  }
+
+  return {
+    filename,
+    url: buildSiteFileUrl(siteUrl, baseUrl, filename),
+    count: usedPermalinks.size,
+    bytes: Buffer.byteLength(content, 'utf8'),
+    guardrailSources: pageGuardrails.length,
+    quickStart,
+    permalinks: usedPermalinks,
+  };
+}
+
 function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPermalink }) {
   if (
     !loadedVersion ||
@@ -965,6 +1058,7 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
   const grove = generateGroveIndex(ctx);
   const displays = generateDisplaysIndex(ctx);
   const mcuSensors = generateMcuSensorsIndex(ctx);
+  const jetson = generateJetsonIndex(ctx);
 
   const subIndexes = [
     xiao && {
@@ -990,6 +1084,12 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
       title: 'Seeed Studio Wio Terminal, Seeeduino & Smart Sensors Index',
       desc: `${mcuSensors.count} English docs covering Wio Terminal, Seeeduino boards, mmWave radar sensors, and IoT Button for ESPHome.`,
       quickHeading: 'Wio Terminal, Seeeduino, mmWave Radar & IoT Button',
+    },
+    jetson && {
+      ...jetson,
+      title: 'Seeed Studio NVIDIA Jetson Documentation Index',
+      desc: `${jetson.count} English docs covering reComputer and reServer J series, carrier boards, other Jetson devices, the JetPack 7.2 stack, and robotics courses.`,
+      quickHeading: 'NVIDIA Jetson',
     },
   ].filter(Boolean);
 
@@ -1047,11 +1147,14 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
     displaysBytes: displays ? displays.bytes : 0,
     mcuSensorsCount: mcuSensors ? mcuSensors.count : 0,
     mcuSensorsBytes: mcuSensors ? mcuSensors.bytes : 0,
+    jetsonCount: jetson ? jetson.count : 0,
+    jetsonBytes: jetson ? jetson.bytes : 0,
     guardrailSources:
       (xiao ? xiao.guardrailSources : 0) +
       (grove ? grove.guardrailSources : 0) +
       (displays ? displays.guardrailSources : 0) +
-      (mcuSensors ? mcuSensors.guardrailSources : 0),
+      (mcuSensors ? mcuSensors.guardrailSources : 0) +
+      (jetson ? jetson.guardrailSources : 0),
   };
 }
 
@@ -1062,4 +1165,5 @@ module.exports = {
   extractGuardrailsFromMd,
   formatEntryTitle,
   generateLlmsIndexes,
+  generateJetsonIndex,
 };

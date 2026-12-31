@@ -1,5 +1,5 @@
 ---
-description: Getting Started for reComputer Super
+description: "reComputer Super Jetson edge AI computers use Jetson Orin Nano or NX modules, deliver up to 157 TOPS, and support LLMs, robotics, and Jetpack 6.2."
 title: Getting Started with reComputer Super
 keywords:
   - reComputer Super
@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 # Getting Started with reComputer Super
 
 <div align="center">
-  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
+  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super product overview" />  
 </div>
 
 The reComputer Super Series supercharges the reComputer Classic, delivering up to a 1.7x boost of 157 TOPS in AI performance. It features models with Jetson Orin Nano (11410311, 11410312) and Jetson Orin NX (11410313, 11410314).
@@ -450,7 +450,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 **Step 1.** Switch the switch to the RESET mode.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg" alt="Force recovery mode flashing procedure" />  
 </div>
 
 **Step 2.** Power up the reComputer Super by connecting the power cable.
@@ -467,7 +467,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 The below image is for Orin Nano 8GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="lsusb terminal output showing NVIDIA recovery device" />
 </div>
 
 </details>
@@ -493,7 +493,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal command cd mfi_recomputer-orin-super-j401" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -502,7 +502,7 @@ The flash command may run for 2-10 minutes.
 **Step 3:** Connect the monitor using an HDMI cable and complete the initialization configuration of the reComputer Super system:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration for reComputer Orin Super J401" />
 </div>
 
 :::info

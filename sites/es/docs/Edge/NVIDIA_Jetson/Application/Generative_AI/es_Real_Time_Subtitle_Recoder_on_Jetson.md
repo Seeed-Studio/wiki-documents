@@ -1,6 +1,6 @@
 ---
-description: Grabador de Subtítulos en Tiempo Real en Nvidia Jetson
-title: Grabador de Subtítulos en Tiempo Real
+description: NVIDIA Jetson genera localmente subtítulos de voz en tiempo real para reuniones, lo que mejora la privacidad y evita depender de la grabación en la nube o de una conexión a internet estable.
+title: Generación de subtítulos de voz en tiempo real en NVIDIA Jetson
 keywords:
   - Edge
   - reComputer
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/es/Real_Time_Subtitle_Recoder_on_Nvidia_Jetson
 
 Hoy en día, tenemos muchas reuniones todos los días, pero parte del contenido de las reuniones no está destinado a ser publicado. Enviar el contenido de las reuniones a la nube para grabación y recibir subtítulos de vuelta puede representar una amenaza significativa para la privacidad de las reuniones. Y lo más importante es que perderás el contenido de tu reunión si hay retrasos en internet.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" alt="UI de introducción del grabador de subtítulos en tiempo real con panel de transcripción en vivo y ajustes de subtítulos" /></div>
 
 Y aquí te presentamos [Generación de Subtítulos de Voz en Jetson](https://github.com/yuyoujiang/Real-time-Subtitle-Recorder-on-Jetson), que puede ofrecer servicios de voz a subtítulos en tiempo real mientras evita la filtración de información en internet. El contenido de las reuniones puede ser transcrito y mostrado en pantallas usando un modelo de IA en forma de subtítulos, lo que puede proteger la privacidad de las reuniones y reducir la carga de trabajo del grabador de reuniones.
 

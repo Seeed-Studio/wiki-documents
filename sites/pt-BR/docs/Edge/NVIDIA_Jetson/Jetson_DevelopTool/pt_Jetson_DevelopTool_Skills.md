@@ -1,6 +1,6 @@
 ---
 description: Use o módulo Skills no Seeed Jetson DevelopTool para executar mais de 50 scripts de automação integrados para drivers, frameworks de IA e ajuste de sistema no seu dispositivo Jetson.
-title: Skills
+title: "Jetson Skills: mais de 50 scripts de instalação e configuração com um clique"
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/pt-br/jetson_developtool_skills/
 
 O módulo **Skills** fornece mais de 50 scripts de automação integrados que lidam com tarefas comuns de configuração e ajuste do Jetson — desde a instalação de drivers até a implantação de frameworks de IA — com um único clique.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}} alt="Tela da interface do usuário de Skills"/></div>
 
 ## Categorias de Skills
 
@@ -73,11 +73,11 @@ O módulo **Skills** fornece mais de 50 scripts de automação integrados que li
 2. Abra a aba **Skills**.
 3. Navegue por categoria ou pesquise por palavra-chave.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}} alt="Cabeçalho da seção Executando uma Skill"/></div>
 
 4. Clique em **Run** na skill desejada.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}} alt="Cartões de habilidades em Running a Skill"/></div>
 
 5. Uma janela de log mostra a saída da execução em tempo real.
 

@@ -1,5 +1,5 @@
 ---
-description: Proyectos de la Comunidad Jetson
+description: Los proyectos de la comunidad Jetson muestran aplicaciones de visión por computador e IA en el borde creadas en la serie reComputer Jetson para robótica, detección e inferencia.
 title: Proyectos de la Comunidad Jetson
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Projects

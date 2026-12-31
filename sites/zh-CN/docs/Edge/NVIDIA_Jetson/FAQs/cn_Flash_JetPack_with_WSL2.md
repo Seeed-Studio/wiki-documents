@@ -1,6 +1,6 @@
 ---
 description: 本教程展示如何在 Windows 上使用 WSL2 刷写 JetPack。
-title: 使用 WSL2 刷写 JetPack
+title: 在 Windows 上使用 WSL2 为 Jetson 刷写 JetPack
 tags:
   - JetPack
   - WSL2
@@ -66,7 +66,7 @@ usbipd --version
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" alt="包含 JetPack 主机选项的 WSL 发行版列表" />
 </div>
 
 从 Microsoft Store 安装发行版，或使用命令行：
@@ -136,7 +136,7 @@ zcat /proc/config.gz | grep RNDIS
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" alt="验证自定义内核 RNDIS 支持的终端输出" />
 </div>
 
 ## 刷写 JetPack
@@ -188,7 +188,7 @@ sha256sum mfi_recomputer-<xxxx>.tar.gz
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="SHA256 校验和验证步骤 3 的终端输出" />
 </div>
 
 :::note
@@ -213,7 +213,7 @@ usbipd list
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" alt="显示已连接 USB 设备的 usbipd list 输出" />
 </div>
 
 **绑定设备**（在 PowerShell 中）：
@@ -230,7 +230,7 @@ usbipd bind -b 1-1 -f
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" alt="显示已共享 Windows USB 设备的 usbipd list 输出" />
 </div>
 
 **挂载到 WSL**（在 PowerShell 中）：
@@ -250,7 +250,7 @@ WSL Attached
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" alt="针对 APX 设备的 usbipd attach 命令" />
 </div>
 
 :::tip
@@ -275,7 +275,7 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" alt="显示已附加 RNDIS 网络设备的 usbipd 输出" />
 </div>
 
 设备已成功连接到 WSL。
@@ -355,7 +355,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" alt="向设备发送 blob 的刷写终端输出" />
 </div>
 
 :::tip
@@ -366,7 +366,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" alt="显示 JetPack 烧录成功的终端输出" />
 </div>
 
 刷写完成后，你可以将 USB 设备从 WSL 分离：
@@ -377,7 +377,7 @@ usbipd detach -b 1-1
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" alt="烧录后的 usbipd detach 命令输出" />
 </div>
 
 ## 故障排查

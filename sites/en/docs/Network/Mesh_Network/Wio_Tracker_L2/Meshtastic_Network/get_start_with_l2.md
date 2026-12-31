@@ -561,26 +561,6 @@ Wifi is disabled when the wifi ip is empty and the wifi icon is grey. Wifi is en
 
 You need to perform a flash erase, and the re-flash the latest firmware.
 
-### Screen stays black after flashing the firmware
-
-If the flasher has finished or reported an error and the screen stays black, press **RST** once (on the right side, below the microSD slot). If Meshtastic starts, recovery is complete.
-
-If the L2 still does not start, use USB download mode to reinstall the firmware.
-
-1. Slide the power switch to **OFF**. Connect the L2 directly to your computer with a USB-C data cable.
-2. Press and hold **U/B** (the button just below the power switch). Keep it held as you slide the switch to **ON**. Wait about two seconds, then release **U/B**.
-
-   <p style={{textAlign: 'center'}}>
-     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
-       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
-     </a>
-   </p>
-
-3. The screen stays black in download mode. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge, select **Seeed Wio Tracker L2**, choose the firmware version, and click **Flash**. Select the L2's USB serial port when prompted. If no port appears, try another USB data cable or USB port and repeat steps 1 and 2.
-4. Keep the USB cable connected until the flasher reports that installation is complete. With **U/B** released, press **RST** once to start Meshtastic.
-
-If the L2 still shows a black screen after a successful flash, try the L2 factory firmware or Meshtastic `2.8.2 beta` first, then flash the version you need.
-
 ### Factory Reset
 
 If you want to restore to the default settings, you can do the factory reset. There are two methods for you to do the factory reset.
@@ -693,6 +673,48 @@ To send full precision, enable it on **every** device:
 CLI alternative: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
 **Note (firmware 2.8+):** public channels (no key, default key, or single-byte key) are limited to 15 bits (~729 m). Use a **private channel with a random key** for full precision.
+
+### Screen stays black after flashing the firmware
+
+If the flasher has finished or reported an error and the screen stays black, press **RST** once (on the right side, below the microSD slot). If Meshtastic starts, recovery is complete.
+
+**Test the L2 Pro display before reflashing**
+
+If the screen stays black, try the experimental test for the **Wio Tracker L2 Pro** color LCD. It resets the display and turns on the backlight. The test runs in RAM and leaves your firmware and settings intact.
+
+1. Download [L2-Pro-Screen-Test-v1.0.zip](https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-v1.0.zip) and unzip it. Open `L2-Screen-Test.html` in desktop Chrome or Edge. Close any other flashers or serial monitors and disconnect other ESP boards.
+2. Switch the L2 Pro **OFF** and connect it to your computer with a USB data cable. Hold **U/B**, switch **ON**, wait two seconds and release **U/B**. A black screen is normal in download mode.
+3. Confirm the model, click **Run screen test**, select the tracker's USB serial port and click **Connect**. If no port appears, try another data cable or USB port and repeat step 2. If there is still no port, release **U/B**, press **RST** once and report the connection problem to [Seeed Support](mailto:techsupport@seeed.io). The display test has not run.
+4. Watch the tracker until the test ends, then click **Save log**.
+
+**What should the LCD show?**
+
+<p style={{textAlign: 'center'}}><a href="https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-Guide.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/Display_Recovery/L2-Pro-Screen-Test-Guide.png" alt="L2 Pro LCD test. White, red, green and blue screens lead to eight vertical bars. A dark screen, a faint glow without an image or incomplete bars are abnormal during the test." width={920} height="auto" /></a></p>
+
+- **Normal.** White, red, green and blue each fill the screen for about two seconds. Eight vertical bars then stay on screen until you press **RST**. The rightmost bar is black by design.
+- **Abnormal.** During the test, the screen stays completely dark, glows faintly without an image, freezes on one color or shows incomplete or distorted bars. The browser can report `Test finished` even if the screen stayed black.
+
+**Return to your installed firmware**
+
+Release **U/B** and press **RST** once. If the usual startup screen and menu appear, you can stop here. If the screen stays black or goes black again, send [Seeed Support](mailto:techsupport@seeed.io) the saved log. Mention whether you saw the color bars, only a glow or no light at all.
+
+**Reinstall Meshtastic if the device still does not start**
+
+If the L2 still does not start, use USB download mode to reinstall the firmware.
+
+1. Slide the power switch to **OFF**. Connect the L2 directly to your computer with a USB-C data cable.
+2. Press and hold **U/B** (the button just below the power switch). Keep it held as you slide the switch to **ON**. Wait about two seconds, then release **U/B**.
+
+   <p style={{textAlign: 'center'}}>
+     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
+       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
+     </a>
+   </p>
+
+3. The screen stays black in download mode. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge, select **Seeed Wio Tracker L2**, choose the firmware version, and click **Flash**. Select the L2's USB serial port when prompted. If no port appears, try another USB data cable or USB port and repeat steps 1 and 2.
+4. Keep the USB cable connected until the flasher reports that installation is complete. With **U/B** released, press **RST** once to start Meshtastic.
+
+If the L2 still shows a black screen after a successful flash, try the L2 factory firmware or Meshtastic `2.8.2 beta` first, then flash the version you need.
 
 ## Resource
 

@@ -1,5 +1,5 @@
 ---
-description: Create a doc page with rich content.
+description: "reComputer Jetson GPIO headers expose 40 pins for connecting LEDs, switches, sensors, and Grove modules through the Jetson-10-1-A carrier board."
 title: GPIO and Grove for reComputer Series
 keywords:
   - Edge

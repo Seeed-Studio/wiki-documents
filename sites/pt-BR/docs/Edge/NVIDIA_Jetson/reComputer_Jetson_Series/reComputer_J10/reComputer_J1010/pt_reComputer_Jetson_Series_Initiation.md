@@ -1,5 +1,5 @@
 ---
-description: Introdução ao reComputer para Jetson
+description: A inicialização do reComputer J1010 Jetson mostra como ligar a placa eMMC de 16 GB com Ubuntu 18.04 LTS e JetPack 4.6 e, em seguida, conectar teclado, mouse e um monitor HDMI ou DP.
 title: Introdução ao reComputer para Jetson
 keywords:
   - Edge
@@ -101,12 +101,12 @@ Por fim, você escolherá a tensão de alimentação enquanto o reComputer estiv
 
 :::note
 A tabela a seguir mostra os modos de energia predefinidos da NVIDIA e os limites de uso de recursos do módulo associados.
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" alt="Configuração de seleção da tensão de alimentação para reComputer Jetson" /></div>
 :::
 
 Após concluir as etapas acima, precisamos aguardar de 1 a 2 minutos para que o reComputer faça a configuração final.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" alt="Opção de configuração da tensão da fonte de alimentação do reComputer" /></div>
 
 ## 4. Começar
 
@@ -150,7 +150,7 @@ Se você ainda não iniciou um projeto com o reComputer, pode considerar usar es
 
 Se você estiver em um **reComputer J2011** ou **reComputer J2012**, no **passo 12** de [Flashing to eMMC with SDK Manager](/pt-br/reComputer_J2021_J202_Flash_Jetpack#flashing-to-emmc-with-command-line), você pode expandir a capacidade mudando o local da gravação do sistema.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" alt="captura de tela do uso de armazenamento eMMC mostrando a capacidade restante" /></div>
 
 :::tip
 Esse método não é aplicável ao módulo Jetson Nano.
@@ -249,7 +249,7 @@ Podemos visualizar informações sobre o JetPack instalado no reComputer Jetson 
 sudo apt-cache show nvidia-jetpack
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" alt="saída do comando df -h exibindo o espaço disponível no eMMC" /></div>
 
 Com este comando, você pode rapidamente saber o conteúdo dos componentes instalados no JetPack, como CUDA, openCV, etc.
 
@@ -275,7 +275,7 @@ sudo apt autoremove cuda*
 
 Depois de liberar o conteúdo do componente CUDA, você pode ver que a capacidade restante da eMMC também ficará maior.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" alt="Analisador de uso de disco mostrando partições eMMC e espaço livre" /></div>
 
 O mesmo se aplica a outros componentes do JetPack.
 

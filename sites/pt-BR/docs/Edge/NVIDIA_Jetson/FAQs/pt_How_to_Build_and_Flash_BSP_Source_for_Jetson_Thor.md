@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/pt-br/how_to_build_and_flash_bsp_source_for_je
 # Como Construir e Gravar a Fonte BSP para o Jetson Thor
 
 <div align="center">
-  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png"/>
+  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" alt="Componentes do kit de compilação e gravação do BSP do Jetson Thor"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -90,13 +90,13 @@ Use `sudo tar xpf` ao extrair o pacote para que a propriedade e as permissões d
 Primeiro, conecte o PC host à **porta de gravação USB Type-C próxima ao conector HDMI**:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png" alt="Configuração da placa de desenvolvimento Thor para gravação de BSP no modo de recuperação USB"/>
 </div>
 
 Os botões laterais são mostrados abaixo:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png" alt="Botão lateral JAT branco na placa de desenvolvimento Thor para o modo de recuperação"/>
 </div>
 
 Definições dos botões na imagem:
@@ -129,7 +129,7 @@ O Thor no modo de recuperação USB normalmente é enumerado como:
 Imagem de referência:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png" alt="Indicador da placa de desenvolvimento Thor ao entrar no modo de recuperação USB"/>
 </div>
 
 ## 3. Construir e Gravar
@@ -279,7 +279,7 @@ sudo apt install nvidia-jetpack
 Se o Thor não inicializar normalmente e a tela mostrar um erro `mmap` como na imagem abaixo, entre novamente no modo de recuperação USB e regrave a placa:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png" alt="Log de inicialização do Jetson Thor mostrando erro mmap durante a inicialização"/>
 </div>
 
 Execute o seguinte comando a partir do espaço de trabalho de gravação:

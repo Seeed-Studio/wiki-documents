@@ -750,6 +750,43 @@ CLI alternative: `meshtastic --ch-set module_settings.position_precision 32 --ch
 
 **Note (firmware 2.8+):** public channels (no key, default key, or single-byte key) are limited to 15 bits (~729 m). Use a **private channel with a random key** for full precision.
 
+### Screen stays black after flashing the firmware
+
+If your L1 or L1 Pro beeps or connects to your phone but the OLED stays blank, first check that you flashed the correct model. For Meshtastic, select `Seeed Wio Tracker L1`. If the display is still blank, you can test it separately.
+
+:::caution
+The experimental OLED test **replaces your current application**. Have your usual firmware ready to reinstall. Pressing **Reset** alone runs the test again.
+
+Use this test only on a standard Wio Tracker L1 or L1 Pro with a 128 × 64 OLED and the original UF2 bootloader with S140 v7. Do not use it on 1W, E-Ink or screenless models.
+:::
+
+1. Download [L1-OLED-Recovery-v1.0.zip](https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-v1.0.zip) and unzip it on your computer. Close any flashers and serial monitors.
+2. Turn on the tracker, connect it with a USB data cable and quickly press **Reset** twice. If no UF2 drive appears, try another cable or USB port. If the drive still does not appear, stop and follow the [DFU troubleshooting steps](#unable-to-enter-dfu--entering-dfu-mode-manually).
+3. Copy only `L1-OLED-Recovery-v1.0.uf2` to the drive. Keep the cable connected while the tracker restarts.
+
+**What should the OLED show?**
+
+<p style={{textAlign: 'center'}}><a href="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" alt="L1 OLED test. The screen lights up, shows two opposite checkerboards and ends with a framed L1 OLED label. A dark, frozen or cropped image is abnormal." width={920} height="auto" /></a></p>
+
+- **Normal.** The screen briefly turns white. A checkerboard appears, then the light and dark squares switch places. The test ends with **L1 OLED** inside a complete border. The image dims after about 90 seconds.
+- **Abnormal.** The screen stays dark, gets stuck on white or a checkerboard, or shows only part of the text or border.
+
+**Check the status LED**
+
+After 15 seconds, count the short flashes between long pauses. Ignore the charging light.
+
+| Flashes per group | What it means |
+| --- | --- |
+| 1 | The controller accepted the data. If the screen stayed dark, report this even with one flash. |
+| 2 | Neither OLED address responded (`0x3D` or `0x3C`). |
+| 3 | An I²C line stayed low. |
+| 4 | The controller responded at first, then stopped acknowledging writes. |
+| No repeating pattern | The test may not have started. This alone cannot confirm a screen fault. |
+
+**Reinstall your usual firmware even if the screen stayed blank.** Double-press **Reset** again. For [Meshtastic](https://flasher.meshtastic.org/), select `Seeed Wio Tracker L1`. For [MeshCore](https://flasher.meshcore.io/), select `Seeed Studio Wio Tracker L1 Pro` and your previous role. Skip **Erase Flash**. After installation, turn the tracker off and back on.
+
+After restarting, you should see your usual startup screen and menu. If the screen goes black again, tell [Seeed Support](mailto:techsupport@seeed.io) whether you saw the complete `L1 OLED` image and how many times the status LED flashed.
+
 ## Resources
 
 - [Bootloader (Serial DFU package)](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)

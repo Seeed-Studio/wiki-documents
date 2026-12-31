@@ -1,6 +1,6 @@
 ---
 description: Use the Skills module in Seeed Jetson DevelopTool to run 50+ built-in automation scripts for drivers, AI frameworks, and system tuning on your Jetson device.
-title: Skills
+title: "Jetson Skills: 50+ One-Click Setup and Configuration Scripts"
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/jetson_developtool_skills/
 
 The **Skills** module provides 50+ built-in automation scripts that handle common Jetson setup and configuration tasks — from installing drivers to deploying AI frameworks — with a single click.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}} alt="Skills user interface screen" /></div>
 
 ## Skill Categories
 
@@ -73,11 +73,11 @@ The **Skills** module provides 50+ built-in automation scripts that handle commo
 2. Open the **Skills** tab.
 3. Browse by category or search by keyword.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}} alt="Running a Skill section header" /></div>
 
 4. Click **Run** on the desired skill.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}} alt="Skill cards under Running a Skill" /></div>
 
 5. A log window shows the execution output in real time.
 

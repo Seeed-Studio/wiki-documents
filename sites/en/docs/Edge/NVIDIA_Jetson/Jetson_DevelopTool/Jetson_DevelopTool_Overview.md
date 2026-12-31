@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/jetson_developtool_overview/
 
 <br />
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-overview.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-overview.png" style={{width:800, height:'auto'}} alt="Seeed Jetson DevelopTool UI overview showing toolbar, device list, and main workspace" /></div>
 
 ## Why Seeed Jetson DevelopTool?
 

@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/ja/ai_nvr_with_jetson/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" alt="Jetson Orin 上の AI NVR 向け VST サービス紹介" />
 </div>
 
 このwikiでは、[Nvidia VST](https://docs.nvidia.com/mms/text/media-service/VST_Overview.html)と[Jetson Platform Service](https://developer.nvidia.com/embedded/jetpack/jetson-platform-services-get-started)の他のマイクロサービスを使用して、Jetsonデバイス上にローカルAI NVRを迅速にデプロイします。
@@ -54,7 +54,7 @@ reServerは、Nvidia Jetsonプラットフォームをベースとしたエッ�
 
 <div align="center">
     <img width={1000}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" alt="Jetson Orin での AI NVR デプロイの前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -85,7 +85,7 @@ sudo apt install nvidia-jetson-services
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" alt="Jetson Orin での nvidia-jetson-services のインストール手順" />
 </div>
 
 ### ステップ2. ingress設定の変更
@@ -141,7 +141,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" alt="VST サービスを実行している Docker コンテナ" />
 </div>
 
 :::info
@@ -152,7 +152,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" alt="サービス起動後の VST Web UI ダッシュボード" />
 </div>
 
 ### ステップ5. AI NVR設定ファイルをダウンロードする
@@ -163,7 +163,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" alt="AI NVR 設定ファイルのダウンロード画面" />
 </div>
 
 ```bash
@@ -341,7 +341,7 @@ sudo docker compose -f compose_nx16.yaml up -d --force-recreate
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" alt="すべての AI NVR コンテナを表示する Docker Compose の出力" />
 </div>
 
 ### ステップ8. Web UIを通じてローカルAI NVRを設定する
@@ -357,7 +357,7 @@ IPカメラとDeepstream出力ビデオストリームを手動で設定しま�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" alt="ローカル AI NVR Web UI のカメラ設定ページ" />
 </div>
 
 :::info
@@ -380,7 +380,7 @@ deepstream出力ストリームを設定する際、カメラ名に`deepstream`�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" alt="カメラ設定後の AI NVR Web UI 結果" />
 </div>
 
 ### ai-nvrアプリケーションを終了する

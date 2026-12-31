@@ -38,7 +38,7 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
     <img
       width="350"
       src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"
-    />
+    alt="适用于 Jetson AGX Orin 的 reComputer Mini J501 载板" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -59,7 +59,7 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
     <img
       width="350"
       src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114993668-so-arm101-low-cost-ai-arm-3d-printed-parts-for-lerobot_1.jpg"
-    />
+    alt="用于 LeRobot 的 SO-101 低成本 AI 机械臂 3D 打印零件" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -87,7 +87,7 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.6_for_lerobot_so_arm_and
 - 🛠️ 故障排除技巧和常见陷阱  
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png" alt="Isaac GR00T N1.6 LeRobot 指南的注册表单"/>
 </div>
 
 <p></p>
@@ -372,7 +372,7 @@ python convert_v3_to_v2.py --repo-id seeed/grap_fruit
 
 选择下图所示的内容并点击下载。将下载的文件放在同一文件夹中。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800" alt="Isaac GR00T N1.6 预训练模型的下载页面"/>
 </div>
 
 
@@ -390,7 +390,7 @@ python gr00t/experiment/launch_finetune.py --help
 
 如果您使用单个 GPU 进行微调，需要根据下图红色高亮部分修改 `/Isaac-GR00T/gr00t/data/dataset/factory.py`：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800" alt="列出 GR00T 训练参数的终端输出"/>
 </div>
 
 ```python
@@ -476,7 +476,7 @@ uv run python gr00t/eval/real_robot/SO100/eval_so100.py \
 
 启动推理请求后，您可以在终端中看到 GR00T N1.6 输出的动作序列。每次推理产生八个动作：
 
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800" alt="Jetson AGX Orin 64G 上的 GR00T 推理终端"/> </div>
 
 作者在 AGX Orin 64G 上的 GR00T N1.6 推理结果如下视频所示。**前半部分展示了**启动 GR00T N1.6 程序后终端中的推理输出——您可以看到每次推理输出八个动作。**后半部分**演示了真实世界的结果：机械臂成功抓取水果并将其放置到盘子上。
 <div class="video-container">

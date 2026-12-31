@@ -1,5 +1,5 @@
 ---
-title: M05 3D Reconstruction and SLAM
+title: "Jetson M05 3D Reconstruction and SLAM for Mobile Robots"
 description: 'Mobile robot full-stack course: M05 3D Reconstruction and SLAM'
 keywords:
   - reComputer

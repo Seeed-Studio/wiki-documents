@@ -1,6 +1,6 @@
 ---
 description: Resolver o problema do JetPack5 não conseguir inicializar a partir de determinados SSDs
-title: Resolver o problema do JetPack5 não conseguir inicializar a partir de determinados SSDs
+title: Corrigir falhas de inicialização do Jetson JetPack 5 a partir de certos SSDs
 keywords:
   - jetson
   - jetpack
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/pt-br/issue_of_jetpack5_failing_to_boot_from_c
 ## 1. Problema
 
 Se o JetPack 5 for gravado no SSD do Jetson, ainda existe uma certa probabilidade de que o sistema não consiga inicializar, mesmo que o processo de gravação seja concluído com sucesso. O seguinte erro pode ocorrer durante a inicialização:
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg" alt="Log de erro de falha de inicialização por SSD do JetPack5 durante a inicialização"/></div>
 
 
 Este problema também foi documentado nos fóruns oficiais da NVIDIA. Ele pode ser causado por incompatibilidade do sistema de arquivos ou limpeza incompleta durante o processo de gravação, o que leva à falha de inicialização.
@@ -33,7 +33,7 @@ Até o momento, **nenhum problema semelhante foi observado ao gravar e usar o Je
 ###  Opção A
 
 Primeiro, remova do dispositivo Jetson o SSD que não consegue inicializar corretamente e conecte-o ao seu PC usando uma case para SSD (qualquer case compatível semelhante à mostrada na imagem abaixo). Em seguida, prossiga para formatar a unidade.
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg" alt="Saída do terminal da gravação NVMe para recuperação de inicialização do JetPack"/></div>
 
 
 Em seguida, insira o seguinte comando no terminal para localizar o SSD montado no PC, que pode ser nomeado como `sda`, `sdb` etc.:
@@ -43,7 +43,7 @@ lsblk
 
 Se você não tiver certeza de qual nome corresponde ao SSD que você inseriu, pode verificar o conteúdo do diretório montado:
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/ssd-mount.jpg
-"/></div>
+" alt="Listagem do sistema de arquivos do SSD montado no terminal após a correção de inicialização do JetPack"/></div>
 
 Tomando o diretório montado na imagem como exemplo, verifique se existe uma **árvore de dispositivo específica do Jetson**:
 ```bash
@@ -53,7 +53,7 @@ ls /your_path/boot
 
 Se for o SSD do Jetson, você verá resultados semelhantes à imagem a seguir:
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device-tree-example.png
-"/></div>
+" alt="Saída de ls no terminal mostrando arquivos da árvore de dispositivos na partição de boot do SSD montado"/></div>
 
 **Você pode continuar verificando o conteúdo de outros arquivos no diretório montado do SSD para confirmar ainda mais que ele pertence ao Jetson.**
 

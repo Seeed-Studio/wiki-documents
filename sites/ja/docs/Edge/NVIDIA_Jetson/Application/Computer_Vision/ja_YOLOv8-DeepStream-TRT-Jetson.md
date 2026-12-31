@@ -1,6 +1,6 @@
 ---
 description: TensorRTとDeepStream SDKを使用してNVIDIA JetsonにYOLOv8をデプロイ - データラベル、AIモデル訓練、AIモデルデプロイ
-title: TensorRTとDeepStream SDKを使用したYOLOv8のデプロイ
+title: TensorRT と DeepStream を使って NVIDIA Jetson に YOLOv8 をデプロイする
 tags:
   - データラベリング
   - AIモデルのトレーニング
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/ja/YOLOv8-DeepStream-TRT-Jetson/
 
 このガイドでは、訓練されたAIモデルをNVIDIA Jetsonプラットフォームにデプロイし、TensorRTとDeepStream SDKを使用して推論を実行する方法について説明します。ここでは、Jetsonプラットフォームでの推論性能を最大化するためにTensorRTを使用します。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/car.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/car.gif" style={{width:1000, height:'auto'}} alt="Jetson 上の YOLOv8 による車両検出出力"/></div>
 
 ## 前提条件
 
@@ -309,13 +309,13 @@ uri=file:///opt/nvidia/deepstream/deepstream/samples/streams/sample_1080p_h264.m
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-1.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-1.gif" style={{width:1000, height:'auto'}} alt="YOLOv8 の FP32 推論ターミナル出力"/></div>
 
 上記の結果は、Jetson AGX Orin 32GB H01 KitでFP32とYOLOv8s 640x640を使用して実行されています。FPSは約60であることがわかりますが、これは真のFPSではありません。なぜなら、**deepstream_app_config.txt**ファイルの**[sink0]**の下で**type=2**を設定すると、FPSはモニターのfpsに制限され、このテストで使用したモニターは60Hzモニターだからです。ただし、この値を**type=1**に変更すると、最大FPSを取得できますが、ライブ検出出力はありません。
 
 上記で使用したのと同じビデオソースと同じモデルについて、**[sink0]**の下で**type=1**に変更した後、以下の結果を得ることができます。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-no-screen.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/FP32-no-screen.gif" style={{width:1000, height:'auto'}} alt="ディスプレイ出力なしの FP32 推論結果"/></div>
 
 ご覧のように、実際のfps値に関連する約139のfpsを得ることができます。
 
@@ -400,7 +400,7 @@ network-mode=1
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/2.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/2.png" style={{width:1000, height:'auto'}} alt="YOLOv8 の INT8 キャリブレーションターミナル出力"/></div>
 
 ここで約350のFPS値を取得しました！
 
@@ -438,7 +438,7 @@ num-sources=9
 
 **deepstream-app -c deepstream_app_config.txt** コマンドでアプリケーションを再度実行すると、以下の出力が表示されます
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/7.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/7.jpg" style={{width:1000, height:'auto'}} alt="マルチストリーム DeepStream 設定のスニペット"/></div>
 
 ## trtexec ツール
 
@@ -471,7 +471,7 @@ cd /usr/src/tensorrt/bin
 
 これにより、生成された**.engine**ファイルと共に以下のようなパフォーマンス結果が出力されます。デフォルトでは、ONNXを**FP32**精度でTensorRT最適化ファイルに変換し、以下のような出力を確認できます
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/3.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/3.png" style={{width:1000, height:'auto'}} alt="trtexec TensorRT エンジンベンチマーク出力"/></div>
 
 ここで平均レイテンシを7.2msとして取得でき、これは139FPSに相当します。これは前回のDeepStreamデモで得られたのと同じパフォーマンスです。
 
@@ -481,7 +481,7 @@ cd /usr/src/tensorrt/bin
 ./trtexec --onnx=/home/nvidia/yolov8s.onnx --int8 --saveEngine=/home/nvidia/yolov8s.engine 
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/4.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/4.jpg" style={{width:1000, height:'auto'}} alt="trtexec FP16 エンジン変換出力"/></div>
 
 ここでは平均レイテンシを3.2msとして取ることができ、これは313FPSに相当します。
 
@@ -489,13 +489,13 @@ cd /usr/src/tensorrt/bin
 
 [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html)、[AGX Orin 32GB H01 Kit](https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html)、[reComputer J2021](https://www.seeedstudio.com/reComputer-J2021-p-5438.html)で動作する異なるYOLOv8モデルのパフォーマンスベンチマークを実施しました。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/14.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8/14.png" style={{width:1000, height:'auto'}} alt="YOLOv8 ベンチマーク結果の表またはグラフ"/></div>
 
 YOLOv8モデルを使用して実施したより多くのパフォーマンスベンチマークについて詳しく知りたい場合は、[私たちのブログ](https://www.seeedstudio.com/blog/2023/03/30/yolov8-performance-benchmarks-on-nvidia-jetson-devices)をご確認ください。
 
 ## マルチストリームモデルベンチマーク
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/YOLOv8-DeepStream-TRT-Jetson/1.jpg" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/YOLOv8-DeepStream-TRT-Jetson/1.jpg" style={{width:1000, height:'auto'}} alt="マルチストリーム YOLOv8 モデルのベンチマークグラフ"/></div>
 
 reComputer Jetson Orinシリーズ製品でいくつかのdeepstreamアプリケーションを実行した後、YOLOv8sモデルでベンチマークを実施しました。
 

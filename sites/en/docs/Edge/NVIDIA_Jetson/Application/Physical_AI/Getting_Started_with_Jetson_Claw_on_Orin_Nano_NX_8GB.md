@@ -15,7 +15,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" />
+     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" alt="Front view of Jetson-Claw carrier board for Orin Nano or NX 8GB" />
 </div>
 
 This wiki walks through a practical Jetson-Claw starter build for **Jetson Orin Nano 8GB** and **Jetson Orin NX 8GB**. The whole stack runs locally on Jetson: we install `nanobot`, expand swap space for safer model loading, compile `llama.cpp` with CUDA, download a `Qwen3.5 4B` GGUF model, switch `nanobot` to a local `llama.cpp` backend, and finally connect the bot to **Feishu** so you can control it from chat.
@@ -29,7 +29,7 @@ Here, the performance of local LLMs for different Jetson modules is listed. Afte
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" />
+     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" alt="Benchmark results chart for Jetson Orin Nano and NX 8GB performance" />
 </div>
 
 ## What You Will Build
@@ -49,7 +49,7 @@ Here, the performance of local LLMs for different Jetson modules is listed. Afte
 This guide uses **reComputer Super J3011** as the reference Jetson platform:
 
 <div align="center">
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}} alt="Seeed reComputer Super J3010 Nano 8GB edge AI box for Jetson Orin Nano" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -166,7 +166,7 @@ Choose the **`Qwen3.5-4B.Q4_K_M.gguf`** file on the Hugging Face page:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" alt="Qwen3.5 4B GGUF model file listing for downloading quantized weights" />
 </div>
 
 If the repository uses the same filename as the example in this guide, you can also download it with:
@@ -392,28 +392,28 @@ After the skill is installed, you can send a request from the Feishu app to ask 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" alt="Feishu chat message asking the Jetson-Claw monitoring bot a question" />
 </div>
 
 If no person is detected, the monitoring result can look like this:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" alt="Feishu monitoring result showing no person detected in camera view" />
 </div>
 
 If a person is detected, Jetson-Claw can return an alert through Feishu:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" alt="Feishu monitoring result showing a person detected in camera view" />
 </div>
 
 The monitoring skill can also send back the captured result image:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" alt="Feishu card displaying Jetson-Claw person detection monitoring results" />
 </div>
 
 ## Troubleshooting

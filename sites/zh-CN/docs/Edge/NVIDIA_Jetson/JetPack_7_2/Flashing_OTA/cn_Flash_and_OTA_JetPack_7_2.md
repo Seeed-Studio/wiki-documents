@@ -1,6 +1,6 @@
 ---
 description: 使用 Seeed Jetson DevelopTool 推荐的全量刷机流程，以及经过验证的基于镜像的 OTA 负载，对受支持的 Seeed Studio Jetson 设备刷写或迁移到 JetPack 7.2，以便进行受管部署。
-title: 刷机与 OTA 升级到 JetPack 7.2
+title: 将 Jetson 刷写并通过 OTA 升级到 JetPack 7.2
 keywords:
   - JetPack 7.2
   - Jetson Linux 39.2
@@ -87,7 +87,7 @@ seeed-jetson-developer
 在 Seeed Jetson DevelopTool 中打开 **Flash Center**。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="打开应用后的 Flash Center 界面"/>
 </div>
 
 ### 步骤 3：选择精确设备和 JetPack 7.2 镜像
@@ -95,7 +95,7 @@ seeed-jetson-developer
 选择精确的 Seeed 产品或载板配置，然后在该目标可用时选择 **L4T 39.2 / JetPack 7.2**。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="用于选择设备和 JetPack 7.2 镜像的 Flash Center 界面"/>
 </div>
 
 :::caution
@@ -113,7 +113,7 @@ seeed-jetson-developer
 点击 **Download / Extract BSP**。DevelopTool 会下载固件包，支持断点续传，在提供校验和时进行校验，并解压 BSP。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="显示 BSP 下载、校验与解压的 Flash Center 界面"/>
 </div>
 
 如果下载验证或解压失败，请不要继续。仅在确认 DevelopTool 无法继续下载后，才删除不完整的包。

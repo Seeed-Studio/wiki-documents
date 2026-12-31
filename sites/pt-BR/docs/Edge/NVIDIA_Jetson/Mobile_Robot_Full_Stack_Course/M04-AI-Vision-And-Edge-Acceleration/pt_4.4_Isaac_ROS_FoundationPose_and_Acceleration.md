@@ -1,5 +1,5 @@
 ---
-title: "4.4 Isaac ROS FoundationPose: de RGB-D à pose 6D"
+title: "Isaac ROS FoundationPose no Jetson: de RGB-D para pose 6D"
 description: "Curso full-stack de robótica móvel: 4.4 Isaac ROS FoundationPose: de RGB-D à pose 6D"
 keywords:
   - reComputer

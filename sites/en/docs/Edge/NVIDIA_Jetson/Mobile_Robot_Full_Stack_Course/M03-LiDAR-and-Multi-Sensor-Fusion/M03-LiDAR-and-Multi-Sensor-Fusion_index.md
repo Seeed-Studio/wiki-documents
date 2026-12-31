@@ -1,5 +1,5 @@
 ---
-title: "M03 Perception Layer: LiDAR and Multi-Sensor Fusion"
+title: "Jetson LiDAR and Multi-Sensor Fusion for Mobile Robots"
 description: "Mobile robot full-stack course: M03 Perception Layer: LiDAR and Multi-Sensor Fusion"
 keywords:
   - reComputer

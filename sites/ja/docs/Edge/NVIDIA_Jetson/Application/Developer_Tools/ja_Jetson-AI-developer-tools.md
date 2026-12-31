@@ -1,5 +1,5 @@
 ---
-description: Jetson AI Developer Tools
+description: Jetson AI 開発ツールは Seeed のハードウェア、ソフトウェアパートナー、コミュニティリソースをつなぎ、教育者、開発者、企業向けにエッジ ML アプリケーションをデプロイできます。
 title: Jetson AI Developer Tools
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson-AI-developer-tools

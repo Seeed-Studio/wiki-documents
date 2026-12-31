@@ -1,6 +1,6 @@
 ---
-description: Detección de Cuchillos en Escaneo de Rayos X de Seguridad
-title: Detección de Cuchillos en Escaneo de Rayos X de Seguridad
+description: Implemente un modelo de detección de cuchillos en reComputer Jetson con Triton Inference Server para analizar imágenes de seguridad por rayos X y marcar objetos peligrosos en controles de aeropuertos o transporte.
+title: Escaneo de seguridad con detección de cuchillos en reComputer Jetson usando Triton Server
 keywords:
   - Edge
   - reComputer Application
@@ -45,7 +45,7 @@ En este proyecto los dispositivos requeridos se muestran a continuación:
 
 Dos Raspberry Pi y reComputer deben estar encendidos y todos ellos deben estar bajo la **misma internet**. En este proyecto, usamos dos Raspberry pi para simular el trabajo de la máquina de seguridad ya que las máquinas de inspección de seguridad son usadas por múltiples dispositivos en la mayoría de instancias. Por lo tanto, ambos
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" alt="Configuración de hardware del escáner de rayos X con Raspberry Pi, cámara y componentes de detección de cuchillos" /></div>
 
 Solo una Raspberry Pi también podría aplicarse a este proyecto. Sin embargo, la demostración de detección simultánea de cuchillos en dos dispositivos podría ofrecer mejores capacidades de agrupamiento dinámico del Triton Inference Server. En la siguiente instrucción, te introduciremos cómo configurar el software en Raspberry Pi y reComputer J1010.
 
@@ -59,7 +59,7 @@ Aquí te mostraremos cómo configurar los softwares requeridos en Raspberry Pi, 
 
 **Paso 1.** Instalar el sistema Raspbian Buster y configuración básica desde el [sitio web oficial](https://www.raspberrypi.com/documentation/computers/getting-started.html#using-network-installation). En este proyecto, usamos RASPBERRY PI OS(64 bit) como nuestro sistema operativo.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" alt="Instalación de Raspberry Pi OS en la tarjeta SD para la detección de cuchillos en el escaneo de rayos X de seguridad" /></div>
 
 **Paso 2.** Configurar el puerto SSH de Raspberry Pi (opcional).
 
@@ -67,7 +67,7 @@ Antes de desplegar el entorno, podemos abrir el puerto SSH de Raspberry Pi y lla
 
 > Aviso: asegúrate de que la PC y Raspberry Pi estén bajo la misma LAN.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" alt="Raspberry Pi conectada al monitor, teclado, ratón y cámara durante la configuración" /></div>
 
 **Paso 3.** Configurar el entorno Python.
 
@@ -83,7 +83,7 @@ Si la versión de Python es correcta. Ahora podemos instalar Pytorch.
 
 >Aviso: Antes de instalar Pytorch, tenemos que verificar la versión de Raspbian.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" alt="Comandos de terminal de Raspberry Pi para la configuración de detección de cuchillos en escaneo de rayos X de seguridad" /></div>
 
 Ejecuta el comando a continuación para instalar Pytorch:
 
@@ -118,7 +118,7 @@ import torch as tr
 print(tr.__version__)
 ```
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" alt="Limpieza de la tarjeta SD de Raspberry Pi y eliminación de archivos temporales de configuración" /></div>
 
 >Aviso: Las ruedas de PyTorch para Raspberry Pi 4 se pueden encontrar en [https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS](https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS)
 
@@ -126,7 +126,7 @@ print(tr.__version__)
 
 Podemos ejecutar `pip3 install tritonclient[all]` para descargar Tritonclient.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" alt="Eliminación de paquetes y caché de Raspberry Pi después de la configuración del escaneo de rayos X de seguridad" /></div>
 
 **TorchVision**
 
@@ -141,13 +141,13 @@ sudo -H pip3 install torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 rm torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" alt="Eliminación de archivos de modelo y registros antiguos de Security Xray Scan durante la limpieza" /></div>
 
 **OpenCV**
 
 Podemos ejecutar directamente `pip3 install opencv-python` para instalar OpenCV:
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" alt="Limpieza final del espacio de trabajo de Raspberry Pi antes del despliegue de reComputer" /></div>
 
 ### Configurar reComputer J1010
 
@@ -157,7 +157,7 @@ En este proyecto, desplegaremos Triton Inference Server en el reComputer J1010. 
 
 **Paso 2.** Crear una nueva carpeta "opi/1" en "home/server/docs/examples/model_repository ". y luego descargar el [model.onnx](https://drive.google.com/file/d/1RcHK_gthCXHsJLeDOUQ6c3r0RlAUgRfV/view?usp=sharing) entrenado y convertido y ponerlo en la carpeta "1".
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" alt="Conexiones de alimentación, red y USB de reComputer J1010 para Security Xray Scan" /></div>
 
 >Si necesitas otro servidor general, puedes ejecutar los siguientes pasos.
 
@@ -171,7 +171,7 @@ sh fetch_models.sh
 
 **Paso 3.** Instalar la versión de Triton para JetPack 4.6.1 y se proporciona en el archivo tar adjunto: [tritonserver2.21.0-jetpack5.0.tgz](https://github.com/triton-inference-server/server/releases/download/v2.19.0/tritonserver2.19.0-jetpack4.6.1.tgz).
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" alt="Disposición de puertos de reComputer J1010 con HDMI, USB, Ethernet y cámara" /></div>
 
 El archivo tar aquí contiene el ejecutable del servidor Triton y las bibliotecas compartidas incluyendo las bibliotecas cliente de C++ y Python y ejemplos. Para más información sobre cómo instalar y usar Triton en JetPack puedes consultar [aquí](https://github.com/triton-inference-server/server/blob/r22.04/docs/jetson.md).
 
@@ -184,7 +184,7 @@ cd ~/TritonServer/bin
 ./tritonserver --model-repository=/home/seeed/server/docs/examples/model_repository --backend-directory=/home/seeed/TritonServer/backends --strict-model-config=false --min-supported-compute-capability=5.3
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" alt="Configuración de terminal de reComputer J1010 para Security Xray Scan Knife Detection" /></div>
 
 Ahora, hemos configurado todos los preparativos.
 
@@ -209,21 +209,21 @@ git clone https://github.com/LemonCANDY42/OPIXray.git
 - `cd OPIXray/DOAM`
 - `mkdir weights`
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" alt="Interfaz del programa Security Xray Scan que detecta un cuchillo en la cinta transportadora" /></div>
 
 3. Crear una nueva carpeta "Dataset" para almacenar el [conjunto de datos de imágenes Xray](https://drive.google.com/file/d/12moaa-ylpVu0KmUCZj_XXeA5TxZuCQ3o/view?usp=sharing).
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" alt="Transmisión de cámara en vivo que muestra cuadros delimitadores de detección de cuchillos en Security Xray Scan" /></div>
 
 **Paso 2.** Ejecutando modelo de inferencia.
 
 Ejecutar `python OPIXray_grpc_image_client.py -u 192.168.8.230:8001 -m opi Dataset`
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" alt="Pantalla de alerta de Security Xray Scan cuando se detecta un cuchillo" /></div>
 
 El resultado se mostrará como la figura a continuación:
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" alt="Salida del registro del programa Security Xray Scan durante la operación de detección de cuchillo" /></div>
 
 ## Solución de Problemas
 

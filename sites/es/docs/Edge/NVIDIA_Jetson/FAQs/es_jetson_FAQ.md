@@ -1,5 +1,5 @@
 ---
-description: Preguntas frecuentes sobre Jetson
+description: Las preguntas frecuentes de uso de Jetson cubren problemas comunes como el espacio eMMC insuficiente en reComputer y ofrecen pasos prácticos de solución de problemas para los productos de la serie Jetson.
 title: Preguntas frecuentes sobre el uso de Jetson
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson_FAQ

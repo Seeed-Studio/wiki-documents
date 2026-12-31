@@ -1,5 +1,5 @@
 ---
-title: "2.2 深度相机与三维视觉感知"
+title: "Jetson 深度相机与三维视觉感知基础"
 description: "移动机器人全栈课程：2.2 深度相机与三维视觉感知"
 keywords:
   - reComputer

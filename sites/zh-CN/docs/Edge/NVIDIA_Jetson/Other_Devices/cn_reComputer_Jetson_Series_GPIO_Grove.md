@@ -1,5 +1,5 @@
 ---
-description: 创建一个包含丰富内容的文档页面。
+description: reComputer Jetson GPIO 排针提供 40 个引脚，可通过 Jetson-10-1-A 载板连接 LED、开关、传感器和 Grove 模块。
 title: reComputer 系列的 GPIO 和 Grove
 keywords:
   - Edge

@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson 初期設定
+description: reComputer J1010 Jetson の初期化では、Ubuntu 18.04 LTS と JetPack 4.6 を搭載した 16 GB eMMC ボードの電源投入方法と、キーボード、マウス、HDMI または DP ディスプレイの接続方法を示します。
 title: reComputer for Jetson 初期設定
 keywords:
   - Edge
@@ -101,12 +101,12 @@ reComputerを起動するたびにパスワードを入力するのが面倒で�
 
 :::note
 以下の表は、NVIDIA が事前定義した電力モードと関連するモジュールリソース使用量の上限を示しています。
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" alt="reComputer Jetson の供給電圧選択設定" /></div>
 :::
 
 上記の手順を完了した後、reComputer が最終設定を行うために 1〜2 分待つ必要があります。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" alt="reComputer の電源電圧設定オプション" /></div>
 
 ## 4. 使用開始
 
@@ -150,7 +150,7 @@ reComputerでプロジェクトを開始していない場合は、このオプ�
 
 **reComputer J2011**または**reComputer J2012**を使用している場合、[SDK Managerを使用したeMMCへのフラッシュ](/ja/reComputer_J2021_J202_Flash_Jetpack#flashing-to-emmc-with-command-line)の**ステップ12**で、システム書き込みの場所を変更することで容量を拡張できます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" alt="残容量を示す eMMC ストレージ使用状況のスクリーンショット" /></div>
 
 :::tip
 この方法はJetson Nanoモジュールには適用されません。
@@ -249,7 +249,7 @@ JetPack SDKには多くのコンテンツが含まれていますが、すべて
 sudo apt-cache show nvidia-jetpack
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" alt="eMMC の空き容量を表示する df -h コマンドの出力" /></div>
 
 このコマンドを使用すると、JetPackにインストールされているコンポーネントの内容（CUDA、openCVなど）を素早く確認できます。
 
@@ -275,7 +275,7 @@ sudo apt autoremove cuda*
 
 CUDAコンポーネントの内容をリリースした後、eMMCの残り容量も大きくなることがわかります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" alt="eMMC パーティションと空き容量を表示するディスク使用量アナライザー" /></div>
 
 他のJetPackコンポーネントについても同様です。
 

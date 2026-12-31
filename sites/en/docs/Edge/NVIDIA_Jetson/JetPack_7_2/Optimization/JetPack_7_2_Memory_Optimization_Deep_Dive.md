@@ -1,6 +1,6 @@
 ---
 description: 'Budget LLM memory on JetPack 7.2: lower boot footprint, TensorRT Edge-LLM runtime boundaries, KV cache reuse and measured Orin headroom.'
-title: 'JetPack 7.2 Memory Optimization: Software Advances and an LLM Deployment Budget'
+title: "Jetson JetPack 7.2 Memory Optimization and LLM Deployment Budget"
 keywords:
   - JetPack 7.2
   - memory optimization

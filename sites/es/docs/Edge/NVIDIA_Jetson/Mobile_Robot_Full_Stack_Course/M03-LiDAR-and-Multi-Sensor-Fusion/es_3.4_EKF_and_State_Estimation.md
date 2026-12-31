@@ -1,5 +1,5 @@
 ---
-title: "3.4 Fusión de sensores: introducción al EKF y a la estimación de estado"
+title: "Fusión de sensores EKF en Jetson para la estimación de estado de robots móviles"
 description: "Curso integral de robótica móvil: 3.4 Fusión de sensores: introducción al EKF y a la estimación de estado"
 keywords:
   - reComputer

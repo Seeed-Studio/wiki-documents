@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: reServer J2032 キャリアボードを使い、Jetson ベースのエッジ AI およびロボティクス開発向けに Jetson Xavier NX モジュールへ NVIDIA JetPack OS を書き込みます。
 title: reServer J2032 Flash NVIDIA JetPack™ OS
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Flash_Jetpack
@@ -37,10 +37,10 @@ sku:
       </tr>
       <tr>
         <td align="center">
-          <img width={700} src="https://files.seeedstudio.com/wiki/reComputer/reComputerJ2032hardware1.png" alt />
+          <img width={700} src="https://files.seeedstudio.com/wiki/reComputer/reComputerJ2032hardware1.png" alt alt="Jetson モジュールとキャリアボードを含む reComputer J2032 ハードウェア概要" />
         </td>
         <td align="center">
-          <img width={700} src="https://files.seeedstudio.com/wiki/reComputer/reComputerJ2032hardware2.png" alt />
+          <img width={700} src="https://files.seeedstudio.com/wiki/reComputer/reComputerJ2032hardware2.png" alt alt="USB-C、HDMI、Ethernet、電源ポートを備えた reComputer J2032 のポートレイアウト" />
         </td>
       </tr>
     </tbody></table>
@@ -79,11 +79,11 @@ sku:
       </tr>
       <tr>
         <td align="center">
-          <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/reServerJ2032/force_recover.png" /></div>
+          <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/reServerJ2032/force_recover.png" alt="reComputer J2032 強制リカバリモードボタンの位置と手順" /></div>
         </td>
         <td align="center">
-          <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/debugheader_REC.png" /></div>
-          <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/j2032jumper.png" /></div>
+          <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/debugheader_REC.png" alt="reComputer J2032 キャリアボード上の debug header REC ジャンパーピン" /></div>
+          <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/j2032jumper.png" alt="reComputer J2032 強制リカバリモードのジャンパ設定" /></div>
         </td>
       </tr>
     </tbody></table>
@@ -91,7 +91,7 @@ sku:
 
 **ステップ 3.** Type-C ケーブルを使用して、reServer J2032 の `NX USB`（下図参照）USB Type-C ポートで Linux ホスト PC に接続し、12V/5A DC ケーブルを差し込んでから、前面の電源ボタンを押して reServer J2032 の電源を入れます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/back_type_c.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/back_type_c.png" alt="強制リカバリ接続に使用する reComputer J2032 背面 USB-C ポート" /></div>
 
 <!-- !!!Attention
     Before wiring, please pay attention to the power connector and data connector, please do not connect the data connector directly to DC power. -->
@@ -100,19 +100,19 @@ sku:
 
 - Jetson Xavier NX の場合：**0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="リカバリーモードの NVIDIA Jetson デバイスを示す lsusb の出力" /></div>
 
 ## NVIDIA SDK Manager を使用した JetPack OS のフラッシュ
 
 次に、NVIDIA SDK Manager を使用してシステムをインストールするチュートリアルを説明します。NVIDIA SDK Manager は、開発者ソフトウェアをバンドルし、NVIDIA SDK のエンドツーエンド開発環境セットアップソリューションを提供するオールインワンツールです。そのため、初心者にお勧めします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/5_3.png" alt="reComputer J2032 向け SDK Manager の JetPack OS バージョン選択画面" /></div>
 
 ### ステップ 1. Linux ホスト PC に NVIDIA SDK Manager をインストール
 
 Linux ホスト PC でブラウザを開き、NVIDIA 公式ウェブサイトから <a href="https://developer.nvidia.com/nvidia-sdk-manager" target="_blank"><span>NVIDIA SDK Manager をダウンロード</span></a> する必要があります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_Jetson_Series_sdk.png" alt="reComputer Jetson シリーズ向け NVIDIA SDK Manager ダウンロードページ" /></div>
 
 ### ステップ 2. NVIDIA SDK Manager を開いてログイン
 
@@ -120,7 +120,7 @@ Linux ホスト PC の画面で、マウスを右クリックして `Terminal` �
 
 `sdkmanager`
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_system_installation1.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/reComputer_flash_system/reComputer_system_installation1.png" alt="システムインストール用の NVIDIA SDK Manager ログイン画面" /></div>
 
 NVIDIA SDK Manager を初めて使用する場合、以前に登録した NVIDIA アカウントでログインするよう促すウェブページがポップアップします。
 
@@ -130,7 +130,7 @@ NVIDIA SDK Manager を初めて使用する場合、以前に登録した NVIDIA
 
 reServer J2032 には **NVIDIA Jetson NX モジュール** が搭載されているため、最初のものを選択できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/6.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/6.jpg" alt="reComputer J2032 向け SDK Manager ターゲットデバイス選択" /></div>
 
 最初の画面では、さらに多くの選択肢があります：
 
@@ -139,7 +139,7 @@ reServer J2032 には **NVIDIA Jetson NX モジュール** が搭載されてい
 - Target Operating System パネルでは、異なる **オペレーティングシステム** と **JetPack バージョン** を選択できます。ただし、JetPack のバージョンに注意してください。異なるモジュールは異なるタイプの JetPack をサポートする場合があります。ここでは「JetPack 4.6.1」をお勧めします。
 - Additional SDKs では、eMMC のストレージ容量が 16GB のみであるため、ここで DeepStream をインストールするとメモリ不足になります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/7.png" alt="reComputer J2032 向け SDK Manager の検出済みターゲットデバイス画面" /></div>
 
 Continue をクリックして次のステップに進みます。
 
@@ -147,26 +147,26 @@ Continue をクリックして次のステップに進みます。
 
 **Details and License** から、ホストコンポーネントとターゲットコンポーネントのパネルを展開して、システムにインストールされるコンポーネントを確認できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8.png" alt="JetPack インストール用の SDK Manager 希望コンポーネント確認画面" /></div>
 
 システムのインストールのみが必要な場合は、SDK コンポーネントのチェックを外すことができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/8_1.png" alt="JetPack OS にチェックが入った SDK Manager コンポーネント選択" /></div>
 
 !!!Tip
     インストールするコンポーネントを選択する際は、使用される容量に注意してください。内蔵 eMMC のサイズは 16GB のみです。実際のニーズに応じて、このスペースを賢く割り当てて使用してください。
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/9.png" alt="JetPack OS コンポーネント向け SDK Manager のダウンロードオプション" /></div>
 
     実際のテストの結果、SDK コンポーネントの完全セットをインストールした後、eMMC スペースは約 500MB しか残りません。
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/10_1.jpg" alt="JetPack OS フラッシュ前の SDK Manager インストール設定" /></div>
 
 
     容量不足の問題を解決する方法を確認したい場合は、[Troubleshooting](https://wiki.seeedstudio.com/ja/reComputer_Jetson_Series_Initiation/#q1-the-remaining-space-in-the-emmc-in-the-received-recomputer-jetson-is-only-about-2gb-how-can-i-solve-the-problem-of-insufficient-space) を参照してください。
 
 SDK Manager にすべてのファイルをデフォルトパス以外の場所にダウンロードさせたい場合は、画面下部にある Download & Install Options に移動し、使用したいパスを選択します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/11.png" alt="JetPack OS をインストールする前の SDK Manager 概要画面" /></div>
 
 Continue を選択して次のステップに進みます。
 
@@ -174,11 +174,11 @@ Continue を選択して次のステップに進みます。
 
 インストールが開始される前に、SDK Manager は `sudo` パスワードの入力を求めます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/12.png" alt="SDK Manager の JetPack OS インストール進行状況画面" /></div>
 
 しばらくすると、reServer J2032 の新しいシステムをセットアップするよう求められます。手動で強制的にリカバリモードに入ったため、ここでは `Manual setup: set the target to Force Recovery Mode via manual operations` を選択します。同時に、デフォルトの **Pre-Config** を選択します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/13.png" alt="reComputer J2032 JetPack OS の SDK Manager フラッシュログ" /></div>
 
 その後、reServer J2032の新しいJetsonシステムの名前とパスワードを入力する必要があります。これは自分で設定します。
 
@@ -186,7 +186,7 @@ Continue を選択して次のステップに進みます。
 
 ディスプレイにソフトウェアのダウンロードとインストールの進行状況が表示されます。インストールが完了するまで辛抱強くお待ちください。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/14.png" alt="SDK Manager の JetPack OS インストール完了画面" /></div>
 
 ### （オプション）ステップ6. SDKコンポーネントのインストール
 
@@ -194,7 +194,7 @@ Continue を選択して次のステップに進みます。
 
 しばらくすると、NVIDIA SDK Managerに新しいウィンドウがポップアップし、IPアドレス経由でデバイスに接続する必要があることを示すプロンプトが表示されます。これは、システムがすでにインストールされており、コンポーネントのインストールが進行されることを意味します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/15.png" alt="SDK Manager のオプション JetPack SDK コンポーネント選択画面" /></div>
 
 この場合、**ジャンパーを抜いて**reServer J2032を再起動できます。次に、HDMI/Display Port経由でreServer J2032をモニターに接続し、**ステップ4**で入力したパスワードを入力して、メインインターフェースにログインする必要があります。
 
@@ -202,11 +202,11 @@ Continue を選択して次のステップに進みます。
 
 LinuxホストPCに戻り、先ほど取得したIPアドレスを入力します。NVIDIA SDK ManagerはJetsonデバイスに接続を試み、次のSDKコンポーネントのインストールを完了するために進行します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/16.png" alt="SDK Manager の JetPack SDK コンポーネントインストール進行状況" /></div>
 
 以下のウィンドウが表示されると、インストールが完了しています。Jetsonの使用を開始するか、以下の手順に従って新しいシステムの基本設定を完了することができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17.png" alt="SDK Manager の JetPack SDK コンポーネントインストール完了" /></div>
 
 !!!Attention
     システムに再度電源を入れる前に、必ずジャンパーを抜いて強制リカバリモードを終了してください。
@@ -215,17 +215,17 @@ LinuxホストPCに戻り、先ほど取得したIPアドレスを入力しま�
 
 BSP（NVIDIA Linux Driver Package）をカスタマイズする自由度のおかげで、コマンドライン経由でのJetPack OSのフラッシュは、Linuxの知識ベースを持つユーザーにとって非常に簡単になります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="reComputer J2032 のコマンドラインによる JetPack OS 書き込みプロセス" /></div>
 
 ### ステップ1. 適切なNVIDIA Linux Driver Packageのダウンロード
 
 **LinuxホストPC**で、ブラウザを開いて<a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>にアクセスする必要があります。まず、Jetson LinuxのバージョンがreServer J2032 Jetsonモジュールをサポートしているかどうかを確認する必要があります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/select_L4T.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/select_L4T.png" alt="NVIDIA Linux for Tegra driver package のバージョン選択ページ" /></div>
 
 適切なバージョンを見つけたら、クリックしてダウンロードページに移動します。「L4T Driver Package (BSP)」と「Sample Root Filesystem」を見つけてクリックし、ドライバーファイルをダウンロードします。ファイル名は`Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2`と`Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`のようになります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/download_file.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reServerJ2032/download_file.png" alt="ホストディレクトリにダウンロードした NVIDIA L4T ドライバーパッケージファイル" /></div>
 
 例として、JetPack4.6.1の一部として含まれ、Jetson Nanoモジュールをサポートするため、NVIDIA L4T 32.7.1バージョンを選択します。ファイル名は以下の通りです：
 
@@ -259,7 +259,7 @@ sudo ./apply_binaries.sh
 
 出力は次のようになります：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/18.png" alt="L4T パッケージを展開して rootfs を組み立てるターミナルコマンド" /></div>
 
 ### ステップ3. reComputerにシステムをフラッシュする
 
@@ -269,7 +269,7 @@ sudo ./apply_binaries.sh
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="reComputer J2032 を書き込み中のコマンドライン書き込みスクリプト出力" /></div>
 
 !!!Tip
     L4Tのフラッシュには約10分かかります。ホストコンピュータが遅い場合はそれ以上かかることもあります。

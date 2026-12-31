@@ -1,6 +1,6 @@
 ---
-description: J101 启用 SD 卡
-title: J101 启用 SD 卡
+description: 通过将 JetPack 系统刷写到 SD 卡，在 NVIDIA Jetson reComputer J1010 上启用 SD 卡启动，使载板可以从可移动存储运行。
+title: 在 NVIDIA Jetson reComputer J1010 上启用 SD 卡
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J101_Enable_SD_Card
 last_update:
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/cn/J101_Enable_SD_Card/
 
 首先，我们需要给 reComputer 上电并进入桌面，如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/S.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/S.png" alt="启用 SD 卡支持的驱动配置截图 S" /></div>
 
 ### 步骤 1. 克隆仓库
 
@@ -48,7 +48,7 @@ sed -i '17s#JETSON_COMPATIBLE#\"nvidia,p3449-0000-b00+p3448-0002-b00\"\, \"nvidi
 
 <!-- 就像这样。
 
-<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/change.png"/></div> -->
+<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/change.png" alt="终端正在编译 jetson-sdmmc-overlay 设备树源文件"/></div> -->
 
 然后我们编译修改过的文件，以确保它们被正确修改。
 
@@ -95,7 +95,7 @@ sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -n "reComputer sdmmc"
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/fix01.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/fix01.png" alt="完成驱动安装的设备命名对话框 fix01" /></div>
 
 !!!Note
     首次完成安装后，您可能需要**重启**才能运行 jtop。
@@ -110,7 +110,7 @@ git clone https://github.com/limengdu/bootFromUSB
 
 其次，我们需要确保SD卡是ext4格式，这可以在"磁盘"工具中直观地看到，如果不是ext4格式，我们需要格式化它并将其更改为ext4格式。
 
-<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png"/></div>
+<div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" alt="驱动安装过程中显示 SD 卡设备的磁盘视图 1"/></div>
 
 然后，进入脚本目录，执行以下命令
 
@@ -135,7 +135,7 @@ cd bootFromUSB
 
     **重启前修改"/boot/extlinux/extlinux.conf" 重启后查看"/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf"**
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" alt="选择 SD 卡作为启动设备的启动配置菜单"></div>
 
     !!!Note
         从SD卡启动系统后，我们的配置文件在"/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf"，从板载emmc启动系统后的配置文件在"/boot/extlinux/extlinux.conf"。它们是设备读取配置并在开机后选择从哪里启动系统的同一个文件，当系统完成启动后相对路径会发生变化。
@@ -146,17 +146,17 @@ cd bootFromUSB
 
     **重启前修改"/media/seeed/{xxx-xxx}/boot/extlinux/extlinux.conf" 重启后查看"/boot/extlinux/extlinux.conf"**
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" alt="已启用 SD 卡的启动设备优先级设置"></div>
 
 最后，我们发现它确实工作得很好。
 
 - 从emmc启动
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png"></div>
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" alt="列出 eMMC 存储设备的 lsblk 终端输出"></div>
 
 - 从SD卡启动
 
-    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png"></div> -->
+    <div align=center><img width = 800 src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" alt="列出 SD 卡块设备的 lsblk 终端输出"></div> -->
 
 ## 更多
 
@@ -165,7 +165,7 @@ cd bootFromUSB
 我们在<a href="https://wiki.seeedstudio.com/cn/install_NVIDIA_software_to_Jetson-101" target="_blank"><span>reComputer J101载板</span></a>上提供SD卡功能，支持CLK频率48MHz。这里的CLK设计是为了获得认证（如CE/FCC）。如果您想自己提高CLK，可以使用下面的说明。
 
 <div>
-  <p style={{}}><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank" /></p><div align="center"><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank"><img width={300} src="https://files.seeedstudio.com/wiki/seeed_logo/github.png" /></a></div><p />
+  <p style={{}}><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank" /></p><div align="center"><a href="https://github.com/Seeed-Studio/seeed-linux-dtoverlays/blob/master/overlays/jetsonnano/jetson-sdmmc-overlay.dts" target="_blank"><img width={300} src="https://files.seeedstudio.com/wiki/seeed_logo/github.png" alt="用于 SD 卡 I/O 速度配置的 GitHub 页面" /></a></div><p />
 </div>
 
 - **步骤1**. 克隆此仓库并修改下面的代码。

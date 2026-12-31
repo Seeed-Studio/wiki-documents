@@ -11,7 +11,7 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-05'
 url: https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/
 ---
 
@@ -23,15 +23,15 @@ Los dispositivos de Wio Tracker L1 Serie comparten la misma arquitectura de hard
 
 ## Tutorial en vídeo
 
-### Parte 1 Desembalaje
+### Parte 1: Desembalaje
 
-Al utilizar los modelos L1, L1 Lite o L1 E-Ink por primera vez, después de conectarlos a una fuente de alimentación USB, levanta el interruptor de alimentación para encenderlos.
+Cuando utilices los modelos L1, L1 Lite o L1 E-Ink por primera vez, después de conectarlos a una fuente de alimentación USB, levanta el interruptor de alimentación para encenderlos.
 
 <div class="video-container">
 <iframe width="700" height="395" src="https://www.youtube.com/embed/Wi_YmE76YcY?si=Ad-pUhle5X9QppPR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-### Parte 2 Flasheo del firmware
+### Parte 2: Flasheo del firmware
 
 :::caution nota
 Por favor, `don't use NRF-OTA` para actualizar el firmware, ya que podría dejar el dispositivo completamente inutilizable.
@@ -41,25 +41,25 @@ Por favor, `don't use NRF-OTA` para actualizar el firmware, ya que podría dejar
 <iframe width="700" height="395" src="https://www.youtube.com/embed/hcjai4J1894?si=S_jaEfXVThWXscVJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-### Parte 3 Uso del dispositivo
+### Parte 3: Uso del dispositivo
 
 <div class="video-container">
 <iframe width="700" height="395" src="https://www.youtube.com/embed/Q97w2ompPtI?si=yLbAgE4cBbT6NbHS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-#### Palanca de cuatro direcciones
+#### Joystick de cuatro direcciones
 
-La `latest Alpha firmware` del firmware de L1 E-Ink admite actualmente la palanca de cuatro direcciones. Si deseas utilizarla, [haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para actualizar el firmware. 
+La `latest Alpha firmware` del firmware de L1 E-Ink es compatible actualmente con el joystick de cuatro direcciones. Si quieres utilizar el joystick, [haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para actualizar el firmware. 
 
 #### Barra de menú
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/Menu.jpeg" alt="pir" width={600} height="auto" /></p>
-Solo el firmware 2.7 admite la barra de menú. Si deseas utilizarla, sigue el [tutorial de flasheo del firmware](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para actualizar el firmware.
+Solo el firmware 2.7 es compatible con la barra de menú. Si quieres utilizarla, sigue el [tutorial de flasheo del firmware](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para actualizar el firmware.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/version.png" alt="pir" width={600} height="auto" /></p>
 
 #### Zumbador
 
-Si deseas activar o desactivar el zumbador, primero debes `update the firmware` a la versión `2.7`, ya que solo la versión 2.7 del firmware tiene la barra de menú.
+Si quieres activar o desactivar el zumbador, primero debes `update the firmware` a la versión `2.7`, ya que solo la versión 2.7 del firmware tiene la barra de menú.
 
 - Activar el zumbador
 Setting (icono con forma de engranaje) -> Notification -> Buzzer Action -> Disable
@@ -70,13 +70,13 @@ Setting (icono con forma de engranaje) -> Notification -> Buzzer Action -> All e
 <iframe width="350" height="450" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/buzzer%20_turnonturnoff.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-### Parte 4 Conexión al teléfono
+### Parte 4: Conexión al teléfono
 
 <div class="video-container">
 <iframe width="700" height="395" src="https://www.youtube.com/embed/OFtUwN3z0tI?si=9zr3j-hLuoj0-CXi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-### Parte 5 Diferentes estados
+### Parte 5: Diferentes estados
 
 <div class="video-container">
 <iframe width="700" height="395" src="https://www.youtube.com/embed/eZa8kfUD2e4?si=3Fe_30obcercIXXO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -85,10 +85,10 @@ Setting (icono con forma de engranaje) -> Notification -> Buzzer Action -> All e
 ## Primeros pasos
 
 :::danger nota
-Cuando el dispositivo se encuentre en los estados indicados a continuación, no lo reinicies ni lo apagues manualmente. De lo contrario, podría quedar inutilizable.
+Cuando el dispositivo se encuentre en los siguientes estados, no lo reinicies ni lo apagues manualmente. De lo contrario, podría quedar inutilizable.
 
-1. Sin haber finalizado el proceso de transmisión de mensajes
-2. Durante la configuración
+1. Cuando no haya finalizado el proceso de transmisión de mensajes
+2. Cuando se esté configurando
 :::
 
 ### Flashear el firmware
@@ -97,7 +97,7 @@ Cuando el dispositivo se encuentre en los estados indicados a continuación, no 
 Por favor, `don't use NRF-OTA` para actualizar el firmware, ya que podría dejar el dispositivo completamente inutilizable.
 :::
 
-Para el modelo de **1W**, sigue [las instrucciones de flasheo de Wio Tracker L1 1W](/es/get_started_with_wio_tracker_l1_1w/#flashear-firmware) para seleccionar su firmware específico.
+Para el modelo **1W**, sigue [las instrucciones de flasheo de Wio Tracker L1 1W](/es/get_started_with_wio_tracker_l1_1w/#flashear-firmware) para seleccionar su firmware específico.
 
 Visita [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 
@@ -148,7 +148,7 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="android" label="Aplicación para Android">
 
-- Haz clic en `+` y selecciona el dispositivo de destino.
+- Haz clic en `+` y elige el dispositivo de destino.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/an-choose-new.png" alt="pir" width={600} height="auto" /></p>
 
@@ -161,7 +161,7 @@ import TabItem from '@theme/TabItem';
 
 ### Configurar LoRa
 
-Para comenzar a comunicarte a través de la red de malla, debes establecer tu región. Esta configuración controla el rango de frecuencias que utiliza tu dispositivo y debe ajustarse según tu ubicación regional.
+Para empezar a comunicarte a través de la red de malla, debes establecer tu región. Este ajuste controla el rango de frecuencias que utiliza tu dispositivo y debe configurarse según tu ubicación regional.
 
 <Tabs>
 <TabItem value="ios" label="Aplicación para iOS">
@@ -187,7 +187,7 @@ Para comenzar a comunicarte a través de la red de malla, debes establecer tu re
 Consulta [Región LoRa por país](https://meshtastic.org/docs/configuration/region-by-country/) para obtener una lista más completa.
 
 :::info
-**EU_868** debe respetar un límite de ciclo de trabajo horario del 10 %, calculado cada minuto sobre una ventana móvil de una hora. Si alcanzas ese límite, el dispositivo dejará de transmitir hasta que se permita de nuevo.
+**EU_868** debe cumplir un límite de ciclo de trabajo horario del 10 %, calculado cada minuto sobre una ventana móvil de una hora. Si alcanzas ese límite, el dispositivo dejará de transmitir hasta que vuelva a estar permitido.
 :::
 
 Ahora que has establecido la región LoRa en tu dispositivo, puedes continuar ajustando las [configuraciones de LoRa](https://meshtastic.org/docs/configuration/radio/lora/) según tus necesidades.
@@ -196,11 +196,11 @@ Ahora que has establecido la región LoRa en tu dispositivo, puedes continuar aj
 
 ### Conectar mediante el sitio web
 
-Si deseas enviar mensajes de texto y comunicarte con otros nodos desde el sitio web, ahora puedes conectar el dispositivo al [sitio web de Meshtastic](https://client.meshtastic.org/messages/broadcast/0).
+Si quieres enviar mensajes de texto y comunicarte con otros nodos en el sitio web, ahora puedes conectar el dispositivo al [sitio web de Meshtastic](https://client.meshtastic.org/messages/broadcast/0).
 
   Paso 1: Abrir el sitio web
 
-[Haz clic aquí](https://client.meshtastic.org/messages/broadcast/0) para acceder al sitio web.
+[Haz clic aquí](https://client.meshtastic.org/messages/broadcast/0) para ir al sitio web.
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/MeshtasticWeb.png" alt="pir" width={1000} height="auto" /></p>
 
   Paso 2: Añadir el nuevo dispositivo
@@ -213,7 +213,7 @@ Si deseas enviar mensajes de texto y comunicarte con otros nodos desde el sitio 
 
  Método 1: Mediante Bluetooth
 
-    Elige el método Bluetooth. Selecciona el identificador del dispositivo en la ventana emergente.
+    Elige el método Bluetooth. Selecciona el ID del dispositivo en la ventana emergente.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/MeshWebBluetooth.png" alt="pir" width={1000} height="auto" /></p>
 
  Método 2: Mediante puerto serie
@@ -225,13 +225,13 @@ Si deseas enviar mensajes de texto y comunicarte con otros nodos desde el sitio 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteConnectionSuccess.png" alt="pir" width={300} height="auto" /></p>
 
-### Configurar el GPS
+### Configurar GPS
 
 Activa el GPS. Puedes ajustar el intervalo de actualización y el intervalo de transmisión para obtener información de ubicación más actualizada.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
-En IOS, activa `Accurate Location`. De lo contrario, la ubicación puede ser imprecisa.
+En iOS, activa `Accurate Location`. De lo contrario, la ubicación puede presentar desviaciones.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSAccurateLocation.jpg" alt="pir" width={200} height="auto" /></p>
 
@@ -239,7 +239,7 @@ En IOS, activa `Accurate Location`. De lo contrario, la ubicación puede ser imp
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/SensorConnection.jpg" alt="pir" width={700} height="auto" /></p>
 
-Puedes añadir un sensor al dispositivo mediante la interfaz Grove. Se ha verificado que los siguientes sensores son compatibles con la interfaz Grove del dispositivo.
+Puedes añadir sensores al dispositivo mediante la interfaz Grove. Se ha verificado que los siguientes sensores son compatibles con la interfaz Grove del dispositivo.
 
 <table>
   <tr>
@@ -278,7 +278,7 @@ Puedes añadir un sensor al dispositivo mediante la interfaz Grove. Se ha verifi
 
 <TabItem value="ios" label="IOS">
 
-- Activa la telemetría para obtener datos del sensor. Si quieres mostrar los datos del sensor en la pantalla OLED, activa `on screen`
+- Activa la telemetría para obtener datos de los sensores. Si quieres mostrar los datos de los sensores en la pantalla OLED, activa `on screen`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/temp_sensor123.png" alt="pir" width={900} height="auto" /></p>
 
@@ -286,41 +286,41 @@ Puedes añadir un sensor al dispositivo mediante la interfaz Grove. Se ha verifi
 
 <TabItem value="Android" label="Android">
 
-- Activa la telemetría para obtener datos del sensor. Si quieres mostrar los datos del sensor en la pantalla OLED, activa `on screen`
+- Activa la telemetría para obtener datos de los sensores. Si quieres mostrar los datos de los sensores en la pantalla OLED, activa `on screen`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/TelemetryAndroid.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
-La pantalla OLED mostrará los datos del sensor si activas `on screen`.
+La pantalla OLED mostrará los datos de los sensores si activas `on screen`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Telemetryscreen.jpg" alt="pir" width={800} height="auto" /></p>
 
-### Conexión de la pantalla
+### Conexión de pantalla
 
-- Pantalla E-Ink
-  [Haz clic aquí](https://www.seeedstudio.com/2-13-Monochrome-ePaper-Display-with-122x250-Pixels-p-5778.html) para obtener la pantalla E-Ink compatible.
+- Pantalla de tinta electrónica
+  [Haz clic aquí](https://www.seeedstudio.com/2-13-Monochrome-ePaper-Display-with-122x250-Pixels-p-5778.html) para conseguir la pantalla de tinta electrónica compatible.
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/E-Ink_Screen_Connection.jpg" alt="pir" width={300} height="auto" /></p>
 
 - Pantalla OLED
-[Haz clic aquí](https://www.seeedstudio.com/1-3inch-OLED-128-64-White-FPC-p-6614.html) para obtener la pantalla OLED compatible. El controlador OLED actual es SSD1306.
+[Haz clic aquí](https://www.seeedstudio.com/1-3inch-OLED-128-64-White-FPC-p-6614.html) para conseguir la pantalla OLED compatible. El controlador OLED actual es SSD1306.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/OLED_Screen_Connection.jpg" alt="pir" width={300} height="auto" /></p>
 
 ### Teclado virtual
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/virtual_keyboard.png" alt="pir" width={600} height="auto" /></p>
-¡La versión 2.7 del firmware ahora admite un teclado virtual! Puedes escribir mensajes directamente en el dispositivo para comunicarte con otros dispositivos. Sigue el [tutorial de flasheo del firmware](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para actualizar el firmware.
+¡La versión 2.7 del firmware ahora admite un teclado virtual! Puedes escribir mensajes directamente en el dispositivo para comunicarte con otros dispositivos. Sigue el [tutorial de flasheo de firmware](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-de-firmware) para actualizar el firmware.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/version.png" alt="pir" width={600} height="auto" /></p>
 
-### Configurar el tono de llamada
+### Configurar tono de llamada
 
-Ve a `Settings` -> `Ringtone Config` y, a continuación, introduce la cadena RTTTL del tono de llamada que quieras usar para las notificaciones externas.
+Ve a `Settings` -> `Ringtone Config` e introduce la cadena RTTTL del tono de llamada que quieras usar para las notificaciones externas.
 
 <Tabs>
-<TabItem value="ios" label="Aplicación para IOS">
+<TabItem value="ios" label="Aplicación para iOS">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/configure_ringtone123.png" alt="pir" width={500} height="auto" /></p>
 
@@ -379,21 +379,21 @@ powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 
 ## Preguntas frecuentes
 
-### Fallo de actualización del firmware / Recuperación de OTA
+### Fallo de actualización del firmware / Recuperación OTA
 
-Si tu Wio Tracker L1 deja de responder después de una actualización de firmware mediante NRF-OTA, prueba lo siguiente:
+Si tu Wio Tracker L1 deja de responder después de una actualización de firmware NRF-OTA, prueba lo siguiente:
 
-1. Conecta el dispositivo al ordenador con un cable USB de datos y pulsa dos veces el botón Reset para [entrar manualmente en modo DFU](#no-se-puede-entrar-en-DFU--entrar-en-modo-DFU-manualmente).
-2. Si aparece la unidad UF2, sigue la guía de [flasheo del firmware](#flashear-firmware) para reinstalar el firmware de aplicación adecuado.
-3. Si aún no se puede recuperar el dispositivo y hay un puerto serie DFU disponible, sigue [Dispositivo bloqueado y recuperación del gestor de arranque](#dispositivo-bloqueado--instalación-del-gestor-de-arranque) y, después, reinstala el firmware de aplicación.
+1. Conecta el dispositivo a tu ordenador mediante un cable USB de datos y pulsa dos veces el botón Reset para [entrar manualmente en modo DFU](#no-se-puede-entrar-en-DFU-entrar-en-modo-DFU-manualmente).
+2. Si aparece la unidad UF2, sigue la guía de [flasheo de firmware](#flashear-firmware) para reinstalar el firmware de aplicación adecuado.
+3. Si aún no se puede recuperar el dispositivo y hay un puerto serie DFU disponible, sigue [Dispositivo bloqueado y recuperación del gestor de arranque](#dispositivo-bloqueado-instalación-del-gestor-de-arranque) y, a continuación, reinstala el firmware de aplicación.
 
-Si el dispositivo no puede entrar en modo DFU o el ordenador no lo detecta, ponte en contacto con el soporte técnico.
+Si el dispositivo no puede entrar en modo DFU o tu ordenador no lo detecta, ponte en contacto con el soporte técnico.
 
 ### Dispositivo bloqueado y recuperación del gestor de arranque {#device-bricked--bootloader-installation}
 
 **Descripción:**
 
-El dispositivo no responde, no se enciende ningún LED y no se puede emparejar con la aplicación. Si el dispositivo ha dejado de funcionar por completo después de flashear tu propio firmware, también puedes intentar reinstalar el gestor de arranque.
+El dispositivo no responde, ningún LED se enciende y no se puede emparejar con la aplicación. Si el dispositivo deja de funcionar por completo después de flashear tu propio firmware, también puedes intentar reinstalar el gestor de arranque.
 
 El gestor de arranque se restaura a través del puerto serie USB (DFU serie) con `adafruit-nrfutil`.
 
@@ -403,7 +403,7 @@ Durante el flasheo, mantén estable la conexión del cable y **NO** lo desconect
 
 **Paso 1: Preparación**
 
-- Un dispositivo de la Wio Tracker L1 Serie (L1 / L1 Pro)
+- Un dispositivo de la Serie Wio Tracker L1 (L1 / L1 Pro)
 - Un cable USB de datos que funcione correctamente (no un cable solo de carga)
 - Un ordenador con Windows, macOS o Linux, Python 3 y pip
 - El paquete del gestor de arranque: [Haz clic aquí para descargar el gestor de arranque](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — NO extraigas el ZIP; `adafruit-nrfutil` lo utiliza tal como está
@@ -456,7 +456,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-En Fedora, usa `sudo dnf install pipx` en lugar de apt. Vuelve a abrir la terminal y, a continuación, verifica:
+En Fedora, usa `sudo dnf install pipx` en lugar de apt. Vuelve a abrir la terminal y verifica:
 
 ```
 adafruit-nrfutil version
@@ -502,7 +502,7 @@ El dispositivo aparece como `/dev/cu.usbmodemXXXX`.
 ls /dev/ttyACM*
 ```
 
-El dispositivo suele aparecer como `/dev/ttyACM0`; si no aparece ninguno, prueba también `ls /dev/ttyUSB*`. Compara los resultados antes y después de conectar el dispositivo para identificar su puerto. Compruébalo de nuevo después de entrar en modo DFU, ya que el número de puerto puede cambiar.
+El dispositivo suele aparecer como `/dev/ttyACM0`; si no aparece nada, prueba también `ls /dev/ttyUSB*`. Compara los resultados antes y después de conectar el dispositivo para identificar su puerto. Compruébalo de nuevo después de entrar en modo DFU, ya que el número de puerto puede cambiar.
 
 Comprueba los permisos del puerto, sustituyendo `/dev/ttyACM0` por tu puerto real:
 
@@ -510,7 +510,7 @@ Comprueba los permisos del puerto, sustituyendo `/dev/ttyACM0` por tu puerto rea
 ls -l /dev/ttyACM0
 ```
 
-En Ubuntu/Debian, los puertos serie suelen pertenecer al grupo `dialout`. Si aparece `Permission denied` y el puerto pertenece a `dialout`, añade tu usuario a ese grupo:
+En Ubuntu/Debian, los puertos serie suelen pertenecer al grupo `dialout`. Si recibes `Permission denied` y el puerto pertenece a `dialout`, añade tu usuario a ese grupo:
 
 ```bash
 sudo usermod -aG dialout "$USER"
@@ -525,7 +525,7 @@ Cierra sesión y vuelve a iniciarla para que el cambio surta efecto. En otras di
 
 Sustituye el puerto por el que encontraste en el paso 3:
 
-Cierra cualquier monitor serie o herramienta de flasheo del navegador que esté conectado al dispositivo. Si ya has entrado en modo DFU pulsando dos veces `Reset`, utiliza el puerto DFU actual y omite `--touch 1200` en los comandos siguientes.
+Cierra cualquier monitor serie o herramienta de flasheo del navegador que esté conectado al dispositivo. Si ya has entrado en modo DFU pulsando dos veces `Reset`, utiliza el puerto DFU actual y omite `--touch 1200` en los siguientes comandos.
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -534,7 +534,7 @@ Cierra cualquier monitor serie o herramienta de flasheo del navegador que esté 
 adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip" -p COM43 -b 115200 --singlebank --touch 1200
 ```
 
-Si el ZIP no está en la carpeta actual de tu terminal, pasa su ruta completa a `--package`, por ejemplo, `"C:\path\to\wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip"`.
+Si el ZIP no está en la carpeta actual de la terminal, pasa su ruta completa a `--package`, por ejemplo, `"C:\path\to\wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip"`.
 
 </TabItem>
 
@@ -605,14 +605,14 @@ El flasheo se ha realizado correctamente cuando la salida termina con `Device pr
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/04_flash_success.png" alt="adafruit-nrfutil output ending with Device programmed" width={600} height="auto" /></p>
 
-Después, aparece una unidad UF2 en tu PC (captura de pantalla del PC con Windows utilizado para la prueba). Su etiqueta de volumen varía según la compilación del gestor de arranque —la unidad probada mostró `XIAO-BOOT`— y NO es un criterio de éxito o fallo; no juzgues el resultado por el nombre de la unidad ni por `INFO_UF2.TXT`:
+Después, aparece una unidad UF2 en tu PC (captura de pantalla del PC con Windows utilizado para la prueba). Su etiqueta de volumen varía según la compilación del gestor de arranque —la unidad probada mostraba `XIAO-BOOT`— y NO es un criterio para determinar si el proceso se ha realizado correctamente; no juzgues el resultado por el nombre de la unidad ni por `INFO_UF2.TXT`:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/05_uf2_drive.png" alt="UF2 drive appears after bootloader flashing" width={600} height="auto" /></p>
 
 **Paso 7: Reinstalar el firmware de la aplicación**
 
 :::warning
-Restaurar el gestor de arranque NO reinstala el firmware de la aplicación: el dispositivo seguirá sin tener un firmware funcional hasta que lo flashees de nuevo.
+Restaurar el gestor de arranque NO reinstala el firmware de la aplicación: el dispositivo seguirá sin tener un firmware funcional hasta que lo vuelvas a flashear.
 :::
 
 Cuando hayas completado los pasos anteriores, sigue [Flashear el firmware](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#flashear-firmware) para flashear el firmware de la aplicación.
@@ -620,7 +620,7 @@ Cuando hayas completado los pasos anteriores, sigue [Flashear el firmware](https
 **Solución de problemas**
 
 - `adafruit-nrfutil` no se reconoce después de la instalación: añade el directorio de scripts de usuario de Python a tu PATH (`Scripts` en Windows, `bin` dentro de tu directorio personal en macOS); en Linux, vuelve a abrir la terminal después de `pipx ensurepath`.
-- Puerto ocupado / acceso denegado: cierra los monitores serie, las pestañas de herramientas de flasheo web, Arduino IDE o cualquier otra aplicación que esté usando el puerto. En Linux, comprueba también los permisos del puerto serie y la pertenencia al grupo, como se describe en el paso 3.
+- Puerto ocupado / acceso denegado: cierra los monitores serie, las pestañas de herramientas de flasheo web, Arduino IDE o cualquier otra aplicación que esté utilizando el puerto. En Linux, comprueba también los permisos del puerto serie y la pertenencia al grupo, como se describe en el paso 3.
 - `FileNotFoundError: could not open port ...` después de `Touched serial port ...`: comprueba si ha aparecido un nuevo puerto DFU y sigue el paso 5. Si no aparece ningún puerto DFU, prueba la recuperación manual de DFU que se describe a continuación.
 - No se puede entrar en modo DFU: consulta [No se puede entrar en DFU y entrada manual en modo DFU](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#no-se-puede-entrar-en-dfu--entrada-en-modo-dfu-manualmente).
 
@@ -632,7 +632,7 @@ Si `--touch 1200` no puede poner el dispositivo en modo DFU (por ejemplo, si el 
 
 Conecta el dispositivo a tu PC y pulsa dos veces el botón `Reset`: el LED amarillo permanece encendido de forma fija y aparece un puerto serie DFU en tu PC.
 
-Para flashear el gestor de arranque en este modo, sigue [Dispositivo inutilizado y recuperación del gestor de arranque](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#dispositivo-inutilizado--instalación-del-gestor-de-arranque), pero omite `--touch 1200`: el dispositivo ya está en modo DFU.
+Para flashear el gestor de arranque en este modo, sigue [Dispositivo bloqueado y recuperación del gestor de arranque](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#dispositivo-bloqueado--instalación-del-gestor-de-arranque), pero omite `--touch 1200`: el dispositivo ya está en modo DFU.
 
 ### Salir del modo DFU
 
@@ -642,7 +642,7 @@ Pulsa el botón `Reset` una vez para salir del modo DFU.
 
 Si el dispositivo no puede comunicarse con los nodos cercanos ni enviar mensajes, comprueba primero que la región LoRa y la configuración predefinida del módem coincidan con las de los nodos cercanos. También debes comprobar si se ha cambiado la **PSK** predeterminada. Una PSK diferente en el canal principal impedirá que el dispositivo se comunique con otros nodos de ese canal.
 
-La forma más sencilla de detectar este problema es mediante la aplicación móvil. Abre la aplicación, conéctate al dispositivo de destino y, a continuación, ve a `Settings` -> `Channels`. Selecciona el canal principal y comprueba el valor de **PSK**. Si es diferente del de los nodos cercanos, cámbialo para que coincida con su PSK y guarda la configuración del canal.
+La forma más sencilla de detectar este problema es mediante la aplicación móvil. Abre la aplicación, conéctate al dispositivo de destino y, a continuación, ve a `Settings` -> `Channels`. Selecciona el canal principal y comprueba el valor de **PSK**. Si es diferente del de los nodos cercanos, actualízalo para que coincida con su PSK y guarda la configuración del canal.
 
 <Tabs>
 <TabItem value="ios" label="Aplicación para iOS">
@@ -666,20 +666,20 @@ Si no estás seguro de qué ajustes se han cambiado, restaura la configuración 
 
 #### Descripción
 
-- Después de encender el dispositivo, este se apaga o reinicia automáticamente al cabo de un tiempo.
+- Después de encenderse, el dispositivo se apaga o reinicia automáticamente al cabo de un tiempo.
 - El registro del puerto serie funcionó durante un tiempo y luego se detuvo.
 
  Esto puede deberse a que se haya reiniciado o apagado el dispositivo manualmente y de forma forzada mientras se encontraba en alguno de los siguientes estados: sin haber terminado el proceso de transmisión de mensajes, durante su configuración......
 
 #### Solución de problemas
 
-[haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-de-firmware) para ver el vídeo. Debes borrar la memoria flash y volver a flashear el firmware más reciente.
+[Haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para ver el vídeo. Debes borrar la memoria flash y volver a flashear el firmware más reciente.
 
 ### Restablecimiento de fábrica
 
 Si quieres restaurar la configuración predeterminada, puedes realizar un restablecimiento de fábrica. Hay dos métodos para hacerlo.
 
-- [haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-de-firmware) para ver el vídeo. Debes borrar la memoria flash y volver a flashear el firmware más reciente.
+- [Haz clic aquí](https://wiki.seeedstudio.com/es/get_started_with_meshtastic_wio_tracker_l1/#parte-2-flasheo-del-firmware) para ver el vídeo. Debes borrar la memoria flash y volver a flashear el firmware más reciente.
 
 - Haz clic en el botón `Factory Reset` de la aplicación. El dispositivo se reiniciará automáticamente con la configuración de fábrica.
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
@@ -688,7 +688,7 @@ Si quieres restaurar la configuración predeterminada, puedes realizar un restab
 
 #### Restablecimiento de NodeDB
 
-NodeDB es la base de datos local que almacena información sobre los nodos descubiertos en la red Mesh actual. Si no puedes comunicarte con un nodo determinado, puede deberse a que tu nodedB haya almacenado información desactualizada sobre ese nodo. Tendrás que actualizarla.
+NodeDB es la base de datos local que almacena información sobre los nodos descubiertos en la red Mesh actual. Si no puedes comunicarte con un nodo determinado, puede deberse a que tu NodeDB haya almacenado información obsoleta sobre ese nodo. Tendrás que actualizarla.
 
 Abre la aplicación y conéctate al dispositivo de destino. Ve a **Settings**->**Device**->**Device Config**->**Reset NodeDB**.
 
@@ -696,37 +696,37 @@ Abre la aplicación y conéctate al dispositivo de destino. Ve a **Settings**->*
 
 #### Intercambiar información de usuario
 
-Cada nodo enviará periódicamente su propia información para que los demás nodos de la malla puedan «verlo» y «reconocerlo». Dos nodos deben intercambiar su información para poder comunicarse entre sí. Si no puedes enviar o recibir mensajes privados con otro nodo de la lista, puedes solicitar manualmente que intercambien información en la aplicación.
+Cada nodo enviará periódicamente su propia información para que otros nodos de la malla puedan «verlo» y «reconocerlo». Dos nodos deben intercambiar su información para poder comunicarse entre sí. Si no puedes enviar ni recibir mensajes privados con otro nodo de la lista, puedes solicitar manualmente que intercambien información en la aplicación.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
 #### Regenerar la clave privada
 
-Cada nodo posee un par de claves pública y privada. Para intercambiar un mensaje privado cifrado, el remitente lo cifra con la clave pública del destinatario y solo la clave privada de ese destinatario puede descifrarlo. Por lo tanto, dos nodos pueden comunicarse de forma privada una vez que conocen sus respectivas claves públicas. Si un nodo sigue fallando al transmitir mensajes privados, intenta regenerar su clave privada. Después de regenerarla, elimina ese nodo de las listas de nodos de los demás dispositivos para que puedan volver a conectarse y obtener su nueva clave pública.
+Cada nodo posee un par de claves pública y privada. Para intercambiar un mensaje privado cifrado, el remitente lo cifra con la clave pública del destinatario y solo la clave privada de ese destinatario puede descifrarlo. Por lo tanto, dos nodos pueden comunicarse de forma privada una vez que conocen sus respectivas claves públicas. Si un nodo sigue fallando al transmitir mensajes privados, intenta regenerar su clave privada. Después, elimina ese nodo de las listas de nodos de los demás dispositivos para que puedan volver a conectarse y obtener su nueva clave pública.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
-Reinicia el dispositivo que presenta fallos para que la configuración surta efecto.
+Reinicia el dispositivo que presenta el fallo para que la configuración surta efecto.
 
 :::note
-Después de regenerar la clave, los demás dispositivos deben volver a conectarse al nodo. Por ello, es mejor eliminar el nodo de la lista de nodos de los demás dispositivos.
+Después de regenerar la clave, el otro dispositivo debe volver a conectarse al nodo. Por ello, es mejor eliminar el nodo de la lista de nodos del otro dispositivo.
 :::
 
 ### Calidad de la señal
 
 - **SNR** refleja la calidad del enlace de comunicación. Un dispositivo normal suele funcionar por encima de -7 dB. Un dispositivo con una SNR inferior a -10 dB presenta un rendimiento deficiente.
 
-- **RSSI** está determinado conjuntamente por el dispositivo y su entorno. Un dispositivo normal suele funcionar por encima de -110 dBm. Se considera que un dispositivo con un RSSI inferior a -115 dBm tiene un rendimiento deficiente.
+- **RSSI** está determinada conjuntamente por el dispositivo y su entorno. Un dispositivo normal suele funcionar por encima de -110 dBm. Se considera que un dispositivo con una RSSI inferior a -115 dBm presenta un rendimiento deficiente.
 
-      Para obtener la mejor señal, utiliza el dispositivo en un área abierta, sin obstáculos y con interferencias mínimas.
+      Para obtener la mejor señal, utiliza el dispositivo en una zona abierta, sin obstáculos y con interferencias mínimas.
 
-### ¿Por qué los mensajes llegan solo en una dirección?
+### ¿Por qué los mensajes solo llegan en una dirección?
 
-Si recibes con regularidad mensajes de otro nodo, pero tus respuestas rara vez le llegan, es posible que tengas un **enlace asimétrico**. Por ejemplo, un nodo de alta potencia puede alcanzarte aunque tu respuesta sea demasiado débil para que él la reciba. La interferencia cerca de ese nodo también puede enmascarar tu respuesta. Un solo mensaje perdido no indica por sí solo un fallo de hardware.
+Si recibes mensajes de otro nodo con regularidad, pero tus respuestas rara vez le llegan, es posible que tengas un **enlace asimétrico**. Por ejemplo, un nodo de alta potencia puede llegar hasta ti aunque tu respuesta sea demasiado débil para que la reciba. Las interferencias cerca de ese nodo también pueden ocultar tu respuesta. Un solo mensaje perdido no indica un fallo de hardware.
 
-1. Comprueba que ambas radios usen la misma región, la misma configuración predefinida del módem y la misma ranura de frecuencia. Para una prueba de canal, haz coincidir el nombre y la clave del canal.
-2. En un área abierta y a corta distancia, envía por turnos unos cuantos mensajes numerados por ese canal. Comprueba qué números llegaron realmente a cada extremo. Un acuse de recibo de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
-3. Repite la prueba a la distancia original. Si solo una dirección se vuelve poco fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos e inténtalo de nuevo.
+1. Comprueba que ambas radios utilicen la misma región, configuración predefinida del módem y ranura de frecuencia. Para probar un canal, asegúrate de que coincidan el nombre y la clave del canal.
+2. En una zona abierta y a corta distancia, envíen por turnos algunos mensajes numerados en ese canal. Comprueben qué números llegaron realmente a cada extremo. Una confirmación de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
+3. Repite la prueba a la distancia original. Si solo una dirección deja de ser fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos y vuelve a intentarlo.
 
 ### Antena compatible
 
@@ -734,28 +734,65 @@ Si necesitas una antena de repuesto para L1 Pro, [haz clic aquí](https://www.se
 
 ### ¿Por qué aparece desplazada mi posición en otros nodos?
 
-Este es el comportamiento esperado, no un fallo del GPS ni del hardware. Cada canal tiene un ajuste **Position precision**, cuyo valor predeterminado es **13 bits**. Esto redondea cada posición que transmites a una cuadrícula de aproximadamente ±2,9 km, como medida de privacidad predeterminada para los canales compartidos, mientras que tu propio dispositivo muestra su ubicación con precisión completa a través de Bluetooth. Por eso, tu posición parece precisa en tu dispositivo, pero los demás nodos la ven desplazada.
+Este comportamiento es normal y no se debe a un fallo del GPS ni del hardware. Cada canal tiene un ajuste **Position precision**, cuyo valor predeterminado es **13 bits**. Este redondea cada posición que transmites a una cuadrícula de aproximadamente ±2,9 km (un valor predeterminado de privacidad para canales compartidos), mientras que tu propio dispositivo muestra su posición con precisión completa a través de Bluetooth. Por eso, tu posición parece precisa en tu dispositivo, pero otros nodos la ven desplazada.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
 
-Para enviar la posición con precisión completa, actívala en **cada** dispositivo:
+Para enviar la posición con precisión completa, actívala en **todos** los dispositivos:
 
 1. Abre **Channels** en la aplicación Meshtastic y pulsa tu canal.
 2. Activa **Precise location** (establece la precisión en 32 = completa).
-3. Repite el proceso en cada dispositivo: el ajuste se aplica en el emisor.
+3. Repite el procedimiento en cada dispositivo: el ajuste surte efecto en el emisor.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
 
 Alternativa mediante CLI: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
-**Nota (firmware 2.8+):** los canales públicos (sin clave, con la clave predeterminada o con una clave de un solo byte) están limitados a 15 bits (aproximadamente 729 m). Utiliza un **canal privado con una clave aleatoria** para obtener precisión completa.
+**Nota (firmware 2.8 o posterior):** los canales públicos (sin clave, con la clave predeterminada o con una clave de un solo byte) están limitados a 15 bits (aproximadamente 729 m). Utiliza un **canal privado con una clave aleatoria** para obtener precisión completa.
+
+### La pantalla permanece negra después de flashear el firmware
+
+Si tu L1 o L1 Pro emite un pitido o se conecta a tu teléfono, pero la pantalla OLED permanece en blanco, comprueba primero que hayas flasheado el modelo correcto. Para Meshtastic, selecciona `Seeed Wio Tracker L1`. Si la pantalla sigue en blanco, puedes probarla por separado.
+
+:::caution
+La prueba experimental de OLED **sustituye tu aplicación actual**. Ten preparado tu firmware habitual para reinstalarlo. Si solo pulsas **Reset**, la prueba se ejecutará de nuevo.
+
+Utiliza esta prueba únicamente en un Wio Tracker L1 o L1 Pro estándar con una pantalla OLED de 128 × 64 y el gestor de arranque UF2 original con S140 v7. No la utilices en modelos de 1 W, E-Ink o sin pantalla.
+:::
+
+1. Descarga [L1-OLED-Recovery-v1.0.zip](https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-v1.0.zip) y descomprímelo en tu ordenador. Cierra todas las herramientas de flasheo y los monitores serie.
+2. Enciende el rastreador, conéctalo con un cable USB de datos y pulsa **Reset** dos veces rápidamente. Si no aparece ninguna unidad UF2, prueba con otro cable o puerto USB. Si la unidad sigue sin aparecer, detente y sigue los [pasos de solución de problemas de DFU](#no-se-puede-entrar-en-DFU--entrar-en-modo-DFU-manualmente).
+3. Copia únicamente `L1-OLED-Recovery-v1.0.uf2` en la unidad. Mantén el cable conectado mientras se reinicia el rastreador.
+
+**¿Qué debería mostrar la pantalla OLED?**
+
+<p style={{textAlign: 'center'}}><a href="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/Display_Recovery/L1-OLED-Recovery-Guide.png" alt="L1 OLED test. The screen lights up, shows two opposite checkerboards and ends with a framed L1 OLED label. A dark, frozen or cropped image is abnormal." width={920} height="auto" /></a></p>
+
+- **Normal.** La pantalla se vuelve blanca brevemente. Aparece un tablero de cuadros y, después, los cuadros claros y oscuros intercambian sus posiciones. La prueba termina con **L1 OLED** dentro de un borde completo. La imagen se atenúa después de unos 90 segundos.
+- **Anormal.** La pantalla permanece oscura, se queda bloqueada en blanco o en un tablero de cuadros, o muestra solo una parte del texto o del borde.
+
+**Comprueba el LED de estado**
+
+Después de 15 segundos, cuenta los destellos cortos entre las pausas largas. Ignora la luz de carga.
+
+| Destellos por grupo | Significado |
+| --- | --- |
+| 1 | El controlador aceptó los datos. Si la pantalla permaneció oscura, informa de ello incluso si hubo un solo destello. |
+| 2 | Ninguna de las direcciones OLED respondió (`0x3D` o `0x3C`). |
+| 3 | Una línea I²C permaneció en nivel bajo. |
+| 4 | El controlador respondió al principio y después dejó de confirmar las escrituras. |
+| Sin patrón repetitivo | Es posible que la prueba no se haya iniciado. Esto por sí solo no confirma un fallo de pantalla. |
+
+**Reinstala tu firmware habitual aunque la pantalla haya permanecido en blanco.** Vuelve a pulsar **Reset** dos veces. Para [Meshtastic](https://flasher.meshtastic.org/), selecciona `Seeed Wio Tracker L1`. Para [MeshCore](https://flasher.meshcore.io/), selecciona `Seeed Studio Wio Tracker L1 Pro` y tu función anterior. Omite **Erase Flash**. Después de la instalación, apaga el rastreador y vuelve a encenderlo.
+
+Después de reiniciar, deberías ver tu pantalla de inicio y menú habituales. Si la pantalla vuelve a ponerse negra, indica al [soporte de Seeed](mailto:techsupport@seeed.io) si viste la imagen completa de `L1 OLED` y cuántas veces parpadeó el LED de estado.
 
 ## Recursos
 
-- [Cargador de arranque (paquete DFU serie)](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
+- [Gestor de arranque (paquete DFU serie)](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
 - [(V1) Archivo de referencia para impresión 3D](https://www.printables.com/model/1355571-wio-tracker-l1-pro-for-meshtastic-enclosure-casing)
-- [(V2 con nuevo joystick de cuatro direcciones) Archivo de referencia para impresión 3D](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
-- [Desafío de diseño de carcasa L1](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
+- [(V2, nuevo joystick de cuatro direcciones) Archivo de referencia para impresión 3D](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
+- [Desafío de diseño de carcasa para L1](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
 - [Archivo de contorno](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Wio%20Tracker%20L1%20outline.dxf)
 - [Certificación TELEC](https://files.seeedstudio.com/Seeed_Certificate/documents_certificate/WioL1series-TELEC.pdf)
 - [Certificación FCC](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20FCC%20Certification.pdf)

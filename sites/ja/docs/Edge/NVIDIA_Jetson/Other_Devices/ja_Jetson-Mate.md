@@ -1,5 +1,5 @@
 ---
-description: Jetson Mate
+description: Jetson Mate は最大 4 基の Jetson Nano または NX モジュールに対応するキャリアボードで、5 ポートギガビットスイッチ、独立電源、65W/90W PD 充電を備え、コンパクトなクラスタを構成できます。
 title: Jetson Mate
 keywords:
   - Edge
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/Jetson-Mate/
 
 # Jetson Mate 入門ガイド
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" alt="製品ブランディングを含む Jetson Mate はじめにバナー" /></div>
 
 **Jetson Mate** は最大 **4台のNvidia Jetson Nano/NX SoM** を搭載できるキャリアボードです。オンボードの **5ポートギガビットスイッチにより、4台のSoM間での相互通信** が可能です。3台の周辺SoMはそれぞれ個別に電源のオン・オフが可能です。Jetson Nano SoM用の65W 2ポートPD充電器、またはJetson NX SoM用の90W 2ポートPD充電器と1本のイーサネットケーブルがあれば、開発者は簡単に独自のJetsonクラスターを構築できます。
 
@@ -38,9 +38,9 @@ url: https://wiki.seeedstudio.com/ja/Jetson-Mate/
 
 ## ハードウェア概要
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" alt="Jetson Mate ハードウェア概要の製品写真" /></div>
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" alt="デバイス外観とポートを示す Jetson Mate ハードウェア概要" /></div>
 
 ## はじめに
 
@@ -368,7 +368,7 @@ kubectl get nodes
 
 こちらがサンプル出力です：
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" alt="Jetson Mate で Kubernetes を設定しているターミナルのスクリーンショット" /></div>
 
 ワーカーのノードとしてタグ付けします。
 
@@ -378,7 +378,7 @@ kubectl label node se3 node-role.kubernetes.io/worker=worker
 kubectl label node se4 node-role.kubernetes.io/worker=worker
 ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" alt="Kubernetes の設定状態を確認するターミナル出力" /></div>
 
 ## EGX 2.0インストールの成功を検証する
 
@@ -517,11 +517,11 @@ jupyter GPU ポッドを作成する：
  kubectl expose deployment cluster-deployment --port=8888 --type=LoadBalancer 
  ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" alt="Kubernetes 上で動作する Jupyter notebook インターフェース" /></div>
 
 ここで、jupyterクラスターがポート31262で外部アクセスを持っていることがわかります。そのため、`http://se1.local:31262`を使用してjupyterにアクセスします。
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" alt="Kubernetes 上で Jupyter サービスを設定するターミナル出力" /></div>
 
 以下のコードを使用して利用可能なGPUの数を確認できます。ワーカーは3つしかなく、利用可能なGPUの数は3つです。
 
