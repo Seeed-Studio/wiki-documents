@@ -71,9 +71,9 @@ Left and right are counted separately; both sides together count once. A movemen
 
 ### 2. Install the app
 
-<div class="get_one_now_container" style="text-align: center; margin: 24px 0;">
-    <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; background: #8fc31f; color: #ffffff !important; padding: 12px 28px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 15px; box-shadow: 0 4px 12px rgba(143,195,31,0.35); line-height: 1.4;">
-        <span style="color: #ffffff !important;">View Field Deployment Guide 🖱️</span>
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank">
+        <strong><span><font color={'FFFFFF'} size={"4"}>View Field Deployment Guide 🖱️</font></span></strong>
     </a>
 </div><br />
 

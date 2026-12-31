@@ -71,9 +71,9 @@ reCamera Pro 上で MediaPipe Pose を動かし、1 人の 33 点を追跡して
 
 ### 2. アプリの導入
 
-<div class="get_one_now_container" style="text-align: center; margin: 24px 0;">
-    <a class="get_one_now_item" href="https://www.seeed.co.jp/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; background: #8fc31f; color: #ffffff !important; padding: 12px 28px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 15px; box-shadow: 0 4px 12px rgba(143,195,31,0.35); line-height: 1.4;">
-        <span style="color: #ffffff !important;">導入ガイドを見る 🖱️</span>
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeed.co.jp/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank">
+        <strong><span><font color={'FFFFFF'} size={"4"}>導入ガイドを見る 🖱️</font></span></strong>
     </a>
 </div><br />
 

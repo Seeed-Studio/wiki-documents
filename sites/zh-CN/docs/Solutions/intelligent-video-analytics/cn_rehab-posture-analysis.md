@@ -71,9 +71,9 @@ reCamera Pro 在本地运行 MediaPipe Pose，跟踪一个人的 33 个关键点
 
 ### 二、安装应用
 
-<div class="get_one_now_container" style="text-align: center; margin: 24px 0;">
-    <a class="get_one_now_item" href="https://www.seeedstudio.com.cn/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; background: #8fc31f; color: #ffffff !important; padding: 12px 28px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 15px; box-shadow: 0 4px 12px rgba(143,195,31,0.35); line-height: 1.4;">
-        <span style="color: #ffffff !important;">查看现场选型与部署指南 🖱️</span>
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com.cn/solutions/reference-designs/rehab_posture_analysis/deploy" target="_blank">
+        <strong><span><font color={'FFFFFF'} size={"4"}>查看现场选型与部署指南 🖱️</font></span></strong>
     </a>
 </div><br />
 
