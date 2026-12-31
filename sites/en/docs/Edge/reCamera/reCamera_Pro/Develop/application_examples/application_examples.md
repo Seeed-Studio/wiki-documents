@@ -37,7 +37,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="/recamera_pro_acoustic_camera/" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="https://raw.githubusercontent.com/respeaker/16micarray_acoustic_camera/main/docs/preview.png" alt="Acoustic camera sound source heatmap" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/wiki/reCamera-Pro/acoustic%20camera/20261231-135530.gif" alt="Acoustic camera live demo — sound source heatmap" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Acoustic Camera: Sound Source Localization</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Replicate the open-hardware 16 Mic Array (XMOS XU316) and overlay a live sound-source heatmap on reCamera Pro video — wideband MUSIC beamforming locates audible and ultrasonic sources in the browser.</p>
