@@ -14,8 +14,8 @@ sidebar_position: 1
 slug: /getting_started_with_ee02
 sku: 100067144
 last_update:
-  date: 12/22/2026
-  author: Nemo
+  date: 12/30/2026
+  author: Clair
 createdAt: '2025-12-19'
 updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/getting_started_with_ee02/
@@ -250,6 +250,10 @@ Now you will see the feedback in your epaper screen! Following is the result of 
 *   Ensure the EE02 is powered on and connected to Wi-Fi (check the screen status).
 *   Make sure your phone and the EE02 are on the same 2.4GHz Wi-Fi network during setup.
 *   If the device shows as offline, press the Reset button and try pairing again.
+
+**Q6: How do I connect the FPC cable safely to avoid damaging the screen?**
+*   Align the cable contacts with the connector first, then insert the FPC cable **straight into the connector**. Do not insert it at an angle — even if the cable stays firmly in place, a slanted insertion can allow electrostatic breakdown of the screen during use, leaving it unable to refresh and display normally.
+*   After inserting, make sure the connector's locking mechanism is fully closed to keep the cable secure.
 
 ## Resources
 - **[PDF]** [13.3 E6 eInk Display module Datasheet](https://files.seeedstudio.com/wiki/Other_Display/1330-E6-epaper/13.3_E6_eInk_Display_module_Datasheet.pdf)
