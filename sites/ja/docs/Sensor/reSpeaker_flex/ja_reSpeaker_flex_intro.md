@@ -1,5 +1,5 @@
 ---
-description: reSpeaker Flex は XMOS XVF3800 を搭載した強力なモジュラー音声システムで、円形および線形の交換可能な 4 マイクアレイにより、ロボットやスマートデバイスに最適な、高精度な 360° または指向性オーディオキャプチャを実現します。
+description: reSpeaker Flex は XMOS XVF3800 を搭載した高性能なモジュール式音声システムです。交換可能な円形および直線型の4マイクアレイにより、360°全方向または指向性のある正確な音声収録が可能で、ロボットやスマートデバイスに最適です。
 title: reSpeaker Flex 入門ガイド
 keywords:
   - reSpeaker flex
@@ -11,22 +11,22 @@ last_update:
   date: 03/26/2026
   author: Kasun Thushara
 createdAt: '2026-03-26'
-updatedAt: '2026-08-07'
+updatedAt: '2026-11-03'
 url: https://wiki.seeedstudio.com/ja/respeaker_flex_introduction/
 ---
 # reSpeaker Flex 入門ガイド
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/flex-banner.jpg" alt="pir" width={800} height="auto" /></p>
 
-reSpeaker Flex は XMOS XVF3800 プロセッサを中心に構成されたモジュラー型・分離アーキテクチャの音声処理システムで、ロボットやインテリジェントインタラクション端末向けに特別に設計されています。従来の一体型マイクアレイとは異なり、Flex ではコア処理ボードとマイクアレイボードが分離されており、両者は柔軟な FPC フラットケーブルで接続されます。これにより、マイクアレイを製品筐体内の任意の物理位置に組み込む一方で、処理用エレクトロニクスは別の場所に配置することができます。
-本システムは 2 種類の交換可能なマイクアレイ構成をサポートします。全方位 360° 収音用の**円形 4 マイクアレイ**と、背面抑圧付きの前方指向性収音を行う**線形 4 マイクアレイ**です。どちらのボードも標準化された 24 ピン FPC インターフェースを介して同じコアボードに接続され、システムは USB（UAC 2.0 プラグアンドプレイ）または I2S モードで動作し、組み込み統合が可能です。オプションとして XIAO ESP32S3 モジュールをコアボード上にはんだ付けすることで、ワイヤレス接続と拡張制御機能を追加できます。
+reSpeaker Flex は、XMOS XVF3800 プロセッサを中心に構成された、ロボットやインテリジェントな対話端末向けの分離型モジュール式音声処理システムです。従来の一体型マイクアレイとは異なり、Flex ではコア処理ボードとマイクアレイボードが分離され、柔軟な FPC リボンケーブルで接続されています。これにより、処理回路を別の場所に配置しながら、製品筐体内の任意の位置にアレイを組み込めます。
+このシステムは、交換可能な2種類のマイクアレイ構成に対応しています。360°全方向の音声を収録する**円形4マイクアレイ**と、背面からの音を抑制しながら前方の音を指向性を持って収録する**直線型4マイクアレイ**です。どちらのボードも標準化された24ピン FPC インターフェースを介して同じコアボードに接続でき、システムは USB（UAC 2.0 プラグアンドプレイ）または組み込み用途向けの I2S モードで動作します。オプションの XIAO ESP32S3 モジュールをコアボードにはんだ付けすることで、無線接続と制御機能を追加できます。
 
 ### 円形マイクシリーズ
 
 <table align="center">
   <tr>
     <th>reSpeaker Flex XVF3800 Circular </th>
-    <th>reSpeaker Flex XVF3800 Circular with XIAO ESP32S3</th>
+    <th>reSpeaker Flex XVF3800 Circular（XIAO ESP32S3 搭載）</th>
 
   </tr>
   <tr>
@@ -51,12 +51,12 @@ reSpeaker Flex は XMOS XVF3800 プロセッサを中心に構成されたモジ
   </tr>
 </table>
 
-### 線形マイクシリーズ
+### 直線型マイクシリーズ
 
 <table align="center">
   <tr>
     <th>reSpeaker Flex XVF3800 Linear</th>
-    <th>reSpeaker Flex XVF3800 Linear with XIAO ESP32S3</th>
+    <th>reSpeaker Flex XVF3800 Linear（XIAO ESP32S3 搭載）</th>
 
   </tr>
   <tr>
@@ -83,74 +83,74 @@ reSpeaker Flex は XMOS XVF3800 プロセッサを中心に構成されたモジ
 
 ## 特長
 
-- **分離型モジュラーデザイン**：コアボードとマイクアレイボードが物理的に分離されており、FPC フラットケーブルで接続することで、任意の製品シャーシ内に柔軟に配置可能
+- **分離型モジュール設計**：コアボードとマイクアレイボードは物理的に分離され、FPC リボンケーブルで接続されているため、製品筐体内に柔軟に配置できます
 
-- **マイク構成の選択肢**：同一のコアボードを使用し、円形 4 マイクアレイ（360° 収音、44mm 間隔）または線形 4 マイクアレイ（180° 前方指向性、33mm 間隔）を交換して使用可能
+- **選べるマイク構成**：同じコアボードを使用して、円形4マイクアレイ（360°集音、間隔44mm）と直線型4マイクアレイ（前方180°の指向性、間隔33mm）を交換できます
 
-- **XMOS XVF3800 オーディオ処理**：AEC、AGC、DoA、多チャンネルビームフォーミング、VAD、ノイズ抑圧、残響除去などのフル機能 DSP を搭載
+- **XMOS XVF3800 音声処理**：AEC、AGC、DoA、マルチチャネルビームフォーミング、VAD、ノイズ抑制、残響除去を一通り搭載
 
-- **2 つの動作モード**：PC や SBC とプラグアンドプレイで接続できる USB UAC 2.0、組み込み統合向けの I2S モード
+- **2種類の動作モード**：PC や SBC とのプラグアンドプレイに対応する USB UAC 2.0 と、組み込み機器に直接統合できる I2S モード
 
-- **デュアル USB 接続**：USB-C ポートと PH2.0 ロッキングポートの両方が UAC 2.0 オーディオおよび DFU ファームウェアアップグレードに対応
+- **2種類の USB 接続**：USB-C ポートとロック付き PH2.0 ポートの両方が UAC 2.0 音声と DFU ファームウェアアップグレードに対応
 
-- **XIAO ESP32S3 対応（オプション）**：はんだ付けモジュールにより Wi-Fi/Bluetooth を追加し、I2S および I2C バスを XVF3800 に直接配線してワイヤレス制御とオーディオ転送を実現
+- **XIAO ESP32S3 対応（オプション）**：はんだ付けするモジュールで Wi-Fi/Bluetooth を追加でき、I2S および I2C バスが XVF3800 に直接接続され、無線制御と音声転送が可能
 
-- **柔軟なファームウェア**：2 チャンネル版と 6 チャンネル版の 2 種類の USB ファームウェア、I2S ファームウェア、dfu-util による DFU アップグレード、電源再投入後も保持される設定
+- **柔軟なファームウェア**：2種類の USB ファームウェア（2チャネルと6チャネル）、I2S ファームウェア、dfu-util による DFU アップグレード、電源再投入後も保持される設定に対応
 
-- **Python SDK**：Python 経由で録音フォーマット、音量、アルゴリズムパラメータ、チャンネルルーティングを調整可能
+- **Python SDK**：Python を使用して録音形式、音量、アルゴリズムのパラメータ、チャネルルーティングを調整可能
 
-- **オンボードスピーカーアンプ**：JST コネクタ経由で 10W 4Ω スピーカーを駆動可能で、3.5mm AUX ヘッドホン出力も搭載
+- **オンボードスピーカーアンプ**：JST コネクタを介して10W・4Ωのスピーカーを駆動でき、3.5mm AUX ヘッドホン出力も搭載
 
 :::note
-3.5mm オーディオジャックとスピーカーの両方を同時に接続した場合、音声は 3.5mm オーディオジャックからのみ再生されます。
+3.5mm オーディオジャックとスピーカーを同時に接続した場合、音声は3.5mm オーディオジャックからのみ出力されます
 :::
 
-## 主なコンポーネント
+## 主な構成部品
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/main_noxiao.jpg" alt="pir" width={800} height="auto" /></p>
 
 ### コアボード
 
-| コンポーネント / 機能 | 説明 |
+| 構成部品 / 機能 | 説明 |
 |--------------------|------------|
-| **メインオーディオプロセッサ** | XMOS XVF3800（ファームウェア v3.2.1）。AEC、ビームフォーミング、DoA、ノイズ抑圧など、すべてのオーディオ DSP を処理 |
-| **オーディオコーデック** | TLV320AIC3104。オーディオ変換および DAC 出力を担当 |
-| **アンプ** |TPA3139D2  、Class D アンプ |
-| **FPC マイクアレイインターフェース** | ロッキングラッチ付き 24 ピン FPC コネクタ。2 本の GPIO ラインを備え、最大 8 マイクアレイに対応 |
-| **USB-C ポート** | UAC 2.0 オーディオ、DFU ファームウェアアップグレード、および電源供給 |
-| **PH2.0 ポート** | ロッキングラッチ付きコネクタ。USB-C ポートと同じ UAC 2.0 オーディオおよび DFU 機能を提供 |
-| **3.5 mm AUX ジャック** | オンボード DAC から駆動されるサイド出力ヘッドホンジャック |
-| **スピーカー JST コネクタ** | 最大 10W、4Ω のスピーカーを駆動する縦型実装コネクタ。スピーカーを直結するためのはんだパッドも用意 |
-| **外部電源端子** | システム全体に 12V を供給し、10W スピーカー負荷をサポート（P1 優先） |
-| **RST ボタン** | XVF3800 用ハードウェアリセット |
-| **SafeMode（ブート）ボタン** | 電源投入時に押し続けると、ファームウェアリカバリ用のセーフモードで起動 |
-| **PWR LED** | 電源オンを示す緑色インジケータ |
+| **メイン音声プロセッサ** | XMOS XVF3800（ファームウェア v3.2.1）。AEC、ビームフォーミング、DoA、ノイズ抑制を含むすべての音声 DSP を処理 |
+| **オーディオコーデック** | TLV320AIC3104。音声変換と DAC 出力を処理 |
+| **アンプ** |TPA3139D2  、D級アンプ |
+| **FPC マイクアレイインターフェース** | ロックラッチ付き24ピン FPC コネクタ。2本の GPIO ラインを備え、最大8マイクのアレイに対応 |
+| **USB-C ポート** | UAC 2.0 音声、DFU ファームウェアアップグレード、電源供給 |
+| **PH2.0 ポート** | ロックラッチ付きコネクタ。USB-C ポートと同じ UAC 2.0 音声および DFU に対応 |
+| **3.5 mm AUX ジャック** | オンボード DAC から駆動される側面向きのヘッドホン出力 |
+| **スピーカー用 JST コネクタ** | 4Ωで最大10Wのスピーカーを駆動する垂直実装コネクタ。スピーカーを直接配線するためのはんだパッドも用意 |
+| **外部電源端子** | システム全体に12Vを供給し、10Wのスピーカー負荷に対応（P1 優先） |
+| **RST ボタン** | XVF3800 のハードウェアリセット |
+| **SafeMode（起動）ボタン** | 電源投入時に押し続けると、ファームウェア復旧用のセーフモードに入ります |
+| **PWR LED** | 緑色の電源投入インジケータ |
 | **デバッグパッド** | XMOS XTAG4 用の予備パッド（工場出荷時は未はんだ付け） |
-| **XMOS 3800 IO ヘッダ** | I2C、I2S、5V/GND、スピーカーピン、および残りの XVF3800 IO を引き出したピンヘッダ／パッド |
-| **取付穴** | M3 取付穴 × 4 |
-| **XIAO ESP32S3** | ホストデバイスとして使用する際に XIAO ESP32S3 をはんだ付け可能 |
-| **XIAO ESP32S3 GPIO** | 残りの GPIO は IO や周辺機器拡張に利用可能 |
+| **XMOS 3800 IO ヘッダー** | I2C、I2S、5V/GND、スピーカーピン、および残りの XVF3800 IO 用に引き出されたピンヘッダー／パッド |
+| **取り付け穴** | M3 取り付け穴 × 4 |
+| **XIAO ESP32S3** | ホストデバイスとして使用する場合、XIAO ESP32S3 のはんだ付けに対応 |
+| **XIAO ESP32S3 GPIO** | 残りの GPIO を IO および周辺機器の拡張に使用可能 |
 
 ### 円形アレイボード
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/flex_doa.jpg" alt="pir" width={800} height="auto" /></p>
 
-| コンポーネント / 機能 | 説明 |
+| 構成部品 / 機能 | 説明 |
 |--------------------|------------|
-| **マイク** | 44mm 間隔で円形に配置された 4× PDM MEMS マイク |
-| **収音パターン** | 360° 全方位オーディオキャプチャ |
-| **インターフェース** | コアボードへの FPC コネクタ |
-| **取付** | エンクロージャや筐体への固定用 M3 取付穴 × 3 |
+| **マイク** | 44 mm 間隔で円形に配置された4個の PDM MEMS マイク |
+| **集音パターン** | 360°全方向の音声収録 |
+| **インターフェース** | コアボードに接続する FPC コネクタ |
+| **取り付け** | 筐体やケースに固定するための M3 取り付け穴 × 3 |
 
-### 線形アレイボード
+### 直線型アレイボード
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/flex_linear.jpg" alt="pir" width={800} height="auto" /></p>
 
-| コンポーネント / 機能 | 説明 |
+| 構成部品 / 機能 | 説明 |
 |--------------------|------------|
-| **マイク** | 33mm 間隔で直線状に配置された 4× PDM MEMS マイク |
-| **インターフェース** | FPC コネクタ。ケーブルは側面または背面から配線可能 |
-| **取付** | M3 取付穴 × 2 |
+| **マイク** | 33 mm 間隔で直線状に配置された4個の PDM MEMS マイク |
+| **インターフェース** | FPC コネクタ。ケーブルは側面または背面から引き回し可能 |
+| **取り付け** | M3 取り付け穴 × 2 |
 
 
 
@@ -161,141 +161,154 @@ reSpeaker Flex は XMOS XVF3800 プロセッサを中心に構成されたモジ
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/header_pinout.jpg" alt="pir" width={800} height="auto" /></p>
 
-reSpeaker Flex コアボードには、Seeed Studio XIAO ESP32S3 モジュールをはんだ付けするための専用フットプリントが用意されており、XVF3800 のオーディオ処理パイプラインに Wi-Fi および Bluetooth 接続機能を追加できます。XIAO を含む SKU（-C4-1 および -L4-1）では、このモジュールがあらかじめ実装されています。ベース SKU（-C4-0 および -L4-0）では、このフットプリントは未実装のままです。
-XIAO を実装した場合、XIAO と XVF3800 の間には次の接続が行われます。
+reSpeaker Flex コアボードには、Seeed Studio XIAO ESP32S3 モジュールをはんだ付けするための専用フットプリントがあり、XVF3800 の音声処理に加えて Wi-Fi と Bluetooth による接続が可能です。XIAO を含む SKU（-C4-1 および -L4-1）にはこのモジュールが実装済みで、基本 SKU（-C4-0 および -L4-0）ではフットプリントは未実装です。
+XIAO を取り付けると、XIAO と XVF3800 の間に次の接続が確立されます：
 
-- **I2S バス** — 再生および録音用のデュアルバスで、双方向のオーディオストリーミングのために BCLK、MCLK、LRCLK を共有
+- **I2S バス** — BCLK、MCLK、LRCLK を共有するデュアルバス（再生と録音）により、双方向の音声ストリーミングに対応
 - **I2C バス** — XIAO から XVF3800 の設定パラメータを読み書きするために使用
-- **RST ライン** — XIAO は専用 IO ピンを介して XVF3800 にハードウェアリセットをかけることが可能
-- **残りの XIAO IO** — ユーザー拡張用にラベル付きピンヘッダ／パッドへ引き出し
+- **RST ライン** — XIAO は専用 IO ピンを介して XVF3800 のハードウェアリセットを実行可能
+- **残りの XIAO IO** — ユーザーによる拡張用に、ラベル付きのピンヘッダー／パッドに引き出されています
 
-### ピンヘッダ
+### ピンヘッダー
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/pinheader_2.jpg" alt="pir" width={800} height="auto" /></p>
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/pinheader_1.png" alt="pir" width={600} height="auto" /></p>
 
-### 24 FPC ケーブル
+### 24ピン FPC ケーブル
 
-FPC マイクアレイインターフェースは、ロッキングラッチ付きの 24 ピン・0.5mm ピッチコネクタで、同梱の 20cm FPC フラットケーブルはこのコネクタにキーイングされています。
+FPC マイクアレイインターフェースは、ロックラッチ付きの24ピン、0.5mm ピッチのコネクタです。付属の20cm FPC リボンケーブルは、このコネクタに合うように設計されています。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/24_fpc_cable.png" alt="pir" width={600} height="auto" /></p>
 
-| Pin | Signal Name | Type | Function Description | Notes |
+| ピン | 信号名 | 種別 | 機能の説明 | 備考 |
 |-----|------------|------|----------------------|-------|
-| 1 | MIC_VDD | Power | マイク用電源 | 3.3V 電源 |
-| 2 | MIC_VDD | Power | マイク用電源 | 電源安定性向上のためのデュアルピン |
-| 3 | GND | GND | 電源リターン GND | 電源 GND |
-| 4 | MIC_CLK | Out | グローバルクロック信号 | コア信号、2–4 MHz |
-| 5 | GND | GND | クロックシールド用 GND | クロック専用 GND |
-| 6 | MIC_D1 | In | データライン 1 | CH1 マイク |
-| 7 | GND | GND | D1 アイソレーション GND | |
-| 8 | MIC_D2 | In | データライン 2 | CH2 マイク |
-| 9 | GND | GND | D2 アイソレーション GND | |
-| 10 | MIC_D3 | In | データライン 3 | CH3 マイク |
-| 11 | GND | GND | D3 アイソレーション GND | |
-| 12 | MIC_D4 | In | データライン 4 | CH4 マイク |
-| 13 | GND | GND | D4 アイソレーション GND | |
-| 14 | MIC_D5 | In | データライン 5 | CH5 マイク |
-| 15 | GND | GND | D5 アイソレーション GND | |
-| 16 | MIC_D6 | In | データライン 6 | CH6 マイク |
-| 17 | GND | GND | D6 アイソレーション GND | |
-| 18 | MIC_D7 | In | データライン 7 | CH7 マイク |
-| 19 | GND | GND | D7 アイソレーション GND | |
-| 20 | MIC_D8 | In | データライン 8 | CH8 マイク |
-| 21 | GND | GND | D8 アイソレーション GND | |
-| 22 | GPIO_1 | I/O | 汎用入出力 | 拡張機能 |
-| 23 | GPIO_2 | I/O | 汎用入出力 | 拡張機能 |
-| 24 | GND | GND | GPIO シールド用 GND | GPIO ノイズを吸収 |
+| 1 | MIC_VDD | 電源 | マイク電源 | 3.3V 電源 |
+| 2 | MIC_VDD | 電源 | マイク電源 | 電源の安定性を高めるための2本目のピン |
+| 3 | GND | GND | 電源リターングラウンド | 電源 GND |
+| 4 | MIC_CLK | 出力 | グローバルクロック信号 | 主要信号、2～4 MHz |
+| 5 | GND | GND | クロックシールド用グラウンド | クロック専用グラウンド |
+| 6 | MIC_D1 | 入力 | データライン1 | CH1 マイク |
+| 7 | GND | GND | D1 分離用グラウンド | |
+| 8 | MIC_D2 | 入力 | データライン2 | CH2 マイク |
+| 9 | GND | GND | D2 分離用グラウンド | |
+| 10 | MIC_D3 | 入力 | データライン3 | CH3 マイク |
+| 11 | GND | GND | D3 分離用グラウンド | |
+| 12 | MIC_D4 | 入力 | データライン4 | CH4 マイク |
+| 13 | GND | GND | D4 分離用グラウンド | |
+| 14 | MIC_D5 | 入力 | データライン5 | CH5 マイク |
+| 15 | GND | GND | D5 分離用グラウンド | |
+| 16 | MIC_D6 | 入力 | データライン6 | CH6 マイク |
+| 17 | GND | GND | D6 分離用グラウンド | |
+| 18 | MIC_D7 | 入力 | データライン7 | CH7 マイク |
+| 19 | GND | GND | D7 分離用グラウンド | |
+| 20 | MIC_D8 | 入力 | データライン8 | CH8 マイク |
+| 21 | GND | GND | D8 分離用グラウンド | |
+| 22 | GPIO_1 | 入出力 | 汎用入出力 | 拡張機能 |
+| 23 | GPIO_2 | 入出力 | 汎用入出力 | 拡張機能 |
+| 24 | GND | GND | GPIO シールド用グラウンド | GPIO ノイズを吸収 |
 
-## 入門ガイド
+## はじめに
 
 ### ハードウェアの準備
 
 - USB Type-C ケーブル
-- ホストコンピュータ または Raspberry Pi
+- ホストコンピューターまたは Raspberry Pi
 
 ### ソフトウェアの準備
 
-### 開封後すぐの使用方法
+### 開封後の使用方法
 
 :::note
-最適な音声収音性能とオーディオアルゴリズムの正しい動作を確保するために、デバイス背面の Microphone Port（Mic Inlet / Sound Hole）が音源の方向を向くようにしてください。マイクポートは、Seeed Studio ロゴが印刷されている側にあります。 
+最適な集音性能と音声アルゴリズムの正常な動作を確保するため、デバイス背面のマイクポート（マイク入力口／集音孔）を音源に向けてください。マイクポートは Seeed Studio のロゴが印刷されている側にあります。 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/array_mic_inlet.jpg" alt="pir" width={800} height="auto" /></p>
 :::
 
 #### リセット
 
-リセット（RST）ボタンは、押されたときに reSpeaker Flex にハードウェアリセットを行い、チップを再起動してシステムを最初から再初期化します。これは完全な電源再投入と同じ動作です。
+リセット（RST）ボタンを押すと、reSpeaker Flex がハードウェアリセットされます。電源を入れ直した場合と同様に、チップが再起動し、システムが最初から初期化されます。
 
-#### スピーカー接続
+#### スピーカーの接続
+
+reSpeaker Flex には2つの音声出力インターフェースがあります：
+
+- **JST スピーカーコネクター：** パッシブスピーカーを接続します。
+- **3.5mm 音声出力：** ヘッドホンまたはアクティブスピーカーを接続します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/speaker-connection .jpg" alt="pir" width={600} height="auto" /></p>
 
-ここでは、オーディオ出力の好みに応じて、3.5mm AUX ヘッドホンジャックまたはオンボード JST スピーカーインターフェースのいずれかを使用してスピーカーを接続する方法を示しています。
+:::note
 
-#### FPC 接続
+**音響エコーキャンセレーション（AEC）の使用方法**
+
+AEC を使用するには、スピーカーを基板上の JST スピーカーコネクターまたは 3.5mm 音声出力に接続することをお勧めします。使用するファームウェアに応じて、USB または I2S 経由で再生音声を reSpeaker Flex に送信してください。
+
+この構成では、reSpeaker Flex が再生音声を AEC の参照信号として使用し、マイクが拾う音響エコーを低減します。**追加の参照信号接続は不要です。**
+
+:::
+
+#### FPC の接続
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/fpc-cable-orientation.png" alt="pir" width={600} height="auto" /></p>
 
-FPC ケーブルを接続する前に、接点側と補強板側を確認してください。ケーブルを MIC Connector に挿入する際は、露出した接点がコネクタ内部の金属接点側を向き、補強板側が外側を向くようにしてください。
+FPC ケーブルを接続する前に、接点側と補強板側を確認してください。ケーブルをマイクコネクターに挿入する際は、露出した接点がコネクター内部の金属接点に向き、補強板側が外側を向くようにしてください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/fpc-cable-connection.png" alt="pir" width={600} height="auto" /></p>
 
-FPC ケーブルを接続するには、まず電源を切断します。MIC Connector のロックタブをそっと持ち上げ、ケーブルを正しい向きで挿入し、タブを閉じる前に確実に奥まで差し込まれていることを確認してください。
+FPC ケーブルを接続するには、まず電源を切り離します。マイクコネクターのロックタブを静かに持ち上げ、ケーブルを正しい向きで挿入し、奥までしっかり差し込まれていることを確認してからタブを閉じます。
 
-FPC ケーブルを取り外すには、まず電源を切断します。MIC Connector のロックタブをそっと持ち上げます。タブが完全に開いたら、過度な力を加えずにケーブルをまっすぐ慎重に引き抜いてください。
+FPC ケーブルを取り外すには、まず電源を切り離します。マイクコネクターのロックタブを静かに持ち上げます。タブが完全に開いたら、過度な力を加えずにケーブルをまっすぐ慎重に引き抜きます。
 
 :::note
 
-FPC ケーブルやコネクタの損傷を防ぐため、次の注意事項を守ってください：
-- **過度な曲げを避ける**：特にコネクタ付近で、FPC ケーブルを鋭く曲げたり、繰り返し折り曲げたり、強く引っ張ったりしないでください。
-- **ロックタブは丁寧に扱う**：ケーブルを挿入または取り外しする前に、必ずロックタブを開いてください。タブが閉じたままケーブルを無理に出し入れしないでください。
+FPC ケーブルやコネクターの損傷を防ぐため、以下の注意事項を守ってください：
+- **過度に曲げない**：特にコネクター付近では、FPC ケーブルを急角度に曲げたり、繰り返し折り曲げたり、強く引っ張ったりしないでください。
+- **ロックタブを慎重に扱う**：ケーブルを挿入または取り外す前に、必ずロックタブを開いてください。タブが閉じた状態でケーブルを無理に抜き差ししないでください。
 
 :::
 
 #### セーフモード
 
-**Safe Mode** は **reSpeaker Flex** 上の特別なリカバリモードで、**USB DFU** または **ESP32** などのデバイス向けに I2C を介してファームウェアを書き込むことができます。
+**セーフモード**は **reSpeaker Flex** の特別な復旧モードで、**USB DFU** または **ESP32** などのデバイス向けの I2C を介してファームウェアを書き込むことができます。
 
-以前に **I2S ファームウェア** を書き込んでいて、**USB ファームウェア** に戻したい場合は、**Safe Mode** に入って **USB DFU** を使用して USB ファームウェアを書き直すことができます。
+以前に **I2S ファームウェア**を書き込み、**USB ファームウェア**に戻したい場合は、**セーフモード**に入り、**USB DFU** を使用して USB ファームウェアを再書き込みできます。
 
 :::note
 
 - USB ファームウェア
-  - USB DFU のみをサポートします。
+  - USB DFU のみに対応しています。
   - USB 接続を介してデバイスを更新できます。
-  - I2C DFU はサポートしません。
+  - I2C DFU には対応していません。
 - I2S ファームウェア
-  - I2C DFU をサポートします。
-  - I2C インターフェース経由でファームウェア更新が可能です。
-  - USB DFU はサポートしません。
-- Safe Mode ファームウェア
-  - Factory パーティションに保存されています。
-  - USB DFU と I2C DFU の両方をサポートします。
-  - 最も柔軟なリカバリ用ファームウェアです。
+  - I2C DFU に対応しています。
+  - I2C インターフェースを介してファームウェアを更新できます。
+  - USB DFU には対応していません。
+- セーフモードファームウェア
+  - ファクトリーパーティションに保存されています。
+  - USB DFU と I2C DFU の両方に対応しています。
+  - 最も柔軟に使用できる復旧用ファームウェアです。
 
 :::
 
-**次のような場合に Safe Mode を使用します**
+**次のような場合にセーフモードを使用します**
 
-- ファームウェアが**正しく動作していない**（例：**USB が認識されない**）場合。
-- **新しいファームウェアを書き込みたい**が、現在のファームウェアが**応答しない**場合。
+- ファームウェアが**正常に動作しない**場合（たとえば、**USB が検出されない**場合）。
+- **新しいファームウェアを再書き込み**する必要があるものの、現在のファームウェアが**応答しない**場合。
 - **誤ったファームウェアを書き込んでしまい**、デバイスを復旧したい場合。
 
- **Safe Mode に入る方法**
+ **セーフモードへの入り方**
 
-- デバイスの電源を**完全にオフ**にします。
-- **Boot ボタンを押し続けます。**
+- デバイスの**電源を完全に切ります**。
+- **Boot ボタンを長押しします**。
 - **Boot ボタンを押したまま、電源を再接続します。**
-DFU util コマンドラインツールを使用して DFU パーティションを確認します。詳細については、以下の **Install DFU Util** セクションを参照してください。
+DFU util コマンドラインツールを使用して DFU パーティションを確認します。詳細は以下の**DFU Util のインストール**セクションを参照してください。
 
 ### ファームウェアの更新
 
-公式 GitHub リポジトリには 3 種類のファームウェアが用意されています。用途に応じて適切なファームウェアを選択して書き込むことができます。詳細およびダウンロードについては、Github の [Link](https://github.com/respeaker/reSpeaker_Flex) を参照してください。
+公式 GitHub リポジトリでは3種類のファームウェアを提供しています。用途に応じて適切なファームウェアを選択し、書き込むことができます。詳細とダウンロードについては、GitHub の[リンク](https://github.com/respeaker/reSpeaker_Flex)を参照してください。
 
 :::note
-リポジトリ全体をダウンロードする必要があることに注意してください。
+リポジトリ全体をダウンロードする必要があります。
 :::
 
 import Tabs from '@theme/Tabs';
@@ -304,49 +317,49 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="USB" label="USB">
 
-USB ファームウェアは、USB ハードウェアインターフェースを介して通信する際に、**Windows、Linux、macOS** などのホスト OS で使用することを想定しています。
-これらのファームウェアファイルはこのリンクから確認できます。
+USB ファームウェアは、USB ハードウェアインターフェースを介して通信する際に、**Windows、Linux、macOS** などのホスト OS で使用するように設計されています。
+ファームウェアファイルはこのリンクから確認できます。
 
-| Firmware                         | Channels | Notes                                                   |
+| ファームウェア                         | チャンネル数 | 備考                                                   |
 |----------------------------------|----------|---------------------------------------------------------|
-| respeaker_flex_ua-io16-6ch-cir.bin | 6 Channels | 16 kHz、円形マイクアレイを使用した 6 チャンネル             |
-| respeaker_flex_ua-io16-6ch-lin.bin | 6 Channels | 16 kHz、リニアマイクアレイを使用した 6 チャンネル               |
-| respeaker_flex_ua-io16-cir.bin     | 2 Channels | 16 kHz、円形マイクアレイを使用した 2 チャンネル出力          |
-| respeaker_flex_ua-io16-lin.bin     | 2 Channels | 16 kHz、リニアマイクアレイを使用した 2 チャンネル出力            |
-| respeaker_flex_ua-io48-cir.bin     | 2 Channels | 48 kHz、円形マイクアレイを使用した 2 チャンネル出力          |
-| respeaker_flex_ua-io48-lin.bin     | 2 Channels | 48 kHz、リニアマイクアレイを使用した 2 チャンネル出力            |
+| respeaker_flex_ua-io16-6ch-cir.bin | 6チャンネル | 16 kHz、円形マイクアレイを使用した6チャンネル             |
+| respeaker_flex_ua-io16-6ch-lin.bin | 6チャンネル | 16 kHz、直線型マイクアレイを使用した6チャンネル               |
+| respeaker_flex_ua-io16-cir.bin     | 2チャンネル | 16 kHz、円形マイクアレイを使用した2チャンネル出力          |
+| respeaker_flex_ua-io16-lin.bin     | 2チャンネル | 16 kHz、直線型マイクアレイを使用した2チャンネル出力            |
+| respeaker_flex_ua-io48-cir.bin     | 2チャンネル | 48 kHz、円形マイクアレイを使用した2チャンネル出力          |
+| respeaker_flex_ua-io48-lin.bin     | 2チャンネル | 48 kHz、直線型マイクアレイを使用した2チャンネル出力            |
 
-USB ケーブルで reSpeaker Flex を PC に接続します。XMOS のファームウェアを書き込むには、XMOS USB-C ポート（RST ボタンの近く）を使用する必要があることに注意してください。
+USB ケーブルで reSpeaker Flex を PC に接続します。XMOS のファームウェアを書き込むには、XMOS USB-C ポート（RST ボタンの近く）を使用する必要があります。
 
 </TabItem>
 
  <TabItem value="I2S" label="I2S">
 
-I2S ファームウェアは、XIAO ESP32S3 のようなマイコンホストにデバイスを接続して使用することを想定しています。この構成では、音声データは I2S プロトコルを使用して送信されます。ファームウェアファイル **respeaker_xvf3800_i2s_dfu_firmware_v1.0.x.bin** はここで入手できます。このファームウェアは、16 kHz サンプリングレート、32 ビット深度の 2 チャンネルオーディオをサポートします。
+I2S ファームウェアは、デバイスを XIAO ESP32S3 などのマイクロコントローラーホストに接続して使用することを想定しています。この構成では、音声データは I2S プロトコルを使用して送信されます。ファームウェアファイル **respeaker_xvf3800_i2s_dfu_firmware_v1.0.x.bin** はここから入手できます。このファームウェアは、サンプリングレート 16 kHz、ビット深度 32 ビットの2チャンネル音声に対応しています。
 
-| Firmware                                      | Channels | Notes                                                     |
+| ファームウェア                                      | チャンネル数 | 備考                                                     |
 |-----------------------------------------------|----------|-----------------------------------------------------------|
-| respeaker_flex_inthost-lr16-cir-i2c.bin      | 2 Channels | 16 kHz、ステレオ出力、円形マイクアレイ   |
-| respeaker_flex_inthost-lr16-lin-i2c.bin      | 2 Channels | 16 kHz、ステレオ出力、リニアマイクアレイ|
-| respeaker_flex_inthost-lr48-cir-i2c.bin      | 2 Channels | 48 kHz、ステレオ出力、円形マイクアレイ|
-| respeaker_flex_inthost-lr48-lin-i2c.bin      | 2 Channels | 48 kHz、ステレオ出力、リニアマイクアレイ|
+| respeaker_flex_inthost-lr16-cir-i2c.bin      | 2チャンネル | 16 kHz、ステレオ出力、円形マイクアレイ   |
+| respeaker_flex_inthost-lr16-lin-i2c.bin      | 2チャンネル | 16 kHz、ステレオ出力、直線型マイクアレイ|
+| respeaker_flex_inthost-lr48-cir-i2c.bin      | 2チャンネル | 48 kHz、ステレオ出力、円形マイクアレイ|
+| respeaker_flex_inthost-lr48-lin-i2c.bin      | 2チャンネル | 48 kHz、ステレオ出力、直線型マイクアレイ|
 
-USB ケーブルで reSpeaker Flex を PC に接続します。XMOS のファームウェアを書き込むには、XMOS USB-C ポート（RST ボタンの近く）を使用する必要があることに注意してください。
+USB ケーブルで reSpeaker Flex を PC に接続します。XMOS のファームウェアを書き込むには、XMOS USB-C ポート（RST ボタンの近く）を使用する必要があります。
 
 </TabItem>
 </Tabs>
 
 ### DFU Util のインストール
 
-`dfu-util` は、USB 経由で Device Firmware Upgrade を行うためのコマンドラインツールです。
+`dfu-util` は、USB 経由でデバイスのファームウェアを更新するためのコマンドラインツールです。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
 
-- `dfu-util-0.11-binaries.tar.xz` をダウンロードして展開します（例：`D:\dfu-util-0.11-binaries\win64\`）。  
-  [Download Link](http://dfu-util.sourceforge.net/)
+- `dfu-util-0.11-binaries.tar.xz` をダウンロードして展開します。例：`D:\dfu-util-0.11-binaries\win64\`  
+  [ダウンロードリンク](http://dfu-util.sourceforge.net/)
 
-- システムの `Path` 変数に `dfu-util.exe` へのパスを追加します：  
+- `dfu-util.exe` へのパスをシステムの `Path` 変数に追加します：  
   `My Computer > Properties > Advanced > Environment Variables > Path`
 
 - **Command Prompt**（`cmd`）を開き、インストールを確認します：
@@ -357,7 +370,7 @@ dfu-util -V
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image.png" alt="pir" width={600} height="auto"/></p>
 
-- reSpeaker Flex を接続し、デバイスが検出されるか確認します：
+- reSpeaker Flex を接続し、デバイスが検出されることを確認します：
 
 ```bash
 dfu-util -l
@@ -365,22 +378,22 @@ dfu-util -l
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image2.png" alt="pir" width={600} height="auto"/></p>
 
-> 次のメッセージが表示された場合：  
+> 次のエラーが表示された場合：  
 > `Cannot open DFU device 2886:001a ... (LIBUSB_ERROR_NOT_SUPPORTED)`  
-> 以下のドライバインストール手順に進んでください。
+> 以下のドライバーのインストール手順に進んでください。
 
-- [Zadig](https://zadig.akeo.ie/) をインストールします。  
-  - Zadig を開き、`Options > List All Devices` を選択します。  
-  - `reSpeaker XVF3800 Flex` を選択します。  
-  - **WinUSB** ドライバをインストールします。  
-  - デバイスの電源を入れ直します。  
-  - `dfu-util -l` を再度実行し、検出を確認します。
+- [Zadig](https://zadig.akeo.ie/) をインストールします  
+  - Zadig を開き、`Options > List All Devices` を選択します  
+  - `reSpeaker XVF3800 Flex` を選択します  
+  - **WinUSB** ドライバーをインストールします  
+  - デバイスの電源を入れ直します  
+  - `dfu-util -l` を再度実行し、検出されたことを確認します。
 
 </TabItem>
 
  <TabItem value="macos" label="macOS">
 
-- Homebrew を使って dfu-util をインストールします：
+- Homebrew で dfu-util をインストールします：
 
 ```bash
 brew install dfu-util
@@ -392,7 +405,7 @@ brew install dfu-util
 dfu-util -l
 ```
 
-**想定される出力：**
+**期待される出力：**
 
 ```
 dfu-util -l
@@ -418,13 +431,13 @@ Found DFU: [2886:001a] ver=0202, devnum=3, cfg=1, intf=4, path="2-1.1.4", alt=0,
 sudo apt install dfu-util
 ```
 
-- XVF3800 を接続し、認識を確認します：
+- XVF3800 を接続し、検出されているか確認します：
 
 ```bash
 sudo dfu-util -l
 ```
 
-**期待される出力:**
+**期待される出力：**
 
 ```bash
 pi@raspberrypi:~ $ sudo dfu-util -l
@@ -443,24 +456,24 @@ Found DFU: [2886:001a] ver=0202, devnum=5, cfg=1, intf=3, path="1-1.1", alt=0, n
   </TabItem>
 </Tabs>
 
-### ファームウェアを書き込む
+### ファームウェアの書き込み
 
-GitHub から完全なファームウェアリポジトリをダウンロードしてください：reSpeaker Flex XVF 3800
+GitHub の reSpeaker Flex XVF 3800 からファームウェアリポジトリ全体をダウンロードします
 
 - 次のコマンドを実行してファームウェアを書き込みます
 
   - dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 
-- Linux では、sudo を付けて実行します
+- Linux では sudo を付けて実行します
 
   - sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 
-## USB ファームウェアで録音と再生を行う
+## USB ファームウェアでの録音と再生
 
 <Tabs>
 <TabItem value="windows" label="Windows">
 
-### Audacity のセットアップ（Windows）
+### Audacity の設定（Windows）
 
 1. **Audacity** を開きます
 2. **Audio Setup > Audio Settings** に移動します
@@ -468,16 +481,16 @@ GitHub から完全なファームウェアリポジトリをダウンロード�
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/audacity_setting.png" alt="pir" width={600} height="auto" /></p>
 
 3. 次のように設定します：
-   - **Host**: `Windows WASAPI`
-   - **Recording Device**: `reSpeaker XVF3800 Flex`
-   - **Channels**: `2 (Stereo)`
-   - **Sample Rate**: `16000 Hz`（**Project** と **Default Sample Rate** の両方）
-   - **Sample Format**: `16-bit`
+   - **Host**：`Windows WASAPI`
+   - **Recording Device**：`reSpeaker XVF3800 Flex`
+   - **Channels**：`2 (Stereo)`
+   - **Sample Rate**：`16000 Hz`（**Project** と **Default Sample Rate** の両方）
+   - **Sample Format**：`16-bit`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/audacity_setting_2.png" alt="pir" width={600} height="auto" /></p>
 
 1. **OK** をクリックします
-2. 準備完了です — 録音を開始しましょう！
+2. 準備完了です。録音を開始しましょう！
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw3.png" alt="pir" width={600} height="auto"/></p>
 
@@ -485,10 +498,10 @@ GitHub から完全なファームウェアリポジトリをダウンロード�
 
 <TabItem value="macos" label="macOS">
 
-### Audacity のセットアップ（macOS）
+### Audacity の設定（macOS）
 
 1. **Audacity** を開きます
-2. **Audio Setup** に移動し、**Recording Device** として **reSpeaker 3800 Flex** を選択します
+2. **Audio Setup** に移動し、**Recording Device** に **reSpeaker 3800 Flex** を選択します
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac1.png" alt="pir" width={600} height="auto"/></p>
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac2.png" alt="pir" width={600} height="auto"/></p>
@@ -497,15 +510,15 @@ GitHub から完全なファームウェアリポジトリをダウンロード�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac3.png" alt="pir" width={600} height="auto"/></p>
 
-- **Recording Device**: `reSpeaker 3800 Flex`
-- **Channels**: `2 (Stereo)`
-- **Sample Rate**: `16000 Hz`（**Project** と **Default Sample Rate** の両方）
-- **Sample Format**: `16-bit`
+- **Recording Device**：`reSpeaker 3800 Flex`
+- **Channels**：`2 (Stereo)`
+- **Sample Rate**：`16000 Hz`（**Project** と **Default Sample Rate** の両方）
+- **Sample Format**：`16-bit`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac4.png" alt="pir" width={600} height="auto"/></p>
 
 4. **OK** をクリックします
-5. 録音する準備ができました！
+5. 録音の準備ができました！
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac5.png" alt="pir" width={600} height="auto"/></p>
 
@@ -525,27 +538,27 @@ arecord -l
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/arecord.png" alt="pir" width={600} height="auto"/></p>
 
- この場合、**カード番号は 3** です
+ この場合、**カード番号は 3 です**
 
 ---
 
-2. **音声を録音します（5 秒）**：
+2. **音声を録音します（5 秒間）**：
 
 ```bash
 arecord -D plughw:3,0 -c 2 -r 16000 -f S16_LE -d 5 output.wav
 ```
 
- `3` を実際のサウンドカード番号に置き換えてください
+ `3` を実際のサウンドカード番号に置き換えます
 
 ---
 
-3. **ALSA 上で reSpeaker XVF3800 の音量を調整する**
+3. **ALSA で reSpeaker XVF3800 の音量を調整します**
 
 ```bash
 alsamixer
 ```
 
-alsamixer では、左右の矢印キーを使って正しいサウンドデバイスに移動します。上矢印キーを使って音量を上げます。
+alsamixer で左右の矢印キーを使って目的のサウンドデバイスに移動します。上矢印キーを使って音量を上げます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/alsa.png" alt="pir" width={600} height="auto"/></p>
 
@@ -557,7 +570,7 @@ aplay -D plughw:3,0 output.wav
 
 ### Raspberry Pi での録音（Audacity）
 
-1. **Pi-Apps をインストールします（まだインストールしていない場合）**
+1. **Pi-Apps をインストールします（未インストールの場合）**
 
 Raspberry Pi でターミナルを開きます。次のコマンドを実行して Pi-Apps をインストールします
 
@@ -569,40 +582,40 @@ wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bas
 
 2. **Pi-Apps 経由で Audacity をインストールします**
 
-3. **オーディオ入力と出力を設定します**
+3. **音声入力と出力を設定します**
 
-- ツールバーの「Audio Setup」をクリックします。
-- ドロップダウンメニューから「Audio Settings」を選択します。
+- ツールバーの "Audio Setup" をクリックします。
+- ドロップダウンメニューから "Audio Settings" を選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy-1.PNG" alt="pir" width={600} height="auto"/></p>
 
 - Audio Settings ウィンドウで：
-  - 正しい Recording Device を選択します（例：reSpeaker XVF3800 Flex）。
+  - 適切な Recording Device を選択します（例：reSpeaker XVF3800 Flex）。
   - 適切な Playback Device を選択します（例：reSpeaker XVF3800 Flex）。
-  - Raspberry Pi での互換性を高めるため、Host が ALSA に設定されていることを確認します。
-- 設定を適用するために OK をクリックします。
+  - Raspberry Pi での互換性を最大限に高めるため、Host が ALSA に設定されていることを確認します。
+- OK をクリックして設定を適用します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy.PNG" alt="pir" width={600} height="auto"/></p>
 
-4. **音声の録音と再生**
+4. **音声を録音して再生します**
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy-3.PNG" alt="pir" width={600} height="auto"/></p>
 
 </TabItem>
 </Tabs>
 
-## パラメータをどのようにチューニングしますか？
+## パラメーターの調整方法
 
-チューニングにより、内蔵オーディオアルゴリズムのパラメータを設定し、XMOS チップと直接通信することができます。
+調整機能を使用すると、内蔵オーディオアルゴリズムのパラメーターを設定し、XMOS チップと直接通信できます。
 
-パラメータ設定とデバイスとのやり取りのために、専用の Python 制御インターフェースが提供されています。
+パラメーターの設定とデバイスとのやり取りのために、専用の Python 制御インターフェースが用意されています。
 
 
-[**Python Control Directory**](https://github.com/respeaker/reSpeaker_Flex/tree/main/python_control)
+[**Python 制御ディレクトリ**](https://github.com/respeaker/reSpeaker_Flex/tree/main/python_control)
 
-提供されている Python スクリプトを使用して、次のことができます：
+提供されている Python スクリプトを使用すると、次の操作ができます：
 
-* 内蔵オーディオアルゴリズムのパラメータを設定する
+* 内蔵オーディオアルゴリズムのパラメーターを設定する
 * DoA（到来方向）データを取得する
 * VAD（音声活動検出）データを取得する
 * オンボード LED を制御する
@@ -611,7 +624,7 @@ wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bas
 
 **システム要件**
 
-Python 制御インターフェースを使用するには、以下の依存関係が必要です：
+Python 制御インターフェースを使用するには、次の依存関係が必要です：
 
 * Python 3.6 以降
 * `pyusb` Python ライブラリ
@@ -620,17 +633,17 @@ Python 制御インターフェースを使用するには、以下の依存関�
 
 ### インストールと依存関係
 
-必要な Python 依存関係を次のコマンドでインストールします：
+次のコマンドで必要な Python の依存ライブラリをインストールします：
 
 ```bash
 pip install pyusb
 ```
 
-オペレーティングシステムによっては、`libusb` パッケージを別途インストールする必要がある場合があります。
+オペレーティングシステムによっては、`libusb` パッケージを別途インストールする必要がある場合もあります。
 
 ---
 
-### 使い方
+### 使用方法
 
 **基本構文**
 
@@ -642,18 +655,18 @@ python xvf_host.py [options] command [value(s)...]
 
 **コマンドオプション**
 
-| Option         | Description                                           |
+| オプション         | 説明                                           |
 | -------------- | ----------------------------------------------------- |
-| `-l`, `--list` | サポートされているすべてのコマンドと詳細情報を一覧表示します |
-| `--vid`        | USB ベンダー ID を設定します（デフォルト: `0x2886`）      |
-| `--pid`        | USB プロダクト ID を設定します（デフォルト: `0x001A`）    |
-| `--values`     | 書き込みコマンドに値を指定します（オプション）            |
+| `-l`, `--list` | サポートされているすべてのコマンドを詳細情報とともに一覧表示します |
+| `--vid`        | USB ベンダー ID を設定します（デフォルト：`0x2886`）                 |
+| `--pid`        | USB 製品 ID を設定します（デフォルト：`0x001A`）                |
+| `--values`     | 書き込みコマンドの値を指定します（任意）          |
 
 ---
 
 ### 使用例
 
-**1. 利用可能なすべてのコマンドを一覧表示する**
+**1. 使用可能なすべてのコマンドを一覧表示する**
 
 ```bash
 python xvf_host.py --list
@@ -663,31 +676,31 @@ python xvf_host.py --list
 
 ---
 
-**2. ファームウェアバージョン情報を読み取る**
+**2. ファームウェアのバージョン情報を読み取る**
 
 ```bash
 python xvf_host.py VERSION
 ```
 
-デバイスから現在のファームウェアバージョン情報を読み取り、表示します。
+デバイスから現在のファームウェアのバージョン情報を読み取り、表示します。
 
 ---
 
-**3. DOA（到来方向）値を読み取る**
+**3. DOA（到来方向）の値を読み取る**
 
 ```bash
 python xvf_host.py DOA_VALUE
 ```
 
-マイクアレイによって検出された現在の到来方向（DOA）値を取得します。
+マイクアレイが検出した現在の到来方向（DOA）の値を取得します。
 
 ## トラブルシューティング
 
-### スピーカー出力からの再生音が十分に大きくありませんか？
+### スピーカー出力の再生音が小さすぎる場合
 
-Linux で **reSpeaker Flex** のスピーカー出力音量が小さすぎる場合、XVF3800 サウンドカードの **ALSA ミキサーレベル** を調整する必要があるかもしれません。出力音量を上げるには、以下の手順に従ってください。
+Linux で **reSpeaker Flex** のスピーカー出力音量が小さすぎる場合は、XVF3800 サウンドカードの **ALSA ミキサーレベル**を調整する必要がある場合があります。以下の手順に従って出力音量を上げてください。
 
-**ステップ 1: ALSA ミキサーを開く**
+**ステップ 1：ALSA ミキサーを開く**
 
 1. ターミナルを開きます。
 2. 次のコマンドを入力し、**Enter** を押します：
@@ -696,20 +709,20 @@ Linux で **reSpeaker Flex** のスピーカー出力音量が小さすぎる場
    alsamixer
    ```
 
-**ステップ 2: XVF3800 Flex サウンドカードを選択する**
+**ステップ 2：XVF3800 Flex サウンドカードを選択する**
 
 1. **F6** を押してサウンドカード選択メニューを開きます。
-2. **上下の矢印キー** を使って **XVF3800 Flex** サウンドカードを選択します。
+2. **上下の矢印キー**を使って **XVF3800 Flex** サウンドカードを選択します。
 3. **Enter** を押して選択を確定します。
 
-**ステップ 3: PCM-1 の音量を調整する**
+**ステップ 3：PCM-1 の音量を調整する**
 
-1. **左右の矢印キー** を使って **PCM-1** に移動します。
-2. **上矢印キー** を使って音量レベルを **100%** まで上げます。
+1. **左右の矢印キー**を使って **PCM-1** に移動します。
+2. **上矢印キー**を使って音量レベルを **100%** まで上げます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/alexa.png" alt="pir" width={600} height="auto"/></p>
 
-**ステップ 4: ALSA 設定を保存する**
+**ステップ 4：ALSA の設定を保存する**
 
 1. **ESC** を押して `alsamixer` を終了します。
 2. reSpeaker Flex を取り外す前に、次のコマンドを実行して設定を保存します：
@@ -718,31 +731,31 @@ Linux で **reSpeaker Flex** のスピーカー出力音量が小さすぎる場
    sudo alsactl store
    ```
 
-**ステップ 5: 追加オプション（PulseAudio の使用）**
+**ステップ 5：追加オプション（PulseAudio を使用）**
 
-ALSA レベルを調整してもまだ音がはっきり聞こえない場合は、より詳細な音量調整のために **PulseAudio Volume Control** をインストールしてみてください：
+ALSA のレベルを調整しても音がはっきり聞こえない場合は、**PulseAudio Volume Control** をインストールして、より詳細な音量調整をお試しください：
 
 ```bash
 sudo apt install pavucontrol -y
 ```
 
-その後、**pavucontrol** を開き、必要に応じて出力音量を 100% を超えて上げることができます。
+その後、**pavucontrol** を開き、必要に応じて出力音量を 100% 以上に上げることができます。
 
-### ファームウェアを書き込んだ後、Windows でサウンドデバイスとして使用できませんか？
+### ファームウェアの書き込み後、Windows でサウンドデバイスとして使用できない場合
 
-スタートメニューを開き、「Device manager」と入力します。関連する reSpeaker Flex デバイスを見つけて右クリックし、Uninstall devices を選択します。その後、デバイスを再起動します（USB を抜き差しします）。すると Windows が正しいサウンドカードドライバーを再インストールします。
+スタートメニューを開き、Device manager と入力します。該当する reSpeaker Flex デバイスを見つけて右クリックし、Uninstall devices を選択します。その後、デバイスを再起動すると（USB を抜き差しすると）、Windows が適切なサウンドカードドライバーを再インストールします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf_3800_dfu.png" alt="pir" width={600} height="auto"/></p>
 
-### reSpeaker Flex は、PC と USB 接続した状態で 12V から給電できますか？
+### reSpeaker Flex を USB で PC に接続したまま、12V で給電できますか？
 
-はい。reSpeaker Flex は、12V DC 電源入力と PC への USB-C 接続を同時にサポートします。12V 入力はデバイスに電力を供給し、USB-C は USB オーディオ（UAC）と制御インターフェースを提供します。
+はい。reSpeaker Flex は、12V DC 電源入力と USB-C による PC 接続の同時使用に対応しています。12V 入力でデバイスに給電し、USB-C は USB オーディオ（UAC）と制御インターフェースを提供します。
 
-この構成について、12V 入力端子に 12V/2A 電源を接続し、PC に USB-C ケーブルを接続してテストしました。reSpeaker Flex に接続した Mono Enclosed Speaker（4Ω, 5W）を通して音楽を正常に再生できました。
+12V 入力端子に 12V/2A 電源を接続し、USB-C ケーブルで PC に接続して、この構成をテストしました。reSpeaker Flex に接続したモノラル密閉型スピーカー（4Ω、5W）で音楽を再生できました。
 
-### 端子から12Vを供給し、USBはデータ専用（UAC + 制御）で使用する場合でも、USBの列挙にはVBUS（5V）が必要ですか？
+### 端子から 12V を供給し、USB をデータ専用（UAC + 制御）で使用する場合でも、列挙には USB VBUS（5V）が必要ですか？
 
- いいえ。reSpeaker Flex が12V入力端子から給電されている場合、USBの列挙にはUSB VBUS（5V）は不要です。デバイスには12Vで電源を供給しつつ、USBをPCに接続してUACオーディオおよび制御に使用できます。
+ いいえ。reSpeaker Flex に 12V 入力端子から給電する場合、列挙に USB VBUS（5V）は必要ありません。デバイスに 12V で給電しながら、UAC オーディオと制御のために USB で PC に接続できます。
 
 ## リソース
 
@@ -755,9 +768,9 @@ sudo apt install pavucontrol -y
 
 
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
