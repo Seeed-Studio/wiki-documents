@@ -1,0 +1,301 @@
+# Seeed Studio XIAO Documentation Index
+
+> Structured index of Seeed Studio XIAO English documentation. Every link points directly to a clean static Markdown (.md) mirror generated from the published Wiki pages.
+
+## Hardware Guardrails
+
+- All Seeed Studio XIAO general-purpose I/O pins use 3.3 V logic; verify board power guidelines before connecting 5 V signals or external batteries.
+- Always confirm the exact board FQBN and options with `arduino-cli board listall XIAO` and `arduino-cli board details -b <fqbn>` before compiling firmware.
+- Verify ADC availability, strapping pins, and battery-voltage enable pins on the target board Pin Multiplexing `.md` page before assigning GPIOs.
+
+## Overview & Cross-Series Guides
+
+- [XIAO INTRODUCTION](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction.md): Overview and specification comparison of the thumb-sized Seeed Studio XIAO MCU family across ESP32, nRF52/nRF54, RP2040/RP2350, SAMD21, RA4M1, MG24, STM32C5, and CH32X035.
+- [PCB Design for XIAO](https://wiki.seeedstudio.com/PCB_Design_XIAO.md): Create custom carrier PCBs and schematics with verified Seeed Studio XIAO footprints and 3D models in Flux.ai.
+- [ESP-NOW on XIAO ESP32 Series](https://wiki.seeedstudio.com/xiao_espnow.md): Using XIAO ESP32S3/XIAO ESP32C3/XIAO ESP32C6 conduct communcation on ESP-NOW protocol
+- [Developed on XIAO using Espressif ESP-IDF](https://wiki.seeedstudio.com/xiao_idf.md): Introduces how to install and configure the IDF environment.
+- [Getting Started with Matter Quickly with XIAO ESP32](https://wiki.seeedstudio.com/getting_started_with_matter.md): An introduction to how to quickly experience Matter Lighting using Espressif's Matter Deployment Tool.
+- [Matter Development with XIAO ESP32 Series](https://wiki.seeedstudio.com/xiao_esp32_matter_env.md): Introduces how to install and configure the ESP-Matter environment.
+- [Matter Development Framework Overview](https://wiki.seeedstudio.com/matter_development_framework.md): The code of light is used as an example to introduce the development framework of Matter.
+
+## XIAO Boards
+
+### XIAO SAMD21 Series
+
+- [Getting Started with Seeed Studio XIAO SAMD21 Series](https://wiki.seeedstudio.com/Seeeduino-XIAO.md): Microchip ATSAMD21G18A Arm Cortex-M0+ (48 MHz, 256 KB Flash, 32 KB SRAM) board with 11 analog/digital pins, DAC on D0, and Plus variant with 30 GPIOs and Li-ion PMIC.
+- [XIAO SAMD21 With Zephyr(RTOS)](https://wiki.seeedstudio.com/XIAO-SAMD21-Zephyr-RTOS.md): One of the most important components of today's embedded systems is the RTOS also known as Real-Time Operating System, which is responsible for everything from task scheduling...
+- [XIAO SAMD21 with PlatformIO](https://wiki.seeedstudio.com/xiao_samd21_with_platform_io.md): Seeed Studio XIAO SAMD21 with PlatformIO
+- [Nanase (XIAO SAMD21 Series)](https://wiki.seeedstudio.com/Seeeduino-XIAO-by-Nanase.md): Seeed Studio XIAO SAMD21 with Nanase
+- [CircuitPython (XIAO SAMD21 Series)](https://wiki.seeedstudio.com/Seeeduino-XIAO-CircuitPython.md): Seeed Studio XIAO SAMD21 with CircuitPython
+- [MicroPython (XIAO SAMD21 Series)](https://wiki.seeedstudio.com/XIAO-SAMD21-MicroPython.md): Seeed Studio XIAO SAMD21 with MicroPython
+- [MicroBlocks (XIAO SAMD21 Series)](https://wiki.seeedstudio.com/xiao_samd21_microblocks.md): Using XIAO SAMD21 on MicroBlocks.
+
+### XIAO RA4M1
+
+- [Getting Started with Seeed Studio XIAO RA4M1](https://wiki.seeedstudio.com/getting_started_xiao_ra4m1.md): Renesas RA4M1 32-bit Arm Cortex-M4 (48 MHz, 256 KB Flash, 32 KB SRAM) board with 19 GPIOs, 14-bit ADC, 12-bit DAC, CAN bus, USB 2.0, RGB LED, and battery charging.
+- [Pin Multiplexing with Seeed Studio XIAO RA4M1](https://wiki.seeedstudio.com/xiao_ra4m1_pin_multiplexing.md): Pin multiplexing guide for XIAO RA4M1 (Renesas RA4M1 Cortex-M4) covering 19 digital IOs, 6 analog inputs, PWM, 2x UART, 2x I2C, 2x SPI, and CAN bus wiring.
+- [XIAO RA4M1 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_ra4m1_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [Seeed Studio XIAO RA4M1 With MicroPython](https://wiki.seeedstudio.com/xiao_ra4m1_micropython.md): MicroPython is a Python interprer with a partial native code compilation feature.
+- [XIAO RA4M1 with PlatformIO](https://wiki.seeedstudio.com/xiao_ra4m1_with_platform_io.md): Seeed Studio XIAO RA4M1 with PlatformIO
+
+### XIAO MG24
+
+- [Getting Started with Seeed Studio XIAO MG24](https://wiki.seeedstudio.com/xiao_mg24_getting_started.md): Silicon Labs EFR32MG24 Arm Cortex-M33 (78 MHz, 1536 KB + 4 MB Flash, 256 KB RAM) Matter/Thread/BLE board; Sense variant adds analog microphone and 6-axis IMU.
+- [Pin Multiplexing with Seeed Studio XIAO MG24](https://wiki.seeedstudio.com/xiao_mg24_pin_multiplexing.md): Pin multiplexing guide for XIAO MG24 and MG24 Sense (EFR32MG24) covering up to 22 PWM-capable pins, analog inputs, 2x UART, I2C, and 2x SPI interfaces.
+- [Seeed Studio XIAO MG24 Example - Matter](https://wiki.seeedstudio.com/xiao_mg24_matter.md): XIAO MG24 Example - Matter
+- [Seeed Studio XIAO MG24 Sense built-in Sensor](https://wiki.seeedstudio.com/xiao_mg24_sense_built_in_sensor.md): This article describes how to use the Microphone on the XIAO MG24 Sense.
+- [Seeed Studio XIAO MG24 Connect HomeAssistant With Matter](https://wiki.seeedstudio.com/xiao_mg24_ha_openthread.md): Connecting to HA using Matter on top of the OpenThread network protocols
+- [Seeed Studio XIAO MG24 Bluetooth usage](https://wiki.seeedstudio.com/xiao_mg24_bluetooth.md): Bluetooth usage with Seeed Studio XIAO MG24.
+- [Seeed Studio XIAO MG24 Sense With MicroPython](https://wiki.seeedstudio.com/xiao_mg24_sense_micropython.md): MicroPython is a Python interprer with a partial native code compilation feature.
+- [XIAO MG24 with PlatformIO](https://wiki.seeedstudio.com/xiao_mg24_with_platform_io.md): Seeed Studio XIAO MG24 with PlatformIO
+
+### XIAO RP2040 Series
+
+- [Getting Started with Seeed Studio XIAO RP2040 Series](https://wiki.seeedstudio.com/XIAO-RP2040.md): Raspberry Pi RP2040 dual-core Arm Cortex-M0+ (133 MHz, 2 MB Flash, 264 KB SRAM) board with 11 PWM/digital pins, 4 analog inputs, RGB LED, and Plus variant with PMIC.
+- [Arduino (XIAO RP2040 Series)](https://wiki.seeedstudio.com/XIAO-RP2040-with-Arduino.md): Arduino setup and pin multiplexing guide for XIAO RP2040 (dual-core Cortex-M0+) covering digital I/O, 4 ADC pins, UART, I2C, SPI, and onboard RGB LEDs.
+- [MicroPython (XIAO RP2040 Series)](https://wiki.seeedstudio.com/XIAO-RP2040-with-MicroPython.md): Seeed Studio XIAO RP2040 with MicroPython
+- [CircuitPython (XIAO RP2040 Series)](https://wiki.seeedstudio.com/XIAO-RP2040-with-CircuitPython.md): Seeed Studio XIAO RP2040 with CircuitPython
+- [MicroBlocks (XIAO RP2040 Series)](https://wiki.seeedstudio.com/xiao_rp2040_microblocks.md): Using XIAO RP2040 on MicroBlocks.
+- [XIAO RP2040 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao-rp2040-with-nuttx.md): Seeed Studio XIAO RP2040 with NuttX
+- [XIAO RP2040 With Zephyr(RTOS)](https://wiki.seeedstudio.com/XIAO-RP2040-Zephyr-RTOS.md): This wiki covers Zephyr support for the Seeed Studio XIAO RP2040.
+- [XIAO RP2040 with PlatformIO](https://wiki.seeedstudio.com/xiao_rp2040_with_platform_io.md): Seeed Studio XIAO RP2040 with PlatformIO
+
+### XIAO RP2350
+
+- [Getting Started with Seeed Studio XIAO RP2350(Arduino)](https://wiki.seeedstudio.com/xiao_rp2350_arduino.md): Raspberry Pi RP2350 dual-core Arm Cortex-M33 (150 MHz, 2 MB Flash, 520 KB SRAM) Arduino guide covering 19 PWM-capable GPIOs, 3 ADC pins, RGB LED, and battery power.
+- [Pin Multiplexing (Arduino) (XIAO RP2350)](https://wiki.seeedstudio.com/XIAO_RP2350_Pin_Multiplexing.md): Pin multiplexing guide for XIAO RP2350 (Raspberry Pi RP2350) in Arduino covering 19 PWM-capable digital I/Os, 3 ADC inputs, UART, I2C, and SPI.
+- [Seeed Studio XIAO RP2350 With MicroPython](https://wiki.seeedstudio.com/getting-started-xiao-rp2350.md): MicroPython getting started guide for XIAO RP2350 (Raspberry Pi RP2350 dual-core Cortex-M33 @ 150 MHz, 520 KB SRAM, 2 MB Flash) with Thonny setup and GPIO examples.
+- [XIAO RP2350 with MicroBlocks](https://wiki.seeedstudio.com/xiao_rp2350_microblocks.md): Using XIAO RP2350 on MicroBlocks.
+- [XIAO RP2350 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_rp2350_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [Seeed Studio XIAO RP2350 with C/C++ SDK](https://wiki.seeedstudio.com/xiao-rp2350-c-cpp-sdk.md): Use Pico SDK on XIAO RP2350
+- [XIAO RP2350 with PlatformIO](https://wiki.seeedstudio.com/xiao_rp2350_with_platform_io.md): Seeed Studio XIAO RP2350 with PlatformIO
+
+### XIAO nRF52840 Series
+
+- [Getting Started with Seeed Studio XIAO nRF52840 Series](https://wiki.seeedstudio.com/XIAO_BLE.md): Nordic nRF52840 Arm Cortex-M4F (64 MHz, 1 MB + 2 MB QSPI Flash, 256 KB RAM) BLE 5.4/NFC board; Sense adds 6-axis IMU and PDM mic, Plus expands to 20 PWM pins.
+- [XIAO nRF52840(sense) With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_nrf52840_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [XIAO nRF52840(sense) With Zephyr(RTOS)](https://wiki.seeedstudio.com/XIAO-nRF52840-Zephyr-RTOS.md): One of the most important components of today's embedded systems is the RTOS also known as Real-Time Operating System, which is responsible for everything from task scheduling...
+- [CircuitPython (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE_CircutPython.md): Seeed Studio XIAO nRF52840 with CircuitPython
+- [MicroBlocks (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/xiao_ble_microblocks.md): Using XIAO nRF52840 on MicroBlocks.
+- [XIAO nRF52840-Sense with PlatformIO](https://wiki.seeedstudio.com/xiao_nrf52840_with_platform_io.md): Seeed Studio XIAO nRF52840 with PlatformIO
+- [IMU Usage for XIAO nRF52840 Sense](https://wiki.seeedstudio.com/XIAO-BLE-Sense-IMU-Usage.md): 6-Axis IMU Usage on Seeed Studio XIAO nRF52840 Sense
+- [PDM Usage for XIAO nRF52840 Sense](https://wiki.seeedstudio.com/XIAO-BLE-Sense-PDM-Usage.md): PDM Microphone Usage on Seeed Studio XIAO nRF52840 Sense
+- [The QSPI Flash for XIAO nRF52840 Sense](https://wiki.seeedstudio.com/xiao-ble-qspi-flash-usage.md): This article describes how to use the QSPI Flash on the XIAO nRF52840 Sense.
+- [Pin Multiplexing for both versions (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE-Sense-Pin-Multiplexing.md): Pin multiplexing guide for XIAO nRF52840 and nRF52840 Sense covering 11 digital/PWM pins, 6 ADC channels (AIN0-AIN5), UART, I2C, and SPI across both Arduino cores.
+- [NFC Usage for both versions (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE-Sense-NFC-Usage.md): NFC Usage for XIAO nRF52840 (Sense) with XIAO_nRF52840_NFC library.
+- [For Seeed nRF52 Boards Library (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE-Sense-Bluetooth_Usage.md): Seeed Studio XIAO nRF52840 and Seeed Studio XIAO nRF52840 Sense both support Bluetooth connectivity.
+- [For Seeed nRF52 mbed-enabled Boards Boards (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE-Sense-Bluetooth-Usage.md): Seeed Studio XIAO nRF52840 and Seeed Studio XIAO nRF52840 Sense both support Bluetooth connectivity.
+
+### XIAO nRF54L15 Series
+
+- [Seeed Studio XIAO nRF54L15(Sense)](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started.md): Nordic nRF54L15 (128 MHz Arm Cortex-M33 + RISC-V coprocessor, 1.5 MB NVM, 256 KB RAM) BLE 6.0, Matter, Thread, Zigbee, and NFC board; Sense adds 6-axis IMU and PDM mic.
+- [Pin Multiplexing with Seeed Studio XIAO nRF54L15 Sense](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_pin_multiplexing.md): Pin multiplexing guide for XIAO nRF54L15 Sense on Zephyr/PlatformIO covering digital GPIO, 14-bit ADC, UART, I2C, and SPI device-tree configuration.
+- [Seeed Studio XIAO nRF54L15 Sense built-in Sensor](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_built_in_sensor.md): This article describes how to use the Microphone on the XIAO MG24 Sense.
+- [Power Consumptions Example for XIAO nRF54L15 (PlatformIO)](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_power_consumptions.md): The following sample code is designed for PlatformIO, but it is also compatible with the nRF Connect SDK.
+- [MicroPython for Seeed Studio XIAO nRF54L15](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_micropython.md): This tutorial aims to introduce how to use MicroPython on Thonny based on XIAO nRF54L15.
+- [Arduino for Seeed Studio XIAO nRF54L15](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_arduino.md): This article is developed based on the Arduino core for nRF54L15 written by developer lolren, aiming to provide reference tutorials for users of the XIAO nRF54L15 to develop on...
+- [Seeed Studio XIAO nRF54L15 Sense BLE Usage](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_bluetooth_usage.md): Complete guide for using Bluetooth Low Energy (BLE) with XIAO nRF54L15 Sense, including advertising, connections, GATT services, and power optimization.
+- [NFC for Seeed Studio XIAO nRF54L15 Series](https://wiki.seeedstudio.com/xiao_nrf54l15_nfc.md): Use the NFC interface on XIAO nRF54L15 and XIAO nRF54L15 Sense with the nRF Connect SDK.
+- [Seeed Studio XIAO nRF54L15 Matter](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_matter.md): The nRF54L15 from Nordic Semiconductor is a next-generation ultra-low-power wireless SoC designed for the Internet of Things.
+- [Seeed Studio XIAO nRF54L15 Sense Zigbee](https://wiki.seeedstudio.com/xiao_nrf54l15_zigbee.md): This tutorial guides you through implementing Zigbee applications on the Seeed Studio XIAO nRF54L15 development board, this board combines Wi-Fi, Bluetooth Low Energy (BLE)...
+- [XIAO nRF54L15 with PlatformIO](https://wiki.seeedstudio.com/xiao_nrf54l15_with_platform_io.md): Seeed Studio XIAO nRF54L15 with PlatformIO
+
+### XIAO nRF54LM20A Series
+
+- [Getting Started with XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_getting_started.md): Nordic nRF54LM20A (128 MHz Cortex-M33 + RISC-V coprocessor, 2 MB NVM + 8 MB Flash, 512 KB RAM, nPM1300 PMIC) BLE 6.0/Matter/Thread board with 28 GPIOs and Sense IMU/mic.
+- [NRF Connect SDK with XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_ncs.md): nRF Connect SDK (NCS) is Nordic Semiconductor's official software development kit, built on top of the Zephyr RTOS real-time operating system.
+- [Pin Multiplexing with XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_pin_multiplexing.md): Pin multiplexing guide for XIAO nRF54LM20A Sense (Nordic nRF54LM20A) covering 28 GPIOs, PWM, 9 analog inputs, UART, I2C, and SPI with Zephyr/NCS examples.
+- [Usage of Built-in Sensors for XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_onboard.md): The XIAO nRF54LM20A Sense is equipped with abundant on-board sensors to support multi-scenario applications.
+- [Low Power Modes for XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_low_power.md): The XIAO nRF54LM20A is built around the nRF54LM20 SoC and features ultra-low power consumption.
+- [Bluetooth LE for XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_bluetooth_lowpower.md): Bluetooth Low Energy (BLE) is a low-power wireless communication standard introduced in Bluetooth 4.0.
+- [Matter for XIAO nRF54LM20A](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_matter.md): Powered by the nRF54LM20A SoC, the XIAO nRF54LM20A Seires supports Bluetooth LE, Matter, Thread, Zigbee and 2.4GHz proprietary protocols, delivering a peak data rate of 4 Mbps...
+- [NFC for XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_nfc.md): Near Field Communication (NFC) is a technology for wireless transfer of small amounts of data between two devices.
+- [XIAO nRF54LM20A Sense With MicroPython](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_micropython.md): MicroPython is a Python interpreter with support for native code emission for performance-critical code.
+- [XIAO nRF54LM20A Sense with Arduino](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_arduino.md): This article introduces how to develop Seeed Studio XIAO nRF54LM20A Sense with the Arduino IDE.
+
+### XIAO ESP32C3
+
+- [Getting Started with Seeed Studio XIAO ESP32C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started.md): Espressif ESP32-C3 32-bit RISC-V (160 MHz, 4 MB Flash, 400 KB SRAM) 2.4 GHz Wi-Fi and BLE 5.0 board with 11 PWM GPIOs, 4 ADC pins, U.FL antenna, and Li-ion charging.
+- [Pin Multiplexing (XIAO ESP32C3)](https://wiki.seeedstudio.com/XIAO_ESP32C3_Pin_Multiplexing.md): Pin multiplexing guide for XIAO ESP32C3 (ESP32-C3 RISC-V) covering 11 PWM digital I/Os, 4 ADC inputs, hardware UART, I2C, SPI, and strapping/IO allocation notes.
+- [XIAO ESP32C3 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_esp32c3_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [XIAO ESP32C3 with Zephyr(RTOS)](https://wiki.seeedstudio.com/XIAO-ESP32C3-Zephyr.md): One of the most important components of today's embedded systems is the RTOS also known as Real-Time Operating System, which is responsible for everything from task scheduling...
+- [WiFi Usage (XIAO ESP32C3)](https://wiki.seeedstudio.com/XIAO_ESP32C3_WiFi_Usage.md): WiFi Usage on Seeed Studio XIAO ESP32C3
+- [Bluetooth Usage (XIAO ESP32C3)](https://wiki.seeedstudio.com/XIAO_ESP32C3_Bluetooth_Usage.md): Bluetooth Usage on Seeed Studio XIAO ESP32C3
+- [XIAO ESP32C3 with CircuitPython](https://wiki.seeedstudio.com/xiao_esp32c3_with_circuitpython.md): Seeed Studio XIAO ESP32C3 with CircuitPython
+- [XIAO ESP32C3 with MicroPython](https://wiki.seeedstudio.com/xiao_esp32c3_with_micropython.md): Seeed Studio XIAO ESP32C3 with MicroPython
+- [XIAO ESP32-C3 with MicroBlocks](https://wiki.seeedstudio.com/xiao_esp32c3_microblocks.md): MicroBlocks is a blocks-language that makes it easy for beginners (9 years to adults) to program microcontrollers.
+
+### XIAO ESP32C5
+
+- [Getting Started with Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_getting_started.md): Espressif ESP32-C5 32-bit RISC-V (240 MHz, 8 MB PSRAM, 8 MB Flash) 2.4/5 GHz dual-band Wi-Fi 6 and BLE 5 board with battery voltage sensing on GPIO6 (enabled via GPIO26).
+- [Pin Multiplexing with Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_pin_multiplexing.md): Pin multiplexing guide for XIAO ESP32-C5 (ESP32-C5 RISC-V) covering 11 PWM-capable GPIOs, 5 ADC channels, 2x UART, I2C, SPI, and backside JTAG pads.
+- [Platform IO with Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_with_platformio.md): PlatformIO stands as a powerful and highly extensible development ecosystem designed for embedded systems.
+- [Seeed Studio XIAO ESP32-C5 With Micropython](https://wiki.seeedstudio.com/xiao_esp32c5_with_micropyhton.md): MicroPython is a Python interpreter with support for native code emission for performance-critical code.
+- [Seeed Studio XIAO ESP32C5 Zigbee Quick Start Guide (ESP-IDF)](https://wiki.seeedstudio.com/xiao_esp32c5_zigbee_idf.md): Zigbee is a widely adopted wireless communication protocol that finds extensive use in home automation, smart energy management, and Internet of Things (IoT) applications.
+- [Seeed Studio XIAO ESP32C5 Zigbee Quick Start Guide (Arduino)](https://wiki.seeedstudio.com/xiao_esp32c5_zigbee_arduino.md): This tutorial guides you through implementing Zigbee applications on the Seeed Studio XIAO ESP32-C5 development board, this board combines Wi-Fi, Bluetooth Low Energy (BLE)...
+- [Connect to Home Assistant via the XIAO ESP32C5 Zigbee](https://wiki.seeedstudio.com/xiao_esp32c5_zigbee_homeassistant.md): The integration of Zigbee devices into smart home ecosystems has become increasingly popular due to Zigbee's low power consumption, reliability, and ease of use. In this wiki...
+- [WiFi Usage (XIAO ESP32C5)](https://wiki.seeedstudio.com/xiao_esp32c5_wifi_usage.md): WiFi usage with Seeed Studio XIAO ESP32-C5
+- [Bluetooth Usage (XIAO ESP32C5)](https://wiki.seeedstudio.com/xiao_esp32c5_bluetooth_usage.md): Bluetooth usage with Seeed Studio XIAO ESP32-C5
+- [XIAO ESP32-C5 With FreeRTOS](https://wiki.seeedstudio.com/xiao_esp32c5_with_freertos.md): FreeRTOS is a collection of C libraries comprised of a real-time kernel and a set of modular libraries that implement complementary functionality.
+- [XIAO ESP32-C5 With Zephyr(RTOS)](https://wiki.seeedstudio.com/xiao_esp32c5_with_zephyr.md): The Zephyr OS is based on a small-footprint kernel designed for use on resource-constrained and embedded systems: from simple embedded environmental sensors and LED wearables...
+
+### XIAO ESP32C6
+
+- [Getting Started with Seeed Studio XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started.md): Espressif ESP32-C6 dual RISC-V (160 MHz, 4 MB Flash, 512 KB SRAM) 2.4 GHz Wi-Fi 6, BLE 5.0, Zigbee, and Thread board with 11 PWM GPIOs, 7 ADC pins, and battery charging.
+- [Pin Multiplexing With Seeed Studio XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_pin_multiplexing_esp32c6.md): Pin multiplexing and Arduino guide for XIAO ESP32C6 (ESP32-C6 RISC-V) covering hardware UART0 on D6/D7, digital I/O, 7 ADC channels, PWM, I2C, and SPI.
+- [WiFi Usage (XIAO ESP32C6)](https://wiki.seeedstudio.com/xiao_wifi_usage_esp32c6.md): WiFi usage with Seeed Studio XIAO ESP32C6.
+- [Bluetooth Usage (XIAO ESP32C6)](https://wiki.seeedstudio.com/xiao_esp32c6_bluetooth.md): Bluetooth usage with Seeed Studio XIAO ESP32C6.
+- [XIAO ESP32C6 with (Embedded) Swift](https://wiki.seeedstudio.com/xiao-esp32-swift.md): utilize Embedded swift to work with XIAO ESP32C6
+- [XIAO ESP32C6 with CircuitPython](https://wiki.seeedstudio.com/xiao_esp32c6_with_circuitpython.md): Seeed Studio XIAO ESP32C6 with CircuitPython
+- [XIAO ESP32C6 with MicroPython](https://wiki.seeedstudio.com/xiao_esp32c6_micropython.md): MicroPython for XIAO ESP32C6
+- [XIAO ESP32C6 with PlatformIO](https://wiki.seeedstudio.com/xiao_esp32c6_with_platform_io.md): Seeed Studio XIAO ESP32C6 with PlatformIO
+- [XIAO ESP32C6 with Visual Studio](https://wiki.seeedstudio.com/xiao_esp32c6_with_visual_studio.md): Build and upload an Arduino Wi-Fi sketch to the XIAO ESP32C6, then step through a signal threshold in Visual Studio using built-in USB JTAG.
+- [XIAO ESP32C6 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_esp32c6_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [XIAO ESP32C6 Zigbee Quick Start Guide (ESP-IDF)](https://wiki.seeedstudio.com/xiao_esp32c6_zigbee.md): In this tutorial, we will embark on a journey to explore Zigbee application development using the XIAO ESP32C6 development board. The XIAO ESP32C6 is a compact yet powerful...
+- [XIAO ESP32C6 Zigbee Quick Start Guide (Arduino)](https://wiki.seeedstudio.com/xiao_esp32c6_zigbee_arduino.md): In this tutorial, we will embark on a journey to explore Zigbee application development using the XIAO ESP32C6 development board. The XIAO ESP32C6 is a compact yet powerful...
+- [Connect to Home Assistant via the XIAO ESP32C6 Zigbee](https://wiki.seeedstudio.com/xiaoc6_zigbee_led_ha.md): Introduces how to use the Zigbee function of the XIAO ESP32C6 and connect to Home Assistant via Zigbee and zbt-1.
+- [Using Cursor to Create Zigbee Projects with XIAO ESP32C6](https://wiki.seeedstudio.com/use_cursor_create_zigbee_prj.md): Learn how to use Cursor's AI-powered chat to develop Zigbee applications with XIAO ESP32C6 and sensors
+
+### XIAO ESP32S3 Series
+
+- [Getting Started with Seeed Studio XIAO ESP32-S3 Series](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started.md): Espressif ESP32-S3R8 dual-core Xtensa LX7 (240 MHz, 8 MB OPI PSRAM, 8/16 MB Flash) Wi-Fi/BLE 5.0 series; Sense adds OV5640 camera, PDM mic, and microSD, Plus adds 9 GPIOs.
+- [Pin Multiplexing with Seeed Studio XIAO ESP32-S3 (Sense)](https://wiki.seeedstudio.com/xiao_esp32s3_pin_multiplexing.md): Pin multiplexing guide for XIAO ESP32-S3, Sense, and Plus covering digital I/O, PWM, 9 ADC pins (A11/GPIO41 and A12/GPIO42 lack ADC), UART, I2C, SPI, touch, and JTAG.
+- [XIAO ESP32S3 Sense Sleep Modes](https://wiki.seeedstudio.com/XIAO_ESP32S3_Consumption.md): XIAO ESP32 Sense Use different Sleep Modes Consumptions
+- [WiFi for both versions (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_wifi_usage.md): WiFi usage with Seeed Studio XIAO ESP32S3.
+- [Bluetooth for both versions (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_bluetooth.md): Bluetooth usage with Seeed Studio XIAO ESP32S3.
+- [XIAO ESP32S3 with MicroPython](https://wiki.seeedstudio.com/xiao_esp32s3_with_micropython.md): Seeed Studio XIAO ESP32S3 with MicroPython
+- [XIAO ESP32S3 Project CircuitPython](https://wiki.seeedstudio.com/xiao_esp32s3_project_circuitpython.md): CircuitPython for XIAO ESP32S3
+- [MicroBlocks (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_microblocks.md): Using XIAO ESP32-S3 on MicroBlocks.
+- [XIAO ESP32S3(sense) With Zephyr(RTOS)](https://wiki.seeedstudio.com/xiao_esp32s3_zephyr_rtos.md): This wiki covers Zephyr support for the Seeed Studio XIAO ESP32S3.
+- [XIAO ESP32S3(Sense) With FreeRTOS](https://wiki.seeedstudio.com/xiao-esp32s3-freertos.md): This wiki covers FreeRTOS support for the Seeed Studio XIAO ESP32S3.
+- [XIAO ESP32S3 With NuttX(RTOS)](https://wiki.seeedstudio.com/xiao_esp32s3_nuttx.md): NuttX is a mature real-time operating system (RTOS) widely recognized for its standards compliance and small footprint.
+- [Microphone Usage for Sense Version (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_sense_mic.md): This article describes how to use the microphone on the XIAO ESP32S3 Sense expansion board.
+- [MicroSD card for Sense Version (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_sense_filesystem.md): This tutorial describes how to use the microSD card and file system on the XIAO ESP32S3.
+- [Camera Usage for Sense Version (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage.md): This tutorial will explain how to properly use the camera on the XIAO ESP32S3 Sense.
+- [Edgeimpulse (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/edgeimpulse.md): Introduction to EdgeImpulse.
+- [Key Word Spotting (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/tinyml_course_Key_Word_Spotting.md): This tutorial will guide you through implementing a Keyword Spotting (KWS) system using TinyML on the XIAO ESP32S3 Sense microcontroller board, with the help of Edge Impulse...
+- [Image classification (XIAO ESP32S3 Series)](https://wiki.seeedstudio.com/tinyml_course_Image_classification_project.md): Classify Dog and Cat from an image.
+- [Miniature ChatGPT Voice Assistant based on XIAO ESP32S3 Sense](https://wiki.seeedstudio.com/xiao_esp32s3_speech2chatgpt.md): This tutorial explains how to use the XIAO ESP32S3, record a voice, recognise the voice and then ask ChatGPT a question and get an answer to display on the screen.
+- [SenseCraft Model Assistant with XIAO ESP32S3 (Sense)](https://wiki.seeedstudio.com/xiao_esp32s3_edgelab.md): SenseCraft Model Assistant Getting Start with Seeed Studio XIAO ESP32S3.
+- [Geolocation Tracker with XIAO ESP32S3 (Sense)](https://wiki.seeedstudio.com/geolocation_tracker_with_XIAO_ESP32S3.md): Making an ultra-compact global positioning tracker with the XIAO ESP32S3.
+- [ESPHome Support on Seeed Studio XIAO ESP32S3](https://wiki.seeedstudio.com/XIAO_ESP32S3_esphome.md): ESPHome-Support-on-Seeed-Studio-XIAO-ESP32S3
+- [Deploying Models from Datasets to XIAO ESP32S3](https://wiki.seeedstudio.com/xiao_esp32s3_sscma.md): Guidance on how to go from owned datasets, labelling, training and deployment to XIAO ESP32S3.
+- [Build a Voice-Activated Pomodoro Timer with XIAO ESP32S3 and CircuitPython](https://wiki.seeedstudio.com/xiao_esp32s3_voice_pomodoro.md): Build a compact, CircuitPython-powered Pomodoro timer using voice commands and Seeed Studio XIAO ESP32S3 Sense with a round LCD display.
+- [Seeed Studio XIAO ESP32-S3 (Sense) GPIO Viewer](https://wiki.seeedstudio.com/XIAO_ESP32S3_GPIO_Viewer.md): A MicroPython-based real-time GPIO monitor for the Seeed Studio XIAO ESP32-S3 (Sense). Displays live digital pin states (HIGH/LOW/TOUCH) through a local web interface using Thonny.
+
+### XIAO STM32C5
+
+- [Getting Started with XIAO STM32C5](https://wiki.seeedstudio.com/xiao_stm32c5_getting_started.md): STMicroelectronics STM32C5A3CG Arm Cortex-M33 (144 MHz, 1 MB + 16 MB Flash, 256 KB SRAM) board with dual CAN FD (TCAN3403-Q1 transceiver), 6-axis IMU, and battery charging.
+- [Pin Multiplexing with XIAO STM32C5](https://wiki.seeedstudio.com/xiao_stm32c5_pin_multiplexing.md): Pin multiplexing guide for XIAO STM32C5 (STM32C5A3CG Cortex-M33) covering digital I/O, PWM, analog ADC, UART, I2C, SPI, and RTC usage.
+- [XIAO STM32C5 CANFD Usage](https://wiki.seeedstudio.com/xiao_stm32c5_canfd_usage.md): CAN (Controller Area Network) is a serial communication bus developed by Bosch beginning in 1983 and publicly introduced in 1986.
+- [XIAO STM32C5 Application Examples](https://wiki.seeedstudio.com/xiao_stm32c5_application.md): The XIAO STM32C5 is equipped with the LSM6DS3TR-C 6-axis inertial sensor, which integrates a 3-axis accelerometer and a 3-axis gyroscope.
+- [XIAO STM32C5 With STM32CubeIDE](https://wiki.seeedstudio.com/xiao_stm32c5_with_stm32cubeide.md): STM32CubeIDE is STMicroelectronics’ official free, cross-platform integrated development environment for STM32 microcontrollers.
+- [XIAO STM32C5 with MicroPython](https://wiki.seeedstudio.com/xiao_stm32c5_with_micropython.md): Learn how to install MicroPython on the Seeed Studio XIAO STM32C5 and use GPIO, software-generated servo control signals, and CAN to build practical applications.
+
+### XIAO CH32X035
+
+- [Getting Started with Seeed Studio XIAO CH32X035](https://wiki.seeedstudio.com/xiao-ch32x035-getting-started.md): WCH CH32X035G8U6 QingKe V4C RISC-V (48 MHz, 62 KB Flash, 20 KB SRAM) board with 18 GPIOs, 10 ADC inputs, 17 PWM channels, native USB Type-C, TinyUF2, and RGB LED.
+- [Pin Multiplexing with Seeed Studio XIAO CH32X035](https://wiki.seeedstudio.com/xiao_ch32x035_pin_multiplexing.md): Pin multiplexing guide for XIAO CH32X035 (WCH CH32X035G8U6 RISC-V) covering 18 digital I/Os, 17 PWM outputs, 10 ADC channels, hardware UART, I2C, and SPI.
+- [XIAO CH32X035 with PlatformIO](https://wiki.seeedstudio.com/xiao_ch32x035_platformio.md): PlatformIO is an embedded development platform that supports many development boards and lets you add custom board configurations.
+
+## Expansion Boards & Debug Tools
+
+- [Getting Started with XIAO Debug Mate](https://wiki.seeedstudio.com/getting_started_with_xiao_debug_mate.md): ESP32-S3-powered all-in-one DAPLink/OpenOCD SWD debugger, UART monitor, and power profiler for XIAO boards with a 2.01-inch 240x296 TFT LCD and 36-LED status matrix.
+- [DAPLink Debugger (XIAO Debug Mate)](https://wiki.seeedstudio.com/xiao_debug_mate_debug.md): To effectively use the XIAO Debug Mate's DAPLink functionality, it's helpful to understand the key software components and protocols that work together to make debugging possible.
+- [UART Monitor (XIAO Debug Mate)](https://wiki.seeedstudio.com/xiao_debug_mate_serial.md): This page provides clear guidance on how to use the Debug Mate for serial data monitoring.
+- [Power Meter (XIAO Debug Mate)](https://wiki.seeedstudio.com/xiao_debug_mate_power.md): Learn how to use the Power Meter function of XIAO Debug Mate for accurate voltage, current, and power monitoring.
+- [Quectel L76K](https://wiki.seeedstudio.com/get_start_l76k_gnss.md): Quectel L76K multi-GNSS UART plug-in module (GPS, BeiDou, GLONASS, QZSS) with ceramic antenna and RTC backup battery for Seeed Studio XIAO.
+- [L76K Path Tracking on Ubidots](https://wiki.seeedstudio.com/L76K_Path_Tracking_on_Ubidots.md): Connecting L76K GNSS Module and SeeedStudio XIAO to Ubidots for Location Path Tracking on A Map
+- [Expansion Board Base for XIAO](https://wiki.seeedstudio.com/Seeeduino-XIAO-Expansion-Board.md): Base expansion board for Seeed Studio XIAO featuring 0.96-inch SSD1306 I2C OLED, PCF8563 RTC, microSD slot, passive buzzer, user button, Li-Po charger, and 4 Grove ports.
+- [XIAO CAN Bus Expansion Board](https://wiki.seeedstudio.com/xiao-can-bus-expansion.md): XIAO CAN Bus Expansion Board using MCP2515 SPI CAN controller and SN65HVD230 transceiver for automotive and industrial CAN 2.0B communication.
+- [Grove Shield for XIAO with battery management chip](https://wiki.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-embedded-battery-management-chip.md): Grove Shield for Seeed Studio XIAO with embedded battery management chip
+- [Getting Started with 6x10 RGB MATRIX for XIAO](https://wiki.seeedstudio.com/rgb_matrix_for_xiao.md): 6x10 WS2812B addressable RGB LED matrix expansion shield (60 NeoPixels) with single-wire data chain for Seeed Studio XIAO boards.
+- [IO Expander for XIAO](https://wiki.seeedstudio.com/io_expander_for_xiao.md): MCP23017 I2C GPIO expansion board adding 16 configurable digital I/O pins and Grove/header breakouts to Seeed Studio XIAO boards.
+- [RS485 Expansion Board for XIAO](https://wiki.seeedstudio.com/XIAO-RS485-Expansion-Board.md): This guide will help you quickly set up the Seeed Studio XIAO RS485 Expansion Board and get started with RS485 communication.
+- [Bus Servo Driver Board](https://wiki.seeedstudio.com/bus_servo_driver_board.md): A versatile driver board from Seeed Studio designed to control serial bus servos for robotic applications. It features a critical jumper setting that must be adjusted depending...
+- [LED Driver Board for XIAO](https://wiki.seeedstudio.com/led_driver_board.md): The LED Driver Board for XIAO is a smart module designed to customize your spaces with smart LED lights.
+- [COB LED Driver Board for XIAO](https://wiki.seeedstudio.com/getting_started_with_cob_led_dirver_board.md): XIAO lighting driver:Li-Po powered, 3 switches + 4 PWMs, drives 3V COB filaments—light up miniatures, dioramas, wearables.
+
+## XIAO Gadgets
+
+- [Getting Started with XIAO W5500 Ethernet Adapter](https://wiki.seeedstudio.com/xiao_w5500_ethernet_adapter.md): Compact PoE wired Ethernet development gadget combining XIAO ESP32-S3 Plus, W5500 SPI Ethernet controller, and isolated IEEE 802.3af 5 V power module.
+- [ESPHome on XIAO(ESP32-S3) W5500 Ethernet Adapter for Home Assistant](https://wiki.seeedstudio.com/esphome_xiao_w5500_ethernet_adapter.md): ESPHome on XIAO W5500 for Home Assistant
+- [Getting Started with XIAO Console for CAN](https://wiki.seeedstudio.com/xiao_console_for_can_getting_started.md): 2.8-inch IPS LCD, 240 × 320 pixels, RGB565, ST7789V controller, SPI
+- [Hardware Experiments (XIAO Gadgets)](https://wiki.seeedstudio.com/xiao_console_for_can_hardware_experiments.md): Hardware experiments for the XIAO Console for CAN
+- [Getting Started with XIAO Robot Kit](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started.md): Getting Started with the XIAO Robot Kit — step-by-step setup, button, IMU, servo and encoder motor examples.
+- [Hardware Experiments (XIAO Gadgets)](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments.md): Hardware experiments for the XIAO Robot Kit — IMU zero calibration with Euler-angle fusion, BLE control of the encoder motor, and a button-switched WS2812 light board.
+- [Application (XIAO Gadgets)](https://wiki.seeedstudio.com/xiao_robot_kit_application.md): Application examples for the XIAO Robot Kit — flash the web remote project and drive the car from a browser page, or flash the BLE firmware and drive it from any BLE tool.
+- [AI-Assisted Development (XIAO Gadgets)](https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development.md): Type a sentence and let a coding agent edit, flash and test the firmware. Two examples, easiest first — your Wi-Fi and a hello-world button, then a page where you draw a path...
+- [2-Channel Wi-Fi AC Relay Module In Home Assistant (XIAO Gadgets)](https://wiki.seeedstudio.com/2_channel_wifi_ac_relay.md): A smart device from Seeed Studio designed to control AC-powered appliances wirelessly
+- [6-Channel Wi-Fi Relay Module In Home Assistant (XIAO Gadgets)](https://wiki.seeedstudio.com/6_channel_wifi_relay.md): A smart device from Seeed Studio designed to wirelessly control devices with safe DC voltage.
+- [Relay Add On Module For XIAO](https://wiki.seeedstudio.com/relay_add_on_module_for_xiao.md): The Relay Add On Module For XIAO is a smart module from Seeed Studio designed to control AC-powered appliances.
+- [RS485 Vision AI Camera (XIAO Gadgets)](https://wiki.seeedstudio.com/getting_started_with_rs485_vision_ai_cam.md): Getting with RS485 Vision AI Camera
+- [XIAO 2-Channel Wi-Fi AC Energy Meter In Home Assistant](https://wiki.seeedstudio.com/2_channel_wifi_ac_energy_meter.md): A smart device from Seeed Studio designed to detect the electricity usage of AC-powered appliances.
+- [Getting Started with XIAO IR Mate Smart IR Remote](https://wiki.seeedstudio.com/XIAO_IR_Mate_Smart_IR_Remote.md): A smart IR remote from Seeed Studio, designed to integrate traditional appliances like TVs and air conditioners into your Home Assistant smart home ecosystem.
+- [Getting Started with XIAO MIDI Synthesizer](https://wiki.seeedstudio.com/xiao_midi_synthesizer.md): Pocket MIDI synthesizer gadget powered by XIAO ESP32-C3 and Dream SAM2695 64-voice General MIDI sound generator IC with audio jack and buttons.
+- [Getting Started with XIAO Bus Servo Adapter](https://wiki.seeedstudio.com/xiao_bus_servo_adapter.md): UART serial bus servo driver board and XIAO ESP32-C3 Bus Servo Adapter for controlling ST/SC series smart servos in robotics arms and hexapods.
+- [Getting Started with XIAO Soil Moisture Sensor](https://wiki.seeedstudio.com/xiao_soil_moisture_sensor.md): Battery-powered Zigbee/Thread/Wi-Fi capacitive soil moisture and temperature sensor powered by XIAO ESP32-C6 for Home Assistant and ESPHome.
+
+## Troubleshooting & FAQ
+
+- [FAQs for XIAO Series](https://wiki.seeedstudio.com/XIAO_FAQ.md): This document contains all the frequently asked questions related to XIAO.
+- [XIAO BLE has no output from the 5V pin when connected to battery power](https://wiki.seeedstudio.com/bat_5vNo_OUTPUT.md): The hardware design determines the xiao series, and it cannot output 5V when only connected to the battery
+- [What are the considerations when using XIAO nRF52840 (Sense) for battery charging?](https://wiki.seeedstudio.com/battery_charging_considerations.md): When P0.14 (D14) turns off the ADC function at a high level of 3.3V, P0.31 will be at the input voltage limit of 3.6V.
+- [How to check the battery voltage](https://wiki.seeedstudio.com/check_battery_voltage.md): Due to the limitation of the number of pins in the ESP32C3, engineers had no extra pins to allocate to the battery for voltage measurement in order to ensure that the XIAO...
+- [Why doesn't the display show anything after I upload the program?](https://wiki.seeedstudio.com/DO_NOT_display.md): Seeed Studio Round Display for XIAO-FAQ
+- [Why do I get an error when I use XIAO nRF52840 (Sense)?](https://wiki.seeedstudio.com/error_when_use_XIAOnRF52840.md): Seeed Studio Round Display for XIAO-FAQ
+- [Why does my XIAO RP2040 get a very strange C++ error when using the code for HardwareTest with Round Display?](https://wiki.seeedstudio.com/error_when_using_the_code.md): Seeed Studio Round Display for XIAO-FAQ
+- [Note on XIAO ESP32C3 IO allocation](https://wiki.seeedstudio.com/exp32c3_d9_d6_d8.md): ESP32C3 has multiple boot modes, which mode to boot at power-on is controlled by GPIO2, GPIO8, and GPIO9.
+- [Can I use the XIAO CAN Bus Expansion Board with other microcontrollers or development boards?](https://wiki.seeedstudio.com/in_other_microcontrollers_or_development_boards.md): XIAO CAN Bus Expansion Board-FAQ
+- [Are there any limitations on the maximum cable length for the CAN bus connection?](https://wiki.seeedstudio.com/limitations_on_the_maximum_cable_length.md): XIAO CAN Bus Expansion Board-FAQ
+- [Can I use multiple XIAO CAN Bus Expansion Boards in the same CAN bus network?](https://wiki.seeedstudio.com/multiple_in_the_same_CAN.md): reTermiXIAO CAN Bus Expansion Boardnal-FAQ
+- [What to do when upload fails/the program runs abnormally/the device port is not found?](https://wiki.seeedstudio.com/noport_upload_fails.md): There are times when we use the wrong program to make XIAO appear to lose ports or not work properly.
+- [Why does my XIAO have the problem of not being flush at the rounded corners](https://wiki.seeedstudio.com/not_being_flush.md): First of all, it should be noted that this is not a quality issue and will not affect the normal function of XIAO.
+- [Why do I get a pin definition error when I compile a circular screen program for the XIAO SAMD21?](https://wiki.seeedstudio.com/pin_definition_error.md): Seeed Studio Round Display for XIAO-FAQ
+- [How to reflash the bootloader with factory firmware](https://wiki.seeedstudio.com/reflash_the_bootloader.md): You can simply connect the board to a PC via USB Type-C and reflash the bootloader with factory firmware by using ESP RF Test Tool.
+- [I have followed the tutorial and still can't get the TFT or LVGL program to compile properly, what should I do?](https://wiki.seeedstudio.com/TFT_or_LVGL_program.md): Seeed Studio Round Display for XIAO-FAQ
+- [What is the maximum baud rate supported by the XIAO CAN Bus Expansion Board?](https://wiki.seeedstudio.com/the_maximum_baud_rate.md): XIAO CAN Bus Expansion Board-FAQ
+- [How can I troubleshoot CAN bus communication issues?](https://wiki.seeedstudio.com/troubleshoot_CAN_communication_issues.md): XIAO CAN Bus Expansion Board-FAQ
+- [If I want to connect Seeed Studio XIAO ESP32S3 Sense to this extension screen, will there be a conflict with two TF card slots?](https://wiki.seeedstudio.com/two_TF_card.md): Seeed Studio Round Display for XIAO-FAQ
+- [When uploading a program for XIAO RP2040, an error occurs:unaligned opcodes detected in executable segment?](https://wiki.seeedstudio.com/uploading_while_an_error-rp2040.md): Seeed Studio Round Display for XIAO-FAQ
+
+## Optional
+
+- [Exhibition for XIAO Series](https://wiki.seeedstudio.com/xiao_topic_page.md): Wiki feature page for the XIAO series.
+- [TinyML on Seeed Studio XIAO SAMD21](https://wiki.seeedstudio.com/Seeeduino-XIAO-TinyML.md): Thanks to recent improvements in model optimization and emergence of frameworks specifically created for running machine learning model inference on microcontrollers, it has...
+- [Seeed Studio XIAO SAMD21 with TinyUSB](https://wiki.seeedstudio.com/Seeeduino-XIAO-TinyUSB.md): This functionality is dependent on Adafruit TinyUSB Library for Arduino.
+- [SPI Communication on Seeed Studio XIAO SAMD21](https://wiki.seeedstudio.com/XIAO-SPI-Communication-Interface.md): Grove-High Precision pressure Sensor
+- [Build a DAPLink Deivce using Seeed Studio XIAO SAMD21](https://wiki.seeedstudio.com/Seeeduino-XIAO-DAPLink.md): Now, we have developed the DAPLink firmware running on your Arduino Boards (SAMD Series) such as Wio Terminal and Seeeduino Xiao so that you can upload and debug development...
+- [Connect Seeed Studio XIAO SAMD21 to your Raspberry PI](https://wiki.seeedstudio.com/How-to-use-Seeeduino-XIAO-to-log-in-to-your-Raspberry-PI.md): Sometimes when we use Raspberry Pi, these situations can be very disturbing to us: no extra HDMI displays around, mouse and keyboard are not easy to connect, choose to log in...
+- [Hollow Clock Powered by Seeed Studio XIAO RA4M1](https://wiki.seeedstudio.com/xiao_ra4m1_clock.md): Build a simplp Clock with Seeed Studio XIAO RA4M1.
+- [XIAO RA4M1 Mouse](https://wiki.seeedstudio.com/xiao_ra4m1_mouse.md): Build a simple mouse with Seeed Studio XIAO RA4M1.
+- [Motion Recognition based on Edge Impulse (XIAO RP2040 Series)](https://wiki.seeedstudio.com/XIAO-RP2040-EI.md): Grove - Shield for Seeeduino Xiao
+- [Motion Recognition based on Edge Impulse (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAOEI.md): When it comes to embedded AI applications, we highly recommend using the "Seeed nrf52 mbed-enabled Boards Library".
+- [Getting Started with TensorFlow Lite on Seeed Studio XIAO nRF52840 Sense](https://wiki.seeedstudio.com/XIAO-BLE-Sense-TFLite-Getting-Started.md): This wiki will demonstrate how you can use TensorFlow Lite on Seeed Studio XIAO nRF52840 Sense and detect gestures such as punching and flexing using the on-board accelerometer.
+- [Speech Recognition (XIAO nRF52840 Series)](https://wiki.seeedstudio.com/XIAO-BLE-Sense-TFLite-Mic.md): This wiki will demonstrate how you can use TensorFlow Lite on Seeed Studio XIAO nRF52840 Sense and perform speech recognition using the on-board microphone.
+- [Seeed Studio XIAO nRF52840 on Amazon Sidewalk](https://wiki.seeedstudio.com/xiao-ble-sidewalk.md): Introducing how to deploy Amazon Sidewalk's services on the XIAO nRF52840.
+- [BTHome Protocol with XIAO nRF52840 Sense(CircuitPython)](https://wiki.seeedstudio.com/XIAO_BLE_HA.md): BTHome Protocol for Home Assistant usage on Seeed Studio XIAO nRF52840 Sense
+- [Driving E-Paper and MicroSD Card with XIAO nRF54LM20A](https://wiki.seeedstudio.com/xiao_nrf54lm20a_with_epaper_and_sdcard.md): The XIAO nRF54LM20A supports development with peripheral modules of the XIAO series and is fully compatible with the entire development ecosystem of XIAO products.
+- [XIAO ESP32C3 accesses Home Assistant via ESPHome service](https://wiki.seeedstudio.com/xiao-esp32c3-esphome.md): Accessing ESPHome with XIAO ESP32C3
+- [XIAO ESP32C3 Prism Display](https://wiki.seeedstudio.com/xiao-esp32c3-prism-display.md): XIAO Prism Display using ESP32C3
+- [XIAO ESP32C3-Chatgpt](https://wiki.seeedstudio.com/xiaoesp32c3-chatgpt.md): ChatGPT is a new chatbot model, an artificial intelligence technology-powered natural language processing tool, released by OpenAI, an artificial intelligence research lab, on...
+- [Xiao ESP32C3 ESPHome Smart ThermoStat](https://wiki.seeedstudio.com/esp32c3_smart_thermostat.md): This wiki will walkthrough step-by-step on how to make a Xiao ESP32C3 ESPHome Smart ThermoStat.
+- [XIAO ESP32C3 Flash-storage](https://wiki.seeedstudio.com/xiaoesp32c3-flash-storage.md): When we use development boards, many of us will want to be able to use the flash memory on the chip to store some important data.
+- [ESPHome Support on Seeed Studio XIAO ESP32C3](https://wiki.seeedstudio.com/XIAO-ESP32C3-for-ESPHome-Support.md): ESPHome-Support-on-Seeed-Studio-XIAO-ESP32C3
+- [XIAO ESP32-C3 iBeacon with BME680 Sensor Using ESP-IDF](https://wiki.seeedstudio.com/xiao-c3-ibeacon.md): In this tutorial, we'll build a low-power temperature monitoring system that broadcasts environmental data using Bluetooth Low Energy (BLE) in iBeacon format.
+- [Deploying ESPresense on Seeed Studio XIAO ESP32-C3 with Home Assistant](https://wiki.seeedstudio.com/xiao-esp32c3-espresense.md): The presence detection node based on the XIAO ESP32-C3 can work with the MQTT Room component of Home Assistant to enable indoor positioning.
+- [XIAO ESP32C5 ESP-Mesh Audio](https://wiki.seeedstudio.com/xiao_esp32c5_esp-mesh_audio.md): The following is the official introduction to ESP-WIFI-MESH by Espressif Systems:
+- [Seeed Studio XIAO ESP32-C5 Connect to HomeAssitant](https://wiki.seeedstudio.com/xiao_esp32c5_homeassistant.md): This wiki tutorial will demonstrate how to connect the Seeed Studio XIAO ESP32-C5 to Home Assistant, as well as how to control devices or transmit data after connecting Grove...
+- [Seeed Studio XIAO ESP32-C5 Wi-Fi Throughput Testing Tool](https://wiki.seeedstudio.com/xaio_esp32c5_wifi_throughput_tester.md): The Seeed Studio XIAO ESP32-C5 features the ESP32-C5 as its core processor.The ESP32-C5 is the industry's first RISC-V microcontroller to support dual-band Wi-Fi 6 (802.11ax)...
+- [Deploying Espectre on Seeed Studio XIAO ESP32 Series with ESPHome](https://wiki.seeedstudio.com/xiao-esp32--series-espresense.md): Motion detection system based on Wi-Fi spectre analysis (CSI), with native Home Assistant integration via ESPHome.
+- [Empowering AI with AWS IoT Core for the XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_aws_iot.md): Use XIAO ESP32C6 and sensors with AWS IoT Core to implement AI devices that can do anomaly detection.
+- [Real-time IoT Data Processing Node Powered By Apache Kafka (XIAO ESP32C6)](https://wiki.seeedstudio.com/xiao_esp32c6_kafka.md): Use XIAO ESP32C6 and sensors collect data and send to Apache Kafka
+- [Seeed Studio XIAO Kit Courses](https://wiki.seeedstudio.com/XIAO-Kit-Courses.md): Mastering Arduino and TinyML
+- [ESP-NOW protocol on XIAO ESP32 Series](https://wiki.seeedstudio.com/xiao_esp32c3_espnow.md): Using XIAO ESP32S3/XIAO ESP32C3/XIAO ESP32C6 conduct communcation on ESP-NOW protocol
+- [MicroPython for ESP32C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_MicroPython.md): This wiki has been updated: https://wiki.seeedstudio.com/xiao_esp32c3_with_micropython/
+- [ESP-NOW protocol on XIAO ESP32 Series](https://wiki.seeedstudio.com/xiao_esp32c6_espnow.md): Using XIAO ESP32S3/XIAO ESP32C3/XIAO ESP32C6 conduct communcation on ESP-NOW protocol
+- [ESP-NOW protocol on XIAO ESP32 Series](https://wiki.seeedstudio.com/xiao_esp32s3_espnow.md): Using XIAO ESP32S3/XIAO ESP32C3/XIAO ESP32C6 conduct communcation on ESP-NOW protocol
+- [XIAO ESP32S3 Sense Keywords Spotting](https://wiki.seeedstudio.com/xiao_esp32s3_keyword_spotting.md): We continue exploring Machine Learning on the giant new tiny device of Seeed XIAO family, the ESP32S3 Sense.
+- [XIAO ESP32S3 Project MicroPython](https://wiki.seeedstudio.com/XIAO_ESP32S3_Micropython.md): MicroPython for XIAO ESP32S3 Sense
+- [L76-L GNSS for XIAO](https://wiki.seeedstudio.com/gnss_for_xiao.md): Compact Quectel L76-L multi-GNSS UART positioning expansion module (GPS, GLONASS, QZSS) designed for Seeed Studio XIAO boards.
+- [Speech Recognition based on Edge Impulse](https://wiki.seeedstudio.com/XIAO-BLE-PDM-EI.md): The XIAO nRF52840 is not officially supported by Edge Impulse and it's not present as a device to collect data from, but I'm just going to demonstrate how can we use it to run...
