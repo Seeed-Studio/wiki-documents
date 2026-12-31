@@ -22,7 +22,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-离线地图允许 **Wio Tracker L2** 在没有互联网连接的情况下显示本地地图瓦片。这在偏远地区或网络覆盖有限的地点使用时非常有用。
+离线地图使 **Wio Tracker L2** 无需连接互联网即可在本地显示地图瓦片。这在偏远地区或网络覆盖有限的地方使用时非常有用。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={600} height="auto" /></p>
 
@@ -50,7 +50,7 @@ import TabItem from '@theme/TabItem';
 
 ## 准备 microSD 卡
 
-### 步骤 1. 格式化 microSD 卡
+### 第 1 步：格式化 microSD 卡
 
 [点击此处](https://www.sdcard.org/downloads/formatter/)下载格式化工具：
 
@@ -70,23 +70,32 @@ import TabItem from '@theme/TabItem';
 
 :::warning
 
-格式化会永久删除 microSD 卡上的所有数据。继续操作前，请备份所有重要文件。
+格式化会永久删除 microSD 卡上的所有数据。继续之前，请备份所有重要文件。
 
 :::
 
-### 步骤 2. 下载离线地图
+### 第 2 步：下载离线地图
 
-从 [Meshtastic 地图包](https://github.com/meshtastic/device-ui/tree/master/maps)中选择一种或多种地图样式，并下载对应的 ZIP 文件。
+下载地图之前，请检查 Wio Tracker L2 上的 Meshtastic 固件版本。
+
+| 固件 | 文件夹中的 PNG 瓦片 | 包含 PNG 瓦片的 PMTiles 归档文件 |
+| --- | --- | --- |
+| 2.8.1 | 支持 | 请使用 PNG 文件夹。一位 L2 用户报告 PMTiles 加载失败。 |
+| 2.8.3 | 支持 | 支持 |
+
+对于 2.8.3 版本上的 **PMTiles**，请使用包含 PNG 栅格瓦片的归档文件。MUI 无法显示 JPEG 或矢量瓦片。文件夹名称应与归档文件名称一致，例如 `maps/OSM/OSM.pmtiles`。将归档文件直接复制到该文件夹，然后跳至第 4 步。
+
+对于 **PNG 文件夹**，请从 [Meshtastic 地图包](https://github.com/meshtastic/device-ui/tree/master/maps)中选择一种或多种地图样式，并下载相应的 ZIP 文件。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Downloadmap.png" alt="pir" width={400} height="auto" /></p>
 
-### 步骤 3. 解压 ZIP 文件
+### 第 3 步：解压 ZIP 文件
 
-将每个 ZIP 文件直接解压到 **microSD 卡的根目录**，并保持文件夹结构完整。每个 ZIP 文件都已包含小写的 `maps` 文件夹及其对应样式的子文件夹。
+将每个 ZIP 文件直接解压到 **microSD 卡的根目录**。保持文件夹结构完整。每个 ZIP 文件都已包含小写的 `maps` 文件夹及其对应样式的子文件夹。
 
-如果卡中已有 `maps` 文件夹，请合并其内容，使所有样式文件夹并列存放。在 `maps` 内解压 ZIP 文件会产生额外的目录层级（`maps/maps/`），导致 MUI 无法找到这些样式。
+如果卡中已有 `maps` 文件夹，请合并其内容，使所有样式文件夹并列存放。在 `maps` 内解压 ZIP 文件会创建额外的目录层级（`maps/maps/`），导致 MUI 无法找到这些样式。
 
-### 步骤 4. 检查地图文件夹
+### 第 4 步：检查地图文件夹
 
 检查下载的每种样式是否都直接位于 `maps` 下。例如，`osm.zip` 解压后为 `maps/openstreetmap/`。请保持原有文件夹名称不变。
 
@@ -101,4 +110,4 @@ microSD/
     └── positron/
 ```
 
-安全弹出 microSD 卡并将其插入 Wio Tracker L2。在 MUI 中，长按 **Map** 按钮即可查看可用的样式。
+安全弹出 microSD 卡并将其插入 Wio Tracker L2。在 MUI 中，长按 **Map** 按钮以查看可用样式。

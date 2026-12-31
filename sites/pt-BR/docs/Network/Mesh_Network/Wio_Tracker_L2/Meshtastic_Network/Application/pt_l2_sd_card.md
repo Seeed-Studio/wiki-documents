@@ -33,7 +33,7 @@ Prepare os seguintes itens antes de começar.
 ### Hardware
 
 - Wio Tracker L2
-- Cartão microSD (Capacidade: **8 GB–32 GB**, Sistema de arquivos: **FAT32**)
+- Cartão microSD (capacidade: **8 GB–32 GB**, sistema de arquivos: **FAT32**)
 - Computador
 - Leitor de cartão microSD
 
@@ -44,7 +44,7 @@ Prepare os seguintes itens antes de começar.
 
 :::tip
 
-Se o MUI ainda não estiver instalado no dispositivo, conclua primeiro a instalação do firmware.
+Se o MUI ainda não estiver instalado no seu dispositivo, conclua primeiro a instalação do firmware.
 
 :::
 
@@ -76,7 +76,16 @@ A formatação apaga permanentemente todos os dados do cartão microSD. Faça ba
 
 ### Etapa 2. Baixe os mapas offline
 
-Escolha um ou mais estilos de mapa nos [pacotes de mapas do Meshtastic](https://github.com/meshtastic/device-ui/tree/master/maps) e baixe os arquivos ZIP correspondentes.
+Verifique a versão do firmware Meshtastic no seu Wio Tracker L2 antes de baixar um mapa.
+
+| Firmware | Blocos PNG em pastas | Arquivo PMTiles com blocos PNG |
+| --- | --- | --- |
+| 2.8.1 | Compatível | Use pastas PNG. Um usuário do L2 relatou que o PMTiles não carregou. |
+| 2.8.3 | Compatível | Compatível |
+
+Para **PMTiles** na versão 2.8.3, use um arquivo que contenha blocos raster PNG. O MUI não consegue exibir blocos JPEG ou vetoriais. Use o mesmo nome para a pasta e o arquivo, por exemplo, `maps/OSM/OSM.pmtiles`. Copie o arquivo diretamente para essa pasta e avance para a Etapa 4.
+
+Para **pastas PNG**, escolha um ou mais estilos de mapa nos [pacotes de mapas do Meshtastic](https://github.com/meshtastic/device-ui/tree/master/maps) e baixe os arquivos ZIP correspondentes.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Downloadmap.png" alt="pir" width={400} height="auto" /></p>
 
@@ -88,7 +97,7 @@ Se o cartão já tiver uma pasta `maps`, mescle o conteúdo para que todos os es
 
 ### Etapa 4. Verifique as pastas de mapas
 
-Verifique se cada estilo baixado aparece diretamente dentro de `maps`. Por exemplo, `osm.zip` é extraído para `maps/openstreetmap/`. Mantenha os nomes das pastas como fornecidos.
+Verifique se cada estilo baixado aparece diretamente em `maps`. Por exemplo, `osm.zip` é extraído para `maps/openstreetmap/`. Mantenha os nomes das pastas conforme fornecidos.
 
 Com os quatro estilos instalados, o cartão deve ter a seguinte estrutura de pastas.
 
@@ -101,4 +110,4 @@ microSD/
     └── positron/
 ```
 
-Ejete o cartão microSD com segurança e insira-o no Wio Tracker L2. No MUI, mantenha o botão **Map** pressionado para ver os estilos disponíveis.
+Ejete o cartão microSD com segurança e insira-o no seu Wio Tracker L2. No MUI, mantenha pressionado o botão **Map** para ver os estilos disponíveis.
