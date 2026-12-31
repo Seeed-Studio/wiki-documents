@@ -11,27 +11,25 @@ keywords:
   - beamforming
   - MUSIC
   - Edge AI
-image: https://raw.githubusercontent.com/respeaker/16micarray_acoustic_camera/main/docs/preview.png
+image: https://files.seeedstudio.com/wiki/reCamera-Pro/acoustic%20camera/20261231-135530.gif
 slug: /recamera_pro_acoustic_camera
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 12/30/2026
+  date: 12/31/2026
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_acoustic_camera/
 createdAt: '2026-12-30'
-updatedAt: '2026-12-30'
+updatedAt: '2026-12-31'
 ---
 
 # Acoustic Camera: Sound Source Localization with the 16 Mic Array
 
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reCamera-Pro/acoustic%20camera/20261231-135530.gif" alt="Acoustic camera live demo — sound-source heatmap tracking a real sound source" /></div>
+
+*Live demo: the acoustic camera localizing a sound source in real time — the heatmap marks where the sound comes from.*
+
 This guide shows you how to turn a **reCamera Pro** and a **16 Mic Array (XMOS XU316)** — an open-hardware microphone array you replicate yourself — into an **acoustic camera**: the array captures 16 channels of raw audio at 96 kHz, the camera computes a direction map of the strongest sound source, and the browser overlays the resulting **heatmap on live video** — so you can *see* where sound comes from.
-
-<div align="center"><img width={800} src="https://raw.githubusercontent.com/respeaker/16micarray_acoustic_camera/main/docs/preview.png" alt="Acoustic camera sound map of a simulated 8 kHz source" /></div>
-
-*Sound map of a simulated 8 kHz source. The interface opens in English and remembers your choice of **EN** or **中文**.*
-
-<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO NEEDED P5: real-shot demo effect — heatmap hotspot over live video in a real scene. The image above is the repository's simulated-source preview; replace with an on-site photo when available.]</span>
 
 **How it works (one sentence):** wideband **MUSIC beamforming** compares the phase relationships across all 16 microphones against the known array geometry (at an assumed source distance of 1.5 m) to estimate the direction of the dominant sound, and delay-and-sum beamforming estimates its frequency and level.
 
@@ -86,7 +84,7 @@ The 16 Mic Array is **open-source hardware (CERN-OHL-P-2.0)**, published in the 
 | USB-C dock (hub) with a USB-C power-input port | Required. The array plugs into the dock, the dock's USB-C host plug goes into the camera's USB-C port, and external power feeds the dock's USB-C power input. The dock must pass USB 2.0 High Speed data |
 | USB-C data cable | Connects the array to the dock. Charge-only cables will not work |
 | Stable power supplies | Feed the dock's USB-C power input from a stable external supply (this powers the array); keep the camera on its own DC supply. Keep power stable during flashing and capture |
-| Linux / macOS computer | For flashing the array (`dfu-util`) and the camera (`upgrade_tool`) |
+| Linux / macOS computer | For flashing the array (`dfu-util`) and copying the kernel image to the camera (`scp` / SSH over LAN) |
 
 ### Connect the array
 
@@ -103,7 +101,9 @@ Use a **USB-C dock (hub) that has a USB-C power-input port**. The verified conne
 2. Plug the dock's **USB-C host connector** into the **reCamera Pro's USB-C port**. The camera now acts as the USB **host** and the array as the USB **device**.
 3. Feed **external power into the dock's USB-C power-input port** — this is what powers the mic array. Do not rely on the camera's USB-C port to power the array.
 
-<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO NEEDED P2: real-shot photo of the connection chain — array → USB-C dock (external power on its USB-C input) → reCamera Pro USB-C port.]</span>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reCamera-Pro/acoustic%20camera/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261231110228_200_5.jpg" alt="Real-shot wiring: 16 Mic Array to USB-C dock with external power, dock plugged into the reCamera Pro USB-C port" /></div>
+
+*The verified wiring, shot on site: 16 Mic Array → USB-C data cable → USB-C dock (external power into its USB-C power input) → the dock's USB-C host plug into the reCamera Pro.*
 
 :::warning The USB wired network (192.168.42.1) does not work in this setup
 With the array connected, the Pro's USB-C port runs in **host mode**, so the USB-device wired network (`usb0` / NCM, **`192.168.42.1`**) is **no longer available** — this is expected, not a fault. Access the camera over the **LAN** instead: **Ethernet (PoE works well and is what we use day to day)** or Wi-Fi. Set up LAN access **before** connecting the array, and use the camera's LAN IP for SSH and for the app console (`http://<camera-LAN-ip>:8093/`).
@@ -179,6 +179,8 @@ A raw upgrade BIN has no DFU suffix. dfu-util 0.11 may warn about an invalid suf
 
 ## 3. Flash the reCamera Pro Kernel (boot.img)
 
+The main path below runs **entirely over SSH on your LAN**: back up the boot partition, copy `boot.img` to the camera, write it with `dd`, verify the checksum, reboot. This is the route verified end-to-end for this demo — **no USB flashing tool and no Loader mode are needed** as long as the camera boots normally. Loader mode is only a rescue path for a camera that no longer boots ([3.6](#36-recovery-loader-mode-rescue-path)).
+
 ### Why this is needed
 
 The **factory kernel** of reCamera Pro does not include the ALSA USB Audio driver (`snd-usb-audio`), and the USB OTG port defaults to **device** mode. With the factory kernel the array can enumerate on USB but **no sound card appears** and recording is impossible.
@@ -205,7 +207,7 @@ After this kernel is flashed, the OTG port runs in USB **host** mode, so the USB
 :::
 
 :::warning Back up the original boot partition
-Keep the original `boot.img` from your installed firmware before flashing. If Linux fails to boot after the write, re-enter Loader mode and restore the original image with the same `di -b` command. Without a backup you may need a full firmware recovery.
+Back up the camera's boot partition **before** writing anything ([Step 3.3](#33-back-up-the-original-boot-partition)) and keep the backup on your computer. If the new kernel misbehaves while the camera still boots, write the backup back the same way (Rollback in [Step 3.4](#34-upload-and-write-bootimg-over-ssh)). Without a backup you may need a full firmware recovery.
 :::
 
 ### 3.2 Download boot.img and verify
@@ -218,41 +220,85 @@ echo '8812d5c3105651ed5eedec86f07c5973f3996f98f18acb74412aaf5ebee2ba7a  boot.img
 
 Continue only if the checksum reports `boot.img: OK`.
 
-### 3.3 Get upgrade_tool and enter Loader mode
+### 3.3 Back up the original boot partition
 
-Get the Rockchip `upgrade_tool` utility from the [reCamera Pro BSP flashing guide](/recamera_pro_bsp_flash_boot/), and set `TOOL` to its path:
-
-```sh
-TOOL=/path/to/recamera-pro-sdk/tools/linux/Linux_Upgrade_Tool/upgrade_tool
-```
-
-**Disconnect the array.** Connect the camera's USB 3.0 port directly to the computer with a data cable, and use stable DC power. Then enter [Loader mode](/recamera_pro_debian/#put-recamera-pro-into-loader-mode):
-
-1. Hold the **BOOT** button.
-2. Briefly press the **RESET** button.
-3. Keep holding **BOOT** for about five seconds, then release.
-
-<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO NEEDED P3: real-shot photo of the BOOT and RESET button locations on the reCamera Pro board, with the press sequence annotated.]</span>
-
-### 3.4 Write only the boot partition
+On the standard reCamera Pro firmware the boot partition is **`/dev/mmcblk0p6`** (11 MB; the root filesystem is `mmcblk0p7`). Confirm the layout on your camera before writing anything:
 
 ```sh
-sudo "$TOOL" ld
+# On the camera
+cat /proc/cmdline | tr ' ' '\n' | grep blkdevparts   # expect ...10M(recovery),11M(boot),3G(rootfs)...
+cat /sys/block/mmcblk0/mmcblk0p6/size               # expect 22528 (512-byte sectors = 11 MB)
 ```
 
-Confirm that **exactly one** device appears with `Mode=Loader`. Then write only the `boot` partition — keep power and USB connected until the write finishes:
+If your layout differs, stop and identify the correct boot partition first.
+
+Back up the whole partition, then pull the backup to your computer:
 
 ```sh
-sudo "$TOOL" di -b ./boot.img
+# On the camera
+dd if=/dev/mmcblk0p6 of=/userdata/boot-backup.img bs=1M
+sync
 ```
-
-After a successful write, reboot the camera and disconnect the computer's USB cable:
 
 ```sh
-sudo "$TOOL" rd
+# On your computer
+scp recamera@<camera-ip>:/userdata/boot-backup.img .
 ```
 
-If the write fails, keep the camera in Loader mode and retry with the original, known-good boot image.
+Keep this file safe — it is your rollback path.
+
+### 3.4 Upload and write boot.img over SSH
+
+Copy the verified `boot.img` to the camera, then `sync` — writes to `/userdata` that are not synced can be lost if the camera reboots abnormally:
+
+```sh
+# On your computer
+scp boot.img recamera@<camera-ip>:/userdata/boot-new.img
+ssh recamera@<camera-ip> 'sync'
+```
+
+On the camera, confirm the upload is intact, then write **only the boot partition**:
+
+```sh
+# On the camera
+md5sum /userdata/boot-new.img    # must match `md5sum boot.img` on your computer
+dd if=/userdata/boot-new.img of=/dev/mmcblk0p6 bs=1M conv=fsync
+```
+
+Read back exactly the image size and compare checksums. The partition is 11 MB but this `boot.img` is **6,818,304 bytes** — reading the whole partition would include leftover trailing data and never match:
+
+```sh
+# On the camera
+head -c 6818304 /dev/mmcblk0p6 | md5sum    # must equal the md5 of boot.img
+```
+
+Reboot only when the checksums match:
+
+```sh
+reboot
+```
+
+The camera comes back in about a minute. SSH back in over the LAN and confirm the new kernel is running:
+
+```sh
+uname -a    # expect 6.1.157 ... #1 SMP Tue Dec 22 19:45:26 CST 2026
+```
+
+**Rollback** — if anything goes wrong while the camera still boots, write the backup back the same way:
+
+```sh
+# On your computer
+scp boot-backup.img recamera@<camera-ip>:/userdata/boot-backup.img
+```
+
+```sh
+# On the camera
+sync
+dd if=/userdata/boot-backup.img of=/dev/mmcblk0p6 bs=1M conv=fsync
+reboot
+```
+
+If the camera no longer boots at all, see [3.6 Recovery: Loader mode](#36-recovery-loader-mode-rescue-path).
 
 ### 3.5 Verify USB audio
 
@@ -271,6 +317,22 @@ On `Base Board` expect:
 - kernel **`6.1.157`**, USB mode **`host`**, and the `snd-usb-audio` driver directory present;
 - `16 Mic Array(96K)` in `/proc/asound/cards`;
 - one capture mode in `stream0` listing **`Channels: 16`**, **`Format: S32_LE`** and **`Rates: 96000`** together.
+
+### 3.6 Recovery: Loader mode (rescue path)
+
+:::note
+This is a **rescue path for a camera that no longer boots** — it is not part of the normal procedure. The SSH + `dd` route above is the one verified end-to-end for this demo.
+:::
+
+If the write was interrupted or the new kernel prevents Linux from booting, SSH and `dd` are no longer available. The Rockchip USB recovery route is:
+
+1. **Disconnect the array.** Connect the camera's USB 3.0 port directly to the computer with a data cable, and use stable DC power.
+2. Get the Rockchip `upgrade_tool` utility and enter Loader mode (hold **BOOT**, briefly press **RESET**, keep holding **BOOT** ~5 s, release) — follow the [reCamera Pro BSP flashing guide](/recamera_pro_bsp_flash_boot/) and the [Loader mode instructions](/recamera_pro_debian/#put-recamera-pro-into-loader-mode).
+3. Restore the original `boot.img` from your installed firmware with `sudo "$TOOL" di -b ./boot.img`, then `sudo "$TOOL" rd` to reboot.
+
+:::warning Known limitation from our testing
+In our testing (2026-11-19), `upgrade_tool` v2.26 and v2.44 both failed to read the partition table on this board (`pl`: *Reading partition info failed*; `di -b`: *parameter invalid*), which is why this demo uses the SSH + `dd` route instead. If `upgrade_tool` fails the same way for you, use the official full-firmware recovery flow in the [BSP flashing guide](/recamera_pro_bsp_flash_boot/) (SocToolKit or the SD upgrade card).
+:::
 
 ## 4. Install the Acoustic Camera App
 
@@ -312,8 +374,6 @@ On startup the app automatically enables USB host mode if needed and detects the
 - Under **Alignment**, center a known source using the **azimuth and elevation offsets**.
 - Check the frame edges; enable **Mirror sound map** if left and right are reversed.
 - The main stream uses go2rtc and a browser with HEVC support (up to 3840 × 2160); the 640 × 360 **Preview** uses FFmpeg and the camera's RTSP substream.
-
-<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO NEEDED P6 (optional): real-shot video overlay with the heatmap aligned on an actual sound source, before/after alignment offsets.]</span>
 
 ## 6. Verify the Audio Path (optional)
 
