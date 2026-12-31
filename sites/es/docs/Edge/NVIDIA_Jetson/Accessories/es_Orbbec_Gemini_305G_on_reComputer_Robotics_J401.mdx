@@ -1,0 +1,198 @@
+---
+title: Usa Orbbec Gemini 305G con reComputer Robotics J401
+description: Conecta una Gemini 305G mediante GMSL2, configura JetPack 6.2 o 7.2 en reComputer Robotics J401 y previsualiza la profundidad y el color en OrbbecViewer.
+keywords:
+  - reComputer Jetson
+  - Gemini 305G
+  - GMSL2
+  - JetPack
+image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
+slug: /recomputer_robotics_j401_orbbec_gemini_305g
+last_update:
+  date: 12/30/2026
+  author: Youjiang
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Usa Orbbec Gemini 305G con reComputer Robotics J401
+
+Conecta una **Orbbec Gemini 305G** a un **reComputer Robotics J401** mediante la placa de expansión GMSL2 mini-FAKRA de cuatro canales de Seeed. Esta guía abarca JetPack 6.2 y 7.2. Usarás OrbbecViewer para comprobar ambas transmisiones.
+
+## Conecta la cámara
+
+1. Apaga el reComputer Roboticd J401X y desconecta la alimentación.
+2. Alinea la placa de expansión con los conectores marcados en rojo a la izquierda. Fíjala como se muestra a la derecha.
+3. Conecta la cámara a **Link A (CH0)** mediante un cable adaptador coaxial compatible. Enciende el reComputer.
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/gmsl_extension_header.jpg" alt="J401 expansion connectors on the left and the installed GMSL2 board on the right" />
+</div>
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/hardware_connection.jpg" alt="hardware connection" />
+</div>
+
+Para obtener detalles sobre los conectores, consulta la [guía del puerto de expansión del J401](https://wiki.seeedstudio.com/es/recomputer_jetson_robotics_j401_getting_started/#puerto-de-extensión).
+
+## Prepara el Jetson
+
+Abre una terminal en el Jetson y comprueba la imagen de Seeed, el kernel y la versión del controlador G300.
+
+```bash
+grep 'Seeed Image Name' /etc/nv_tegra_release
+uname -r
+modinfo -F version g300
+```
+
+| JetPack | Imagen GMSL de Seeed J401 compatible | Kernel |
+| --- | --- | --- |
+| 6.2 | R36.4.3 | `5.15.148-tegra` |
+| 7.2 | R39.2.0 | `6.8.12-1021-tegra` |
+
+:::caution
+Usa este paquete únicamente con las imágenes indicadas anteriormente y la placa de expansión con un conmutador I²C en `0x70`. Si falla una comprobación de compatibilidad, detente y verifica la imagen y el kernel antes de continuar.
+:::
+
+<a className="button button--primary" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB7x1hMFi1CTKD7WJXasLf3AV9bvvVu2CrxTFAvRvr-Sxc" download="reComputer_robotics_j401-gemini305g.zip">Descarga el paquete de cámara para J401</a>
+
+Guarda el archivo ZIP en el directorio personal del usuario de Jetson (`~/`). Ejecuta estos comandos en cualquiera de las dos versiones de JetPack.
+
+```bash
+sudo apt update
+sudo apt install -y unzip wget device-tree-compiler
+mkdir -p ~/j401-305g-guide
+cd ~/j401-305g-guide
+unzip ~/reComputer_robotics_j401-gemini305g.zip
+```
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/unzip.jpg" alt="prepare_zip" />
+</div>
+
+## Configura la cámara
+
+Detén las aplicaciones de cámara y las tareas de movimiento del robot antes de continuar. Selecciona tu versión de JetPack y ejecuta únicamente los comandos de esa pestaña. Los scripts crean una copia de seguridad de la configuración de arranque. El último comando reinicia el Jetson después de una instalación correcta.
+
+<Tabs groupId="j401-gemini305g-jetpack">
+  <TabItem value="jp62" label="JetPack 6.2" default>
+
+Las imágenes compatibles incluyen el controlador G300 1.2.03. Instala el [controlador GMSL de Orbbec](https://github.com/orbbec/MIPI_Camera_Platform_Driver) 1.2.25 y la superposición del árbol de dispositivos del J401. Esto actualiza los módulos de vídeo compartidos y puede afectar a otras cámaras.
+
+```bash
+cd ~/j401-305g-guide
+wget -O jp.zip 'https://raw.githubusercontent.com/orbbec/MIPI_Camera_Platform_Driver/main/bin/NVIDIA/NVIDIA_Jetson_Platforms/6.2/gmsl-driver-jetson-v1.2.25(JP6.2).zip'
+bash setup-jp6.2.sh check
+sudo bash setup-jp6.2.sh install
+sudo reboot
+```
+
+  </TabItem>
+  <TabItem value="jp72" label="JetPack 7.2">
+
+El controlador G300 1.2.21 incluido puede detectar la cámara, pero devolver fotogramas de profundidad con todos los valores en cero. Configura el conmutador I²C y la superposición de la cámara y, a continuación, instala la **corrección de profundidad Z16**. El módulo original permanece en el disco.
+
+```bash
+cd ~/j401-305g-guide
+bash setup-jp72.sh check
+sudo bash setup-jp72.sh install
+sudo bash z16-fix/install.sh
+sudo reboot
+```
+
+:::tip
+¿Ya configuraste la superposición de la 305G con una guía anterior? Si la imagen de profundidad aparece en negro y falta la corrección, ejecuta únicamente `sudo bash z16-fix/install.sh && sudo reboot` desde el directorio del paquete extraído.
+:::
+
+  </TabItem>
+</Tabs>
+
+## Previsualiza la profundidad y el color en OrbbecViewer
+
+En el escritorio de Jetson, abre una terminal e instala el [paquete ARM64 de Orbbec SDK v2.10.8](https://github.com/orbbec/OrbbecSDK_v2/releases/tag/v2.10.8). Incluye OrbbecViewer. Si ya está instalado, ejecuta `OrbbecViewer` directamente.
+
+```bash
+cd ~/j401-305g-guide
+wget -O OrbbecSDK_arm64.deb https://github.com/orbbec/OrbbecSDK_v2/releases/download/v2.10.8/OrbbecSDK_v2.10.8_arm64.deb 
+sudo apt install -y ./OrbbecSDK_arm64.deb 
+OrbbecViewer
+```
+
+1. Selecciona **Orbbec Gemini 305g** en la lista de dispositivos de la parte superior izquierda.
+2. Haz clic en **Depth** y **Color** en la barra de herramientas. Mantén la resolución predeterminada.
+3. Acerca y aleja lentamente un libro de la cámara. La vista de color debería seguir el movimiento y el libro debería cambiar de color en la vista de profundidad a medida que cambia su distancia.
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/orbbecviewer.jpg" alt="OrbbecViewer" />
+</div>
+
+*En JetPack 7.2, ambas transmisiones funcionaron a 848 × 530 y aproximadamente 30 fps. La captura de color y profundidad también se verificó en JetPack 6.2, pero esta versión de OrbbecViewer solo se probó en JetPack 7.2.*
+
+## Solución de problemas
+
+### El color funciona, pero la profundidad aparece en negro
+
+Apunta la cámara hacia un objeto con textura y comprueba que ambas lentes estén despejadas. En JetPack 7.2, ejecuta `modinfo -n g300`. La ruta debe terminar en `/updates/j401-305g/g300.ko`. Si no es así, sigue las instrucciones de la pestaña JetPack 7.2 anterior. Reinicia después de instalar la corrección. Seleccionar la superposición en Jetson-IO no instala el módulo por sí solo.
+
+### La cámara no aparece en la lista de dispositivos
+
+Apaga el J401 antes de comprobar la conexión Link A. Después del arranque, comprueba en el registro del kernel el conmutador I²C, el estado del enlace `0x01` y el nombre del dispositivo Gemini 305g.
+
+```bash
+sudo journalctl -k -b --no-pager | grep -Ei 'pca954x|check link status|Device Name: +Gemini|G300.*bound'
+```
+
+<details>
+<summary>Opcional: Cambia la superposición de la cámara con Jetson-IO en JetPack 7.2</summary>
+
+Después de instalar la superposición del J401, ejecuta `sudo /opt/nvidia/jetson-io/jetson-io.py`. Elige **Configure Jetson 22pin CSI Connector** → **Configure for compatible hardware**. Desmarca cualquier selección incompatible y elige **Seeed J401 Orbbec Gemini 305G**. Vuelve a **Save pin changes** y selecciona **Save and reboot to reconfigure pins**.
+
+</details>
+
+<details>
+<summary>Restaura la configuración original de la cámara</summary>
+
+Guarda cualquier cambio posterior en la configuración de arranque antes de restaurar la copia de seguridad. Cierra OrbbecViewer y ejecuta los comandos correspondientes a tu instalación.
+
+<Tabs groupId="j401-gemini305g-jetpack">
+  <TabItem value="jp62" label="JetPack 6.2" default>
+
+```bash
+cd ~/j401-305g-guide
+sudo bash setup-jp6.2.sh rollback && sudo reboot
+```
+
+  </TabItem>
+  <TabItem value="jp72" label="JetPack 7.2">
+
+```bash
+cd ~/j401-305g-guide
+sudo bash z16-fix/rollback.sh
+sudo bash setup-jp72.sh rollback
+sudo reboot
+```
+
+Si solo instalaste la corrección Z16 en una configuración existente, ejecuta `sudo bash z16-fix/rollback.sh && sudo reboot` para eliminar únicamente esa corrección.
+
+  </TabItem>
+</Tabs>
+
+</details>
+
+## Soporte técnico y debate sobre productos
+
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
