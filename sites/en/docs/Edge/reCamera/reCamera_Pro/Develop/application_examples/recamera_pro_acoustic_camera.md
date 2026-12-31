@@ -83,19 +83,30 @@ The 16 Mic Array is **open-source hardware (CERN-OHL-P-2.0)**, published in the 
 | --- | --- |
 | reCamera Pro (RV1126B) | Runs Linux; needs the USB-audio kernel from [Step 3](#3-flash-the-recamera-pro-kernel-bootimg) |
 | 16 Mic Array (XU316, open hardware) | Replicated from the open design (see above). 16 MEMS microphones, USB Audio Class 2.0; must run the **96 kHz** XMOS firmware ([Step 2](#2-flash-the-xmos-firmware-96-khz)) |
-| Externally powered USB 2.0 High Speed hub (recommended) | Our bench setup connects the array through a powered hub and runs stably. A direct camera-to-array connection has not been verified yet — start with a powered hub |
-| USB 2.0 High Speed data cable | Connects the array to the hub (or camera). Charge-only cables will not work |
-| Stable power supply | Power the camera from its DC supply and the hub from its own adapter; keep power stable during flashing and capture |
+| USB-C dock (hub) with a USB-C power-input port | Required. The array plugs into the dock, the dock's USB-C host plug goes into the camera's USB-C port, and external power feeds the dock's USB-C power input. The dock must pass USB 2.0 High Speed data |
+| USB-C data cable | Connects the array to the dock. Charge-only cables will not work |
+| Stable power supplies | Feed the dock's USB-C power input from a stable external supply (this powers the array); keep the camera on its own DC supply. Keep power stable during flashing and capture |
 | Linux / macOS computer | For flashing the array (`dfu-util`) and the camera (`upgrade_tool`) |
 
 ### Connect the array
 
-Connect the 16 Mic Array to the **reCamera Pro USB port** through an **externally powered USB 2.0 High Speed hub**, using **data** cables. The camera acts as the USB **host** and the array as the USB **device**. This powered-hub setup is what we tested end to end; whether the camera's USB port can power the array alone over a direct connection is not yet verified, so we recommend the powered hub.
+Use a **USB-C dock (hub) that has a USB-C power-input port**. The verified connection chain is:
 
-<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO + CONFIRMATION NEEDED P2: real-shot connection photo, and the official direct-connect vs. powered-hub recommendation. In our bench test the array was connected through an externally powered USB hub; whether a direct connection is officially recommended (and whether the camera's VBUS can power the array alone) is pending confirmation.]</span>
+```text
+16 Mic Array ──USB-C data cable──▶ USB-C dock ──USB-C host plug──▶ reCamera Pro USB-C port
+                                      ▲
+                           external power into the dock's
+                              USB-C power-input port
+```
 
-:::tip Keep a network SSH path available
-In USB host mode the OTG port no longer provides USB-device networking (`usb0` / NCM): **if you currently manage the camera over the USB network connection, that link drops as soon as host mode is enabled** — this is expected, not a fault. Connect to the camera over **Ethernet or Wi-Fi SSH** before you start, and keep that connection available throughout flashing and use.
+1. Connect the **16 Mic Array** to the dock with a **USB-C data cable** (charge-only cables will not work).
+2. Plug the dock's **USB-C host connector** into the **reCamera Pro's USB-C port**. The camera now acts as the USB **host** and the array as the USB **device**.
+3. Feed **external power into the dock's USB-C power-input port** — this is what powers the mic array. Do not rely on the camera's USB-C port to power the array.
+
+<span style={{color:'#d4380d',fontWeight:'bold'}}>[PHOTO NEEDED P2: real-shot photo of the connection chain — array → USB-C dock (external power on its USB-C input) → reCamera Pro USB-C port.]</span>
+
+:::warning The USB wired network (192.168.42.1) does not work in this setup
+With the array connected, the Pro's USB-C port runs in **host mode**, so the USB-device wired network (`usb0` / NCM, **`192.168.42.1`**) is **no longer available** — this is expected, not a fault. Access the camera over the **LAN** instead: **Ethernet (PoE works well and is what we use day to day)** or Wi-Fi. Set up LAN access **before** connecting the array, and use the camera's LAN IP for SSH and for the app console (`http://<camera-LAN-ip>:8093/`).
 :::
 
 :::note Open hardware
@@ -175,7 +186,7 @@ The **factory kernel** of reCamera Pro does not include the ALSA USB Audio drive
 The development [`boot.img`](https://github.com/respeaker/16micarray_acoustic_camera/blob/main/firmware/boot.img) bundles Linux **6.1.157**, the device tree and board overlays, and fixes both problems:
 
 - **USB audio built in** — `snd-usb-audio` is compiled into the kernel; no `.ko` file or `modprobe` needed.
-- **USB host mode** — on the `Base Board`, the `fdt_overlay_baseboard_1` overlay sets the OTG controller (`usb@21500000`) to `dr_mode = "host"`, so the camera powers and enumerates the array as a host.
+- **USB host mode** — on the `Base Board`, the `fdt_overlay_baseboard_1` overlay sets the OTG controller (`usb@21500000`) to `dr_mode = "host"`, so the camera enumerates the array as a USB host (the array itself is powered from the dock's external supply — see [Connect the array](#connect-the-array)).
 
 ### 3.1 Check your board first
 
@@ -190,7 +201,7 @@ uname -r
 Expect `Rockchip RV1126B RECAMERA PRO Board` and `Base Board`. **If your board differs, or the installed system's compatibility with this kernel is unknown, stop and check the firmware build first.** Back up important data.
 
 :::warning You will lose the USB network connection
-After this kernel is flashed, the OTG port runs in USB **host** mode, so USB-device networking (`usb0`) no longer works. If you SSH into the camera over the USB network cable today, switch to **Ethernet or Wi-Fi SSH now** — otherwise you will lose access to the camera after flashing. The app also enables host mode automatically at startup, with the same effect.
+After this kernel is flashed, the OTG port runs in USB **host** mode, so the USB wired network (`usb0`, **`192.168.42.1`**) no longer works. If you SSH into the camera over the USB network cable today, switch to **LAN access (Ethernet/PoE or Wi-Fi) now** — otherwise you will lose access to the camera after flashing. The app also enables host mode automatically at startup, with the same effect.
 :::
 
 :::warning Back up the original boot partition
@@ -245,7 +256,7 @@ If the write fails, keep the camera in Loader mode and retry with the original, 
 
 ### 3.5 Verify USB audio
 
-Reconnect the array to the camera's USB port, SSH back in over Ethernet/Wi-Fi, and run:
+Reconnect the array through the powered USB-C dock ([Connect the array](#connect-the-array)), SSH back in over the LAN (Ethernet/PoE or Wi-Fi), and run:
 
 ```sh
 uname -r
@@ -279,7 +290,7 @@ Open the app from the App Center (**Launch**), or browse to:
 http://<camera-ip>:8093/
 ```
 
-Replace `<camera-ip>` with your camera's LAN address. The interface supports **EN / 中文** and remembers your choice.
+Replace `<camera-ip>` with your camera's **LAN** address (Ethernet/PoE or Wi-Fi). The USB wired address `192.168.42.1` does **not** work in this setup — the USB-C port is in host mode while the array is connected. The interface supports **EN / 中文** and remembers your choice.
 
 :::warning Trusted LAN only
 Anyone who can reach port **8093** can view live video and change shared settings. There is **no login and no transport encryption**. Never expose this port to the public internet.
@@ -349,7 +360,7 @@ The array is already held by another program — most often **the Acoustic Camer
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `arrayDetecting` | Detection in progress (retries up to ~30 s) | Wait; check the USB connection if it persists |
-| `arrayMissing` | No array found on USB at all | Check the cable, hub power, and that the array is connected; re-plug and retry |
+| `arrayMissing` | No array found on USB at all | Check the USB-C cables, the dock's external power, and that the array is connected; re-plug and retry |
 | `kernelNoUsbAudio` | Array visible on USB but no ALSA sound card | Flash the development `boot.img` (Step 3) |
 | `arrayFormat` | Sound card exists but format mismatch | Confirm the **96 kHz** firmware (`2886:0201`, 16 ch, S32_LE, 96000 Hz); re-flash Step 2 if needed |
 | `arrayBusy` | Array is held by another program (often a manual `arecord` still running) | Close other recording tools using the array, then restart the app |
@@ -359,7 +370,7 @@ The app recovers automatically after a camera reboot: it re-enables USB host mod
 
 ### Capture stops mid-session
 
-First suspect **power and cabling**: our stable bench setup uses an externally powered USB hub. Check the hub's power adapter and upstream cable, use a known-good USB 2.0 High Speed **data** cable, and keep the camera on its DC supply. If you connected the array directly to the camera, try a powered hub. Then close other recording tools and check `dmesg` for USB disconnects.
+First suspect **power and cabling**: the verified setup powers the array through the dock's USB-C power input. Check the dock's external power supply and both USB-C cables, use known-good USB 2.0 High Speed **data** cables, and keep the camera on its DC supply. Then close other recording tools and check `dmesg` for USB disconnects.
 
 ### Spectrum shows activity but no hotspot
 
@@ -371,7 +382,7 @@ Select **Alignment → Video source → Preview**. Check the go2rtc `main` strea
 
 ### Only two channels record
 
-USB **Full Speed** exposes only M01/M02. Use a direct **High Speed** connection and check the cable and hub.
+USB **Full Speed** exposes only M01/M02. Make sure the whole chain negotiates **High Speed**: use a USB 2.0 High Speed capable dock and data cables.
 
 ### Collect logs for support
 
@@ -403,4 +414,4 @@ ls -l /tmp/acoustic-logs-*.tar.gz
 scp recamera@<camera-ip>:/tmp/acoustic-logs-*.tar.gz .
 ```
 
-**3. Email support:** send the archive together with a description of the problem, your hardware setup (camera model, array firmware version, direct/hub connection) and firmware versions (`uname -r`, app version) to **techsupport@seeed.io**.
+**3. Email support:** send the archive together with a description of the problem, your hardware setup (camera model, array firmware version, dock/connection setup) and firmware versions (`uname -r`, app version) to **techsupport@seeed.io**.
