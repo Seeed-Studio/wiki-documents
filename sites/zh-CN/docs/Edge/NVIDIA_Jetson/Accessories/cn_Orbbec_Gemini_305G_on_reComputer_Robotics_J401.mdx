@@ -1,0 +1,198 @@
+---
+title: 将 Orbbec Gemini 305G 与 reComputer Robotics J401 配合使用
+description: 通过 GMSL2 连接 Gemini 305G，在 reComputer Robotics J401 上配置 JetPack 6.2 或 7.2，并在 OrbbecViewer 中预览深度和彩色画面。
+keywords:
+  - reComputer Jetson
+  - Gemini 305G
+  - GMSL2
+  - JetPack
+image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
+slug: /recomputer_robotics_j401_orbbec_gemini_305g
+last_update:
+  date: 12/30/2026
+  author: Youjiang
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 将 Orbbec Gemini 305G 与 reComputer Robotics J401 配合使用
+
+使用 Seeed 四通道 mini-FAKRA GMSL2 扩展板，将一台 **Orbbec Gemini 305G** 连接到 **reComputer Robotics J401**。本指南适用于 JetPack 6.2 和 7.2。您将使用 OrbbecViewer 检查两个数据流。
+
+## 连接相机
+
+1. 关闭 reComputer Roboticd J401X 并断开电源。
+2. 将扩展板与左图中红框标出的连接器对齐。按照右图所示将其固定。
+3. 使用兼容的同轴转接线将相机连接到 **Link A (CH0)**。为 reComputer 接通电源。
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/gmsl_extension_header.jpg" alt="J401 expansion connectors on the left and the installed GMSL2 board on the right" />
+</div>
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/hardware_connection.jpg" alt="hardware connection" />
+</div>
+
+有关连接器的详细信息，请参阅 [J401 扩展端口指南](https://wiki.seeedstudio.com/cn/recomputer_jetson_robotics_j401_getting_started/#扩展端口)。
+
+## 准备 Jetson
+
+在 Jetson 上打开终端，检查 Seeed 镜像、内核和 G300 驱动程序版本。
+
+```bash
+grep 'Seeed Image Name' /etc/nv_tegra_release
+uname -r
+modinfo -F version g300
+```
+
+| JetPack | 支持的 Seeed J401 GMSL 镜像 | 内核 |
+| --- | --- | --- |
+| 6.2 | R36.4.3 | `5.15.148-tegra` |
+| 7.2 | R39.2.0 | `6.8.12-1021-tegra` |
+
+:::caution
+此软件包仅适用于上表所列的镜像，以及 I²C 开关地址为 `0x70` 的扩展板。如果兼容性检查失败，请停止操作，确认镜像和内核后再继续。
+:::
+
+<a className="button button--primary" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB7x1hMFi1CTKD7WJXasLf3AV9bvvVu2CrxTFAvRvr-Sxc" download="reComputer_robotics_j401-gemini305g.zip">下载 J401 相机软件包</a>
+
+将 ZIP 文件保存到 Jetson 用户的主目录（`~/`）中。以下命令适用于两个 JetPack 版本。
+
+```bash
+sudo apt update
+sudo apt install -y unzip wget device-tree-compiler
+mkdir -p ~/j401-305g-guide
+cd ~/j401-305g-guide
+unzip ~/reComputer_robotics_j401-gemini305g.zip
+```
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/unzip.jpg" alt="prepare_zip" />
+</div>
+
+## 配置相机
+
+继续操作前，请停止相机应用程序和机器人运动任务。选择您的 JetPack 版本，仅运行对应选项卡中的命令。脚本会备份启动配置。安装成功后，最后一条命令会重启 Jetson。
+
+<Tabs groupId="j401-gemini305g-jetpack">
+  <TabItem value="jp62" label="JetPack 6.2" default>
+
+支持的镜像预装了 G300 驱动程序 1.2.03。请安装 [Orbbec 的 GMSL 驱动程序](https://github.com/orbbec/MIPI_Camera_Platform_Driver) 1.2.25 和 J401 设备树覆盖文件。此操作会更新共享视频模块，可能影响其他相机。
+
+```bash
+cd ~/j401-305g-guide
+wget -O jp.zip 'https://raw.githubusercontent.com/orbbec/MIPI_Camera_Platform_Driver/main/bin/NVIDIA/NVIDIA_Jetson_Platforms/6.2/gmsl-driver-jetson-v1.2.25(JP6.2).zip'
+bash setup-jp6.2.sh check
+sudo bash setup-jp6.2.sh install
+sudo reboot
+```
+
+  </TabItem>
+  <TabItem value="jp72" label="JetPack 7.2">
+
+随附的 G300 驱动程序 1.2.21 可以检测到相机，但返回的深度帧可能全为零。请配置 I²C 开关和相机覆盖文件，然后安装 **Z16 深度修复补丁**。原始模块会保留在磁盘上。
+
+```bash
+cd ~/j401-305g-guide
+bash setup-jp72.sh check
+sudo bash setup-jp72.sh install
+sudo bash z16-fix/install.sh
+sudo reboot
+```
+
+:::tip
+已经按照早期指南配置了 305G 覆盖文件？如果深度画面为黑色且尚未安装修复补丁，请在解压后的软件包目录中仅运行 `sudo bash z16-fix/install.sh && sudo reboot`。
+:::
+
+  </TabItem>
+</Tabs>
+
+## 在 OrbbecViewer 中预览深度和彩色画面
+
+在 Jetson 桌面上打开终端，安装 [Orbbec SDK v2.10.8 ARM64 软件包](https://github.com/orbbec/OrbbecSDK_v2/releases/tag/v2.10.8)。该软件包包含 OrbbecViewer。如果已经安装，请直接运行 `OrbbecViewer`。
+
+```bash
+cd ~/j401-305g-guide
+wget -O OrbbecSDK_arm64.deb https://github.com/orbbec/OrbbecSDK_v2/releases/download/v2.10.8/OrbbecSDK_v2.10.8_arm64.deb 
+sudo apt install -y ./OrbbecSDK_arm64.deb 
+OrbbecViewer
+```
+
+1. 从左上角的设备列表中选择 **Orbbec Gemini 305g**。
+2. 点击工具栏上的 **Depth** 和 **Color**。保持默认分辨率。
+3. 将一本书缓慢移近和移离相机。彩色画面应随之显示移动过程，深度画面中书本的颜色应随距离变化而改变。
+
+<div align="center">
+    <img width={900} 
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/orbbec_305g/orbbecviewer.jpg" alt="OrbbecViewer" />
+</div>
+
+*在 JetPack 7.2 上，两个数据流均以 848 × 530 的分辨率和约 30 帧/秒的帧率运行。JetPack 6.2 上的彩色和深度采集也已验证，但此版本的 OrbbecViewer 仅在 JetPack 7.2 上进行了测试。*
+
+## 故障排除
+
+### 彩色画面正常，但深度画面为黑色
+
+将相机对准有纹理的物体，并检查两个镜头是否清洁。在 JetPack 7.2 上，运行 `modinfo -n g300`。输出路径应以 `/updates/j401-305g/g300.ko` 结尾。如果不是，请按照上方 JetPack 7.2 选项卡中的步骤操作。安装修复补丁后请重启。仅在 Jetson-IO 中选择覆盖文件不会安装该模块。
+
+### 设备列表中没有相机
+
+检查 Link A 连接前，请先关闭 J401。启动后，检查内核日志中是否有 I²C 开关、链路状态 `0x01` 和 Gemini 305g 设备名称。
+
+```bash
+sudo journalctl -k -b --no-pager | grep -Ei 'pca954x|check link status|Device Name: +Gemini|G300.*bound'
+```
+
+<details>
+<summary>可选：在 JetPack 7.2 上使用 Jetson-IO 切换相机覆盖文件</summary>
+
+安装 J401 覆盖文件后，运行 `sudo /opt/nvidia/jetson-io/jetson-io.py`。选择 **Configure Jetson 22pin CSI Connector** → **Configure for compatible hardware**。取消任何冲突的选项，然后选择 **Seeed J401 Orbbec Gemini 305G**。返回 **Save pin changes**，然后选择 **Save and reboot to reconfigure pins**。
+
+</details>
+
+<details>
+<summary>恢复原始相机配置</summary>
+
+恢复备份前，请保存之后对启动配置所做的更改。关闭 OrbbecViewer，并运行与您的安装情况对应的命令。
+
+<Tabs groupId="j401-gemini305g-jetpack">
+  <TabItem value="jp62" label="JetPack 6.2" default>
+
+```bash
+cd ~/j401-305g-guide
+sudo bash setup-jp6.2.sh rollback && sudo reboot
+```
+
+  </TabItem>
+  <TabItem value="jp72" label="JetPack 7.2">
+
+```bash
+cd ~/j401-305g-guide
+sudo bash z16-fix/rollback.sh
+sudo bash setup-jp72.sh rollback
+sudo reboot
+```
+
+如果您只在现有配置上安装了 Z16 修复补丁，请运行 `sudo bash z16-fix/rollback.sh && sudo reboot`，仅移除该补丁。
+
+  </TabItem>
+</Tabs>
+
+</details>
+
+## 技术支持与产品讨论
+
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
