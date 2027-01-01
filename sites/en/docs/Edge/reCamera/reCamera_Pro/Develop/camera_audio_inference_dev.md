@@ -140,7 +140,7 @@ Working applications expose status through multiple channels; adopt whichever fi
 
 For device-wide issues, see [Troubleshooting](/recamera_pro_qa/#troubleshoot-by-symptom).
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

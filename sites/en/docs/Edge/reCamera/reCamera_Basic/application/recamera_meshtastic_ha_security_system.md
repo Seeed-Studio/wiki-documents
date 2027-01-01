@@ -257,7 +257,7 @@ Check the device status panel of the receiver in the Meshtastic Web Client to co
 
 ---  
 
-## Technical Support and Product Discussion  
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We provide different levels of support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.  
 

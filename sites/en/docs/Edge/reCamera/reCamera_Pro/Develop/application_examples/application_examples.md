@@ -12,7 +12,7 @@ slug: /recamera_pro_application_examples
 sidebar_position: 0
 sidebar_label: 'Application Examples'
 last_update:
-  date: 12/28/2026
+  date: 12/30/2026
   author: Rick
 ---
 
@@ -33,6 +33,14 @@ Status notes on a card reflect the current state of that solution — please rea
     <div style={{padding: '12px'}}>
       <strong>AOI Demo: 4-Station PCB Component Inspection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Desktop AOI station: on-device 34-class PCB component detection, servo-driven turntable and a WS2812B PASS/FAIL LED ring. Demonstrates the workflow with an untuned general-purpose model.</p>
+      <p style={{margin: '8px 0 0', fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-600)'}}>Wiki guide</p>
+    </div>
+  </a>
+  <a href="/recamera_pro_acoustic_camera/" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
+    <img src="https://files.seeedstudio.com/wiki/reCamera-Pro/acoustic%20camera/20261231-135530.gif" alt="Acoustic camera live demo — sound source heatmap" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <div style={{padding: '12px'}}>
+      <strong>Acoustic Camera: Sound Source Localization</strong>
+      <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Replicate the open-hardware 16 Mic Array (XMOS XU316) and overlay a live sound-source heatmap on reCamera Pro video — wideband MUSIC beamforming locates audible and ultrasonic sources in the browser.</p>
       <p style={{margin: '8px 0 0', fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-600)'}}>Wiki guide</p>
     </div>
   </a>
@@ -175,3 +183,17 @@ Status notes on a card reflect the current state of that solution — please rea
 ## Support
 
 Running into a problem with any of these examples? Collect the device logs and describe the issue (device model, firmware/app version, steps to reproduce), then email **[techsupport@seeed.io](mailto:techsupport@seeed.io)**. For log-collection steps, see [Collect logs for support](/recamera_pro_qa/#collect-logs-for-support).
+
+## Tech Support & Product Discussion
+
+Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>

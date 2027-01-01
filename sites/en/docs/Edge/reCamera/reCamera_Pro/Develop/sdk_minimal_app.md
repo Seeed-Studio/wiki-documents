@@ -175,7 +175,7 @@ The SDK sysroot uses a libc with symbols through GLIBC 2.38. Check the firmware 
 - [Camera, Audio, and Inference Development](/recamera_pro_media_dev/) — GStreamer camera capture, audio, and RTSP
 - [Choose a Development Path](/recamera_pro_dev_path/) — select a development workflow for your project
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. You can choose the channel that works best for you.
 

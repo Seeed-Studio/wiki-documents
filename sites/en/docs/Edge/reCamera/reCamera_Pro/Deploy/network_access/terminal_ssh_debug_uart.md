@@ -81,7 +81,7 @@ Set your serial tool to a baud rate of 1500000. A mismatched baud rate produces 
 - [UART Usage](/recamera_pro_uart_usage/) — the second serial port on the expansion interface, used for WebUI triggering and AI inference output
 - [Collect Logs](/recamera_pro_qa/#collect-logs-for-support) — gather logs for troubleshooting and support
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

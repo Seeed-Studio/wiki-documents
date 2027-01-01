@@ -89,7 +89,7 @@ If your audio file is in MP3 format, convert it to WAV format first using the co
 ffmpeg -i test.mp3 test.wav
 ```
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with various support to ensure your experience with our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

@@ -175,7 +175,7 @@ Update the configuration and rebuild the project. For detailed build instruction
 | The HQ PoE model cannot connect to the network | Confirm that the switch supports PoE and that the Ethernet cable provides both power and network connectivity. |
 | The ONVIF solution is still unavailable after an update | Restart SenseCraft Solution, confirm that the solution list update completed, then select **Technical Demos > reCamera**. |
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our product. We offer several support channels to help make your experience as smooth as possible.
 

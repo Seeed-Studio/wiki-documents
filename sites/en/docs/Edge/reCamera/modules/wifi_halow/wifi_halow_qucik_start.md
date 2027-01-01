@@ -125,7 +125,7 @@ The effect is shown in the figure below:
 ---
 
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different kinds of support to ensure your experience using our products is as smooth as possible. We offer multiple communication channels to meet different preferences and needs.
 

@@ -154,7 +154,7 @@ python.exe .\yolo_udp.py
 ---
 
 
-## Technical Support and Product Discussion
+## Tech Support & Product Discussion
 
 Thank you for choosing our products! We will provide you with various support to ensure that you have the smoothest experience possible when using our products. We offer multiple communication channels to meet different preferences and needs.
 
