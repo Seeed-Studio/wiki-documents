@@ -82,7 +82,7 @@ last_update:
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/edge_security/edge_security_cover-8ed11923.webp" alt="Edge security intrusion detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/edge_security/edge_security_wiki_cover-5656315d.webp" alt="Edge security intrusion detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>エッジセキュリティ侵入検出</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>人物検出による侵入警告とローカルの警告ワークベンチを提供します。reCamera Pro（vision-generic）または 2002（vision-edge）モードを使用し、共有 MQTT ハブで集約します。</p>
